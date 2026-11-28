@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Science Worksheet</title>
+    <style>
+        :root {
+            --primary: #4A90E2;
+            --success: #2ECC71;
+            --danger: #E74C3C;
+            --warning: #F1C40F;
+            --bg: #F4F7F6;
+            --card-bg: #FFFFFF;
+            --text: #333333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: var(--primary);
+        }
+
+        /* Guidance Panel */
+        .guidance-panel {
+            background-color: #e8f4f8;
+            border-left: 5px solid var(--primary);
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .guidance-panel h3 {
+            margin-top: 0;
+            color: var(--primary);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            background-color: #ddd;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 20px;
+            background-color: var(--success);
+            text-align: center;
+            line-height: 20px;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            transition: width 0.3s ease;
+        }
+
+        /* Question Cards */
+        .question-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .question-text {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin: 0;
+            flex-grow: 1;
+        }
+
+        .btn-icon {
+            background: none;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            padding: 0 5px;
+            transition: transform 0.2s;
+        }
+        
+        .btn-icon:hover {
+            transform: scale(1.2);
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .option-label:hover {
+            background: #f0f0f0;
+        }
+
+        .option-label input {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1em;
+            box-sizing: border-box;
+        }
+
+        /* Actions */
+        .actions {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        button.btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-check {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-hint {
+            background-color: var(--warning);
+            color: #333;
+        }
+
+        .btn-reset {
+            background-color: var(--danger);
+            color: white;
+            margin-top: 20px;
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+        }
+
+        .hint-box {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #fff3cd;
+            border-left: 4px solid var(--warning);
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        /* Feedback States */
+        .correct {
+            border: 2px solid var(--success);
+            background-color: #f0fdf4;
+        }
+
+        .incorrect {
+            border: 2px solid var(--danger);
+            background-color: #fdf0f0;
+        }
+
+        .feedback-text {
+            margin-top: 10px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .feedback-correct { color: var(--success); }
+        .feedback-wrong { color: var(--danger); }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🎓 Interactive Science Practice</h1>
+        <p>Test your knowledge on plants, light, sound, and forces!</p>
+    </header>
+
+    <div class="guidance-panel">
+        <h3>🌟 Learner Guidance</h3>
+        <ul>
+            <li><strong>Listen:</strong> Click the 🔊 speaker icon to hear the question read aloud.</li>
+            <li><strong>Need Help?</strong> Click the "💡 Hint" button if you get stuck.</li>
+            <li><strong>Check Answers:</strong> Click "Check Answer" to see if you are right. Listen for the sound!</li>
+            <li><strong>Progress:</strong> Watch the green bar at the top fill up as you answer correctly.</li>
+        </ul>
+    </div>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar">0%</div>
+    </div>
+
+    <div id="worksheet-container">
+        <!-- Questions will be injected here by JavaScript -->
+    </div>
+
+    <button class="btn btn-reset" onclick="resetWorksheet()">🔄 Reset All Answers</button>
+</div>
+
+<script>
+    // --- AUDIO CONTEXT FOR SOUND EFFECTS ---
+    let audioCtx;
+    try {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    } catch (e) {
+        console.log("Web Audio API not supported.");
+    }
+
+    function playTone(frequency, type, duration) {
+        if (!audioCtx) return;
+        if (audioCtx.state === 'suspended') { audioCtx.resume(); }
+        
+        const oscillator = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+        
+        oscillator.type = type;
+        oscillator.frequency.value = frequency;
+        
+        oscillator.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        
+        gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + duration);
+        
+        oscillator.start(audioCtx.currentTime);
+        oscillator.stop(audioCtx.currentTime + duration);
+    }
+
+    function playCorrectSound() {
+        playTone(600, 'sine', 0.1);
+        setTimeout(() => playTone(800, 'sine', 0.15), 100);
+    }
+
+    function playWrongSound() {
+        playTone(300, 'sawtooth', 0.2);
+        setTimeout(() => playTone(200, 'sawtooth', 0.3), 150);
+    }
+
+    // --- TEXT-TO-SPEECH FUNCTION ---
+    function speakText(text) {
+        window.speechSynthesis.cancel(); // Stop any current speech
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.rate = 0.9; // Slightly slower for learners
+        utterance.pitch = 1;
+        window.speechSynthesis.speak(utterance);
+    }
+
+    // --- TEST BANK DATA ---
+    const questions = [
+        {
+            id: 'q1',
+            type: 'mcq',
+            text: 'A desert animal is active only at noon. What is most likely to happen?',
+            options: ['It may become too hot and lose too much water.', 'It will find more shade.', 'Its body temperature will always stay low.'],
+            answer: 'It may become too hot and lose too much water.',
+            hint: 'Think about the temperature in the desert at noon and how animals lose water.'
+        },
+        {
+            id: 'q2',
+            type: 'fill',
+            text: 'The baby insect that comes out of an egg is called a ______.',
+            answer: 'larva',
+            hint: 'This word starts with "L" and looks like a caterpillar for a butterfly.'
+        },
+        {
+            id: 'q3',
+            type: 'mcq',
+            text: 'On the thorax of an adult insect, there are six legs and how many wings?',
+            options: ['Two wings', 'Four wings', 'Six wings', 'No wings'],
+            answer: 'Four wings',
+            hint: 'Think about a butterfly. It has two wings on the left and two on the right.'
+        },
+        {
+            id: 'q4',
+            type: 'fill',
+            text: 'The first leaves that come out of a seed are called ______ leaves.',
+            answer: 'seed',
+            hint: 'They are named after what they come from, not what they look like later.'
+        },
+        {
+            id: 'q5',
+            type: 'mcq',
+            text: 'Put in order: seeds, flower, fruit, bud. Which is the correct order?',
+            options: ['seed -> bud -> flower -> fruit', 'seed -> flower -> bud -> fruit', 'bud -> seed -> fruit -> flower'],
+            answer: 'seed -> bud -> flower -> fruit',
+            hint: 'A plant grows from a seed, makes a bud, blooms into a flower, and produces a fruit.'
+        },
+        {
+            id: 'q6',
+            type: 'mcq',
+            text: 'Regarding safety in the sunlight-gathering experiment, which of the following is the INCORRECT answer?',
+            options: ['Never look directly at the Sun through a magnifying glass.', 'Put the warmed paper immediately into your pocket.', 'Keep the gathered sunlight away from people.'],
+            answer: 'Put the warmed paper immediately into your pocket.',
+            hint: 'Gathered sunlight can get VERY hot. Should you put hot things in your pocket?'
+        },
+        {
+            id: 'q7',
+            type: 'fill',
+            text: 'When the Sun is high in the sky, the shadow is ______.',
+            answer: 'short',
+            hint: 'Think about a shadow at exactly 12:00 noon compared to early morning.'
+        },
+        {
+            id: 'q8',
+            type: 'mcq',
+            text: 'Which action produces sound from a guitar string?',
+            options: ['Keeping it still', 'Making it vibrate', 'Covering it', 'Painting it'],
+            answer: 'Making it vibrate',
+            hint: 'Sound is always produced by something moving back and forth quickly.'
+        },
+        {
+            id: 'q9',
+            type: 'fill',
+            text: 'A push or a pull is called a ______.',
+            answer: 'force',
+            hint: 'When wind pushes a car, it is applying a _____ to it.'
+        },
+        {
+            id: 'q10',
+            type: 'mcq',
+            text: 'Look at the windsurfing diagram. Which force is represented by the arrow pointing DOWN (Arrow D)?',
+            options: ['Applied force from wind', 'Friction from water', 'Gravity', 'Upthrust'],
+            answer: 'Gravity',
+            hint: 'This force pulls everything down towards the Earth.'
+        }
+    ];
+
+    let score = 0;
+    const totalQuestions = questions.length;
+    let answeredQuestions = new Set();
+
+    // --- RENDER WORKSHEET ---
+    function renderWorksheet() {
+        const container = document.getElementById('worksheet-container');
+        container.innerHTML = ''; // Clear existing
+
+        questions.forEach((q, index) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            card.id = `card-${q.id}`;
+
+            // Header
+            const header = document.createElement('div');
+            header.className = 'question-header';
+            
+            const qText = document.createElement('p');
+            qText.className = 'question-text';
+            qText.innerHTML = `<strong>Q${index + 1}:</strong> ${q.text}`;
+            
+            const speakBtn = document.createElement('button');
+            speakBtn.className = 'btn-icon';
+            speakBtn.innerHTML = '🔊';
+            speakBtn.title = 'Read Aloud';
+            speakBtn.onclick = () => speakText(q.text);
+
+            header.appendChild(qText);
+            header.appendChild(speakBtn);
+            card.appendChild(header);
+
+            // Input Area
+            const inputArea = document.createElement('div');
+            inputArea.className = 'options';
+
+            if (q.type === 'mcq') {
+                q.options.forEach(opt => {
+                    const label = document.createElement('label');
+                    label.className = 'option-label';
+                    const radio = document.createElement('input');
+                    radio.type = 'radio';
+                    radio.name = q.id;
+                    radio.value = opt;
+                    label.appendChild(radio);
+                    label.appendChild(document.createTextNode(opt));
+                    inputArea.appendChild(label);
+                });
+            } else if (q.type === 'fill') {
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'input-field';
+                input.id = `input-${q.id}`;
+                input.placeholder = 'Type your answer here...';
+                // Allow Enter key to check answer
+                input.addEventListener('keypress', function (e) {
+                    if (e.key === 'Enter') checkAnswer(q.id);
+                });
+                inputArea.appendChild(input);
+            }
+            card.appendChild(inputArea);
+
+            // Actions (Hint & Check)
+            const actions = document.createElement('div');
+            actions.className = 'actions';
+
+            const hintBtn = document.createElement('button');
+            hintBtn.className = 'btn btn-hint';
+            hintBtn.innerHTML = '💡 Hint';
+            hintBtn.onclick = () => toggleHint(q.id);
+            
+            const checkBtn = document.createElement('button');
+            checkBtn.className = 'btn btn-check';
+            checkBtn.innerHTML = '✅ Check Answer';
+            checkBtn.onclick = () => checkAnswer(q.id);
+
+            actions.appendChild(hintBtn);
+            actions.appendChild(checkBtn);
+            card.appendChild(actions);
+
+            // Hint Box
+            const hintBox = document.createElement('div');
+            hintBox.className = 'hint-box';
+            hintBox.id = `hint-${q.id}`;
+            hintBox.innerHTML = `<strong>Hint:</strong> ${q.hint}`;
+            card.appendChild(hintBox);
+
+            // Feedback Text
+            const feedback = document.createElement('div');
+            feedback.className = 'feedback-text';
+            feedback.id = `feedback-${q.id}`;
+            card.appendChild(feedback);
+
+            container.appendChild(card);
+        });
+    }
+
+    // --- INTERACTION LOGIC ---
+    function toggleHint(id) {
+        const hintBox = document.getElementById(`hint-${id}`);
+        hintBox.style.display = hintBox.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function checkAnswer(id) {
+        const q = questions.find(item => item.id === id);
+        const card = document.getElementById(`card-${id}`);
+        const feedback = document.getElementById(`feedback-${id}`);
+        let isCorrect = false;
+        let userAnswer = '';
+
+        if (answeredQuestions.has(id)) return; // Prevent re-answering for scoring
+
+        if (q.type === 'mcq') {
+            const selected = document.querySelector(`input[name="${id}"]:checked`);
+            if (!selected) {
+                alert("Please select an option first!");
+                return;
+            }
+            userAnswer = selected.value;
+            isCorrect = (userAnswer === q.answer);
+        } else if (q.type === 'fill') {
+            const inputVal = document.getElementById(`input-${id}`).value.trim().toLowerCase();
+            if (!inputVal) {
+                alert("Please type an answer first!");
+                return;
+            }
+            userAnswer = inputVal;
+            isCorrect = (userAnswer === q.answer.toLowerCase());
+        }
+
+        if (isCorrect) {
+            card.classList.add('correct');
+            feedback.innerHTML = '🎉 Correct! Great job!';
+            feedback.className = 'feedback-text feedback-correct';
+            feedback.style.display = 'block';
+            playCorrectSound();
+            
+            // Disable inputs
+            disableInputs(id);
+            
+            // Update Score & Progress
+            answeredQuestions.add(id);
+            updateProgress();
+        } else {
+            card.classList.add('incorrect');
+            feedback.innerHTML = `❌ Not quite. Try again! (Hint: ${q.hint})`;
+            feedback.className = 'feedback-text feedback-wrong';
+            feedback.style.display = 'block';
+            playWrongSound();
+            
+            // Allow retry after a short delay by removing incorrect class
+            setTimeout(() => {
+                card.classList.remove('incorrect');
+                feedback.style.display = 'none';
+            }, 3000);
+        }
+    }
+
+    function disableInputs(id) {
+        const card = document.getElementById(`card-${id}`);
+        const inputs = card.querySelectorAll('input');
+        inputs.forEach(input => input.disabled = true);
+        const buttons = card.querySelectorAll('.btn');
+        buttons.forEach(btn => btn.disabled = true);
+    }
+
+    function updateProgress() {
+        const percentage = Math.round((answeredQuestions.size / totalQuestions) * 100);
+        const bar = document.getElementById('progressBar');
+        bar.style.width = percentage + '%';
+        bar.innerText = percentage + '%';
+
+        if (percentage === 100) {
+            setTimeout(() => {
+                alert("🏆 Excellent work! You have completed the worksheet successfully!");
+                // Fun victory sound
+                playTone(523.25, 'sine', 0.2); // C5
+                setTimeout(() => playTone(659.25, 'sine', 0.2), 200); // E5
+                setTimeout(() => playTone(783.99, 'sine', 0.4), 400); // G5
+            }, 500);
+        }
+    }
+
+    function resetWorksheet() {
+        if (confirm("Are you sure you want to clear all your answers and start over?")) {
+            answeredQuestions.clear();
+            renderWorksheet();
+            document.getElementById('progressBar').style.width = '0%';
+            document.getElementById('progressBar').innerText = '0%';
+            window.speechSynthesis.cancel();
+        }
+    }
+
+    // Initialize on load
+    window.onload = renderWorksheet;
+
+</script>
+</body>
+</html>

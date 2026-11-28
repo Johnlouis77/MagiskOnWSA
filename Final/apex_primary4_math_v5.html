@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Primary 4 Math · Apex Educational Platform</title>
+<style>
+:root{
+  --navy:#0f172a; --slate:#475569; --pale:#f0f4f8; --line:#d0d7e6;
+  --gold:#facc15; --green:#10b981; --red:#dc2626; --blue:#1a4fd6;
+  --blue-soft:#e8eefc; --green-soft:#e6f6ee; --red-soft:#fdecea; --violet:#8b5cf6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--pale);color:#1e293b;font-family:"Segoe UI",Roboto,system-ui,sans-serif;line-height:1.55;font-size:16px;display:flex;flex-direction:column}
+button{cursor:pointer;font:inherit}
+
+.apex-header{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;padding:18px 30px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:4px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:#ffffff18;font-size:1.5rem}
+.brand h1{font-size:1.5rem}.brand h1 span{color:var(--gold)}
+.brand .sub{display:block;font-size:.8rem;opacity:.85;font-weight:400}
+.user-area{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.status-badge,.btn-header{padding:8px 18px;border-radius:30px;background:#ffffff1c;color:#fff;border:1px solid #ffffff33;font-size:.85rem;font-weight:600;transition:.18s}
+.btn-header:hover{background:#ffffff2e}
+.dashboard-btn{background:var(--violet);border-color:var(--violet)}
+.dashboard-btn:hover{background:#7c3aed}
+.danger-btn{background:#dc2626;border-color:#dc2626}
+.danger-btn:hover{background:#b91c1c}
+
+.hub-bar{background:#fff;padding:1rem 2rem .8rem;border-bottom:1px solid var(--line);text-align:center}
+.hub-bar h2{font-size:1.8rem;color:var(--navy);font-weight:800}.hub-bar h2 span{color:var(--blue)}
+.hub-bar p{color:var(--slate);font-size:.88rem;margin-top:.25rem}
+.mode-switch-wrap{margin-top:.8rem;display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.mode-switch{display:inline-flex;background:#eef2f8;border-radius:999px;padding:4px;border:1.5px solid var(--line)}
+.mode-btn{border:none;background:transparent;font-size:.88rem;font-weight:700;padding:.5rem 1.3rem;border-radius:999px;color:var(--slate);transition:.2s}
+.mode-btn.active{background:#fff;color:var(--blue);box-shadow:0 2px 6px rgba(26,79,214,.18)}
+.mode-btn.active[data-mode="test"]{background:#ea580c;color:#fff}
+.mode-hint{font-size:.76rem;color:var(--slate);font-style:italic}
+
+.concept-tabs{display:flex;flex-wrap:wrap;gap:.5rem;padding:.8rem 2rem;background:#fff;border-bottom:1px solid var(--line);justify-content:center}
+.concept-tab{border:1.5px solid var(--line);border-radius:40px;padding:.5rem 1.1rem;background:#fff;color:var(--slate);font-weight:700;font-size:.85rem;transition:.18s}
+.concept-tab:hover{border-color:var(--blue);color:var(--blue)}
+.concept-tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+
+main{max-width:1000px;margin:1.3rem auto 0;padding:0 1rem;flex:1;width:100%}
+.section-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;margin-bottom:.8rem}
+.section-head h2{font-size:1.15rem;color:var(--navy)}
+.section-head .hint{font-size:.76rem;color:var(--slate)}
+.progress-wrap{display:flex;align-items:center;gap:.7rem;font-size:.76rem;color:var(--slate);margin-bottom:1rem}
+.progress-bar{flex:1;height:8px;background:#e2e8f2;border-radius:999px;overflow:hidden}
+.progress-bar>div{height:100%;width:0%;background:linear-gradient(90deg,var(--blue),#3b82f6);border-radius:999px;transition:.3s}
+
+.q-card{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.8rem;overflow:hidden;transition:box-shadow .2s}
+.q-card:hover{box-shadow:0 3px 14px rgba(26,79,214,.07)}
+.q-card.correct{border-left:5px solid var(--green)}
+.q-card.wrong{border-left:5px solid var(--red)}
+.q-card.answered-neutral{border-left:5px solid var(--blue)}
+.q-card.unanswered{border-left:5px solid var(--line)}
+.q-header{display:flex;align-items:center;gap:.7rem;padding:.8rem 1rem;cursor:pointer;user-select:none}
+.q-num{flex-shrink:0;width:30px;height:30px;border-radius:8px;background:var(--blue-soft);color:var(--blue);font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+.q-card.correct .q-num{background:var(--green-soft);color:var(--green)}
+.q-card.wrong .q-num{background:var(--red-soft);color:var(--red)}
+.q-label{flex:1;font-size:.86rem;font-weight:600;color:var(--navy)}
+.q-status{font-size:.72rem;font-weight:700;padding:.2rem .5rem;border-radius:999px}
+.q-status.correct{background:var(--green-soft);color:var(--green)}
+.q-status.wrong{background:var(--red-soft);color:var(--red)}
+.q-status.answered-neutral{background:var(--blue-soft);color:var(--blue)}
+.q-status.unanswered{background:#f0f3f9;color:var(--slate)}
+.q-chev{flex-shrink:0;color:var(--slate);font-size:.75rem;transition:transform .2s}
+.q-card.open .q-chev{transform:rotate(180deg)}
+.q-body{display:none;padding:0 1rem 1rem;border-top:1px solid var(--line)}
+.q-card.open .q-body{display:block}
+.prompt{font-size:.9rem;font-weight:600;margin:.7rem 0 .5rem;color:var(--navy)}
+
+.choices{list-style:none;margin:.4rem 0}
+.choices li{margin:.3rem 0}
+.choices button{display:flex;width:100%;text-align:left;gap:.5rem;font-size:.85rem;padding:.55rem .8rem;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:#1e293b;transition:.15s;align-items:flex-start}
+.choices button:hover:not(:disabled){border-color:var(--blue);background:var(--blue-soft)}
+.choices button:disabled{cursor:default}
+.choices button .letter{font-weight:800;color:var(--blue);flex-shrink:0;width:1.2rem}
+.choices button.picked-correct{border-color:var(--green);background:var(--green-soft)}
+.choices button.picked-correct .letter{color:var(--green)}
+.choices button.picked-wrong{border-color:var(--red);background:var(--red-soft)}
+.choices button.picked-wrong .letter{color:var(--red)}
+.choices button.show-correct{border-color:var(--green);background:#f0faf5}
+.choices button.show-correct .letter{color:var(--green)}
+
+.input-group{display:flex;gap:10px;align-items:center;margin-top:10px}
+.input-group input{flex:1;padding:10px 14px;border:2px solid var(--line);border-radius:8px;font-size:1rem;outline:none}
+.input-group input:focus{border-color:var(--blue)}
+.btn-submit{background:var(--blue);color:#fff;border:none;padding:10px 20px;border-radius:8px;font-weight:700}
+.btn-submit:hover{background:#143fa8}
+
+.math-grid{display:grid;gap:4px;max-width:500px;margin:15px 0;text-align:center;font-family:'Courier New',monospace}
+.math-header{font-weight:bold;font-size:.72rem;color:var(--slate);text-transform:uppercase;border-bottom:2px solid var(--line);padding-bottom:4px}
+.math-row-label{font-weight:bold;text-align:right;padding-right:8px;color:var(--navy)}
+.math-cell{padding:6px 2px;font-size:1.15rem;border-bottom:1px solid var(--line)}
+.math-cell-input{width:100%;border:none;border-bottom:2px solid var(--gold);background:transparent;text-align:center;font-size:1.15rem;font-family:inherit;font-weight:bold;color:var(--navy);padding:4px 0;outline:none}
+.math-cell-input:focus{border-bottom-color:var(--blue)}
+.math-cell-input.correct{border-bottom-color:var(--green);color:var(--green)}
+.math-cell-input.wrong{border-bottom-color:var(--red);color:var(--red)}
+.math-divider{grid-column:1/-1;height:2px;background:var(--navy);margin:6px 0}
+
+.feedback{margin-top:.7rem;padding:.7rem .9rem;border-radius:8px;font-size:.84rem}
+.feedback.correct{background:var(--green-soft);border:1px solid #b7e4cd}
+.feedback.wrong{background:var(--red-soft);border:1px solid #f5c6c0}
+.feedback .title{font-weight:800;margin-bottom:.3rem;display:block}
+.feedback.correct .title{color:var(--green)}
+.feedback.wrong .title{color:var(--red)}
+.feedback p{margin:.3rem 0}
+.feedback .answer-line{font-weight:700;margin-top:.4rem}
+
+.results-panel{margin-top:20px;border-top:2px solid var(--line);padding-top:20px;display:none}
+.results-panel.show{display:block}
+.results-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:12px 0}
+.result-card{background:#fff;border-radius:12px;padding:12px;text-align:center;border-left:4px solid #94a3b8}
+.result-card .label{font-size:.7rem;text-transform:uppercase;letter-spacing:.5px;color:var(--slate);font-weight:700}
+.result-card .score{font-size:1.15rem;font-weight:700;color:var(--navy)}
+.result-card .sub{font-size:.7rem;color:var(--slate);margin-top:4px}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:1000;padding:1rem}
+.modal-overlay.visible{display:flex}
+.modal{background:#fff;border-radius:14px;max-width:560px;width:100%;max-height:88vh;overflow-y:auto;padding:1.6rem}
+.modal h2{font-size:1.2rem;margin-bottom:.4rem;color:var(--blue)}
+.modal .modal-sub{font-size:.83rem;color:var(--slate);margin-bottom:1.2rem}
+.score-breakdown{display:flex;justify-content:space-around;margin:20px 0}
+.score-item{display:flex;flex-direction:column;align-items:center}
+.score-item .number{font-size:2rem;font-weight:800}
+.score-item .label{color:var(--slate);font-size:.76rem;text-transform:uppercase;font-weight:700}
+.weakness-list{text-align:left;background:var(--red-soft);padding:14px;border-radius:8px;margin-bottom:15px}
+.weakness-list h4{color:var(--red);margin-bottom:5px}
+.weakness-list ul{padding-left:20px}
+.modal-actions{display:flex;gap:.5rem;margin-top:1.2rem;justify-content:flex-end}
+.btn-primary{background:var(--blue);color:#fff;border:none;padding:10px 20px;border-radius:8px;font-weight:700}
+.btn-primary:hover{background:#143fa8}
+.btn-secondary{background:#eef2f8;color:var(--navy);border:none;padding:10px 20px;border-radius:8px;font-weight:700}
+.btn-secondary:hover{background:#dde5f0}
+
+.apex-footer{margin-top:3rem;padding:2.5rem 1.25rem 2rem;background:var(--navy);color:#ffffffcc;text-align:center;border-top:4px solid var(--gold)}
+.prepared-by{font-size:.92rem;color:#e2e8f0;margin-bottom:5px}
+.dr-name{display:block;color:var(--gold);font-family:Georgia,serif;font-size:2rem;font-style:italic;font-weight:700;margin:5px 0 10px}
+.roles{font-size:.85rem;color:#c4b5fd;max-width:620px;margin:0 auto}
+.apex-footer .copy{margin-top:20px;font-size:.76rem;color:#94a3b8}
+
+@media(max-width:640px){
+  .apex-header{padding:14px}.brand h1{font-size:1.2rem}
+  .hub-bar h2{font-size:1.4rem}.concept-tabs{padding:.7rem .8rem}
+  .q-header{padding:.7rem .85rem}.q-body{padding:0 .85rem .9rem}
+}
+
+.explain-btn,.speak-btn{border:1px solid #cbd5e1;background:#f8fafc;color:#1e40af;border-radius:8px;padding:.4rem .65rem;font-weight:700;font-size:.8rem;margin:.25rem .35rem .25rem 0}
+.explain-btn:hover,.speak-btn:hover{background:#e8eefc;border-color:#1a4fd6}
+.simple-explanation{display:none;background:#fffbea;border:1px solid #facc15;border-radius:9px;padding:.7rem .85rem;margin:.5rem 0;font-size:.86rem;color:#334155}
+.simple-explanation.show{display:block}
+.topic-heading{color:#0f172a;background:#e8eefc;padding:.6rem .8rem;border-radius:9px;margin:1.2rem 0 .6rem;border-left:4px solid #1a4fd6}
+.concept-lesson{background:#fff;border:1px solid #cbd5e1;border-left:5px solid #facc15;border-radius:10px;padding:.9rem 1rem;margin:.4rem 0 1rem;color:#334155}.concept-lesson h3{font-size:1rem;color:#0f172a;margin-bottom:.25rem}.concept-lesson p{font-size:.88rem;margin:.2rem 0}.voice-panel{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin:.75rem auto 0;max-width:900px;color:#334155;font-size:.83rem}.voice-panel select{max-width:100%;padding:.48rem .65rem;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#0f172a;font:inherit}.voice-note{font-size:.72rem;color:#64748b;flex-basis:100%}.voice-help{flex-basis:100%;max-width:750px;text-align:left;background:#f8fafc;border:1px solid #dbe2ec;border-radius:8px;padding:.45rem .65rem}.voice-help summary{cursor:pointer;font-weight:700;color:#1e3a8a}.voice-help p{font-size:.76rem;color:#475569;margin:.4rem 0}.voice-status{color:#475569;font-size:.76rem}
+.visual-lesson{margin-top:.75rem;background:#f8fafc;border:1px solid #d7dfeb;border-radius:9px;padding:.8rem;overflow-x:auto}.visual-lesson h4{font-size:.83rem;color:#334155;margin-bottom:.5rem}.visual-row{display:flex;align-items:stretch;justify-content:center;gap:.35rem;flex-wrap:wrap}.visual-box{min-width:65px;text-align:center;padding:.45rem .55rem;border-radius:8px;background:#e8eefc;border:1px solid #bfcef4;color:#1e3a8a;font-size:.8rem;font-weight:700}.visual-box.gold{background:#fff8db;border-color:#f5d777;color:#854d0e}.visual-box.green{background:#e7f7ef;border-color:#a6dfbf;color:#166534}.visual-arrow{align-self:center;font-size:1.1rem;font-weight:800;color:#64748b}.visual-equation{font:700 1rem 'Courier New',monospace;white-space:pre-line;text-align:center;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:.7rem;margin:.25rem auto;max-width:320px;color:#0f172a}.visual-caption{text-align:center;font-size:.76rem;color:#475569;margin-top:.4rem}.annotated-equation{display:block;width:100%;height:auto;max-width:680px;margin:.2rem auto;background:white;border:1px solid #d7dfeb;border-radius:10px}.audio-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:.2rem 0 .7rem}.audio-controls button{border:1px solid #cbd5e1;background:#fff;color:#1e40af;border-radius:8px;padding:.42rem .65rem;font-size:.82rem;font-weight:700}.audio-controls button:hover{background:#e8eefc;border-color:#1a4fd6}.audio-note{font-size:.72rem;color:#64748b}
+.q-label{cursor:pointer}.select-question{flex-shrink:0;accent-color:#1a4fd6;width:18px;height:18px}.export-panel{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;padding:.75rem;background:#fff;border:1px solid var(--line);border-radius:10px;margin:.5rem 0 1rem}.export-panel button{border:1px solid #cbd5e1;background:#f8fafc;color:#1e3a8a;padding:.5rem .7rem;border-radius:8px;font-weight:700;font-size:.83rem}.export-panel button:hover{background:#e8eefc}.selection-count{font-size:.8rem;color:#475569}.export-help{flex-basis:100%;text-align:center;color:#64748b;font-size:.72rem}.q-label:hover{color:#1a4fd6;text-decoration:underline}.speak-btn{flex-shrink:0}
+.search-row{display:flex;gap:.5rem;margin:0 0 .8rem}.search-row input{width:100%;padding:.65rem .8rem;border:1px solid var(--line);border-radius:8px;font:inherit}
+.math-equation{font-family:'Courier New',monospace;font-size:1.15rem;font-weight:800;white-space:pre-line;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:.55rem .8rem;margin:.6rem 0;display:inline-block;min-width:180px}
+@media(max-width:640px){.math-grid{overflow-x:auto}.math-cell{min-width:28px}.search-row{display:block}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.access-tools{display:flex;align-items:center;gap:5px}.access-tools button{border:1px solid #ffffff55;background:#ffffff12;color:#fff;border-radius:7px;padding:.35rem .55rem;font-weight:700}
+.study-actions{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:.4rem 0 .8rem}.study-actions button{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:.5rem .7rem;color:#1e3a8a;font-weight:700}.study-actions button:hover{background:#e8eefc}
+.study-tools{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.6rem 0}.study-tools button{border:1px solid #cbd5e1;background:#fff;border-radius:7px;padding:.35rem .55rem;color:#1e3a8a;font-size:.8rem;font-weight:700}.hint-box,.worked-box{padding:.7rem .8rem;border-radius:8px;margin:.45rem 0;background:#f0f7ff;border:1px solid #bfdbfe;color:#1e3a8a;font-size:.86rem}.worked-box{background:#f0fdf4;border-color:#bbf7d0;color:#14532d}
+#tutorLauncher{position:fixed;right:18px;bottom:18px;z-index:900;border:0;border-radius:999px;padding:.55rem .8rem;background:#1e40af;color:#fff;box-shadow:0 5px 18px #0f172a44;display:flex;align-items:center;gap:.55rem;font-weight:800}.avatar-face{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#dbeafe,#a5f3fc);border:3px solid #fff;font-size:1.7rem;box-shadow:0 2px 8px #0f172a44}
+#tutorPanel{position:fixed;right:18px;bottom:86px;width:min(390px,calc(100vw - 24px));height:min(590px,calc(100vh - 115px));z-index:901;background:#fff;border:1px solid #cbd5e1;border-radius:15px;box-shadow:0 12px 45px #0f172a44;display:none;flex-direction:column;overflow:hidden}#tutorPanel.open{display:flex}.tutor-head{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:.7rem .85rem;display:flex;align-items:center;justify-content:space-between}.tutor-head-title{display:flex;gap:.55rem;align-items:center;font-weight:800}.tutor-head .avatar-face{width:38px;height:38px;font-size:1.35rem}.tutor-close{background:#ffffff22;color:#fff;border:1px solid #ffffff55;border-radius:7px;padding:.3rem .55rem}.tutor-note{font-size:.72rem;color:#64748b;padding:.4rem .7rem;border-bottom:1px solid #e2e8f0}.tutor-chat{padding:.7rem;overflow:auto;flex:1;background:#f8fafc}.chat-bubble{padding:.55rem .7rem;margin:.35rem 0;border-radius:10px;max-width:94%;font-size:.86rem;white-space:pre-wrap;overflow-wrap:anywhere}.chat-bubble.tutor{background:#e8eefc;color:#172554;border-top-left-radius:3px}.chat-bubble.student{background:#d1fae5;color:#064e3b;margin-left:auto;border-top-right-radius:3px}.tutor-suggestions{display:flex;gap:.35rem;flex-wrap:wrap;padding:.35rem .55rem}.tutor-suggestions button{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:.28rem .5rem;font-size:.73rem;color:#1e3a8a}.tutor-form{display:flex;gap:.4rem;padding:.6rem;border-top:1px solid #e2e8f0}.tutor-form input{flex:1;min-width:0;padding:.58rem;border:1px solid #cbd5e1;border-radius:8px;font:inherit}.tutor-form button{border:0;background:#1e40af;color:#fff;border-radius:8px;padding:.5rem .75rem;font-weight:800}.speech-caption{padding:.35rem .6rem;max-width:850px;margin:auto;color:#334155;font-size:.78rem;background:#f8fafc;border-radius:6px;min-height:1.5rem}
+.tour-overlay{position:fixed;inset:0;background:#0f172a99;z-index:1200;display:none;align-items:center;justify-content:center;padding:1rem}.tour-overlay.open{display:flex}.tour-card{max-width:520px;width:100%;background:white;border-radius:14px;padding:1.25rem;box-shadow:0 15px 50px #0005}.tour-card h2{color:#1e40af;margin-bottom:.35rem}.tour-card p{margin:.4rem 0;color:#334155}.tour-controls{display:flex;justify-content:space-between;gap:.5rem;margin-top:1rem}.tour-controls button{border:0;border-radius:8px;padding:.6rem .85rem;background:#1e40af;color:#fff;font-weight:800}.tour-controls .secondary{background:#e2e8f0;color:#0f172a}
+.mastery-list{display:grid;gap:.45rem}.mastery-row{display:grid;grid-template-columns:minmax(110px,1fr) 2fr auto;gap:.5rem;align-items:center;font-size:.8rem}.mastery-track{height:9px;border-radius:99px;background:#e2e8f0;overflow:hidden}.mastery-track span{height:100%;display:block;background:linear-gradient(90deg,#1a4fd6,#10b981)}.mastery-pct{font-weight:800;color:#0f172a}
+
+</style>
+<style>
+/* ===== Apex v5 additions ===== */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:1;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='260'><text x='180' y='135' text-anchor='middle' transform='rotate(-28 180 130)' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%230f172a' fill-opacity='0.055'>Dr. John Louis</text></svg>")}
+.apex-header,.hub-bar,.concept-tabs,main,.apex-footer{position:relative;z-index:1}
+.col-wrap{display:inline-block;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:.5rem .7rem;margin:.5rem 0;overflow-x:auto;max-width:100%}
+.col-wrap .col-cap{font-size:.72rem;color:var(--slate);margin-bottom:.25rem;font-weight:700}
+table.col-tbl{border-collapse:collapse;font-family:"Courier New",monospace;font-weight:800;text-align:center}
+table.col-tbl th{font-size:.62rem;color:#64748b;font-weight:700;padding:0 2px 3px;min-width:2.1rem;font-family:"Segoe UI",system-ui,sans-serif}
+table.col-tbl td{width:2.1rem;height:2.2rem;font-size:1.35rem;padding:0}
+table.col-tbl td.grp,table.col-tbl th.grp{border-left:2px solid #cbd5e1}
+table.col-tbl td.op{font-size:1.4rem;color:var(--blue);border:none;width:1.6rem}
+table.col-tbl tr.carry td{height:1.2rem;font-size:.8rem;color:#b45309}
+table.col-tbl tr.carry td.cell{border:1px dashed #e2e8f0}
+table.col-tbl tr.line td.cell{border-top:3px solid var(--navy)}
+table.col-tbl tr.ans td.cell{height:2.6rem;background:repeating-linear-gradient(0deg,#fff,#fff 6px,#f8fafc 6px,#f8fafc 7px);border-bottom:2px dashed #94a3b8}
+table.col-tbl td.cell.hl{background:#fef9c3}
+.study-tools2{display:flex;gap:.4rem;flex-wrap:wrap;margin:.6rem 0;align-items:center}
+.study-tools2 button{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:.4rem .7rem;color:#1e3a8a;font-size:.82rem;font-weight:700}
+.study-tools2 button.pencil{background:#fff7d6;border-color:#facc15;color:#854d0e}
+.study-tools2 button.reveal{background:#eef2ff;border-color:#818cf8;color:#3730a3}
+.study-tools2 button:disabled{opacity:.45;cursor:not-allowed}
+.try-msg{margin:.5rem 0;padding:.5rem .8rem;border-radius:8px;background:#fff7ed;border:1px solid #fdba74;color:#9a3412;font-size:.88rem;font-weight:600}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.shake{animation:shk .3s}
+.hint-box2{margin:.5rem 0;padding:.6rem .8rem;border-radius:8px;background:#ecfeff;border:1px solid #67e8f9;color:#155e75;font-size:.9rem}
+.hint-box2 .hb-top{display:flex;justify-content:space-between;gap:.5rem;align-items:center;margin-bottom:.25rem;font-weight:800}
+.hint-box2 button{border:1px solid #67e8f9;background:#fff;border-radius:6px;font-size:.75rem;padding:.15rem .5rem}
+.reveal-box{margin:.5rem 0;padding:.6rem .8rem;border-radius:8px;background:#eef2ff;border:1px solid #a5b4fc;color:#312e81}
+.draft-panel{margin:.5rem 0;border:2px solid #facc15;border-radius:12px;background:#fffdf0;padding:.5rem}
+.draft-bar{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-bottom:.4rem}
+.draft-bar button{border:1px solid #d6c36a;background:#fff;border-radius:7px;padding:.25rem .55rem;font-size:.78rem;font-weight:700;color:#713f12}
+.draft-bar button.on{background:#facc15;border-color:#ca8a04}
+.draft-bar .sw{width:24px;height:24px;border-radius:50%;padding:0;border:2px solid #fff;box-shadow:0 0 0 1.5px #94a3b8}
+.draft-bar .sw.on{box-shadow:0 0 0 3px #0f172a}
+.draft-cv{display:block;width:100%;height:230px;border-radius:8px;border:1px dashed #d6c36a;touch-action:none;cursor:crosshair;background-color:#fff}
+.draft-cv.big{height:440px}
+.draft-cv.grid{background-image:linear-gradient(#e2e8f0 1px,transparent 1px),linear-gradient(90deg,#e2e8f0 1px,transparent 1px);background-size:28px 28px}
+.draft-note{font-size:.72rem;color:#92400e;margin-top:.25rem}
+.speed-row{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap;margin-top:.4rem}
+.speed-row button,#speedDock button{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:.25rem .7rem;font-size:.78rem;font-weight:700;color:#1e3a8a}
+.speed-row button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+#speedDock{position:fixed;left:12px;bottom:64px;z-index:50;background:#0f172a;color:#fff;border-radius:999px;padding:.35rem .6rem;display:none;gap:.35rem;align-items:center;font-size:.8rem;box-shadow:0 4px 16px #0005}
+#speedDock.show{display:flex}
+#speedDock b{min-width:3rem;text-align:center}
+.pv-chart{margin-top:.4rem}
+.m-ruler{width:100%;max-width:560px;display:block;margin:.3rem auto}
+.unit-table{border-collapse:collapse;margin:.5rem auto;font-size:.88rem}.unit-table td,.unit-table th{border:1px solid #cbd5e1;padding:.3rem .6rem;text-align:center}.unit-table th{background:#e8eefc}
+.pm-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.pm-grid label{display:block;font-size:.8rem;font-weight:700;color:#334155;margin-bottom:.15rem}
+.pm-grid input[type=text],.pm-grid input[type=password]{width:100%;padding:.5rem .6rem;border:1.5px solid var(--line);border-radius:8px;font-size:.95rem}
+.pm-mod{border:1px solid var(--line);border-radius:10px;margin:.5rem 0;padding:.5rem .7rem;background:#f8fafc}.pm-mod h4{font-size:.92rem;color:var(--navy);display:flex;gap:.5rem;align-items:center}
+.pm-les{display:flex;flex-wrap:wrap;gap:.3rem .9rem;margin:.3rem 0 0 1.4rem;font-size:.88rem}.pm-les label{display:flex;gap:.3rem;align-items:center;font-weight:600}
+.pm-done{background:#ecfdf5;border:1.5px solid #34d399;border-radius:10px;padding:.7rem;margin-top:.6rem;font-size:.9rem}
+body.student-edition .export-panel,body.student-edition .select-question,body.student-edition .protect-btn,body.student-edition .dashboard-btn{display:none!important}
+@media(max-width:560px){.pm-grid{grid-template-columns:1fr}table.col-tbl td{width:1.7rem;height:2rem;font-size:1.15rem}table.col-tbl th{min-width:1.7rem}}
+@media print{.study-tools2,.draft-panel,#speedDock{display:none!important}}
+</style>
+</head>
+<body>
+
+<header class="apex-header">
+  <div class="brand">
+    <span class="logo-icon">📐</span>
+    <div>
+      <h1>Apex <span>Educational</span> Platform</h1>
+      <span class="sub">📘 Primary 4 Mathematics · Interactive Mastery</span>
+    </div>
+  </div>
+  <div class="user-area">
+    <span class="status-badge">📊 <span id="headerProgress">0 / 0</span></span><div class="access-tools" aria-label="Text size"><button type="button" onclick="changeTextSize(-1)" aria-label="Decrease text size">A−</button><button type="button" onclick="changeTextSize(1)" aria-label="Increase text size">A+</button></div><button class="btn-header" onclick="openMastery()">🏅 My Progress</button>
+    <button class="btn-header dashboard-btn" onclick="openTeacherModal()">👩‍🏫 Teacher Dashboard</button>
+    <button class="btn-header danger-btn" onclick="resetAll()">↺ Reset</button>
+  </div>
+</header>
+
+<div class="hub-bar">
+  <h2>Primary 4 <span>Math Practice Hub</span></h2>
+  <p>Select a concept below · Practice exercises and test mode available</p>
+  <div class="mode-switch-wrap">
+    <div class="mode-switch">
+      <button class="mode-btn active" data-mode="practice" onclick="setMode('practice')">📚 Practice Mode</button>
+      <button class="mode-btn" data-mode="test" onclick="setMode('test')">📝 Test Mode</button>
+    </div>
+    <div class="mode-hint" id="modeHint">Practice Mode: instant feedback after every answer.</div>
+    <div class="voice-panel"><label for="voiceProfile">🔊 Read-aloud voice</label><select id="voiceProfile" aria-label="Choose read-aloud voice">
+      <option value="gb-female">British English · Female</option><option value="gb-male">British English · Male</option>
+      <option value="gb-teen-female">British English · Teen girl style</option><option value="gb-teen-male">British English · Teen boy style</option>
+      <option value="us-female">American English · Female</option><option value="us-male">American English · Male</option>
+      <option value="us-teen-female">American English · Teen girl style</option><option value="us-teen-male">American English · Teen boy style</option>
+    </select><button class="speak-btn" type="button" onclick="speakSample()">▶ Try voice</button><button class="speak-btn" type="button" onclick="refreshVoiceStatus()">↻ Refresh voices</button><span class="voice-status" id="voiceStatus" aria-live="polite">Checking speech support…</span><details class="voice-help"><summary>Voice silent? Troubleshoot</summary><p>This app uses voices installed on the device; it does not send text to an online voice service. Open the downloaded HTML in a current full browser (Edge, Chrome, Firefox or Safari), not an in-app preview. Turn up device audio, choose an installed English voice, then click “Refresh voices” and “Try voice”.</p><p><b>Windows / Edge:</b> open Windows <b>Settings → Time &amp; language → Speech</b> and check the speech language and voices. You can add a speech language from Windows Language settings. On Windows 11, another route is <b>Settings → Accessibility → Narrator → Add a natural voice</b>. After installing, close and reopen Edge and this HTML file, then refresh the voice list.</p><p>Browser voice lists differ. If the browser reports no voices, captions and the rest of the practice app still work, but its built-in speech cannot make sound until the device provides a voice.</p></details>
+      <label for="speechRate">Speech speed</label><input id="speechRate" type="range" min="0.50" max="1.20" step="0.05" value="0.75" aria-label="Speech speed"><output id="speechRateLabel">0.75×</output><span class="voice-note">Voice playback uses speech voices installed on your device. Accent/gender are best-effort; teen styles adjust pitch and pace, not age.</span></div>
+  </div>
+</div>
+
+<nav class="concept-tabs" id="concept-tabs">
+  <button class="concept-tab" data-topic="all">📚 All Topics</button>
+  <button class="concept-tab active" data-topic="place-value">🔢 Place Value</button>
+  <button class="concept-tab" data-topic="forms">📝 Forms</button>
+  <button class="concept-tab" data-topic="rounding">🎯 Rounding</button>
+  <button class="concept-tab" data-topic="addition">➕ Addition</button>
+  <button class="concept-tab" data-topic="subtraction">➖ Subtraction</button>
+  <button class="concept-tab" data-topic="barmodels">📊 Bar Models</button>
+  <button class="concept-tab" data-topic="length">📏 Length</button>
+  <button class="concept-tab" data-topic="mass">⚖️ Mass</button>
+  <button class="concept-tab" data-topic="capacity">🧪 Capacity</button>
+  <button class="concept-tab" data-topic="time">⏰ Time</button>
+</nav>
+
+<main>
+  <div class="section-head">
+    <h2 id="section-title">Place Value</h2>
+    <span class="hint" id="sectionHint">Answer the questions below</span>
+  </div>
+  <div class="progress-wrap">
+    <span id="progress-label">0 / 0</span>
+    <div class="progress-bar"><div id="progress-fill"></div></div>
+  </div>
+
+  <div class="export-panel" id="exportPanel"><strong>Export question bank:</strong><button onclick="exportSelectedHTML()">Selected → HTML app</button><button onclick="exportWholeHTML()">Full bank → HTML</button><button onclick="exportWord()">Selected → Word</button><button onclick="exportPDF()">Selected → PDF</button><span class="selection-count" id="selectionCount">0 selected</span><span class="export-help">Tick questions for custom HTML, Word or PDF. Word/PDF include selected items, or the full bank when none are selected. PDF opens a print dialog—choose “Save as PDF”.</span></div>
+  <div class="study-actions"><button onclick="startGuidedTour()">🧭 Guided tour</button><button onclick="reviewMissed()">🔁 Practise missed</button><button onclick="showAllAfterReview()">Show all</button><button onclick="exportProgressReport()">📄 Save progress report</button><span id="reviewStatus" class="hint"></span></div>
+  <div class="search-row"><input id="questionSearch" type="search" placeholder="Search questions in this topic…" aria-label="Search questions"></div>
+  <div id="questions-container"></div>
+
+  <div class="results-panel" id="resultsPanel">
+    <div style="background:var(--navy);color:#fff;border-radius:14px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:12px 0">
+      <span>Overall Score</span>
+      <span style="font-size:2rem;font-weight:700" id="final-score">0/0</span>
+    </div>
+    <div class="results-grid" id="resultsGrid"></div>
+  </div>
+
+  <div style="display:flex;gap:10px;margin-top:20px;justify-content:center">
+    <button class="btn-primary" onclick="submitTest()">📤 Submit Test</button>
+    <button class="btn-secondary" onclick="resetCurrentTopic()">🔄 Reset Answers</button>
+  </div>
+</main>
+
+<footer class="apex-footer">
+  <div class="prepared-by">Prepared and designed by</div>
+  <div class="dr-name">Dr. John Lewis</div>
+  <div class="roles">Curriculum designer, Cambridge International Certified Examiner, and educational consultant</div>
+  <div class="copy">&copy; 2026 Apex Educational Platform · Primary 4 Mathematics · All Rights Reserved</div>
+</footer>
+
+<div class="modal-overlay" id="dashboardModal">
+  <div class="modal">
+    <h2>📈 Teacher Dashboard</h2>
+    <p class="modal-sub">Overview of student performance across all concepts.</p>
+    <div class="score-breakdown">
+      <div class="score-item"><span class="number" id="dash-total" style="color:var(--blue)">0</span><span class="label">Points</span></div>
+      <div class="score-item"><span class="number" id="dash-correct" style="color:var(--green)">0</span><span class="label">Correct</span></div>
+      <div class="score-item"><span class="number" id="dash-incorrect" style="color:var(--red)">0</span><span class="label">Incorrect</span></div>
+    </div>
+    <div id="weakness-container" class="weakness-list" style="display:none">
+      <h4>Areas for Improvement:</h4>
+      <ul id="weakness-list"></ul>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal('dashboardModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="masteryModal"><div class="modal"><h2>🏅 My topic progress</h2><p class="modal-sub">Progress is calculated on this device and is not uploaded.</p><div class="mastery-list" id="masteryList"></div><div class="modal-actions"><button class="btn-secondary" onclick="closeModal('masteryModal')">Close</button><button class="btn-primary" onclick="exportProgressReport()">Save report</button></div></div></div>
+<button id="tutorLauncher" type="button" aria-label="Open learning helper" onclick="toggleTutor(true)"><span class="avatar-face" aria-hidden="true">🤖</span><span>Ask Apex</span></button>
+<section id="tutorPanel" aria-label="Apex learning helper" aria-hidden="true"><div class="tutor-head"><div class="tutor-head-title"><span class="avatar-face" aria-hidden="true">🤖</span><span>Apex Learning Helper<br><small style="font-weight:400;opacity:.85">Your maths guide</small></span></div><button class="tutor-close" onclick="toggleTutor(false)" aria-label="Close helper">✕</button></div><div class="tutor-note">A local study helper. Your messages stay in this page; it is not a live AI service.</div><div class="tutor-chat" id="tutorChat" aria-live="polite"></div><div class="tutor-suggestions"><button onclick="quickTutor('How do I use this page?')">How to use</button><button onclick="quickTutor('Explain this lesson')">Explain lesson</button><button onclick="quickTutor('Give me a hint')">Give me a hint</button><button onclick="quickTutor('Find a video')">Video search</button></div><form class="tutor-form" onsubmit="sendTutorMessage(event)"><input id="tutorInput" placeholder="Type a maths question…" aria-label="Ask the learning helper"><button type="submit">Ask</button></form></section>
+<div class="tour-overlay" id="tourOverlay" role="dialog" aria-modal="true" aria-labelledby="tourTitle"><div class="tour-card"><h2 id="tourTitle">Welcome to Apex</h2><p id="tourText"></p><div class="tour-controls"><button class="secondary" onclick="endGuidedTour()">Finish tour</button><div><button class="secondary" onclick="tourStep(-1)">Back</button> <button onclick="tourStep(1)" id="tourNext">Next</button></div></div></div></div>
+<div class="speech-caption" id="speechCaption" aria-live="polite">Spoken captions will appear here when the helper talks.</div>
+<script>
+var conceptData = {
+  'place-value': {
+    title: 'Place Value',
+    description: 'Understanding the value of each digit based on its position.',
+    questions: [
+      { id: 'pv1', q: 'The digit that lies in the ten thousands place in the number 761,835 is ......', type: 'mc', options: ['7','6','1','8'], correct: '6', explanation: '7 is Hundred Thousands, 6 is Ten Thousands, 1 is Thousands, 8 is Hundreds, 3 is Tens, 5 is Ones. So the ten thousands digit is 6.' },
+      { id: 'pv2', q: 'What is the value of the digit 5 in the number 45,320?', type: 'mc', options: ['5','50','500','5,000'], correct: '5,000', explanation: 'The 5 is in the thousands place. Its value is 5 x 1,000 = 5,000.' },
+      { id: 'pv3', q: 'In the number 9,876,543, what is the place value of the digit 7?', type: 'mc', options: ['Thousands','Ten Thousands','Hundred Thousands','Millions'], correct: 'Ten Thousands', explanation: '9 is Millions, 8 is Hundred Thousands, 7 is Ten Thousands. So the place value of 7 is Ten Thousands.' },
+      { id: 'pv4', q: 'Which digit is in the hundreds place in 3,492?', type: 'mc', options: ['3','4','9','2'], correct: '4', explanation: '3 is Thousands, 4 is Hundreds, 9 is Tens, 2 is Ones. So the hundreds digit is 4.' },
+      { id: 'pv5', q: 'Write the value of the digit 2 in the number 521,004.', type: 'input', correct: '20000', explanation: 'In 521,004, the 2 is in the ten thousands place. Its value is 20,000.' },
+      { id: 'pv6', q: 'In 8,305, the digit 3 stands for ......', type: 'mc', options: ['3','30','300','3000'], correct: '300', explanation: 'In 8,305, the 3 is in the hundreds place, so it stands for 300.' },
+      { id: 'pv7', q: 'What is the place value of the digit 9 in 4,982,100?', type: 'mc', options: ['Hundreds','Thousands','Ten Thousands','Hundred Thousands'], correct: 'Hundred Thousands', explanation: 'In 4,982,100, the 9 is in the hundred thousands place.' },
+      { id: 'pv8', q: 'Write the value of the digit 4 in 63,452.', type: 'input', correct: '400', explanation: 'The 4 is in the hundreds place. Its value is 400.' }
+    ]
+  },
+  'forms': {
+    title: 'Forms of Numbers',
+    description: 'Standard, Expanded, and Word forms.',
+    questions: [
+      { id: 'f1', q: 'Write 7,000 + 500 + 20 + 6 in standard form.', type: 'input', correct: '7526', explanation: '7,000 + 500 = 7,500. 7,500 + 20 = 7,520. 7,520 + 6 = 7,526.' },
+      { id: 'f2', q: 'What is the expanded form of 4,135?', type: 'mc', options: ['4,000 + 100 + 30 + 5','4,000 + 100 + 50 + 3','4,000 + 1,000 + 30 + 5','4,000 + 100 + 30 + 50'], correct: '4,000 + 100 + 30 + 5', explanation: '4,135 = 4,000 + 100 + 30 + 5.' },
+      { id: 'f3', q: 'Write the standard form of: five milliards, thirty-two thousand and fifteen.', type: 'input', correct: '5000032015', explanation: '5,000,000,000 + 32,000 + 15 = 5,000,032,015.' },
+      { id: 'f4', q: 'Write the word form of the number 6,195.', type: 'mc', options: ['Six thousand, one hundred ninety-five','Six thousand, one hundred fifty-nine','Sixty thousand, one hundred ninety-five','Six thousand, nine hundred fifteen'], correct: 'Six thousand, one hundred ninety-five', explanation: '6,195 is written as Six thousand, one hundred ninety-five.' },
+      { id: 'f5', q: 'Which is the correct decomposition of 9,204?', type: 'mc', options: ['9,000 + 200 + 4','9,000 + 20 + 4','900 + 200 + 4','9,000 + 204'], correct: '9,000 + 200 + 4', explanation: '9,204 = 9,000 + 200 + 4.' },
+      { id: 'f6', q: 'What is the standard form of 10,000 + 2,000 + 300 + 40 + 5?', type: 'input', correct: '12345', explanation: '10,000 + 2,000 = 12,000. + 300 = 12,300. + 40 = 12,340. + 5 = 12,345.' },
+      { id: 'f7', q: 'Write the expanded form of 50,306.', type: 'mc', options: ['50,000 + 300 + 6','50,000 + 3,000 + 6','5,000 + 300 + 6','50,000 + 30 + 6'], correct: '50,000 + 300 + 6', explanation: '50,306 = 50,000 + 300 + 6.' },
+      { id: 'f8', q: 'Write the word form of 12,040.', type: 'mc', options: ['Twelve thousand and forty','Twelve thousand four hundred','One hundred two thousand and forty','Twelve thousand and four'], correct: 'Twelve thousand and forty', explanation: '12,040 is Twelve thousand and forty.' }
+    ]
+  },
+  'rounding': {
+    title: 'Rounding Numbers',
+    description: 'Estimating to the nearest 10, 100, 1,000.',
+    questions: [
+      { id: 'r1', q: 'Round 85,792 to the nearest thousand.', type: 'input', correct: '86000', explanation: 'Look at the hundreds digit (7). Since 7 is 5 or more, round up. 85,792 becomes 86,000.' },
+      { id: 'r2', q: 'Round 7,906 to the nearest ten.', type: 'input', correct: '7910', explanation: 'Look at the ones digit (6). Since 6 is 5 or more, round up. 7,906 becomes 7,910.' },
+      { id: 'r3', q: 'Round 290,312 to the nearest hundred thousand.', type: 'input', correct: '300000', explanation: 'Look at the ten thousands digit (9). Since 9 is 5 or more, round up. 290,312 becomes 300,000.' },
+      { id: 'r4', q: 'Round 3,529,600 to the nearest million.', type: 'input', correct: '4000000', explanation: 'Look at the hundred thousands digit (5). Since 5 is 5 or more, round up. 3,529,600 becomes 4,000,000.' },
+      { id: 'r5', q: 'Round 53,912 to the nearest ten thousand.', type: 'mc', options: ['50,000','54,000','53,000','60,000'], correct: '50,000', explanation: 'Look at the thousands digit (3). Since 3 is less than 5, round down. 53,912 becomes 50,000.' },
+      { id: 'r6', q: 'Round 9,876 to the nearest hundred.', type: 'input', correct: '9900', explanation: 'Look at the tens digit (7). Since 7 is 5 or more, round up. 9,876 becomes 9,900.' },
+      { id: 'r7', q: 'Round 4,321 to the nearest thousand.', type: 'mc', options: ['4,000','5,000','4,300','4,320'], correct: '4,000', explanation: 'Look at the hundreds digit (3). Since 3 is less than 5, round down. 4,321 becomes 4,000.' },
+      { id: 'r8', q: 'Round 156,789 to the nearest ten thousand.', type: 'input', correct: '160000', explanation: 'Look at the thousands digit (6). Since 6 is 5 or more, round up. 156,789 becomes 160,000.' }
+    ]
+  },
+  'addition': {
+    title: 'Addition',
+    description: 'Adding large numbers with regrouping. Solve vertically.',
+    questions: [
+      { id: 'a1', type: 'vertical-math', text: 'Calculate: 4,532 + 3,245', num1: 4532, num2: 3245, op: '+', explanation: '4,532 + 3,245 = 7,777.' },
+      { id: 'a2', type: 'vertical-math', text: 'Calculate: 7,891 + 1,234', num1: 7891, num2: 1234, op: '+', explanation: '7,891 + 1,234 = 9,125. Ones: 1+4=5. Tens: 9+3=12 (write 2, carry 1). Hundreds: 8+2+1=11 (write 1, carry 1). Thousands: 7+1+1=9.' },
+      { id: 'a3', type: 'vertical-math', text: 'Calculate: 12,345 + 6,789', num1: 12345, num2: 6789, op: '+', explanation: '12,345 + 6,789 = 19,134.' },
+      { id: 'a4', type: 'vertical-math', text: 'Calculate: 56,789 + 43,211', num1: 56789, num2: 43211, op: '+', explanation: '56,789 + 43,211 = 100,000.' },
+      { id: 'a5', type: 'vertical-math', text: 'Calculate: 99,999 + 1', num1: 99999, num2: 1, op: '+', explanation: '99,999 + 1 = 100,000.' },
+      { id: 'a6', type: 'input', q: 'If a + 125 = 300, what is the value of a?', correct: '175', explanation: 'To find a, subtract 125 from 300. 300 - 125 = 175.' },
+      { id: 'a7', type: 'vertical-math', text: 'Calculate: 8,765 + 4,321', num1: 8765, num2: 4321, op: '+', explanation: '8,765 + 4,321 = 13,086.' },
+      { id: 'a8', type: 'vertical-math', text: 'Calculate: 15,000 + 7,500', num1: 15000, num2: 7500, op: '+', explanation: '15,000 + 7,500 = 22,500.' }
+    ]
+  },
+  'subtraction': {
+    title: 'Subtraction',
+    description: 'Subtracting large numbers with regrouping. Solve vertically.',
+    questions: [
+      { id: 's1', type: 'vertical-math', text: 'Calculate: 8,765 - 4,321', num1: 8765, num2: 4321, op: '-', explanation: '8,765 - 4,321 = 4,444.' },
+      { id: 's2', type: 'vertical-math', text: 'Calculate: 5,432 - 2,678', num1: 5432, num2: 2678, op: '-', explanation: '5,432 - 2,678 = 2,754. Regrouping required.' },
+      { id: 's3', type: 'vertical-math', text: 'Calculate: 15,000 - 6,789', num1: 15000, num2: 6789, op: '-', explanation: '15,000 - 6,789 = 8,211.' },
+      { id: 's4', type: 'vertical-math', text: 'Calculate: 62,500 - 41,234', num1: 62500, num2: 41234, op: '-', explanation: '62,500 - 41,234 = 21,266.' },
+      { id: 's5', type: 'vertical-math', text: 'Calculate: 100,000 - 99,999', num1: 100000, num2: 99999, op: '-', explanation: '100,000 - 99,999 = 1.' },
+      { id: 's6', type: 'input', q: 'If 850 - A = 780, what is the value of A?', correct: '70', explanation: 'To find A, subtract 780 from 850. 850 - 780 = 70.' },
+      { id: 's7', type: 'vertical-math', text: 'Calculate: 9,000 - 3,456', num1: 9000, num2: 3456, op: '-', explanation: '9,000 - 3,456 = 5,544.' },
+      { id: 's8', type: 'vertical-math', text: 'Calculate: 45,000 - 12,345', num1: 45000, num2: 12345, op: '-', explanation: '45,000 - 12,345 = 32,655.' }
+    ]
+  },
+  'barmodels': {
+    title: 'Bar Models',
+    description: 'Solving for unknowns using visual bars.',
+    questions: [
+      { id: 'b1', q: 'The total is 12,000. One part is 4,600. What is the missing part "a"?', type: 'input', correct: '7400', explanation: '12,000 - 4,600 = 7,400.' },
+      { id: 'b2', q: 'Bar Model: Total = 9,870. Part A = 5,104. What is Part B?', type: 'input', correct: '4766', explanation: '9,870 - 5,104 = 4,766.' },
+      { id: 'b3', q: 'Bar Model: Part = 3,309, Part = 5,451. What is the total?', type: 'input', correct: '8760', explanation: '3,309 + 5,451 = 8,760.' },
+      { id: 'b4', q: 'Bar Model: Total = 200. Part A = 170. What is Part C?', type: 'input', correct: '30', explanation: '200 - 170 = 30.' },
+      { id: 'b5', q: 'Omar saved 825 pounds and spent 317. How much is left?', type: 'input', correct: '508', explanation: '825 - 317 = 508.' },
+      { id: 'b6', q: 'Bar Model: Total = 7,620. Part A = 4,210. What is Part X?', type: 'input', correct: '3410', explanation: '7,620 - 4,210 = 3,410.' },
+      { id: 'b7', q: 'Bar Model: Total = 15,000. Part A = 8,500. What is Part B?', type: 'input', correct: '6500', explanation: '15,000 - 8,500 = 6,500.' },
+      { id: 'b8', q: 'Bar Model: Part = 4,250, Part = 3,750. What is the total?', type: 'input', correct: '8000', explanation: '4,250 + 3,750 = 8,000.' }
+    ]
+  },
+  'length': {
+    title: 'Length',
+    description: 'mm, cm, m, km and conversions.',
+    questions: [
+      { id: 'l1', q: 'Convert 420 cm to meters and cm. (Enter just the meters portion)', type: 'input', correct: '4', explanation: '100 cm = 1 m. 420 cm = 4 m 20 cm. The meters portion is 4.' },
+      { id: 'l2', q: 'How many meters are in 55 kilometers?', type: 'input', correct: '55000', explanation: '1 km = 1,000 m. 55 x 1,000 = 55,000 m.' },
+      { id: 'l3', q: 'Convert 7 meters, 20 cm to cm.', type: 'input', correct: '720', explanation: '7 m = 700 cm. 700 + 20 = 720 cm.' },
+      { id: 'l4', q: 'What is the best unit for measuring the length of the Nile river?', type: 'mc', options: ['Millimeter','Centimeter','Meter','Kilometer'], correct: 'Kilometer', explanation: 'A river is very long, so kilometers is best.' },
+      { id: 'l5', q: 'A bird flew up 412 cm. Write this distance in meters and cm. (Just the meters portion)', type: 'input', correct: '4', explanation: '412 cm = 4 m 12 cm. The meters portion is 4.' },
+      { id: 'l6', q: 'Find the sum of (10 cm + 60 cm) in millimeters.', type: 'input', correct: '700', explanation: '10 + 60 = 70 cm. 1 cm = 10 mm. 70 x 10 = 700 mm.' },
+      { id: 'l7', q: 'Convert 3.5 km to meters.', type: 'input', correct: '3500', explanation: '3.5 x 1,000 = 3,500 m.' },
+      { id: 'l8', q: 'How many cm are in 2.5 meters?', type: 'input', correct: '250', explanation: '2.5 x 100 = 250 cm.' }
+    ]
+  },
+  'mass': {
+    title: 'Mass',
+    description: 'g, kg, Tons and conversions.',
+    questions: [
+      { id: 'm1', q: 'Convert 9 kg to grams.', type: 'input', correct: '9000', explanation: '1 kg = 1,000 g. 9 x 1,000 = 9,000 g.' },
+      { id: 'm2', q: 'How many kilograms are in 25 Tons?', type: 'input', correct: '25000', explanation: '1 Ton = 1,000 kg. 25 x 1,000 = 25,000 kg.' },
+      { id: 'm3', q: 'If 9,000 grams = 6 kilograms + a, find the value of a in grams.', type: 'input', correct: '3000', explanation: '6 kg = 6,000 g. 9,000 - 6,000 = 3,000 g.' },
+      { id: 'm4', q: 'A family bought 3 kg of flour and used 1,850 g. How many grams are left?', type: 'input', correct: '1150', explanation: '3 kg = 3,000 g. 3,000 - 1,850 = 1,150 g.' },
+      { id: 'm5', q: 'A cat has a mass of 2 kg. Its mass increases by 200 grams every week. What is its mass after 5 weeks in grams?', type: 'input', correct: '3000', explanation: '2 kg = 2,000 g. 5 x 200 = 1,000 g. 2,000 + 1,000 = 3,000 g.' },
+      { id: 'm6', q: 'Convert 13,025 grams to kg and grams. (Just the kg portion)', type: 'input', correct: '13', explanation: '13,025 g = 13 kg 25 g. The kg portion is 13.' },
+      { id: 'm7', q: 'Convert 4.5 kg to grams.', type: 'input', correct: '4500', explanation: '4.5 x 1,000 = 4,500 g.' },
+      { id: 'm8', q: 'How many grams are in 0.75 kg?', type: 'input', correct: '750', explanation: '0.75 x 1,000 = 750 g.' }
+    ]
+  },
+  'capacity': {
+    title: 'Capacity',
+    description: 'mL, L and conversions.',
+    questions: [
+      { id: 'c1', q: 'A jug has a capacity of 1,600 mL. It is filled with 8 small cups. What is the capacity of one cup?', type: 'input', correct: '200', explanation: '1,600 / 8 = 200 mL.' },
+      { id: 'c2', q: 'A container of 15,000 mL was emptied equally into 3 small bottles. What is the amount in each bottle in Liters?', type: 'input', correct: '5', explanation: '15,000 / 3 = 5,000 mL. 5,000 mL = 5 Liters.' },
+      { id: 'c3', q: 'Convert 7 liters and 620 milliliters to milliliters.', type: 'input', correct: '7620', explanation: '7 L = 7,000 mL. 7,000 + 620 = 7,620 mL.' },
+      { id: 'c4', q: 'A container with a capacity of 10 Liters had 7,560 mL of water poured in. How much more water is needed to fill it completely (in mL)?', type: 'input', correct: '2440', explanation: '10 L = 10,000 mL. 10,000 - 7,560 = 2,440 mL.' },
+      { id: 'c5', q: 'A juice bottle has a capacity of 3 Liters. What is its capacity in milliliters?', type: 'input', correct: '3000', explanation: '3 x 1,000 = 3,000 mL.' },
+      { id: 'c6', q: 'If you have 2 Liters, how many 250 mL cups can you fill?', type: 'input', correct: '8', explanation: '2 L = 2,000 mL. 2,000 / 250 = 8 cups.' },
+      { id: 'c7', q: 'Convert 4.2 Liters to milliliters.', type: 'input', correct: '4200', explanation: '4.2 x 1,000 = 4,200 mL.' },
+      { id: 'c8', q: 'How many liters are in 3,500 mL?', type: 'input', correct: '3.5', explanation: '3,500 / 1,000 = 3.5 L.' }
+    ]
+  },
+  'time': {
+    title: 'Time',
+    description: 'Hours, minutes, seconds, elapsed time.',
+    questions: [
+      { id: 't1', q: 'How many minutes are in three and a half hours?', type: 'input', correct: '210', explanation: '3 hours = 180 min. Half hour = 30 min. 180 + 30 = 210 min.' },
+      { id: 't2', q: 'A student started studying at 5:15 PM and finished at 6:10 PM. How many minutes did they study?', type: 'input', correct: '55', explanation: '5:15 to 6:00 = 45 min. 6:00 to 6:10 = 10 min. Total = 55 min.' },
+      { id: 't3', q: 'Calculate: 4:35 + 55 minutes = ......', type: 'input', correct: '5:30', explanation: '4:35 + 25 = 5:00. 5:00 + 30 = 5:30.' },
+      { id: 't4', q: 'Calculate the difference: 7:30 - 2:15 = ......', type: 'input', correct: '5:15', explanation: '7:30 - 2:00 = 5:30. 5:30 - 0:15 = 5:15.' },
+      { id: 't5', q: 'How many seconds are in 10 minutes?', type: 'input', correct: '600', explanation: '10 x 60 = 600 seconds.' },
+      { id: 't6', q: 'A student answered a question in 6 minutes and 40 seconds. How much is this time in seconds?', type: 'input', correct: '400', explanation: '6 min = 360 sec. 360 + 40 = 400 sec.' },
+      { id: 't7', q: 'How many minutes are in 2 hours and 15 minutes?', type: 'input', correct: '135', explanation: '2 hours = 120 min. 120 + 15 = 135 min.' },
+      { id: 't8', q: 'Calculate: 9:50 + 25 minutes = ......', type: 'input', correct: '10:15', explanation: '9:50 + 10 = 10:00. 10:00 + 15 = 10:15.' }
+    ]
+  }
+};
+
+var currentTopic = 'place-value';
+var mode = 'practice';
+var testSubmitted = false;
+var globalScore = 0;
+var questionStates = {};
+var topicPerformance = {};
+
+Object.keys(conceptData).forEach(function(t) {
+  topicPerformance[t] = { correct: 0, total: 0 };
+});
+
+function setMode(m) {
+  mode = m;
+  testSubmitted = false;
+  document.querySelectorAll('.mode-btn').forEach(function(b) {
+    b.classList.toggle('active', b.dataset.mode === m);
+  });
+  document.getElementById('modeHint').textContent = (m === 'practice')
+    ? 'Practice Mode: instant feedback after every answer.'
+    : 'Test Mode: no hints. Answers are graded only when the test is submitted.';
+  renderQuestions();
+  document.getElementById('resultsPanel').classList.remove('show');
+}
+
+function switchTopic(topic) {
+  currentTopic = topic;
+  testSubmitted = false;
+  document.querySelectorAll('.concept-tab').forEach(function(b) {
+    b.classList.toggle('active', b.dataset.topic === topic);
+  });
+  document.getElementById('section-title').textContent = conceptData[topic].title;
+  document.getElementById('sectionHint').textContent = conceptData[topic].description;
+  renderQuestions();
+  document.getElementById('resultsPanel').classList.remove('show');
+}
+
+function getPlaceLabels(len) {
+  var labels = [];
+  for (var i = 0; i < len; i++) {
+    var p = len - 1 - i;
+    if (p === 0) labels.push('Ones');
+    else if (p === 1) labels.push('Tens');
+    else if (p === 2) labels.push('Hundreds');
+    else if (p === 3) labels.push('Thousands');
+    else if (p === 4) labels.push('Ten Th.');
+    else labels.push('Hun. Th.');
+  }
+  return labels;
+}
+
+function padLeft(str, len) {
+  var s = String(str);
+  while (s.length < len) s = ' ' + s;
+  return s;
+}
+
+function findQuestion(qId) {
+  var topics = Object.keys(conceptData);
+  for (var i = 0; i < topics.length; i++) {
+    var qs = conceptData[topics[i]].questions;
+    for (var j = 0; j < qs.length; j++) {
+      if (qs[j].id === qId) return qs[j];
+    }
+  }
+  return null;
+}
+
+function findTopic(qId) {
+  var topics = Object.keys(conceptData);
+  for (var i = 0; i < topics.length; i++) {
+    var qs = conceptData[topics[i]].questions;
+    for (var j = 0; j < qs.length; j++) {
+      if (qs[j].id === qId) return topics[i];
+    }
+  }
+  return null;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, function(c) {
+    if (c === '&') return '&amp;';
+    if (c === '<') return '&lt;';
+    if (c === '>') return '&gt;';
+    if (c === '"') return '&quot;';
+    return '&#39;';
+  });
+}
+
+function renderQuestions() {
+  var container = document.getElementById('questions-container');
+  var topicData = conceptData[currentTopic];
+  if (!topicData) { container.innerHTML = ''; return; }
+
+  var html = '';
+  var questions = topicData.questions;
+
+  for (var idx = 0; idx < questions.length; idx++) {
+    var q = questions[idx];
+    var qId = q.id;
+    var state = questionStates[qId] || { answered: false, correct: false, userAnswer: null };
+    var showFeedback = (mode === 'practice') || testSubmitted;
+
+    var cardClass = 'q-card';
+    if (showFeedback && state.answered) cardClass += state.correct ? ' correct' : ' wrong';
+    else if (state.answered) cardClass += ' answered-neutral';
+    else cardClass += ' unanswered';
+
+    var content = '';
+
+    if (q.type === 'vertical-math') {
+      var n1 = String(q.num1);
+      var n2 = String(q.num2);
+      var maxLen = Math.max(n1.length, n2.length) + 1;
+      var labels = getPlaceLabels(maxLen);
+      var p1 = padLeft(n1, maxLen);
+      var p2 = padLeft(n2, maxLen);
+
+      content += '<div class="math-grid" style="grid-template-columns:repeat(' + maxLen + ',1fr)">';
+
+      for (var i = 0; i < labels.length; i++) {
+        content += '<div class="math-header">' + labels[i] + '</div>';
+      }
+      content += '<div class="math-row-label"></div>';
+      for (var i = 0; i < p1.length; i++) {
+        content += '<div class="math-cell">' + (p1[i] === ' ' ? '&nbsp;' : p1[i]) + '</div>';
+      }
+      content += '<div class="math-row-label">' + q.op + '</div>';
+      for (var i = 0; i < p2.length; i++) {
+        content += '<div class="math-cell">' + (p2[i] === ' ' ? '&nbsp;' : p2[i]) + '</div>';
+      }
+      content += '<div class="math-divider"></div>';
+      content += '<div class="math-row-label">Ans</div>';
+
+      var ansArr = (state.userAnswer && state.userAnswer.length) ? state.userAnswer : [];
+      for (var i = 0; i < maxLen; i++) {
+        var v = ansArr[i] || '';
+        var cls = 'math-cell-input';
+        if (showFeedback && state.answered) cls += state.correct ? ' correct' : ' wrong';
+        var disabled = showFeedback ? ' disabled' : '';
+        content += '<input type="text" maxlength="1" class="' + cls + '" data-qid="' + qId + '" data-col="' + i + '" value="' + v + '"' + disabled + '>';
+      }
+      content += '</div>';
+    } else {
+      content += '<div class="prompt">' + escapeHtml(q.q) + '</div>';
+
+      if (q.type === 'mc') {
+        content += '<ul class="choices">';
+        for (var oi = 0; oi < q.options.length; oi++) {
+          var opt = q.options[oi];
+          var btnClass = '';
+          var disabledAttr = '';
+          if (showFeedback && state.answered) {
+            disabledAttr = ' disabled';
+            if (opt === q.correct) btnClass = 'show-correct';
+            else if (opt === state.userAnswer) btnClass = 'picked-wrong';
+          } else if (state.answered) {
+            if (opt === state.userAnswer) btnClass = 'picked-correct';
+          }
+          var letter = String.fromCharCode(65 + oi);
+          content += '<li><button class="' + btnClass + '"' + disabledAttr + ' onclick="checkAnswer(\'' + qId + '\',\'' + escapeHtml(opt).replace(/'/g, '&#39;') + '\')"><span class="letter">' + letter + '</span><span>' + escapeHtml(opt) + '</span></button></li>';
+        }
+        content += '</ul>';
+      } else if (q.type === 'input') {
+        var disabled2 = showFeedback ? ' disabled' : '';
+        var val = state.userAnswer ? escapeHtml(state.userAnswer) : '';
+        content += '<div class="input-group">';
+        content += '<input type="text" id="input-' + qId + '" placeholder="Type your answer" value="' + val + '"' + disabled2 + '>';
+        if (!showFeedback) {
+          content += '<button class="btn-submit" onclick="checkInputAnswer(\'' + qId + '\')">Submit</button>';
+        }
+        content += '</div>';
+      }
+    }
+
+    if (showFeedback && state.answered) {
+      var correctAns = q.correct;
+      if (q.type === 'vertical-math') {
+        correctAns = (q.op === '+') ? (q.num1 + q.num2) : (q.num1 - q.num2);
+      }
+      content += '<div class="feedback ' + (state.correct ? 'correct' : 'wrong') + '">';
+      content += '<span class="title">' + (state.correct ? '✅ Correct' : '❌ Not quite') + '</span>';
+      content += '<p>' + escapeHtml(q.explanation) + '</p>';
+      content += '<p class="answer-line">Correct answer: <b>' + correctAns + '</b></p>';
+      content += '</div>';
+    }
+
+    var statusText = '—';
+    var statusClass = 'unanswered';
+    if (state.answered) {
+      if (showFeedback) {
+        statusText = state.correct ? '✅ Correct' : '❌ Wrong';
+        statusClass = state.correct ? 'correct' : 'wrong';
+      } else {
+        statusText = '📝 Answered';
+        statusClass = 'answered-neutral';
+      }
+    }
+
+    html += '<div class="' + cardClass + '" id="card-' + qId + '">';
+    html += '<div class="q-header" onclick="toggleCard(\'' + qId + '\')">';
+    html += '<div class="q-num">' + (idx + 1) + '</div>';
+    html += '<div class="q-label">Question ' + (idx + 1) + '</div>';
+    html += '<div class="q-status ' + statusClass + '">' + statusText + '</div>';
+    html += '<div class="q-chev">▼</div>';
+    html += '</div>';
+    html += '<div class="q-body">' + content + '</div>';
+    html += '</div>';
+  }
+
+  container.innerHTML = html;
+  updateProgress();
+}
+
+function toggleCard(qId) {
+  var card = document.getElementById('card-' + qId);
+  if (card) card.classList.toggle('open');
+}
+
+function checkAnswer(qId, option) {
+  var q = findQuestion(qId);
+  if (!q) return;
+  recordAnswer(qId, option === q.correct, option);
+}
+
+function checkInputAnswer(qId) {
+  var input = document.getElementById('input-' + qId);
+  if (!input) return;
+  var userAnswer = input.value.trim().replace(/,/g, '');
+  var q = findQuestion(qId);
+  if (!q) return;
+  var correct = false;
+  if (String(q.correct).indexOf(':') > -1) {
+    correct = (userAnswer === q.correct) || (userAnswer === q.correct.replace(':', ' : '));
+  } else {
+    correct = String(userAnswer) === String(q.correct);
+  }
+  recordAnswer(qId, correct, userAnswer);
+}
+
+function recordAnswer(qId, isCorrect, userAnswer) {
+  questionStates[qId] = { answered: true, correct: isCorrect, userAnswer: userAnswer };
+  var topic = findTopic(qId);
+  if (topic && topicPerformance[topic]) {
+    topicPerformance[topic].total++;
+    if (isCorrect) {
+      topicPerformance[topic].correct++;
+      globalScore += 10;
+    }
+  }
+  renderQuestions();
+}
+
+function updateProgress() {
+  var topicData = conceptData[currentTopic];
+  if (!topicData) return;
+  var total = topicData.questions.length;
+  var answered = 0;
+  for (var i = 0; i < topicData.questions.length; i++) {
+    var s = questionStates[topicData.questions[i].id];
+    if (s && s.answered) answered++;
+  }
+  document.getElementById('progress-label').textContent = answered + ' / ' + total;
+  document.getElementById('progress-fill').style.width = ((answered / total) * 100) + '%';
+  document.getElementById('headerProgress').textContent = answered + ' / ' + total;
+}
+
+function submitTest() {
+  testSubmitted = true;
+  renderQuestions();
+  var topicData = conceptData[currentTopic];
+  var correct = 0;
+  var total = topicData.questions.length;
+  for (var i = 0; i < topicData.questions.length; i++) {
+    var s = questionStates[topicData.questions[i].id];
+    if (s && s.correct) correct++;
+  }
+  document.getElementById('final-score').textContent = correct + '/' + total;
+  document.getElementById('resultsPanel').classList.add('show');
+
+  var grid = '';
+  for (var i = 0; i < topicData.questions.length; i++) {
+    var q = topicData.questions[i];
+    var st = questionStates[q.id] || {};
+    var color = st.correct ? 'var(--green)' : (st.answered ? 'var(--red)' : '#94a3b8');
+    var icon = st.answered ? (st.correct ? '✅' : '❌') : '—';
+    var lbl = st.answered ? (st.correct ? 'Correct' : 'Wrong') : 'Unanswered';
+    grid += '<div class="result-card" style="border-left-color:' + color + '">';
+    grid += '<div class="label">Q' + (i + 1) + '</div>';
+    grid += '<div class="score">' + icon + '</div>';
+    grid += '<div class="sub">' + lbl + '</div>';
+    grid += '</div>';
+  }
+  document.getElementById('resultsGrid').innerHTML = grid;
+}
+
+function resetCurrentTopic() {
+  var topicData = conceptData[currentTopic];
+  for (var i = 0; i < topicData.questions.length; i++) {
+    delete questionStates[topicData.questions[i].id];
+  }
+  testSubmitted = false;
+  document.getElementById('resultsPanel').classList.remove('show');
+  renderQuestions();
+}
+
+function resetAll() {
+  if (!confirm('Reset all answers and progress across all topics?')) return;
+  questionStates = {};
+  var topics = Object.keys(conceptData);
+  for (var i = 0; i < topics.length; i++) {
+    topicPerformance[topics[i]] = { correct: 0, total: 0 };
+  }
+  globalScore = 0;
+  testSubmitted = false;
+  document.getElementById('resultsPanel').classList.remove('show');
+  renderQuestions();
+}
+
+function openTeacherModal() {
+  document.getElementById('dash-total').textContent = globalScore;
+  var tc = 0, tw = 0;
+  var weaknesses = [];
+  var topics = Object.keys(topicPerformance);
+  for (var i = 0; i < topics.length; i++) {
+    var p = topicPerformance[topics[i]];
+    if (p.total > 0) {
+      tc += p.correct;
+      tw += (p.total - p.correct);
+      if ((p.correct / p.total) * 100 < 60) weaknesses.push(conceptData[topics[i]].title);
+    }
+  }
+  document.getElementById('dash-correct').textContent = tc;
+  document.getElementById('dash-incorrect').textContent = tw;
+  var wc = document.getElementById('weakness-container');
+  var wl = document.getElementById('weakness-list');
+  if (weaknesses.length > 0) {
+    wc.style.display = 'block';
+    var lis = '';
+    for (var i = 0; i < weaknesses.length; i++) lis += '<li>' + weaknesses[i] + '</li>';
+    wl.innerHTML = lis;
+  } else {
+    wc.style.display = 'none';
+  }
+  document.getElementById('dashboardModal').classList.add('visible');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('visible');
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  var tabs = document.querySelectorAll('.concept-tab');
+  for (var i = 0; i < tabs.length; i++) {
+    (function(btn) {
+      btn.addEventListener('click', function() { switchTopic(btn.dataset.topic); });
+    })(tabs[i]);
+  }
+
+  var overlays = document.querySelectorAll('.modal-overlay');
+  for (var i = 0; i < overlays.length; i++) {
+    (function(ov) {
+      ov.addEventListener('click', function(e) {
+        if (e.target === ov) ov.classList.remove('visible');
+      });
+    })(overlays[i]);
+  }
+
+  document.getElementById('questions-container').addEventListener('input', function(e) {
+    if (e.target.classList.contains('math-cell-input')) {
+      var qId = e.target.dataset.qid;
+      var col = parseInt(e.target.dataset.col, 10);
+      var currentAns = (questionStates[qId] && questionStates[qId].userAnswer) ? questionStates[qId].userAnswer.slice() : [];
+      currentAns[col] = e.target.value.replace(/[^0-9]/g, '');
+      e.target.value = currentAns[col];
+      questionStates[qId] = Object.assign({}, questionStates[qId], { userAnswer: currentAns });
+    }
+  });
+
+  switchTopic('place-value');
+  setTimeout(function() {
+    var first = document.querySelector('.q-card');
+    if (first) first.classList.add('open');
+  }, 100);
+});
+</script>
+
+<script>
+/* Expanded Primary 4 bank, accessible helpers, all-topic view, and persistent progress. */
+var extraQuestions = {
+'place-value':[
+{id:'pv9',q:'What is the value of 8 in 184,206?',type:'mc',options:['8','800','8,000','80,000'],correct:'80,000',explanation:'The 8 is in the ten-thousands place. So its value is 8 × 10,000 = 80,000.'},
+{id:'pv10',q:'Which digit is in the thousands place in 73,581?',type:'mc',options:['7','3','5','8'],correct:'3',explanation:'Read from right: ones 1, tens 8, hundreds 5, thousands 3.'},
+{id:'pv11',q:'What is the value of the 6 in 206,419?',type:'input',correct:'6000',explanation:'The 6 is in the thousands place, so it is worth 6,000.'},
+{id:'pv12',q:'How many hundreds are in 34,700?',type:'input',correct:'347',explanation:'34,700 ÷ 100 = 347 hundreds.'},
+{id:'pv13',q:'Which number has 4 in the ten-thousands place?',type:'mc',options:['24,135','42,135','12,435','21,345'],correct:'42,135',explanation:'In 42,135, the 4 is the ten-thousands digit.'}
+],
+'forms':[
+{id:'f9',q:'Write 8,040 in expanded form.',type:'mc',options:['8,000 + 40','8,000 + 400','800 + 40','8,000 + 4'],correct:'8,000 + 40',explanation:'8,040 has 8 thousands and 4 tens: 8,000 + 40.'},
+{id:'f10',q:'What number is 30,000 + 5,000 + 600 + 9?',type:'input',correct:'35609',explanation:'Put the parts together: 30,000 + 5,000 = 35,000; add 600 and 9 to get 35,609.'},
+{id:'f11',q:'Choose the correct word form of 2,018.',type:'mc',options:['Two thousand and eighteen','Two hundred and eighteen','Twenty thousand and eighteen','Two thousand and eighty'],correct:'Two thousand and eighteen',explanation:'2,018 is 2 thousands, 0 hundreds, 1 ten and 8 ones.'},
+{id:'f12',q:'Write 61,205 in expanded form.',type:'mc',options:['60,000 + 1,000 + 200 + 5','6,000 + 1,000 + 200 + 5','60,000 + 1,000 + 20 + 5','61,000 + 205'],correct:'60,000 + 1,000 + 200 + 5',explanation:'Break the number into place values: 60,000 + 1,000 + 200 + 5.'},
+{id:'f13',q:'What is the standard form of 9,000 + 70 + 2?',type:'input',correct:'9072',explanation:'9 thousands, 0 hundreds, 7 tens and 2 ones make 9,072.'}
+],
+'rounding':[
+{id:'r9',q:'Round 6,481 to the nearest hundred.',type:'mc',options:['6,400','6,500','6,000','6,480'],correct:'6,500',explanation:'Check the tens digit, 8. It is 5 or more, so round the hundreds up.'},
+{id:'r10',q:'Round 24,349 to the nearest thousand.',type:'input',correct:'24000',explanation:'The hundreds digit is 3, less than 5, so keep 24 thousands: 24,000.'},
+{id:'r11',q:'Round 78,650 to the nearest ten thousand.',type:'mc',options:['70,000','78,000','79,000','80,000'],correct:'80,000',explanation:'The thousands digit is 8, so round 70,000 up to 80,000.'},
+{id:'r12',q:'Round 3,746 to the nearest ten.',type:'input',correct:'3750',explanation:'The ones digit is 6. Round the tens up: 3,750.'},
+{id:'r13',q:'Which number rounds to 5,000 to the nearest thousand?',type:'mc',options:['4,320','4,750','3,420','6,510'],correct:'4,750',explanation:'4,750 is between 4,500 and 5,499, so it rounds to 5,000 to the nearest thousand.'}
+],
+'addition':[
+{id:'a9',type:'vertical-math',text:'Calculate: 3,687 + 2,458',num1:3687,num2:2458,op:'+',explanation:'Add ones, tens, hundreds and thousands, regrouping when a column makes 10 or more. The sum is 6,145.'},
+{id:'a10',type:'vertical-math',text:'Calculate: 24,506 + 13,789',num1:24506,num2:13789,op:'+',explanation:'Add each place-value column from right to left. The total is 38,295.'},
+{id:'a11',q:'A library has 1,275 storybooks and 856 science books. How many books are there altogether?',type:'input',correct:'2131',explanation:'Altogether means add: 1,275 + 856 = 2,131 books.'},
+{id:'a12',q:'Find the missing number: 3,450 + □ = 5,000',type:'input',correct:'1550',explanation:'Subtract to find the missing part: 5,000 − 3,450 = 1,550.'},
+{id:'a13',type:'vertical-math',text:'Calculate: 7,096 + 5,807',num1:7096,num2:5807,op:'+',explanation:'Carefully regroup the ones, tens and thousands. 7,096 + 5,807 = 12,903.'}
+],
+'subtraction':[
+{id:'s9',type:'vertical-math',text:'Calculate: 7,004 − 2,658',num1:7004,num2:2658,op:'-',explanation:'Regroup across the zeros, then subtract each column. 7,004 − 2,658 = 4,346.'},
+{id:'s10',type:'vertical-math',text:'Calculate: 30,000 − 12,475',num1:30000,num2:12475,op:'-',explanation:'Regroup from the ten-thousands because there are zeros. The answer is 17,525.'},
+{id:'s11',q:'There were 2,350 tickets. 1,785 tickets were sold. How many are left?',type:'input',correct:'565',explanation:'Left means subtract: 2,350 − 1,785 = 565 tickets.'},
+{id:'s12',q:'Find the missing number: 8,200 − □ = 7,650',type:'input',correct:'550',explanation:'The difference between 8,200 and 7,650 is 550.'},
+{id:'s13',type:'vertical-math',text:'Calculate: 52,013 − 8,765',num1:52013,num2:8765,op:'-',explanation:'Regroup carefully across the zeros. 52,013 − 8,765 = 43,248.'}
+],
+'barmodels':[
+{id:'b9',q:'A bar has a total of 6,500. One part is 2,875. Find the other part.',type:'input',correct:'3625',explanation:'The missing part is the total minus the known part: 6,500 − 2,875 = 3,625.'},
+{id:'b10',q:'Two parts are 1,450 and 2,375. What is the total?',type:'input',correct:'3825',explanation:'Add the two parts: 1,450 + 2,375 = 3,825.'},
+{id:'b11',q:'A bar is split into 3,200 and 1,800. What is its total?',type:'mc',options:['4,000','4,800','5,000','5,200'],correct:'5,000',explanation:'Add both parts: 3,200 + 1,800 = 5,000.'},
+{id:'b12',q:'The whole is 9,000. Part A is 3,450. Find Part B.',type:'input',correct:'5550',explanation:'Subtract the known part from the whole: 9,000 − 3,450 = 5,550.'},
+{id:'b13',q:'Mia has 875 stickers. She gets 246 more. How many stickers now?',type:'input',correct:'1121',explanation:'Getting more means add: 875 + 246 = 1,121.'}
+],
+'length':[
+{id:'l9',q:'How many millimetres are in 8 centimetres?',type:'input',correct:'80',explanation:'1 cm = 10 mm, so 8 × 10 = 80 mm.'},
+{id:'l10',q:'Which is longer: 1,250 m or 1 km?',type:'mc',options:['1,250 m','1 km','They are equal','Not enough information'],correct:'1,250 m',explanation:'1 km = 1,000 m. Since 1,250 m is more than 1,000 m, it is longer.'},
+{id:'l11',q:'A rope is 5 m long. How many centimetres is that?',type:'input',correct:'500',explanation:'1 m = 100 cm. 5 × 100 = 500 cm.'},
+{id:'l12',q:'A walk is 2 km 350 m. How many metres is that?',type:'input',correct:'2350',explanation:'2 km = 2,000 m. Add 350 m to get 2,350 m.'},
+{id:'l13',q:'Choose the best unit for the length of a pencil.',type:'mc',options:['Kilometres','Metres','Centimetres','Millilitres'],correct:'Centimetres',explanation:'A pencil is a small object, so centimetres are a useful unit.'}
+],
+'mass':[
+{id:'m9',q:'How many grams are in 3 kg 250 g?',type:'input',correct:'3250',explanation:'3 kg = 3,000 g. Add 250 g to get 3,250 g.'},
+{id:'m10',q:'Which is heavier: 1,200 g or 1 kg?',type:'mc',options:['1,200 g','1 kg','They weigh the same','Cannot tell'],correct:'1,200 g',explanation:'1 kg = 1,000 g. Therefore, 1,200 g is heavier.'},
+{id:'m11',q:'A bag of rice is 5 kg. How many grams is that?',type:'input',correct:'5000',explanation:'1 kg = 1,000 g, so 5 kg = 5,000 g.'},
+{id:'m12',q:'A parcel weighs 2 kg 80 g. Write its mass in grams.',type:'input',correct:'2080',explanation:'2 kg = 2,000 g. Add 80 g: 2,080 g.'},
+{id:'m13',q:'Choose the best unit for the mass of an elephant.',type:'mc',options:['Milligrams','Grams','Kilograms','Litres'],correct:'Kilograms',explanation:'An elephant is very heavy, so kilograms are a sensible unit.'}
+],
+'capacity':[
+{id:'c9',q:'How many millilitres are in 2 L 350 mL?',type:'input',correct:'2350',explanation:'2 L = 2,000 mL. Add 350 mL to get 2,350 mL.'},
+{id:'c10',q:'A 1,500 mL bottle is poured equally into 5 cups. How much is in each cup?',type:'input',correct:'300',explanation:'Share equally means divide: 1,500 ÷ 5 = 300 mL.'},
+{id:'c11',q:'Which is more: 1.2 L or 950 mL?',type:'mc',options:['1.2 L','950 mL','They are equal','Cannot tell'],correct:'1.2 L',explanation:'1.2 L = 1,200 mL, which is more than 950 mL.'},
+{id:'c12',q:'A tank holds 5 L. It has 3,750 mL inside. How much more can it hold?',type:'input',correct:'1250',explanation:'5 L = 5,000 mL. 5,000 − 3,750 = 1,250 mL.'},
+{id:'c13',q:'How many 200 mL cups can be filled from 1 L?',type:'input',correct:'5',explanation:'1 L = 1,000 mL. 1,000 ÷ 200 = 5 cups.'}
+],
+'time':[
+{id:'t9',q:'How many minutes are in 4 hours?',type:'input',correct:'240',explanation:'Each hour has 60 minutes. 4 × 60 = 240 minutes.'},
+{id:'t10',q:'A lesson starts at 9:20 and lasts 45 minutes. When does it end?',type:'input',correct:'10:05',explanation:'From 9:20 to 10:00 is 40 minutes; 5 more minutes makes 10:05.'},
+{id:'t11',q:'How many seconds are in 3 minutes and 15 seconds?',type:'input',correct:'195',explanation:'3 minutes = 180 seconds. Add 15 to get 195 seconds.'},
+{id:'t12',q:'Which time is 30 minutes after 11:45?',type:'mc',options:['12:05','12:15','11:75','12:25'],correct:'12:15',explanation:'15 minutes takes you to 12:00, then 15 more minutes is 12:15.'},
+{id:'t13',q:'A film begins at 2:10 PM and ends at 3:35 PM. How long is it?',type:'input',correct:'85',explanation:'2:10 to 3:10 is 60 minutes, then 25 more minutes. Total: 85 minutes.'}
+]};
+
+var bonusQuestions={
+'place-value':[
+{id:'pv14',q:'What is the value of 3 in 438,271?',type:'mc',options:['3','300','3,000','30,000'],correct:'30,000',explanation:'The 3 is in the ten-thousands place. Its value is 30,000.'},
+{id:'pv15',q:'Write the number with 6 ten-thousands, 2 hundreds and 9 ones.',type:'input',correct:'60209',explanation:'6 ten-thousands make 60,000; 2 hundreds make 200; and 9 ones make 9. Together they make 60,209.'},
+{id:'pv16',q:'Which digit is in the ten-thousands place in 384,120?',type:'input',correct:'8',explanation:'Starting at the right: ones 0, tens 2, hundreds 1, thousands 4, ten-thousands 8.'},
+{id:'pv17',q:'In 725,406, what is the value of the digit 7?',type:'mc',options:['7,000','70,000','700,000','700'],correct:'700,000',explanation:'The 7 is in the hundred-thousands place, so it is worth 700,000.'},
+{id:'pv18',q:'Which number has 5 in the hundreds place?',type:'mc',options:['45,023','40,523','45,203','54,032'],correct:'40,523',explanation:'In 40,523, the hundreds digit is 5.'},
+{id:'pv19',q:'What is the value of 9 in 19,864?',type:'input',correct:'9000',explanation:'The 9 is in the thousands place, so its value is 9,000.'},
+{id:'pv20',q:'How many tens are in 2,340?',type:'input',correct:'234',explanation:'2,340 divided by 10 is 234, so there are 234 tens.'}],
+'forms':[
+{id:'f14',q:'Write 42,306 in expanded form.',type:'mc',options:['40,000 + 2,000 + 300 + 6','40,000 + 2,000 + 30 + 6','4,000 + 2,000 + 300 + 6','42,000 + 306'],correct:'40,000 + 2,000 + 300 + 6',explanation:'Break it into place values: 40,000 + 2,000 + 300 + 6.'},
+{id:'f15',q:'What is the standard form of 70,000 + 800 + 30 + 4?',type:'input',correct:'70834',explanation:'Put the place values together: 70,834.'},
+{id:'f16',q:'Which is the word form of 3,406?',type:'mc',options:['Three thousand four hundred and six','Three thousand and forty-six','Thirty thousand four hundred and six','Three hundred and six'],correct:'Three thousand four hundred and six',explanation:'3,406 has 3 thousands, 4 hundreds, 0 tens and 6 ones.'},
+{id:'f17',q:'Write 90,015 in expanded form.',type:'mc',options:['90,000 + 10 + 5','90,000 + 100 + 5','9,000 + 10 + 5','90,000 + 15'],correct:'90,000 + 10 + 5',explanation:'There are 9 ten-thousands, 1 ten and 5 ones.'},
+{id:'f18',q:'What number is six thousand, two hundred and nine?',type:'input',correct:'6209',explanation:'Six thousand is 6,000, two hundred is 200, and nine is 9. The number is 6,209.'},
+{id:'f19',q:'Choose the expanded form of 5,070.',type:'mc',options:['5,000 + 70','5,000 + 700','500 + 70','5,000 + 7'],correct:'5,000 + 70',explanation:'5,070 has 5 thousands and 7 tens.'},
+{id:'f20',q:'What number is 80,000 + 4,000 + 60 + 2?',type:'input',correct:'84062',explanation:'Add the place-value parts to make 84,062.'}],
+'rounding':[
+{id:'r14',q:'Round 3,268 to the nearest hundred.',type:'input',correct:'3300',explanation:'The tens digit is 6, so round the hundreds up to 3,300.'},
+{id:'r15',q:'Round 51,249 to the nearest thousand.',type:'mc',options:['51,000','52,000','50,000','51,200'],correct:'51,000',explanation:'The hundreds digit is 2, less than 5, so keep 51 thousand.'},
+{id:'r16',q:'Round 8,750 to the nearest hundred.',type:'input',correct:'8800',explanation:'The tens digit is 5, so round up from 8,700 to 8,800.'},
+{id:'r17',q:'Round 146,000 to the nearest hundred thousand.',type:'mc',options:['100,000','140,000','150,000','200,000'],correct:'100,000',explanation:'The ten-thousands digit is 4, so round down to 100,000.'},
+{id:'r18',q:'Round 67,501 to the nearest ten thousand.',type:'input',correct:'70000',explanation:'The thousands digit is 7, so round 60,000 up to 70,000.'},
+{id:'r19',q:'Round 4,444 to the nearest ten.',type:'mc',options:['4,440','4,400','4,450','4,000'],correct:'4,440',explanation:'The ones digit is 4, less than 5, so keep the tens digit.'},
+{id:'r20',q:'A number rounds to 6,000 to the nearest thousand. Which could it be?',type:'mc',options:['5,320','5,800','4,200','7,600'],correct:'5,800',explanation:'5,800 is between 5,500 and 6,499, so it rounds to 6,000 to the nearest thousand.'}],
+'addition':[
+{id:'a14',type:'vertical-math',text:'Calculate: 6,789 + 5,678',num1:6789,num2:5678,op:'+',explanation:'Add from the ones column, regrouping as needed. The total is 12,467.'},
+{id:'a15',type:'vertical-math',text:'Calculate: 34,675 + 28,946',num1:34675,num2:28946,op:'+',explanation:'Line up each place value and add from right to left. The answer is 63,621.'},
+{id:'a16',q:'A school collected 2,458 cans on Monday and 1,775 on Tuesday. How many cans altogether?',type:'input',correct:'4233',explanation:'Altogether means add: 2,458 + 1,775 = 4,233 cans.'},
+{id:'a17',q:'Find the missing number: 12,500 + □ = 20,000',type:'input',correct:'7500',explanation:'Subtract 12,500 from 20,000. The missing amount is 7,500.'},
+{id:'a18',type:'vertical-math',text:'Calculate: 8,956 + 7,087',num1:8956,num2:7087,op:'+',explanation:'Add each column and regroup. 8,956 + 7,087 = 16,043.'},
+{id:'a19',q:'Which sum equals 10,000?',type:'mc',options:['6,750 + 3,250','6,750 + 2,350','7,250 + 2,650','5,500 + 4,400'],correct:'6,750 + 3,250',explanation:'6,750 + 3,250 = 10,000.'},
+{id:'a20',q:'A farmer picked 3,825 apples and then 2,976 more. How many apples did the farmer pick?',type:'input',correct:'6801',explanation:'Add the two amounts: 3,825 + 2,976 = 6,801 apples.'}],
+'subtraction':[
+{id:'s14',type:'vertical-math',text:'Calculate: 8,302 − 4,578',num1:8302,num2:4578,op:'-',explanation:'Regroup across the tens and hundreds columns. 8,302 − 4,578 = 3,724.'},
+{id:'s15',type:'vertical-math',text:'Calculate: 70,000 − 28,659',num1:70000,num2:28659,op:'-',explanation:'Regroup carefully from the ten-thousands. The difference is 41,341.'},
+{id:'s16',q:'A shop had 5,000 pencils and sold 2,675. How many pencils remain?',type:'input',correct:'2325',explanation:'Remaining means subtract: 5,000 − 2,675 = 2,325 pencils.'},
+{id:'s17',q:'Find the missing number: 6,400 − □ = 2,850',type:'input',correct:'3550',explanation:'The missing number is the difference: 6,400 − 2,850 = 3,550.'},
+{id:'s18',type:'vertical-math',text:'Calculate: 45,206 − 17,839',num1:45206,num2:17839,op:'-',explanation:'Regroup across the zeros and subtract each column. The answer is 27,367.'},
+{id:'s19',q:'What is the difference between 9,000 and 6,485?',type:'input',correct:'2515',explanation:'Difference means subtract: 9,000 − 6,485 = 2,515.'},
+{id:'s20',q:'Which subtraction equals 1,250?',type:'mc',options:['4,000 − 2,750','4,500 − 3,150','3,500 − 2,150','2,250 − 1,100'],correct:'4,000 − 2,750',explanation:'4,000 − 2,750 = 1,250.'}],
+'barmodels':[
+{id:'b14',q:'The whole is 8,250. The parts are 3,125 and □. Find the missing part.',type:'input',correct:'5125',explanation:'Subtract the known part from the whole: 8,250 − 3,125 = 5,125.'},
+{id:'b15',q:'A bar has two equal parts. The total is 900. How much is one part?',type:'input',correct:'450',explanation:'Two equal parts means divide by 2: 900 ÷ 2 = 450.'},
+{id:'b16',q:'Part A is 2,640 and Part B is 1,360. What is the whole?',type:'input',correct:'4000',explanation:'Add the parts: 2,640 + 1,360 = 4,000.'},
+{id:'b17',q:'The whole is 7,500 and one part is 2,875. What is the other part?',type:'input',correct:'4625',explanation:'7,500 − 2,875 = 4,625.'},
+{id:'b18',q:'Sam read 1,250 pages over two weeks: 600 pages in week one. How many in week two?',type:'input',correct:'650',explanation:'The remaining pages are 1,250 − 600 = 650.'},
+{id:'b19',q:'A whole is made from 4,750 and 2,250. What is the whole?',type:'mc',options:['6,000','6,500','7,000','7,500'],correct:'7,000',explanation:'Add the parts: 4,750 + 2,250 = 7,000.'},
+{id:'b20',q:'There are 36 children in 4 equal teams. How many children are in each team?',type:'input',correct:'9',explanation:'Share equally: 36 ÷ 4 = 9 children in each team.'}],
+'length':[
+{id:'l14',q:'How many centimetres are in 3 m 45 cm?',type:'input',correct:'345',explanation:'3 m = 300 cm. Add 45 cm to get 345 cm.'},
+{id:'l15',q:'Convert 6,000 m to kilometres.',type:'input',correct:'6',explanation:'1 km = 1,000 m. 6,000 ÷ 1,000 = 6 km.'},
+{id:'l16',q:'A ribbon is 250 cm. How many metres and centimetres is this?',type:'mc',options:['2 m 50 cm','25 m','2 m 5 cm','250 m'],correct:'2 m 50 cm',explanation:'200 cm make 2 m, with 50 cm left.'},
+{id:'l17',q:'How many millimetres are in 4 cm 6 mm?',type:'input',correct:'46',explanation:'4 cm = 40 mm. Add 6 mm to get 46 mm.'},
+{id:'l18',q:'A path is 1 km 200 m. How many metres long?',type:'input',correct:'1200',explanation:'1 km = 1,000 m. Add 200 m: 1,200 m.'},
+{id:'l19',q:'Choose the shortest length.',type:'mc',options:['95 cm','1 m','1.2 m','110 cm'],correct:'95 cm',explanation:'1 m = 100 cm, 1.2 m = 120 cm and 110 cm is 110 cm. So 95 cm is shortest.'},
+{id:'l20',q:'A 5 m rope is cut into two pieces. One piece is 185 cm. How long is the other in cm?',type:'input',correct:'315',explanation:'5 m = 500 cm. Then 500 − 185 = 315 cm.'}],
+'mass':[
+{id:'m14',q:'Convert 7 kg 125 g to grams.',type:'input',correct:'7125',explanation:'7 kg = 7,000 g. Add 125 g to get 7,125 g.'},
+{id:'m15',q:'How many kilograms are 4,000 grams?',type:'input',correct:'4',explanation:'1,000 g = 1 kg. 4,000 g = 4 kg.'},
+{id:'m16',q:'Which is the heaviest?',type:'mc',options:['2 kg','1,900 g','1 kg 850 g','1,750 g'],correct:'2 kg',explanation:'2 kg = 2,000 g, which is heavier than each other choice.'},
+{id:'m17',q:'A parcel weighs 3 kg. Another weighs 850 g. What is their total mass in grams?',type:'input',correct:'3850',explanation:'3 kg = 3,000 g. Add 850 g to get 3,850 g.'},
+{id:'m18',q:'A 5 kg bag has 1,250 g removed. How many grams remain?',type:'input',correct:'3750',explanation:'5 kg = 5,000 g. Subtract 1,250 g: 3,750 g.'},
+{id:'m19',q:'Choose the best unit for a small paper clip’s mass.',type:'mc',options:['Tonnes','Kilograms','Grams','Litres'],correct:'Grams',explanation:'A paper clip is light, so grams are a suitable unit.'},
+{id:'m20',q:'How many grams are in 2.5 kg?',type:'input',correct:'2500',explanation:'1 kg = 1,000 g. 2.5 × 1,000 = 2,500 g.'}],
+'capacity':[
+{id:'c14',q:'Convert 6 L 75 mL to millilitres.',type:'input',correct:'6075',explanation:'6 L = 6,000 mL. Add 75 mL to get 6,075 mL.'},
+{id:'c15',q:'How many litres are 8,000 mL?',type:'input',correct:'8',explanation:'1,000 mL = 1 L. So 8,000 mL = 8 L.'},
+{id:'c16',q:'A 2 L jug is filled with 1,350 mL. How much more will fill it?',type:'input',correct:'650',explanation:'2 L = 2,000 mL. 2,000 − 1,350 = 650 mL.'},
+{id:'c17',q:'How many 150 mL glasses can be filled from 900 mL?',type:'input',correct:'6',explanation:'Divide the amount by each glass: 900 ÷ 150 = 6 glasses.'},
+{id:'c18',q:'Which is the largest amount?',type:'mc',options:['1.5 L','1,250 mL','1 L 400 mL','1,490 mL'],correct:'1.5 L',explanation:'1.5 L = 1,500 mL, more than the other choices.'},
+{id:'c19',q:'A bottle contains 750 mL. How much is needed to make 1 L?',type:'input',correct:'250',explanation:'1 L = 1,000 mL. 1,000 − 750 = 250 mL.'},
+{id:'c20',q:'How many millilitres are in 0.5 L?',type:'input',correct:'500',explanation:'Half a litre is half of 1,000 mL: 500 mL.'}],
+'time':[
+{id:'t14',q:'How many minutes are in 5 hours and 20 minutes?',type:'input',correct:'320',explanation:'5 hours = 300 minutes. Add 20 to get 320 minutes.'},
+{id:'t15',q:'What time is 50 minutes after 10:35?',type:'input',correct:'11:25',explanation:'25 minutes takes you to 11:00; add the remaining 25 minutes to get 11:25.'},
+{id:'t16',q:'How many seconds are in 8 minutes?',type:'input',correct:'480',explanation:'8 × 60 = 480 seconds.'},
+{id:'t17',q:'A game starts at 1:25 and ends at 2:05. How long is the game in minutes?',type:'input',correct:'40',explanation:'1:25 to 2:00 is 35 minutes, then 5 more: 40 minutes.'},
+{id:'t18',q:'What time is 1 hour 15 minutes after 3:40?',type:'input',correct:'4:55',explanation:'Add 1 hour to get 4:40, then 15 minutes to get 4:55.'},
+{id:'t19',q:'How many minutes are in 2 hours and 45 minutes?',type:'input',correct:'165',explanation:'2 hours = 120 minutes. 120 + 45 = 165 minutes.'},
+{id:'t20',q:'A bus leaves at 8:50 and arrives at 9:35. How long is the trip?',type:'input',correct:'45',explanation:'8:50 to 9:00 is 10 minutes, and 9:00 to 9:35 is 35 minutes. Total 45.'}]
+};
+Object.keys(bonusQuestions).forEach(function(topic){conceptData[topic].questions=conceptData[topic].questions.concat(bonusQuestions[topic]);});
+var conceptLessons={
+'place-value':'Every digit has a place. From right to left the places are ones, tens, hundreds, thousands, and ten-thousands. A digit’s value is the digit multiplied by its place. Example: in 4,582, the 5 means 500.',
+'forms':'A number can be written in standard form (digits), expanded form (each place-value part added), or word form. Example: 3,204 = 3,000 + 200 + 4.',
+'rounding':'Find the place you are rounding to, then look one place to its right. If that digit is 5, 6, 7, 8, or 9, round up; if it is 0, 1, 2, 3, or 4, keep the digit. Change the digits after it to zero.',
+'addition':'Line up ones under ones, tens under tens, and so on. Add from the right. When a column totals 10 or more, write the ones digit and carry the extra ten to the next column.',
+'subtraction':'Line up place values and subtract from the right. If the top digit is too small, regroup: exchange one ten from the next column for ten ones. Check by adding the answer to the number subtracted.',
+'barmodels':'A bar model shows how parts make a whole. Add known parts to find the whole. Subtract a known part from the whole to find a missing part. Draw one bar and label the amounts.',
+'length':'Length tells how long something is. 10 mm = 1 cm, 100 cm = 1 m, and 1,000 m = 1 km. Convert to the same unit before comparing or adding.',
+'mass':'Mass tells how heavy something is. 1,000 g = 1 kg. To change kilograms to grams, multiply by 1,000; to change grams to kilograms, divide by 1,000.',
+'capacity':'Capacity tells how much liquid a container holds. 1,000 mL = 1 L. Multiply litres by 1,000 to get millilitres, or divide millilitres by 1,000 to get litres.',
+'time':'There are 60 seconds in a minute and 60 minutes in an hour. For elapsed time, count forward in easy steps, such as to the next hour first, then add the remaining minutes.'};
+
+Object.keys(extraQuestions).forEach(function(topic){conceptData[topic].questions=conceptData[topic].questions.concat(extraQuestions[topic]);});
+var finalQuestions={
+'place-value':[
+{id:'pv21',q:'What is the value of 4 in 642,815?',type:'mc',options:['4,000','40,000','400,000','400'],correct:'40,000',explanation:'The 4 is in the ten-thousands place, so its value is 40,000.'},
+{id:'pv22',q:'Write 5 hundred-thousands, 3 thousands and 8 tens as a number.',type:'input',correct:'503080',explanation:'500,000 + 3,000 + 80 = 503,080.'},
+{id:'pv23',q:'In 81,276, which digit is in the hundreds place?',type:'input',correct:'2',explanation:'From the right: 6 ones, 7 tens, 2 hundreds. So the digit is 2.'},
+{id:'pv24',q:'Which number has 9 in the thousands place?',type:'mc',options:['39,540','93,540','35,940','30,954'],correct:'39,540',explanation:'In 39,540, the 9 is in the thousands place.'},
+{id:'pv25',q:'What is the value of the 7 in 270,031?',type:'input',correct:'70000',explanation:'The 7 is in the ten-thousands place, so its value is 70,000.'}],
+'forms':[
+{id:'f21',q:'Write 32,507 in expanded form.',type:'mc',options:['30,000 + 2,000 + 500 + 7','30,000 + 2,000 + 50 + 7','3,000 + 2,000 + 500 + 7','32,000 + 507'],correct:'30,000 + 2,000 + 500 + 7',explanation:'Break the number into place values: 30,000 + 2,000 + 500 + 7.'},
+{id:'f22',q:'What is the standard form of 40,000 + 900 + 20 + 6?',type:'input',correct:'40926',explanation:'Combine the parts to make 40,926.'},
+{id:'f23',q:'Choose the word form of 8,031.',type:'mc',options:['Eight thousand and thirty-one','Eight thousand three hundred and one','Eighty thousand and thirty-one','Eight hundred and thirty-one'],correct:'Eight thousand and thirty-one',explanation:'8,031 has 8 thousands, 0 hundreds, 3 tens and 1 one.'},
+{id:'f24',q:'Write 70,604 in expanded form.',type:'mc',options:['70,000 + 600 + 4','70,000 + 60 + 4','7,000 + 600 + 4','70,000 + 604'],correct:'70,000 + 600 + 4',explanation:'There are 7 ten-thousands, 6 hundreds and 4 ones.'},
+{id:'f25',q:'What number is nine thousand and seventy-five?',type:'input',correct:'9075',explanation:'9 thousands, 0 hundreds, 7 tens and 5 ones make 9,075.'}],
+'rounding':[
+{id:'r21',q:'Round 62,748 to the nearest hundred.',type:'input',correct:'62700',explanation:'The tens digit is 4, so keep the hundreds digit and round down: 62,700.'},
+{id:'r22',q:'Round 18,650 to the nearest thousand.',type:'mc',options:['18,000','19,000','18,600','20,000'],correct:'19,000',explanation:'The hundreds digit is 6, so round up to 19,000.'},
+{id:'r23',q:'Round 349,000 to the nearest hundred thousand.',type:'input',correct:'300000',explanation:'The ten-thousands digit is 4, so round down to 300,000.'},
+{id:'r24',q:'Round 7,995 to the nearest ten.',type:'mc',options:['7,990','8,000','7,900','7,996'],correct:'8,000',explanation:'The ones digit is 5, so round up. 7,995 becomes 8,000.'},
+{id:'r25',q:'Which number rounds to 30,000 to the nearest ten thousand?',type:'mc',options:['24,500','28,900','18,000','46,000'],correct:'28,900',explanation:'28,900 is between 25,000 and 34,999, so it rounds to 30,000 to the nearest ten thousand.'}],
+'addition':[
+{id:'a21',type:'vertical-math',text:'Calculate: 18,765 + 9,438',num1:18765,num2:9438,op:'+',explanation:'Add from right to left and regroup where needed. The sum is 28,203.'},
+{id:'a22',type:'vertical-math',text:'Calculate: 67,890 + 25,675',num1:67890,num2:25675,op:'+',explanation:'Line up each place value. The sum is 93,565.'},
+{id:'a23',q:'A school raised £4,875 and then £3,260. How much did it raise altogether?',type:'input',correct:'8135',explanation:'Add the two amounts: 4,875 + 3,260 = £8,135.'},
+{id:'a24',q:'Find the missing number: 6,875 + □ = 10,000',type:'input',correct:'3125',explanation:'10,000 − 6,875 = 3,125.'},
+{id:'a25',type:'vertical-math',text:'Calculate: 45,678 + 34,567',num1:45678,num2:34567,op:'+',explanation:'Add each aligned column. The answer is 80,245.'}],
+'subtraction':[
+{id:'s21',type:'vertical-math',text:'Calculate: 9,002 − 4,785',num1:9002,num2:4785,op:'-',explanation:'Regroup across the zeros and subtract from right to left. The answer is 4,217.'},
+{id:'s22',type:'vertical-math',text:'Calculate: 80,000 − 36,458',num1:80000,num2:36458,op:'-',explanation:'Regroup carefully across the zeros. The difference is 43,542.'},
+{id:'s23',q:'A stadium has 12,500 seats. If 9,876 are occupied, how many are empty?',type:'input',correct:'2624',explanation:'Empty seats = total seats − occupied seats: 12,500 − 9,876 = 2,624.'},
+{id:'s24',q:'Find the missing number: 15,000 − □ = 8,450',type:'input',correct:'6550',explanation:'15,000 − 8,450 = 6,550.'},
+{id:'s25',type:'vertical-math',text:'Calculate: 63,104 − 28,796',num1:63104,num2:28796,op:'-',explanation:'Regroup and subtract by place value. The difference is 34,308.'}],
+'barmodels':[
+{id:'b21',q:'A ribbon is 2,400 cm long. 875 cm is used. How much remains?',type:'input',correct:'1525',explanation:'Remaining length = 2,400 − 875 = 1,525 cm.'},
+{id:'b22',q:'Three equal boxes contain 24 toys altogether. How many toys are in each box?',type:'input',correct:'8',explanation:'Share equally: 24 ÷ 3 = 8 toys in each box.'},
+{id:'b23',q:'The whole is 13,600. One part is 8,250. Find the other part.',type:'input',correct:'5350',explanation:'Subtract the known part: 13,600 − 8,250 = 5,350.'},
+{id:'b24',q:'Part A is 1,875 and Part B is 2,125. What is the whole?',type:'input',correct:'4000',explanation:'Add both parts: 1,875 + 2,125 = 4,000.'},
+{id:'b25',q:'A total of 72 books is put equally on 8 shelves. How many books per shelf?',type:'input',correct:'9',explanation:'72 ÷ 8 = 9 books on each shelf.'}],
+'length':[
+{id:'l21',q:'How many millimetres are in 9 cm?',type:'input',correct:'90',explanation:'1 cm = 10 mm, so 9 cm = 90 mm.'},
+{id:'l22',q:'Convert 4 km 80 m to metres.',type:'input',correct:'4080',explanation:'4 km = 4,000 m. Add 80 m to get 4,080 m.'},
+{id:'l23',q:'A board is 350 cm long. How many metres and centimetres is this?',type:'mc',options:['3 m 50 cm','35 m','3 m 5 cm','350 m'],correct:'3 m 50 cm',explanation:'300 cm make 3 m, with 50 cm remaining.'},
+{id:'l24',q:'How many centimetres are in 1.8 metres?',type:'input',correct:'180',explanation:'1 m = 100 cm. 1.8 × 100 = 180 cm.'},
+{id:'l25',q:'Which is the shortest distance?',type:'mc',options:['1,050 m','1 km','1.2 km','1,100 m'],correct:'1 km',explanation:'1 km = 1,000 m, which is shorter than all the other options.'}],
+'mass':[
+{id:'m21',q:'Convert 6 kg 45 g to grams.',type:'input',correct:'6045',explanation:'6 kg = 6,000 g. Add 45 g: 6,045 g.'},
+{id:'m22',q:'A 4 kg bag loses 750 g. How many grams remain?',type:'input',correct:'3250',explanation:'4 kg = 4,000 g. 4,000 − 750 = 3,250 g.'},
+{id:'m23',q:'Which mass is the lightest?',type:'mc',options:['1 kg 20 g','1,200 g','1.5 kg','1,100 g'],correct:'1 kg 20 g',explanation:'1 kg 20 g = 1,020 g, less than the other choices.'},
+{id:'m24',q:'How many kilograms are in 12,000 grams?',type:'input',correct:'12',explanation:'12,000 ÷ 1,000 = 12 kg.'},
+{id:'m25',q:'A puppy weighs 2 kg 300 g and grows by 500 g. What is its new mass in grams?',type:'input',correct:'2800',explanation:'2 kg 300 g = 2,300 g. Add 500 g: 2,800 g.'}],
+'capacity':[
+{id:'c21',q:'Convert 3 L 8 mL to millilitres.',type:'input',correct:'3008',explanation:'3 L = 3,000 mL. Add 8 mL: 3,008 mL.'},
+{id:'c22',q:'A 2,400 mL jug fills 6 equal cups. How much is in each cup?',type:'input',correct:'400',explanation:'2,400 ÷ 6 = 400 mL in each cup.'},
+{id:'c23',q:'How many litres are 2,500 mL?',type:'input',correct:'2.5',explanation:'2,500 ÷ 1,000 = 2.5 L.'},
+{id:'c24',q:'A bucket holds 8 L. It contains 5,650 mL. How much more fits?',type:'input',correct:'2350',explanation:'8 L = 8,000 mL. 8,000 − 5,650 = 2,350 mL.'},
+{id:'c25',q:'Which amount is the smallest?',type:'mc',options:['1.1 L','950 mL','1 L 25 mL','1,050 mL'],correct:'950 mL',explanation:'950 mL is less than 1,000 mL and all other choices.'}],
+'time':[
+{id:'t21',q:'How many seconds are in 7 minutes and 12 seconds?',type:'input',correct:'432',explanation:'7 minutes = 420 seconds. Add 12 seconds: 432.'},
+{id:'t22',q:'What time is 35 minutes after 6:40?',type:'input',correct:'7:15',explanation:'20 minutes takes you to 7:00. Add 15 minutes: 7:15.'},
+{id:'t23',q:'A show lasts 1 hour 25 minutes. How many minutes is that?',type:'input',correct:'85',explanation:'1 hour = 60 minutes. 60 + 25 = 85 minutes.'},
+{id:'t24',q:'A class begins at 10:15 and lasts 1 hour 30 minutes. When does it end?',type:'input',correct:'11:45',explanation:'Add one hour to reach 11:15, then 30 minutes to reach 11:45.'},
+{id:'t25',q:'How many minutes are in 3 hours and 5 minutes?',type:'input',correct:'185',explanation:'3 hours = 180 minutes. Add 5: 185 minutes.'}]
+};
+Object.keys(finalQuestions).forEach(function(topic){conceptData[topic].questions=conceptData[topic].questions.concat(finalQuestions[topic]);});
+
+var conceptVisuals={
+'place-value':'<div class="visual-row"><div class="visual-box">Thousands<br>1,000</div><span class="visual-arrow">←</span><div class="visual-box gold">Hundreds<br>100</div><span class="visual-arrow">←</span><div class="visual-box green">Tens<br>10</div><span class="visual-arrow">←</span><div class="visual-box">Ones<br>1</div></div><div class="visual-caption">Each step to the left is 10 times greater.</div>',
+'forms':'<div class="visual-row"><div class="visual-box">Standard<br>3,482</div><span class="visual-arrow">→</span><div class="visual-box gold">Expanded<br>3,000 + 400 + 80 + 2</div><span class="visual-arrow">→</span><div class="visual-box green">Words<br>three thousand…</div></div>',
+'rounding':'<svg viewBox="0 0 420 90" role="img" aria-label="Number line showing rounding between two tens" style="width:100%;max-width:440px;display:block;margin:auto"><line x1="45" y1="48" x2="375" y2="48" stroke="#64748b" stroke-width="4"/><line x1="45" y1="38" x2="45" y2="58" stroke="#64748b" stroke-width="3"/><line x1="210" y1="34" x2="210" y2="62" stroke="#dc2626" stroke-width="4"/><line x1="375" y1="38" x2="375" y2="58" stroke="#64748b" stroke-width="3"/><circle cx="260" cy="48" r="9" fill="#facc15" stroke="#854d0e" stroke-width="2"/><text x="45" y="82" text-anchor="middle" font-size="14">round down</text><text x="210" y="22" text-anchor="middle" font-size="14">halfway (5)</text><text x="375" y="82" text-anchor="middle" font-size="14">round up</text><text x="260" y="23" text-anchor="middle" font-size="13">check this digit</text></svg>',
+'addition':'<div class="visual-equation">  2,458\n+ 3,687\n──────\n  6,145</div><div class="visual-caption">Line up matching places. Start with ones and carry when a column reaches 10.</div>',
+'subtraction':'<div class="visual-equation">  7,004\n− 2,658\n──────\n  4,346</div><div class="visual-caption">Line up matching places. Regroup from the next column when needed.</div>',
+'barmodels':'<div class="visual-row"><div class="visual-box green" style="flex:2">Known part</div><div class="visual-box gold" style="flex:3">Missing part</div></div><div class="visual-caption">Whole = known part + missing part. Missing part = whole − known part.</div>',
+'length':'<div class="visual-row"><div class="visual-box">1 km</div><span class="visual-arrow">=</span><div class="visual-box gold">1,000 m</div><span class="visual-arrow">=</span><div class="visual-box green">100,000 cm</div></div>',
+'mass':'<div class="visual-row"><div class="visual-box">1 kg</div><span class="visual-arrow">=</span><div class="visual-box gold">1,000 g</div><span class="visual-arrow">→</span><div class="visual-box green">kg × 1,000 = g</div></div>',
+'capacity':'<div class="visual-row"><div class="visual-box">1 L</div><span class="visual-arrow">=</span><div class="visual-box gold">1,000 mL</div><span class="visual-arrow">→</span><div class="visual-box green">L × 1,000 = mL</div></div>',
+'time':'<div class="visual-row"><div class="visual-box">Start time</div><span class="visual-arrow">→</span><div class="visual-box gold">to next hour</div><span class="visual-arrow">→</span><div class="visual-box green">add remaining minutes</div></div><div class="visual-caption">60 minutes make one hour. Count forward in friendly steps.</div>'};
+function visualForQuestion(q,topic){if(q.type==='vertical-math'){var ans=q.op==='+'?q.num1+q.num2:q.num1-q.num2;return '<div class="visual-equation">'+q.num1.toLocaleString('en-US')+'\n'+q.op+' '+q.num2.toLocaleString('en-US')+'\n──────\n'+ans.toLocaleString('en-US')+'</div><div class="visual-caption">Align the place-value columns and work from right to left.</div>';}return '<div class="visual-lesson"><h4>Picture guide</h4>'+conceptVisuals[topic]+'</div>';}
+function annotatedEquationVisual(q){var sub=q.op==='-',x=Number(q.num1),y=Number(q.num2),r=sub?x-y:x+y;var n1=sub?'Minuend':'First addend',n2=sub?'Subtrahend':'Second addend',opname=sub?'Minus sign':'Plus sign',ans=sub?'Difference':'Sum',op=sub?'−':'+';var d1=sub?'The number to subtract from':'A number being added',d2=sub?'The number being subtracted':'Another number being added',d3=sub?'The answer to a subtraction equation':'The answer after adding';return '<svg class="annotated-equation" viewBox="0 0 760 390" role="img" aria-label="Parts of a '+(sub?'subtraction':'addition')+' equation"><defs><marker id="apx-purple" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#7c3aed"/></marker><marker id="apx-red" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#dc2626"/></marker><marker id="apx-green" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#059669"/></marker><marker id="apx-blue" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#1d4ed8"/></marker></defs><text x="380" y="38" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Parts of the '+(sub?'subtraction':'addition')+' equation</text><line x1="188" y1="90" x2="305" y2="116" stroke="#7c3aed" stroke-width="4" marker-end="url(#apx-purple)"/><text x="18" y="78" fill="#7c3aed" font-size="20" font-weight="700">'+n1+'</text><text x="18" y="103" fill="#6b4aa1" font-size="15">'+d1+'</text><line x1="575" y1="111" x2="459" y2="158" stroke="#dc2626" stroke-width="4" marker-end="url(#apx-red)"/><text x="500" y="69" fill="#dc2626" font-size="20" font-weight="700">'+n2+'</text><text x="500" y="92" fill="#b91c1c" font-size="14">'+d2+'</text><text x="325" y="125" text-anchor="middle" fill="#7c3aed" font-size="40" font-family="Georgia,serif">'+x.toLocaleString('en-US')+'</text><text x="260" y="177" fill="#059669" font-size="38" font-weight="700">'+op+'</text><text x="378" y="177" text-anchor="middle" fill="#dc2626" font-size="38" font-family="Georgia,serif">'+y.toLocaleString('en-US')+'</text><line x1="258" y1="190" x2="485" y2="190" stroke="#0f172a" stroke-width="4"/><text x="378" y="237" text-anchor="middle" fill="#1d4ed8" font-size="40" font-family="Georgia,serif">'+r.toLocaleString('en-US')+'</text><line x1="200" y1="292" x2="276" y2="169" stroke="#059669" stroke-width="4" marker-end="url(#apx-green)"/><text x="20" y="304" fill="#059669" font-size="20" font-weight="700">'+opname+'</text><text x="20" y="328" fill="#047857" font-size="14">The operation to use</text><line x1="556" y1="294" x2="424" y2="238" stroke="#1d4ed8" stroke-width="4" marker-end="url(#apx-blue)"/><text x="505" y="308" fill="#1d4ed8" font-size="20" font-weight="700">'+ans+'</text><text x="505" y="332" fill="#1e40af" font-size="14">'+d3+'</text></svg>';}
+function topicVisualMarkup(topic){if(topic==='subtraction')return annotatedEquationVisual({num1:5890,num2:1952,op:'-'});return conceptVisuals[topic];}
+function questionVisualMarkup(q,topic){if(q.type==='vertical-math')return annotatedEquationVisual(q);if(topic==='subtraction')return '<div class="visual-caption">Example diagram: use the same part names with the numbers from your question.</div>'+annotatedEquationVisual({num1:9000,num2:3480,op:'-'});return '<div class="visual-lesson"><h4>Picture guide</h4>'+conceptVisuals[topic]+'</div>';}
+function pauseExplanationAudio(){var s=window.speechSynthesis;if(!s)return;if(s.paused)s.resume();else s.pause();}
+function stopExplanationAudio(){if(window.speechSynthesis)window.speechSynthesis.cancel();var st=document.getElementById('voiceStatus');if(st)st.textContent='Stopped';}
+function playExplanationAudio(text){speakQuestion(text);}
+
+var savedState=null;
+try{savedState=JSON.parse(localStorage.getItem('apexP4MathProgress')||'null');if(savedState&&savedState.states)questionStates=savedState.states;if(savedState&&savedState.score)globalScore=savedState.score;}catch(e){}
+function persistProgress(){try{localStorage.setItem('apexP4MathProgress',JSON.stringify({states:questionStates,score:globalScore}));}catch(e){}}
+function chosenSpeechVoice(profile){var voices=window.speechSynthesis?window.speechSynthesis.getVoices():[];var bits=profile.split('-'),region=bits[0],gender=bits[bits.length-1];var wanted=region==='gb'?/^en-(GB|UK)/i:/^en-(US|CA)/i;var regional=voices.filter(function(v){return wanted.test(v.lang);});if(!regional.length)regional=voices.filter(function(v){return /^en/i.test(v.lang);});var femaleHints=/female|samantha|victoria|serena|karen|moira|susan|zira|aria|jenny|libby|sonia|google uk english female|google us english female/i;var maleHints=/male|daniel|arthur|oliver|george|alex|david|mark|guy|ryan|james|google uk english male|google us english male/i;var matcher=gender==='female'?femaleHints:maleHints;return regional.find(function(v){return matcher.test(v.name);})||regional[0]||null;}
+function speakQuestion(text){var caption=document.getElementById('speechCaption');if(caption)caption.textContent=String(text||'');var synth=window.speechSynthesis;if(!synth||typeof SpeechSynthesisUtterance==='undefined'){var st=document.getElementById('voiceStatus');if(st)st.textContent='Read-aloud is unavailable in this browser.';return;}var profile=(document.getElementById('voiceProfile')||{}).value||'gb-female';var teen=profile.indexOf('teen-')>=0;var gender=profile.endsWith('female')?'female':'male';var region=profile.indexOf('gb-')===0?'gb':'us';var voice=chosenSpeechVoice(profile);synth.cancel();var u=new SpeechSynthesisUtterance(String(text||''));u.lang=region==='gb'?'en-GB':'en-US';var speed=Number((document.getElementById('speechRate')||{}).value||0.75);u.rate=Math.max(.5,Math.min(1.2,speed*(teen?1.08:1)));var out=document.getElementById('speechRateLabel');if(out)out.textContent=speed.toFixed(2)+'×';u.pitch=teen?(gender==='female'?1.22:.91):(gender==='female'?1.08:.91);if(voice)u.voice=voice;u.onstart=function(){var st=document.getElementById('voiceStatus');if(st)st.textContent='Speaking · '+(voice?voice.name:(region==='gb'?'British':'American')+' English system voice');};u.onend=function(){var st=document.getElementById('voiceStatus');if(st)st.textContent='Ready';};u.onerror=function(e){var st=document.getElementById('voiceStatus');if(st)st.textContent='Voice playback failed. Try another installed voice.';console.warn('Speech synthesis error:',e.error);};synth.resume();synth.speak(u);}
+function speakSample(){var v=(document.getElementById('voiceProfile')||{}).value||'gb-female';var place=v.indexOf('gb-')===0?'British':'American';var style=v.indexOf('teen-')>=0?'teen-style':'adult';var gender=v.endsWith('female')?'female':'male';speakQuestion('Hello! I am your '+place+' English '+style+' voice. Let us learn maths together.');}
+var voiceStatusCheck=0;function refreshVoiceStatus(){var run=++voiceStatusCheck,s=window.speechSynthesis,e=document.getElementById('voiceStatus');if(!e)return;if(!s||typeof SpeechSynthesisUtterance==='undefined'){e.textContent='Read-aloud is not available in this browser; captions remain available.';return;}function check(n){if(run!==voiceStatusCheck)return;var voices=[];try{voices=s.getVoices()||[];}catch(err){}var count=voices.filter(function(v){return /^en/i.test(v.lang||'');}).length;if(count){e.textContent=count+' English voice'+(count===1?'':'s')+' available';return;}if(n<10){e.textContent='Waiting for device voices…';setTimeout(function(){check(n+1);},300);}else{e.textContent='No English device voice is listed. Check device speech settings; captions remain available.';}}check(0);}
+
+var selectedQuestionIds=new Set();
+function toggleQuestionSelection(id,checked){if(checked)selectedQuestionIds.add(id);else selectedQuestionIds.delete(id);var c=document.getElementById('selectionCount');if(c)c.textContent=selectedQuestionIds.size+' selected';}
+function selectedEntries(){var entries=allQuestionEntries().filter(function(e){return selectedQuestionIds.has(e.q.id);});return entries;}
+function downloadBlob(name,blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},1500);}
+function escapeScriptJson(v){return JSON.stringify(v).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026');}
+function htmlExportSource(ids,title){var doc='<!DOCTYPE html>\n'+document.documentElement.outerHTML;var payload=escapeScriptJson(ids);var boot='<script>(function(){var keep=new Set('+payload+');window.addEventListener("load",function(){try{Object.keys(conceptData).forEach(function(t){conceptData[t].questions=conceptData[t].questions.filter(function(q){return keep.has(q.id);});});document.title='+escapeScriptJson(title)+';var panel=document.getElementById("exportPanel");if(panel)panel.setAttribute("data-custom-bank","true");var tabs=Array.prototype.find.call(document.querySelectorAll(".concept-tab"),function(z){return z.dataset.topic==="all";});if(tabs)tabs.click();else renderQuestions();}catch(e){console.error(e);}}, {once:true});})();<\/script>';var closeAt=doc.lastIndexOf('</body>');return closeAt<0?doc:doc.slice(0,closeAt)+boot+doc.slice(closeAt);}
+function exportSelectedHTML(){var entries=selectedEntries();if(!entries.length){alert('Select one or more question checkboxes first.');return;}downloadBlob('apex-selected-maths-practice.html',new Blob([htmlExportSource(entries.map(function(e){return e.q.id;}),'Apex · Selected Maths Questions')],{type:'text/html;charset=utf-8'}));}
+function exportWholeHTML(){downloadBlob('apex-primary4-maths-full-bank.html',new Blob(['<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html;charset=utf-8'}));}
+function exportRows(){var entries=selectedEntries();return entries.length?entries:allQuestionEntries();}
+function worksheetHTML(includeAnswers){var entries=exportRows();var body=entries.map(function(e,i){var q=e.q;var text=q.q||q.text||'Solve the problem';var ans=q.correct;if(q.type==='vertical-math')ans=q.op==='+'?q.num1+q.num2:q.num1-q.num2;return '<article><h3>'+escapeHtml(conceptData[e.topic].title)+' · Question '+(i+1)+'</h3><p>'+escapeHtml(text)+'</p>'+(q.type==='vertical-math'?'<pre>'+q.num1.toLocaleString('en-US')+'\\n'+q.op+' '+q.num2.toLocaleString('en-US')+'\\n──────\\n________</pre>':'')+(q.type==='mc'?'<ol type="A">'+q.options.map(function(o){return'<li>'+escapeHtml(o)+'</li>';}).join('')+'</ol>':'<p>Answer: ____________________</p>')+(includeAnswers?'<p><b>Answer:</b> '+escapeHtml(ans)+'</p><p><b>Explanation:</b> '+escapeHtml(q.explanation||'')+'</p>':'')+'</article>';}).join('');return '<!doctype html><html><head><meta charset="utf-8"><title>Apex maths worksheet</title><style>body{font:12pt Arial,sans-serif;color:#172033;max-width:850px;margin:32px auto;line-height:1.5}h1{color:#102440;border-bottom:3px solid #facc15;padding-bottom:8px}article{page-break-inside:avoid;border-bottom:1px solid #ccd3dd;padding:10px 0}h3{color:#1a4fd6;margin-bottom:3px}pre{font:bold 14pt monospace;margin-left:30px}@media print{body{margin:12mm}}</style></head><body><h1>Apex Primary 4 Mathematics '+(entries.length?'Selected Questions':'Question Bank')+'</h1><p>'+entries.length+' questions'+(selectedEntries().length?' selected':' in bank')+'</p>'+body+'</body></html>';}
+function exportWord(){var html=worksheetHTML(true).replace('<!doctype html>','<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">');downloadBlob(selectedEntries().length?'apex-selected-maths-worksheet.doc':'apex-maths-question-bank.doc',new Blob(['\\ufeff',html],{type:'application/msword'}));}
+function exportPDF(){var w=window.open('','_blank');if(!w){alert('Please allow pop-ups to open the print-ready worksheet.');return;}w.document.open();w.document.write(worksheetHTML(true));w.document.close();w.onload=function(){w.focus();w.print();};}
+
+function allQuestionEntries(){var out=[];Object.keys(conceptData).forEach(function(t){conceptData[t].questions.forEach(function(q){out.push({topic:t,q:q});});});return out;}
+function renderQuestions(){
+ var c=document.getElementById('questions-container');if(!c)return;var entries=currentTopic==='all'?allQuestionEntries():conceptData[currentTopic].questions.map(function(q){return{topic:currentTopic,q:q};});
+ var search=(document.getElementById('questionSearch')||{}).value||'';search=search.toLowerCase().trim();if(search)entries=entries.filter(function(e){return ((e.q.q||e.q.text||'')+' '+conceptData[e.topic].title).toLowerCase().includes(search);});
+ var html='',lastTopic='';var answered=0,correctCount=0;if(currentTopic!=='all')html+='<section class="concept-lesson"><h3>Quick lesson: '+conceptData[currentTopic].title+'</h3><p>'+conceptLessons[currentTopic]+'</p><div class="visual-lesson"><h4>Picture guide</h4>'+topicVisualMarkup(currentTopic)+'</div></section>';
+ entries.forEach(function(e,idx){var q=e.q,t=e.topic;if(currentTopic==='all'&&t!==lastTopic){html+='<h3 class="topic-heading">'+conceptData[t].title+'</h3><section class="concept-lesson"><h3>Quick lesson</h3><p>'+conceptLessons[t]+'</p><div class="visual-lesson"><h4>Picture guide</h4>'+topicVisualMarkup(t)+'</div></section>';lastTopic=t;}var st=questionStates[q.id]||{answered:false};if(st.answered)answered++;if(st.correct)correctCount++;var feedback=(mode==='practice'||testSubmitted)&&st.answered;
+ html+='<article class="q-card '+(feedback?(st.correct?'correct':'wrong'):(st.answered?'answered-neutral':'unanswered'))+'" id="card-'+q.id+'"><div class="q-header" onclick="toggleCard(\''+q.id+'\')"><span class="q-num">'+(idx+1)+'</span><input class="select-question" type="checkbox" aria-label="Select question" '+(selectedQuestionIds.has(q.id)?'checked':'')+' onclick="event.stopPropagation()" onchange="toggleQuestionSelection(\''+q.id+'\',this.checked)"><span class="q-label" title="Click to hear this question" onclick="event.stopPropagation();speakQuestion(this.textContent)">'+escapeHtml(q.q||q.text||'Solve the problem')+'</span><button class="speak-btn" aria-label="Read question aloud" title="Read this question aloud" data-say="'+escapeHtml(q.q||q.text||'Solve the problem')+'" onclick="event.stopPropagation();speakQuestion(this.dataset.say)">🔊 Read</button><span class="q-status">'+(st.answered?(feedback?(st.correct?'Correct':'Try again'):'Answered'):'Ready')+'</span><span class="q-chev">▼</span></div><div class="q-body open">';
+ if(q.type==='vertical-math'){var a=String(q.num1),b=String(q.num2),w=Math.max(a.length,b.length);html+='<div class="prompt">Solve using column addition or subtraction. Line up digits by place value.</div><div class="math-equation" aria-label="Vertical equation">'+a+'\n'+q.op+' '+b+'\n──────</div><div class="input-group"><input id="input-'+q.id+'" type="text" inputmode="numeric" placeholder="Your answer" value="'+(st.userAnswer||'')+'" '+(feedback?'disabled':'')+'>';if(!feedback)html+='<button class="btn-submit" onclick="checkInputAnswer(\''+q.id+'\')">Check</button>';html+='</div>';}
+ else if(q.type==='mc'){html+='<ul class="choices">';q.options.forEach(function(o,i){var picked=st.userAnswer===o;var cls=feedback?(o===q.correct?'show-correct':(picked?'picked-wrong':'')):(picked?'picked-correct':'');html+='<li><button class="'+cls+'" '+(feedback?'disabled':'')+' data-answer="'+escapeHtml(o)+'" onclick="checkAnswer(\''+q.id+'\',this.dataset.answer)"><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+escapeHtml(o)+'</span></button></li>';});html+='</ul>';}
+ else{html+='<div class="prompt">'+escapeHtml(q.q)+'</div><div class="input-group"><input id="input-'+q.id+'" type="text" inputmode="decimal" placeholder="Type your answer" value="'+(st.userAnswer||'')+'" '+(feedback?'disabled':'')+'>';if(!feedback)html+='<button class="btn-submit" onclick="checkInputAnswer(\''+q.id+'\')">Check</button>';html+='</div>';}
+ var explanationText=q.explanation||'Think about what the question asks, then use the numbers and units carefully.';html+='<button class="explain-btn" onclick="toggleExplanation(\''+q.id+'\')">💡 Show picture + audio explanation</button><div id="explain-'+q.id+'" class="simple-explanation"><div class="audio-controls"><button type="button" data-audio="'+escapeHtml(explanationText)+'" onclick="playExplanationAudio(this.dataset.audio)">▶ Play explanation</button><button type="button" onclick="pauseExplanationAudio()">⏸ Pause / resume</button><button type="button" onclick="stopExplanationAudio()">■ Stop</button><span class="audio-note">Short on-device speech using your selected voice</span></div><strong>Let’s understand it:</strong> '+escapeHtml(explanationText)+'<div class="visual-lesson"><h4>Parts and picture guide</h4>'+questionVisualMarkup(q,t)+'</div></div>';
+ if(feedback){var ans=q.correct;if(q.type==='vertical-math')ans=q.op==='+'?q.num1+q.num2:q.num1-q.num2;html+='<div class="feedback '+(st.correct?'correct':'wrong')+'"><span class="title">'+(st.correct?'✅ Well done!':'❌ Keep practising')+'</span><p>'+escapeHtml(q.explanation||'')+'</p><p class="answer-line">Answer: <b>'+escapeHtml(ans)+'</b></p></div>';}
+ html+='</div></article>';});
+ c.innerHTML=html||'<p class="q-card" style="padding:1rem">No matching questions. Try another search.</p>';var total=currentTopic==='all'?allQuestionEntries().length:conceptData[currentTopic].questions.length;var done=currentTopic==='all'?Object.keys(questionStates).filter(function(k){return questionStates[k].answered}).length:conceptData[currentTopic].questions.filter(function(q){return questionStates[q.id]&&questionStates[q.id].answered}).length;document.getElementById('section-title').textContent=currentTopic==='all'?'All Topics':conceptData[currentTopic].title;document.getElementById('sectionHint').textContent=currentTopic==='all'?'Practice every topic in one question bank.':conceptData[currentTopic].description;document.getElementById('progress-label').textContent=done+' / '+total+' completed';document.getElementById('progress-fill').style.width=(total?done/total*100:0)+'%';document.getElementById('headerProgress').textContent=done+' / '+total;
+}
+function toggleExplanation(id){var el=document.getElementById('explain-'+id);if(el)el.classList.toggle('show');}
+function switchTopic(topic){currentTopic=topic;testSubmitted=false;document.querySelectorAll('.concept-tab').forEach(function(b){b.classList.toggle('active',b.dataset.topic===topic);});var inp=document.getElementById('questionSearch');if(inp)inp.value='';document.getElementById('resultsPanel').classList.remove('show');renderQuestions();}
+function checkAnswer(id,ans){var q=findQuestion(id);if(q)recordAnswer(id,String(ans).trim()===String(q.correct).trim(),ans);}
+function checkInputAnswer(id){var el=document.getElementById('input-'+id);if(!el)return;var q=findQuestion(id);if(!q)return;var val=el.value.trim().replace(/,/g,'').replace(/\s/g,'');var correct=String(val).toLowerCase()===String(q.correct).replace(/,/g,'').replace(/\s/g,'').toLowerCase();recordAnswer(id,correct,el.value.trim());}
+function recordAnswer(id,ok,ans){var prior=questionStates[id];if(prior&&prior.answered)return;questionStates[id]={answered:true,correct:ok,userAnswer:ans};if(ok)globalScore+=10;persistProgress();renderQuestions();var card=document.getElementById('card-'+id);if(card)card.classList.add('open');}
+function submitTest(){testSubmitted=true;var entries=currentTopic==='all'?allQuestionEntries():conceptData[currentTopic].questions.map(function(q){return{q:q};});var right=0;entries.forEach(function(e){var st=questionStates[e.q.id];if(st&&st.correct)right++;});document.getElementById('final-score').textContent=right+'/'+entries.length;var panel=document.getElementById('resultsPanel');panel.classList.add('show');document.getElementById('resultsGrid').innerHTML='<div class="result-card"><div class="label">Questions completed</div><div class="score">'+entries.filter(function(e){return questionStates[e.q.id]&&questionStates[e.q.id].answered;}).length+'/'+entries.length+'</div><div class="sub">Correct: '+right+'</div></div>';renderQuestions();}
+function resetCurrentTopic(){var entries=currentTopic==='all'?allQuestionEntries():conceptData[currentTopic].questions.map(function(q){return{q:q};});entries.forEach(function(e){delete questionStates[e.q.id];});testSubmitted=false;document.getElementById('resultsPanel').classList.remove('show');persistProgress();renderQuestions();}
+function resetAll(){if(!confirm('Reset all answers and progress across all topics?'))return;questionStates={};globalScore=0;testSubmitted=false;document.getElementById('resultsPanel').classList.remove('show');persistProgress();renderQuestions();}
+function openTeacherModal(){var all=allQuestionEntries(),answered=all.filter(function(e){return questionStates[e.q.id]&&questionStates[e.q.id].answered;}),right=answered.filter(function(e){return questionStates[e.q.id].correct;});document.getElementById('dash-total').textContent=globalScore;document.getElementById('dash-correct').textContent=right.length;document.getElementById('dash-incorrect').textContent=answered.length-right.length;var by={};all.forEach(function(e){(by[e.topic]||(by[e.topic]={t:0,c:0})).t++;var s=questionStates[e.q.id];if(s&&s.correct)by[e.topic].c++;});var weak=Object.keys(by).filter(function(k){return by[k].c/by[k].t<.6&&by[k].c+answered.length>0;});var wc=document.getElementById('weakness-container');wc.style.display=weak.length?'block':'none';document.getElementById('weakness-list').innerHTML=weak.map(function(k){return'<li>'+conceptData[k].title+'</li>';}).join('');document.getElementById('dashboardModal').classList.add('visible');}
+document.addEventListener('DOMContentLoaded',function(){refreshVoiceStatus();var sr=document.getElementById('speechRate'),srl=document.getElementById('speechRateLabel');if(sr&&srl){sr.addEventListener('input',function(){srl.textContent=Number(sr.value).toFixed(2)+'×';});srl.textContent=Number(sr.value).toFixed(2)+'×';}if(window.speechSynthesis)window.speechSynthesis.onvoiceschanged=refreshVoiceStatus;var search=document.getElementById('questionSearch');if(search)search.addEventListener('input',renderQuestions);document.querySelectorAll('.concept-tab').forEach(function(b){b.addEventListener('click',function(){switchTopic(b.dataset.topic);});});switchTopic('place-value');});
+</script>
+
+
+
+
+<script>
+var _baseRenderQuestions=renderQuestions,_baseSwitchTopic=switchTopic;
+var textScale=0,practiceMissedMode=false,studyFilterIds=null,hintStage={},currentTutorQuestion=null;
+var tourSteps=[['Welcome to Apex','Choose a topic tab or All Topics. Each topic starts with a short lesson and a picture guide.'],['Practise a question','Open a question, choose an answer or type it in. Use a hint if you are stuck, and reveal the worked steps when ready.'],['Hear and explore','Click a question to hear it. Choose a voice and slow down speech with the speed slider. The picture and audio explanation are in each question.'],['Track your learning','Use My Progress to see topic mastery. Practise missed questions to retry anything you got wrong.'],['Save or export','Tick the boxes next to questions to make a custom interactive HTML app or export a Word worksheet. PDF opens the print window; select Save as PDF.']];
+function changeTextSize(delta){textScale=Math.max(-2,Math.min(4,textScale+delta));document.documentElement.style.fontSize=(16+textScale*1.5)+'px';document.body.style.fontSize=(16+textScale*1.5)+'px';}
+function topicAttemptStats(topic){var qs=conceptData[topic].questions,done=0,right=0;qs.forEach(function(q){var st=questionStates[q.id];if(st&&st.answered){done++;if(st.correct)right++;}});return{total:qs.length,done:done,right:right,rate:done?Math.round(right/done*100):0};}
+function openMastery(){var html='';Object.keys(conceptData).forEach(function(t){var st=topicAttemptStats(t);html+='<div class="mastery-row"><strong>'+escapeHtml(conceptData[t].title)+'</strong><div><div class="mastery-track"><span style="width:'+st.rate+'%"></span></div><small>'+st.done+'/'+st.total+' answered · '+st.right+' correct</small></div><span class="mastery-pct">'+st.rate+'%</span></div>';});document.getElementById('masteryList').innerHTML=html;document.getElementById('masteryModal').classList.add('visible');}
+function exportProgressReport(){var rows=Object.keys(conceptData).map(function(t){var x=topicAttemptStats(t);return'<tr><td>'+escapeHtml(conceptData[t].title)+'</td><td>'+x.done+' / '+x.total+'</td><td>'+x.right+'</td><td>'+x.rate+'%</td></tr>';}).join('');var html='<!doctype html><html><head><meta charset="utf-8"><title>Apex learning report</title><style>body{font:15px Arial,sans-serif;max-width:800px;margin:36px auto;color:#172033}h1{color:#12365a;border-bottom:4px solid #facc15;padding-bottom:8px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd3dd;padding:9px;text-align:left}th{background:#e8eefc}@media print{body{margin:15mm}}</style></head><body><h1>Apex Primary 4 Maths · Progress report</h1><p>Completed '+Object.keys(questionStates).filter(function(k){return questionStates[k]&&questionStates[k].answered;}).length+' questions. Total points: '+globalScore+'.</p><table><thead><tr><th>Topic</th><th>Answered</th><th>Correct</th><th>Accuracy</th></tr></thead><tbody>'+rows+'</tbody></table><p>Made on this device from your saved practice progress.</p></body></html>';downloadBlob('apex-maths-progress-report.html',new Blob([html],{type:'text/html;charset=utf-8'}));}
+function reviewMissed(){var ids=allQuestionEntries().filter(function(e){var st=questionStates[e.q.id];return st&&st.answered&&!st.correct;}).map(function(e){return e.q.id;});if(!ids.length){document.getElementById('reviewStatus').textContent='No missed questions yet. Keep practising!';return;}ids.forEach(function(id){delete questionStates[id];});persistProgress();practiceMissedMode=true;studyFilterIds=new Set(ids);mode='practice';document.querySelectorAll('.mode-btn').forEach(function(b){b.classList.toggle('active',b.dataset.mode==='practice');});document.getElementById('modeHint').textContent='Review mode: retry questions you answered incorrectly.';document.querySelectorAll('.concept-tab').forEach(function(b){b.classList.toggle('active',b.dataset.topic==='all');});currentTopic='all';document.getElementById('resultsPanel').classList.remove('show');document.getElementById('reviewStatus').textContent=ids.length+' questions to revisit';renderQuestions();window.scrollTo({top:0,behavior:'smooth'});}
+function showAllAfterReview(){practiceMissedMode=false;studyFilterIds=null;document.getElementById('reviewStatus').textContent='';_baseSwitchTopic('all');}
+switchTopic=function(topic){practiceMissedMode=false;studyFilterIds=null;document.getElementById('reviewStatus').textContent='';return _baseSwitchTopic(topic);};
+renderQuestions=function(){if(!practiceMissedMode||!studyFilterIds){_baseRenderQuestions();return;}var backup={};Object.keys(conceptData).forEach(function(t){backup[t]=conceptData[t].questions;conceptData[t].questions=conceptData[t].questions.filter(function(q){return studyFilterIds.has(q.id);});});try{_baseRenderQuestions();}finally{Object.keys(backup).forEach(function(t){conceptData[t].questions=backup[t];});}document.getElementById('section-title').textContent='Practise missed questions';document.getElementById('sectionHint').textContent='Retry these questions. Your saved results will update as you answer.';document.getElementById('progress-label').textContent=Object.keys(questionStates).filter(function(k){return studyFilterIds.has(k)&&questionStates[k]&&questionStates[k].answered;}).length+' / '+studyFilterIds.size+' reviewed';};
+function hintFor(id){var q=findQuestion(id);if(!q)return;var topic=findTopic(id),n=(hintStage[id]||0)+1;hintStage[id]=n;var hint;if(n===1){hint={
+'place-value':'Start counting place names from the right: ones, tens, hundreds, thousands, then ten-thousands.',
+'forms':'Separate the number into thousands, hundreds, tens and ones before writing it.',
+'rounding':'Find the place named in the question. Look at the digit immediately to its right.',
+'addition':'Line up the digits by place value. Begin with the ones column.',
+'subtraction':'Line up the digits by place value. Begin at the ones column; regroup if the top digit is smaller.',
+'barmodels':'Decide whether you know the whole or only some parts. A missing part is found by subtraction.',
+'length':'Check the unit conversion: 10 mm = 1 cm, 100 cm = 1 m, and 1,000 m = 1 km.',
+'mass':'Use 1 kg = 1,000 g. Convert to one unit before calculating.',
+'capacity':'Use 1 L = 1,000 mL. Convert to the same unit before adding or subtracting.',
+'time':'Use 60 minutes = 1 hour. Count to the next hour first, then count the remaining minutes.'}[topic];}else{hint='Look again at the key numbers and the operation in the question. '+(q.type==='vertical-math'?'Work one place-value column at a time and check each carry or regroup.':'Write a short number sentence first. Estimate whether your answer should be larger or smaller.');hintStage[id]=0;}var card=document.getElementById('card-'+id),body=card&&card.querySelector('.q-body');if(body){var box=body.querySelector('.hint-box')||document.createElement('div');box.className='hint-box';box.textContent='Hint '+n+': '+hint;var tools=body.querySelector('.study-tools');if(tools)tools.after(box);else body.appendChild(box);}}
+function workedSteps(id){var q=findQuestion(id),t=findTopic(id);if(!q)return;var answer=q.correct;if(q.type==='vertical-math')answer=q.op==='+'?q.num1+q.num2:q.num1-q.num2;var card=document.getElementById('card-'+id),body=card&&card.querySelector('.q-body');if(!body)return;var box=body.querySelector('.worked-box')||document.createElement('div');box.className='worked-box';box.innerHTML='<strong>Worked answer</strong><br>'+escapeHtml(q.explanation||'Use the topic method shown in the quick lesson.')+'<br><b>Answer: '+escapeHtml(answer)+'</b><br><button type="button" onclick="speakQuestion(this.parentElement.innerText)">🔊 Hear these steps</button>';var tools=body.querySelector('.study-tools');if(tools)tools.after(box);else body.appendChild(box);}
+function addCardStudyTools(){document.querySelectorAll('.q-card').forEach(function(card){if(card.querySelector('.study-tools'))return;var id=card.id.replace('card-',''),body=card.querySelector('.q-body');if(!body)return;var tools=document.createElement('div');tools.className='study-tools';tools.innerHTML='<button type="button" data-action="hint">💡 Give me a hint</button><button type="button" data-action="worked">🪜 Show worked steps</button><button type="button" data-action="ask">🤖 Ask tutor about this</button>';tools.querySelector('[data-action=hint]').onclick=function(){hintFor(id);};tools.querySelector('[data-action=worked]').onclick=function(){workedSteps(id);};tools.querySelector('[data-action=ask]').onclick=function(){openTutorForQuestion(id);};var intro=body.querySelector('.prompt,.choices,.input-group');if(intro)intro.before(tools);else body.prepend(tools);});}
+var _renderStudy=renderQuestions;renderQuestions=function(){_renderStudy();addCardStudyTools();};
+function startGuidedTour(){tourAt=0;document.getElementById('tourOverlay').classList.add('open');showTourStep();}
+var tourAt=0;function showTourStep(){var x=tourSteps[tourAt];document.getElementById('tourTitle').textContent='Apex guide · '+(tourAt+1)+' of '+tourSteps.length;document.getElementById('tourText').textContent=x[1];document.getElementById('tourNext').textContent=tourAt===tourSteps.length-1?'Finish':'Next';}
+function tourStep(dir){tourAt=Math.max(0,Math.min(tourSteps.length-1,tourAt+dir));showTourStep();if(dir>0&&tourAt===tourSteps.length-1)document.getElementById('tourNext').textContent='Finish';}
+function endGuidedTour(){document.getElementById('tourOverlay').classList.remove('open');}
+function toggleTutor(open){var p=document.getElementById('tutorPanel');p.classList.toggle('open',open===undefined?!p.classList.contains('open'):open);p.setAttribute('aria-hidden',p.classList.contains('open')?'false':'true');if(p.classList.contains('open'))document.getElementById('tutorInput').focus();}
+function addChatBubble(text,who){var chat=document.getElementById('tutorChat'),d=document.createElement('div');d.className='chat-bubble '+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+function openTutorForQuestion(id){currentTutorQuestion=id;toggleTutor(true);var q=findQuestion(id);addChatBubble('Let’s look at this one: '+(q.q||q.text),'student');var reply=(q.explanation||'Let us use the topic method.');addChatBubble(reply,'tutor');speakQuestion(reply);}
+function quickTutor(text){document.getElementById('tutorInput').value=text;sendTutorMessage(new Event('submit',{cancelable:true}));}
+function tutorReply(raw){var txt=raw.toLowerCase(),topic=currentTopic==='all'?'place-value':currentTopic;if(/how (do|can) i use|how to use|start|help/.test(txt))return 'Choose a topic tab, read its Quick lesson, then open a question. Use Give me a hint before Show worked steps. Your progress is saved in this browser. Use the boxes and export bar to make a custom question set.';if(/video|youtube|watch|more practice/.test(txt)){var title=conceptData[topic].title;return 'I can open a YouTube search for '+title+' explanations. A teacher should preview any video before assigning it.';}if(/hint|stuck/.test(txt)){if(currentTutorQuestion){hintFor(currentTutorQuestion);return 'I added a hint beside the question. Try that first, then ask me again or open the worked steps.';}return 'Open a question and press “Give me a hint” for a clue that matches it. For '+conceptData[topic].title+', remember: '+conceptLessons[topic];}if(/progress|score|mastery|weak/.test(txt)){openMastery();return 'I opened your topic progress. It shows what you have answered and how many you got right.';}if(/explain|lesson|teach/.test(txt)){if(currentTutorQuestion){var cq=findQuestion(currentTutorQuestion);return cq.explanation||conceptLessons[topic];}return conceptLessons[topic];}var arithmetic=txt.match(/(\d[\d,]*)\s*([+\-−])\s*(\d[\d,]*)/);if(arithmetic){var a=Number(arithmetic[1].replace(/,/g,'')),b=Number(arithmetic[3].replace(/,/g,'')),res=arithmetic[2]==='+'?a+b:a-b;return a.toLocaleString('en-US')+' '+arithmetic[2]+' '+b.toLocaleString('en-US')+' = '+res.toLocaleString('en-US')+'. Line up the place-value columns, then work from right to left.';}var term=Object.keys(conceptData).find(function(k){return conceptData[k].title.toLowerCase().split(' ').some(function(w){return w.length>4&&txt.includes(w);});});if(term)return conceptLessons[term];if(currentTutorQuestion){var q=findQuestion(currentTutorQuestion);if(q)return 'For this question, start by identifying what it asks. '+(q.explanation||'Use the example in the topic lesson.');}return 'I can help with place value, number forms, rounding, addition, subtraction, bar models, length, mass, capacity, and time. Ask about one of those topics, or tap a hint on a question. This helper works locally, so it cannot answer every open-ended question like a live AI tutor.';}
+function sendTutorMessage(ev){if(ev&&ev.preventDefault)ev.preventDefault();var input=document.getElementById('tutorInput'),text=input.value.trim();if(!text)return;input.value='';addChatBubble(text,'student');var reply=tutorReply(text);var bubble=addChatBubble(reply,'tutor');if(/video|youtube|watch|more practice/i.test(text)){var topic=currentTopic==='all'?'Primary 4 maths':conceptData[currentTopic].title;var link=document.createElement('a');link.href='https://www.youtube.com/results?search_query='+encodeURIComponent('Primary 4 '+topic+' maths explanation practice');link.target='_blank';link.rel='noopener noreferrer';link.textContent='Search YouTube for '+topic+' explanations';link.style.display='inline-block';link.style.marginTop='.45rem';bubble.appendChild(document.createElement('br'));bubble.appendChild(link);}speakQuestion(reply);}
+
+document.addEventListener('DOMContentLoaded',function(){addChatBubble('Hi! I’m your Apex maths helper. I can show you how to use the page, explain a lesson, give a hint, or find a topic video search.','tutor');document.querySelectorAll('.modal-overlay').forEach(function(x){x.addEventListener('click',function(e){if(e.target===x)x.classList.remove('visible');});});var next=document.getElementById('tourNext');next.addEventListener('click',function(){if(tourAt>=tourSteps.length-1)endGuidedTour();else tourStep(1);});document.addEventListener('keydown',function(e){if(e.key==='Escape'){toggleTutor(false);endGuidedTour();}});});
+</script>
+<script>
+/* ===================== Apex v5 additions · data layer ===================== */
+(function(){
+'use strict';
+/* ---- 1. New metre / millimetre lesson and questions ---- */
+var newLength=[
+{id:'l26',q:'How many millimetres are in 1 metre?',type:'input',correct:'1000',hint:'First change 1 metre to centimetres. Then change each centimetre to millimetres.',explanation:'1 m = 100 cm and 1 cm = 10 mm, so 1 m = 100 × 10 = 1,000 mm.'},
+{id:'l27',q:'How many millimetres make 1 centimetre?',type:'mc',options:['1','10','100','1000'],correct:'10',hint:'Look at a ruler: count the small lines between 0 and 1.',explanation:'10 mm = 1 cm. On a ruler, each small line is 1 mm and there are 10 of them between two numbers.'},
+{id:'l28',q:'Convert 2 m to mm.',type:'input',correct:'2000',hint:'Multiply the number of metres by the number of millimetres in 1 metre.',explanation:'1 m = 1,000 mm, so 2 m = 2 × 1,000 = 2,000 mm.'},
+{id:'l29',q:'Convert 5000 mm to m.',type:'input',correct:'5',hint:'You are going from a small unit (mm) to a bigger unit (m). Do you multiply or divide?',explanation:'1,000 mm = 1 m, so 5,000 mm = 5,000 ÷ 1,000 = 5 m.'},
+{id:'l30',q:'Write 2 m 350 mm in millimetres.',type:'input',correct:'2350',hint:'Change the metres to millimetres first, then add the extra millimetres.',explanation:'2 m = 2,000 mm. Then add 350 mm: 2,000 + 350 = 2,350 mm.'},
+{id:'l31',q:'Which unit is best for measuring the thickness of a coin?',type:'mc',options:['Millimetres','Centimetres','Metres','Kilometres'],correct:'Millimetres',hint:'Is a coin thick or very thin? Choose the smallest sensible unit.',explanation:'A coin is very thin, only about 2 mm thick, so millimetres are the best unit.'},
+{id:'l32',q:'Which is longer: 1500 mm or 1 m?',type:'mc',options:['1500 mm','1 m','They are equal','Not enough information'],correct:'1500 mm',hint:'Change both lengths to the same unit before you compare.',explanation:'1 m = 1,000 mm. Since 1,500 mm is more than 1,000 mm, 1,500 mm is longer.'},
+{id:'l33',q:'Which length is the shortest?',type:'mc',options:['800 mm','1 m','90 cm','1100 mm'],correct:'800 mm',hint:'Change every length to millimetres, then compare.',explanation:'In mm: 800 mm; 1 m = 1,000 mm; 90 cm = 900 mm; 1,100 mm. The shortest is 800 mm.'},
+{id:'l34',q:'A pencil is 18 cm long. How many millimetres is that?',type:'input',correct:'180',hint:'Each centimetre has 10 millimetres.',explanation:'1 cm = 10 mm, so 18 cm = 18 × 10 = 180 mm.'},
+{id:'l35',q:'A table is 2 m long. A shelf is 1500 mm long. How many millimetres longer is the table?',type:'input',correct:'500',hint:'Both lengths must be in millimetres before you subtract.',explanation:'2 m = 2,000 mm. Then 2,000 − 1,500 = 500 mm.'},
+{id:'l36',q:'Add 1 m and 750 mm. Give the total in millimetres.',type:'input',correct:'1750',hint:'Write 1 m as millimetres, then add.',explanation:'1 m = 1,000 mm. Then 1,000 + 750 = 1,750 mm.'},
+{id:'l37',q:'A ribbon is 3 m long. 800 mm is cut off. How many millimetres are left?',type:'input',correct:'2200',hint:'Change 3 m to millimetres first.',explanation:'3 m = 3,000 mm. Then 3,000 − 800 = 2,200 mm.'},
+{id:'l38',q:'How many metres are in 7000 mm?',type:'input',correct:'7',hint:'1,000 mm make 1 m. How many groups of 1,000 are in 7,000?',explanation:'7,000 ÷ 1,000 = 7 m.'},
+{id:'l39',q:'Which measurement is equal to 3 m?',type:'mc',options:['3000 mm','300 mm','30 mm','30000 mm'],correct:'3000 mm',hint:'To change metres to millimetres, multiply by 1,000.',explanation:'1 m = 1,000 mm, so 3 m = 3,000 mm.'},
+{id:'l40',q:'Which is the best unit for the height of a classroom door?',type:'mc',options:['Millimetres','Centimetres','Metres','Kilometres'],correct:'Metres',hint:'A school ruler is 30 cm. A door is much taller than a ruler, but not as far as a town.',explanation:'A door is about 2 metres tall, so metres are the sensible unit.'},
+{id:'l41',q:'How many millimetres are in 2 cm 5 mm?',type:'input',correct:'25',hint:'Change the centimetres to millimetres first.',explanation:'2 cm = 20 mm. Then 20 + 5 = 25 mm.'},
+{id:'l42',q:'A bee is 14 mm long and a fly is 9 mm long. How many millimetres longer is the bee?',type:'input',correct:'5',hint:'Both lengths are already in millimetres. Which operation finds a difference?',explanation:'14 − 9 = 5 mm.'},
+{id:'l43',q:'Change 12000 mm to metres.',type:'input',correct:'12',hint:'Small unit to big unit: divide by 1,000.',explanation:'12,000 ÷ 1,000 = 12 m.'},
+{id:'l44',q:'A rope is 4500 mm long. How many metres and millimetres is this?',type:'mc',options:['4 m 500 mm','4 m 50 mm','45 m','4 m 5 mm'],correct:'4 m 500 mm',hint:'Take out as many whole 1,000 mm (1 m) groups as you can. What is left over?',explanation:'4,500 mm = 4,000 mm + 500 mm = 4 m 500 mm.'},
+{id:'l45',q:'Which is the best unit for the distance between two cities?',type:'mc',options:['Millimetres','Centimetres','Metres','Kilometres'],correct:'Kilometres',hint:'Think of a very long distance that you travel by car or bus.',explanation:'Cities are far apart, so kilometres are the best unit.'}
+];
+conceptData.length.questions=conceptData.length.questions.concat(newLength);
+
+function rulerSVG(){var s='<svg class="m-ruler" viewBox="0 0 560 120" role="img" aria-label="A ruler showing 3 centimetres with 10 millimetres in each centimetre"><rect x="10" y="20" width="540" height="64" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>';
+ for(var i=0;i<=30;i++){var x=10+i*18,h=i%10===0?34:(i%5===0?24:14);s+='<line x1="'+x+'" y1="20" x2="'+x+'" y2="'+(20+h)+'" stroke="#78350f" stroke-width="'+(i%10===0?2.2:1.2)+'"/>';if(i%10===0)s+='<text x="'+x+'" y="72" text-anchor="middle" font-size="16" font-weight="700" fill="#78350f">'+(i/10)+'</text>';}
+ s+='<text x="540" y="76" text-anchor="end" font-size="13" fill="#78350f">cm</text><path d="M10 96 H190" stroke="#1a4fd6" stroke-width="3"/><path d="M10 90 V102 M190 90 V102" stroke="#1a4fd6" stroke-width="3"/><text x="100" y="115" text-anchor="middle" font-size="13" font-weight="700" fill="#1a4fd6">1 cm = 10 mm</text></svg>';return s;}
+conceptLessons.length='Length tells how long something is. We measure it in <b>millimetres (mm)</b>, <b>centimetres (cm)</b>, <b>metres (m)</b> and <b>kilometres (km)</b>. <br><b>10 mm = 1 cm · 100 cm = 1 m · 1,000 mm = 1 m · 1,000 m = 1 km.</b><br>A millimetre is tiny: a coin is about 2 mm thick. To change a big unit into a smaller unit, <b>multiply</b> (2 m = 2 × 1,000 = 2,000 mm). To change a small unit into a bigger unit, <b>divide</b> (5,000 mm = 5,000 ÷ 1,000 = 5 m). Always convert to the same unit before you compare, add or subtract.';
+conceptVisuals.length=conceptVisuals.length+rulerSVG()+'<table class="unit-table"><tr><th>Unit</th><th>Short</th><th>Good for measuring…</th></tr><tr><td>millimetre</td><td>mm</td><td>thickness of a coin</td></tr><tr><td>centimetre</td><td>cm</td><td>a pencil</td></tr><tr><td>metre</td><td>m</td><td>height of a door</td></tr><tr><td>kilometre</td><td>km</td><td>distance between towns</td></tr></table><div class="visual-caption"><b>1 m = 100 cm = 1,000 mm</b> &nbsp;·&nbsp; 1 cm = 10 mm</div>';
+
+/* ---- 2. Comma rule: every number of 4+ digits gets a comma every 3 digits ---- */
+function commafy(n){return n.replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+window.fmtNums=function(s){return String(s==null?'':s).replace(/(^|[^\d.,:])(\d{4,})(?![\d:]|\.\d)/g,function(_,p,n){return p+commafy(n);});};
+Object.keys(conceptData).forEach(function(t){conceptData[t].questions.forEach(function(q){
+  ['q','explanation','hint','correct'].forEach(function(k){if(typeof q[k]==='string')q[k]=fmtNums(q[k]);});
+  if(q.options)q.options=q.options.map(fmtNums);
+});});
+
+/* ---- 3. Spread the correct answers across A, B, C and D ---- */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+var rng=mulberry32(20260),TAIL=/^(they (are equal|weigh the same)|cannot tell|not enough information|none of|all of)/i;
+var mcs=[];Object.keys(conceptData).forEach(function(t){conceptData[t].questions.forEach(function(q){if(q.type==='mc'&&q.options)mcs.push(q);});});
+var seq=[],last=-1;while(seq.length<mcs.length+4){var b=[0,1,2,3];for(var i=3;i>0;i--){var j=Math.floor(rng()*(i+1)),tmp=b[i];b[i]=b[j];b[j]=tmp;}if(b[0]===last){tmp=b[0];b[0]=b[1];b[1]=tmp;}seq=seq.concat(b);last=b[3];}
+mcs.forEach(function(q,k){var free=[],fixed=[];q.options.forEach(function(o){(TAIL.test(o)?fixed:free).push(o);});if(free.indexOf(q.correct)<0)return;
+  var others=free.filter(function(o){return o!==q.correct;});for(var i=others.length-1;i>0;i--){var j=Math.floor(rng()*(i+1)),tmp=others[i];others[i]=others[j];others[j]=tmp;}
+  others.splice(seq[k]%(others.length+1),0,q.correct);q.options=others.concat(fixed);});
+window.__answerSpread=(function(){var c=[0,0,0,0];mcs.forEach(function(q){c[q.options.indexOf(q.correct)]++;});return c;})();
+
+/* ---- 4. Teacher export: keep only chosen questions (student edition) ---- */
+if(window.APEX_KEEP){var keep={};window.APEX_KEEP.forEach(function(id){keep[id]=1;});
+  Object.keys(conceptData).forEach(function(t){conceptData[t].questions=conceptData[t].questions.filter(function(q){return keep[q.id];});});
+  window.APEX_FIRST=Object.keys(conceptData).filter(function(t){return conceptData[t].questions.length;})[0]||'all';
+  document.body.classList.add('student-edition');
+  Array.prototype.forEach.call(document.querySelectorAll('.concept-tab'),function(b){var t=b.dataset.topic;if(t!=='all'&&conceptData[t]&&!conceptData[t].questions.length)b.remove();});
+  if(window.APEX_TITLE){document.title=window.APEX_TITLE;var h=document.querySelector('.hub-bar h2');if(h)h.textContent=window.APEX_TITLE;var p=document.querySelector('.hub-bar p');if(p)p.textContent='Choose a lesson below · Practice and test mode available';}
+  try{var sv=JSON.parse(localStorage.getItem(window.APEX_STORE_KEY)||'null');questionStates={};globalScore=0;if(sv&&sv.states)questionStates=sv.states;if(sv&&sv.score)globalScore=sv.score;}catch(e){}
+}
+})();
+
+/* ===================== Apex v5 additions · learning tools ===================== */
+(function(){
+'use strict';
+var PVN=['M','HTh','TTh','Th','H','T','O'];
+var hintLevel={},draftOpen={},drafts={},undoStack={},dOpt={color:'#1d4ed8',size:3,grid:false,big:false,erase:false};
+var TOPIC_HINT={
+'place-value':'Count the places from the right: ones, tens, hundreds, thousands, then ten-thousands.',
+'forms':'Split the number into thousands, hundreds, tens and ones before you write it.',
+'rounding':'Find the place named in the question. Look at the digit immediately to its right: 5 or more rounds up, 4 or less stays.',
+'addition':'Line up the digits by place value and begin with the ones column. Carry when a column makes 10 or more.',
+'subtraction':'Line up the digits by place value and begin at the ones column. Regroup when the top digit is smaller.',
+'barmodels':'Decide whether you know the whole or only the parts. A missing part is found by subtraction; the whole by addition.',
+'length':'Check the units: 10 mm = 1 cm, 100 cm = 1 m, 1,000 mm = 1 m, 1,000 m = 1 km. Convert to one unit first.',
+'mass':'Use 1 kg = 1,000 g. Change to the same unit before you calculate.',
+'capacity':'Use 1 L = 1,000 mL. Change to the same unit before you add or subtract.',
+'time':'Use 60 minutes = 1 hour. Count up to the next hour first, then add the remaining minutes.'};
+
+/* ---------- aligned place-value columns ---------- */
+function esc(s){return escapeHtml(String(s));}
+function heads(n){var h=[];for(var i=0;i<n;i++){var k=n-i;h.push(k<=7?PVN[7-k]:'');}return h;}
+function cellsFor(str,n){var a=[];for(var i=0;i<n;i++)a.push(i<n-str.length?'':str.charAt(i-(n-str.length)));return a;}
+function grp(i,n){return (n-i)>1&&(n-i)%3===1?' grp':'';}
+window.columnTable=function(a,b,op,cap){a=String(a).replace(/,/g,'');b=String(b).replace(/,/g,'');var n=Math.max(a.length,b.length)+(op==='+'?1:0);
+  var h=heads(n),A=cellsFor(a,n),B=cellsFor(b,n),t='<div class="col-wrap"><div class="col-cap">'+esc(cap||'Column layout · one digit in each box')+'</div><table class="col-tbl" aria-label="Numbers lined up by place value"><tr><th></th>';
+  h.forEach(function(x,i){t+='<th class="'+grp(i,n).trim()+'">'+x+'</th>';});t+='</tr>';
+  t+='<tr class="carry"><td class="op"></td>';for(var i=0;i<n;i++)t+='<td class="cell'+grp(i,n)+'"></td>';t+='</tr>';
+  t+='<tr><td class="op"></td>';A.forEach(function(x,i){t+='<td class="cell'+grp(i,n)+'">'+x+'</td>';});t+='</tr>';
+  t+='<tr class="line"><td class="op">'+(op==='-'?'−':op)+'</td>';B.forEach(function(x,i){t+='<td class="cell'+grp(i,n)+'">'+x+'</td>';});t+='</tr>';
+  t+='<tr class="ans"><td class="op">=</td>';for(i=0;i<n;i++)t+='<td class="cell'+grp(i,n)+'"></td>';t+='</tr></table></div>';return t;};
+window.numberChart=function(num,cap){num=String(num).replace(/,/g,'');var n=num.length,h=heads(n),D=num.split('');
+  var t='<div class="col-wrap pv-chart"><div class="col-cap">'+esc(cap||'Place-value chart')+'</div><table class="col-tbl"><tr>';
+  h.forEach(function(x,i){t+='<th class="'+grp(i,n).trim()+'">'+x+'</th>';});t+='</tr><tr>';D.forEach(function(x,i){t+='<td class="cell'+grp(i,n)+'" style="border:1.5px solid #cbd5e1">'+x+'</td>';});return t+'</tr></table></div>';};
+conceptVisuals['place-value']=conceptVisuals['place-value']+'<div class="visual-caption">Every digit sits in its own column. Commas are only there to help us read big numbers.</div>'+numberChart('761835','Example: 761,835 (M = millions, HTh = hundred thousands, TTh = ten thousands, Th = thousands, H = hundreds, T = tens, O = ones)');
+var _ann=annotatedEquationVisual;
+function numsIn(s){return (String(s).match(/\d{1,3}(?:,\d{3})+|\d+/g)||[]).map(function(x){return x.replace(/,/g,'');});}
+function wordAid(q,t){if(t!=='addition'&&t!=='subtraction')return '';var s=q.q||'';if(/[=□]/.test(s))return '';var n=numsIn(s);if(n.length!==2||n[0].length<3||n[1].length<3)return '';
+  if(t==='addition')return columnTable(n[0],n[1],'+','Use this grid for your working · one digit in each box');
+  var x=+n[0],y=+n[1];return columnTable(String(Math.max(x,y)),String(Math.min(x,y)),'-','Use this grid for your working · bigger number on top');}
+
+/* ---------- hints (never show the answer) ---------- */
+function hintHTML(id,lvl){var q=findQuestion(id),t=findTopic(id),base=TOPIC_HINT[t]||'Read the question again slowly.';
+  if(lvl===1)return esc(base);
+  if(lvl===2){if(q.hint)return esc(q.hint);
+    if(t==='place-value'||t==='forms'||t==='rounding'){var m=(q.q||'').match(/\d{1,3}(?:,\d{3})+|\d{4,}/);if(m)return 'Look at where each digit sits.'+numberChart(m[0],'Place-value chart for '+m[0]);}
+    if(t==='addition'||t==='subtraction')return 'Write the two numbers one under the other so that ones, tens, hundreds and thousands line up. Use your pencil pad.';
+    var n=numsIn(q.q||'').filter(function(x){return x.length>0;});
+    return (n.length?'The key numbers are '+n.map(function(x){return '<b>'+fmtNums(x)+'</b>';}).join(' and ')+'. ':'')+'Decide which operation is needed: add, subtract, multiply or divide. Write a short number sentence on your pencil pad.';}
+  return 'Last hint: work one small step at a time on your pencil pad, then check that your answer makes sense (is it bigger or smaller than the numbers you started with?). Still stuck? Tap “Show answer”.';}
+window.hintFor=function(id){hintLevel[id]=Math.min(3,(hintLevel[id]||0)+1);renderHint(id);refreshTools(id);};
+function renderHint(id){var card=document.getElementById('card-'+id);if(!card)return;var body=card.querySelector('.q-body'),lvl=hintLevel[id];var old=body.querySelector('.hint-box2');if(old)old.remove();if(!lvl)return;
+  var b=document.createElement('div');b.className='hint-box2';b.innerHTML='<div class="hb-top"><span>💡 Hint '+lvl+' of 3</span><button type="button" data-say="1">🔊 Read</button></div><div class="hb-text">'+hintHTML(id,lvl)+'</div>';
+  b.querySelector('[data-say]').onclick=function(){speakQuestion(b.querySelector('.hb-text').innerText);};
+  var anchor=body.querySelector('.draft-panel')||body.querySelector('.study-tools2');anchor.after(b);}
+
+/* ---------- answers: try again, hint, then reveal ---------- */
+function norm(v){return String(v).replace(/,/g,'').replace(/\s/g,'').toLowerCase();}
+window.checkAnswer=function(id,ans){var q=findQuestion(id);if(q)attempt(id,String(ans).trim()===String(q.correct).trim(),ans);};
+window.checkInputAnswer=function(id){var el=document.getElementById('input-'+id);if(!el)return;var q=findQuestion(id);if(!q)return;if(!el.value.trim()){el.focus();return;}
+  var qq=q.type==='vertical-math'?String(q.op==='+'?q.num1+q.num2:q.num1-q.num2):q.correct;attempt(id,norm(el.value)===norm(qq),el.value.trim());};
+function attempt(id,ok,ans){var st=questionStates[id]||{};if(st.answered)return;
+  if(mode==='test'||ok){var tries=(st.tries||[]).slice(),used=(tries.length>0||hintLevel[id]>0);recordAnswer(id,ok,ans);
+    var ns=questionStates[id];if(ns){ns.tries=tries;if(ok&&mode==='practice'&&used)globalScore=Math.max(0,globalScore-5);}persistProgress();renderQuestions();return;}
+  st.tries=(st.tries||[]).concat([String(ans)]);questionStates[id]=st;persistProgress();markTry(id,ans,true);}
+function markTry(id,ans,anim){var card=document.getElementById('card-'+id);if(!card)return;var st=questionStates[id]||{},body=card.querySelector('.q-body');
+  Array.prototype.forEach.call(body.querySelectorAll('.choices button'),function(b){if((st.tries||[]).indexOf(b.dataset.answer)>-1){b.classList.add('picked-wrong');b.disabled=true;}});
+  var m=body.querySelector('.try-msg');if(!m){m=document.createElement('div');m.className='try-msg';var a=body.querySelector('.choices')||body.querySelector('.input-group');a.after(m);}
+  m.textContent='Not quite yet. Try again, or tap 💡 Hint for a clue. Nothing is lost!';
+  var s=card.querySelector('.q-status');if(s)s.textContent='Try again';
+  if(anim){card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');}
+  var inp=body.querySelector('.input-group input');if(inp&&anim){inp.focus();inp.select();}refreshTools(id);}
+window.revealAnswer=function(id){if(mode==='test'&&!testSubmitted)return;var st=questionStates[id]||{};if(st.answered)return;
+  questionStates[id]={answered:true,correct:false,revealed:true,userAnswer:'',tries:st.tries||[]};persistProgress();renderQuestions();var c=document.getElementById('card-'+id);if(c)c.classList.add('open');};
+
+/* ---------- pencil / draft pad ---------- */
+window.toggleDraft=function(id){draftOpen[id]=!draftOpen[id];buildDraft(id);refreshTools(id);};
+function buildDraft(id){var card=document.getElementById('card-'+id);if(!card)return;var body=card.querySelector('.q-body'),old=body.querySelector('.draft-panel');if(old)old.remove();if(!draftOpen[id])return;
+  var p=document.createElement('div');p.className='draft-panel';
+  var cols=['#1d4ed8','#dc2626','#16a34a','#111827'].map(function(c){return '<button type="button" class="sw'+(dOpt.color===c&&!dOpt.erase?' on':'')+'" data-color="'+c+'" style="background:'+c+'" aria-label="Pen colour"></button>';}).join('');
+  p.innerHTML='<div class="draft-bar"><strong>✏️ Draft pad</strong>'+cols+'<button type="button" data-a="thin" class="'+(dOpt.size<4&&!dOpt.erase?'on':'')+'">Thin</button><button type="button" data-a="thick" class="'+(dOpt.size>=4&&!dOpt.erase?'on':'')+'">Thick</button><button type="button" data-a="erase" class="'+(dOpt.erase?'on':'')+'">🧽 Rub out</button><button type="button" data-a="undo">↩ Undo</button><button type="button" data-a="grid" class="'+(dOpt.grid?'on':'')+'">▦ Squares</button><button type="button" data-a="big" class="'+(dOpt.big?'on':'')+'">⤢ Bigger</button><button type="button" data-a="clear">🗑 Clear</button><button type="button" data-a="close">✕</button></div><canvas class="draft-cv'+(dOpt.grid?' grid':'')+(dOpt.big?' big':'')+'"></canvas><div class="draft-note">Write each number in its own square and line up ones under ones, tens under tens. Your draft is not marked.</div>';
+  var tools=body.querySelector('.study-tools2');tools.after(p);setupCanvas(id,p);
+  p.querySelector('.draft-bar').onclick=function(e){var b=e.target.closest('button');if(!b)return;
+    if(b.dataset.color){dOpt.color=b.dataset.color;dOpt.erase=false;}
+    var a=b.dataset.a;if(a==='thin'){dOpt.size=3;dOpt.erase=false;}if(a==='thick'){dOpt.size=6;dOpt.erase=false;}if(a==='erase')dOpt.erase=!dOpt.erase;
+    if(a==='grid')dOpt.grid=!dOpt.grid;if(a==='big')dOpt.big=!dOpt.big;
+    if(a==='clear'){drafts[id]='';undoStack[id]=[];}
+    if(a==='undo'){var s=undoStack[id]||[];s.pop();drafts[id]=s.length?s[s.length-1]:'';}
+    if(a==='close'){draftOpen[id]=false;buildDraft(id);refreshTools(id);return;}
+    buildDraft(id);};}
+function setupCanvas(id,p){var cv=p.querySelector('canvas'),dpr=Math.max(1,window.devicePixelRatio||1),w=cv.clientWidth||600,h=cv.clientHeight||230;cv.width=w*dpr;cv.height=h*dpr;var x=cv.getContext('2d');x.scale(dpr,dpr);x.lineCap='round';x.lineJoin='round';
+  if(drafts[id]){var im=new Image();im.onload=function(){x.drawImage(im,0,0,w,h);};im.src=drafts[id];}
+  var draw=false,lx=0,ly=0;function pos(e){var r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];}
+  cv.onpointerdown=function(e){e.preventDefault();draw=true;cv.setPointerCapture(e.pointerId);var q=pos(e);lx=q[0];ly=q[1];x.globalCompositeOperation=dOpt.erase?'destination-out':'source-over';x.strokeStyle=dOpt.color;x.lineWidth=dOpt.erase?22:dOpt.size;x.beginPath();x.moveTo(lx,ly);x.lineTo(lx+.01,ly+.01);x.stroke();};
+  cv.onpointermove=function(e){if(!draw)return;e.preventDefault();var q=pos(e);x.beginPath();x.moveTo(lx,ly);x.lineTo(q[0],q[1]);x.stroke();lx=q[0];ly=q[1];};
+  function end(){if(!draw)return;draw=false;drafts[id]=cv.toDataURL();(undoStack[id]=undoStack[id]||[]).push(drafts[id]);if(undoStack[id].length>15)undoStack[id].shift();}
+  cv.onpointerup=end;cv.onpointercancel=end;}
+
+/* ---------- study tools on every card (replaces the old tools) ---------- */
+function refreshTools(id){var card=document.getElementById('card-'+id);if(!card)return;var tools=card.querySelector('.study-tools2');if(!tools)return;var st=questionStates[id]||{},practice=mode==='practice'&&!st.answered,lvl=hintLevel[id]||0,tried=(st.tries||[]).length>0||lvl>0;
+  tools.innerHTML='<button type="button" class="pencil" data-a="draft">✏️ '+(draftOpen[id]?'Hide draft pad':'Draft pad')+'</button>'+(practice?'<button type="button" data-a="hint">💡 '+(lvl<1?'Hint':(lvl<3?'Next hint':'Repeat hint'))+'</button><button type="button" class="reveal" data-a="reveal"'+(tried?'':' disabled title="Try the question or use a hint first"')+'>👁 Show answer</button>':'')+'<button type="button" data-a="ask">🤖 Ask tutor</button>';
+  tools.onclick=function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var a=b.dataset.a;if(a==='draft')toggleDraft(id);if(a==='hint')hintFor(id);if(a==='reveal')revealAnswer(id);if(a==='ask')openTutorForQuestion(id);};}
+window.addCardStudyTools=function(){
+  document.querySelectorAll('.q-card').forEach(function(card){var id=card.id.replace('card-',''),body=card.querySelector('.q-body'),q=findQuestion(id),t=findTopic(id);if(!body||!q||body.querySelector('.study-tools2'))return;var st=questionStates[id]||{};
+    if(q.type==='vertical-math'){var eq=body.querySelector('.math-equation');if(eq)eq.outerHTML=columnTable(q.num1,q.num2,q.op,'Solve in the grid · one digit in each box, ones under ones');}
+    else{var aid=wordAid(q,t);if(aid){var pr=body.querySelector('.prompt')||body.firstChild;pr.after?pr.after(document.createRange().createContextualFragment(aid)):body.insertAdjacentHTML('afterbegin',aid);}}
+    var tools=document.createElement('div');tools.className='study-tools2';var first=body.querySelector('.col-wrap,.prompt,.choices,.input-group');if(first)first.before(tools);else body.prepend(tools);
+    Array.prototype.forEach.call(body.querySelectorAll('.input-group input'),function(i){i.placeholder='Type your answer (commas are optional)';});
+    var ab=body.querySelectorAll('.answer-line b');Array.prototype.forEach.call(ab,function(b){b.textContent=fmtNums(b.textContent);});
+    var ft=body.querySelector('.feedback .title');if(ft&&st.revealed)ft.textContent='👁 Answer shown. Study the steps, then try a similar question!';
+    var qs=card.querySelector('.q-status');if(qs){if(st.revealed)qs.textContent='Answer shown';else if(!st.answered&&(st.tries||[]).length)qs.textContent='Try again';}
+    refreshTools(id);buildDraft(id);renderHint(id);if(!st.answered&&(st.tries||[]).length)markTry(id,null,false);});};
+
+/* ---------- storage key per exported file ---------- */
+window.persistProgress=function(){try{localStorage.setItem(window.APEX_STORE_KEY||'apexP4MathProgress',JSON.stringify({states:questionStates,score:globalScore}));}catch(e){}};
+var _sw=switchTopic;window.switchTopic=function(t){if(window.APEX_KEEP&&t!=='all'&&conceptData[t]&&!conceptData[t].questions.length)t=window.APEX_FIRST||'all';_sw(t);};
+})();
+
+/* ===================== Apex v5 additions · voice speed, watermark exports, protected export ===================== */
+(function(){
+'use strict';
+var WM='Dr. John Louis',lastSpoken='',dockTimer=0;
+/* ---------- voice speed ---------- */
+function slider(){return document.getElementById('speechRate');}
+function curRate(){var s=slider();return s?Number(s.value):0.75;}
+function paintSpeed(){var r=curRate(),l=document.getElementById('speechRateLabel');if(l)l.textContent=r.toFixed(2)+'×';var d=document.getElementById('dockRate');if(d)d.textContent=r.toFixed(2)+'×';
+  Array.prototype.forEach.call(document.querySelectorAll('.speed-row button[data-r]'),function(b){b.classList.toggle('on',Math.abs(Number(b.dataset.r)-r)<0.03);});}
+window.setSpeechRate=function(v,again){v=Math.max(0.4,Math.min(1.6,Math.round(v*100)/100));var s=slider();if(s)s.value=v;try{localStorage.setItem('apexSpeechRate',String(v));}catch(e){}paintSpeed();if(again&&lastSpoken)speakQuestion(lastSpoken);};
+window.speakQuestion=function(text){lastSpoken=String(text||'');var caption=document.getElementById('speechCaption');if(caption)caption.textContent=lastSpoken;var synth=window.speechSynthesis,st=document.getElementById('voiceStatus');
+  if(!synth||typeof SpeechSynthesisUtterance==='undefined'){if(st)st.textContent='Read-aloud is unavailable in this browser.';return;}
+  var profile=(document.getElementById('voiceProfile')||{}).value||'gb-female',teen=profile.indexOf('teen-')>=0,gender=profile.endsWith('female')?'female':'male',region=profile.indexOf('gb-')===0?'gb':'us',voice=chosenSpeechVoice(profile);
+  synth.cancel();var u=new SpeechSynthesisUtterance(lastSpoken);u.lang=region==='gb'?'en-GB':'en-US';u.rate=Math.max(0.35,Math.min(1.8,curRate()*(teen?1.08:1)));u.pitch=teen?(gender==='female'?1.22:.91):(gender==='female'?1.08:.91);if(voice)u.voice=voice;
+  var dock=document.getElementById('speedDock');function showDock(){if(dock){dock.classList.add('show');clearTimeout(dockTimer);}}
+  u.onstart=function(){showDock();if(st)st.textContent='Speaking · '+(voice?voice.name:(region==='gb'?'British':'American')+' English system voice');};
+  u.onend=function(){if(st)st.textContent='Ready';clearTimeout(dockTimer);dockTimer=setTimeout(function(){if(dock)dock.classList.remove('show');},7000);};
+  u.onerror=function(e){if(st)st.textContent='Voice playback failed. Try another installed voice.';};showDock();synth.resume();synth.speak(u);};
+function initSpeed(){var s=slider();if(!s)return;s.min='0.4';s.max='1.6';s.step='0.05';try{var v=localStorage.getItem('apexSpeechRate');if(v)s.value=v;}catch(e){}
+  s.addEventListener('input',function(){setSpeechRate(Number(s.value),false);});
+  var panel=document.querySelector('.voice-panel');if(panel&&!panel.querySelector('.speed-row')){var r=document.createElement('div');r.className='speed-row';r.innerHTML='<strong style="font-size:.78rem">Voice speed:</strong><button type="button" data-r="0.5">🐢 Slow</button><button type="button" data-r="0.75">🚶 Normal</button><button type="button" data-r="1.0">🐇 Fast</button><button type="button" data-r="1.3">🚀 Very fast</button>';
+    r.onclick=function(e){var b=e.target.closest('button[data-r]');if(b)setSpeechRate(Number(b.dataset.r),true);};panel.appendChild(r);}
+  if(!document.getElementById('speedDock')){var d=document.createElement('div');d.id='speedDock';d.innerHTML='<span>🔊</span><button type="button" id="dkSlow">🐢 Slower</button><b id="dockRate"></b><button type="button" id="dkFast">🐇 Faster</button><button type="button" id="dkAgain">↻ Again</button>';document.body.appendChild(d);
+    d.querySelector('#dkSlow').onclick=function(){setSpeechRate(curRate()-0.15,true);};d.querySelector('#dkFast').onclick=function(){setSpeechRate(curRate()+0.15,true);};d.querySelector('#dkAgain').onclick=function(){if(lastSpoken)speakQuestion(lastSpoken);};}
+  paintSpeed();}
+
+/* ---------- worksheet exports (Word / PDF) with watermark ---------- */
+function pad(s,n){s=String(s);while(s.length<n)s=' '+s;return s;}
+window.worksheetHTML=function(includeAnswers){var entries=exportRows();
+  var body=entries.map(function(e,i){var q=e.q,text=q.q||q.text||'Solve the problem',ans=q.correct,pre='';
+    if(q.type==='vertical-math'){ans=fmtNums(q.op==='+'?q.num1+q.num2:q.num1-q.num2);var a=fmtNums(q.num1),b=fmtNums(q.num2),w=Math.max(a.length,b.length)+2;pre='<pre>'+pad(a,w)+'\n'+q.op.replace('-','−')+pad(b,w-1)+'\n'+new Array(w+1).join('─')+'\n'+pad('',w)+'</pre>';text='Solve using column '+(q.op==='+'?'addition':'subtraction')+'.';}
+    return '<article><h3>'+escapeHtml(conceptData[e.topic].title)+' · Question '+(i+1)+'</h3><p>'+escapeHtml(text)+'</p>'+pre+(q.type==='mc'?'<ol type="A">'+q.options.map(function(o){return '<li>'+escapeHtml(o)+'</li>';}).join('')+'</ol>':'<p>Answer: ____________________</p>')+(includeAnswers?'<p><b>Answer:</b> '+escapeHtml(ans)+'</p><p><b>Explanation:</b> '+escapeHtml(q.explanation||'')+'</p>':'')+'</article>';}).join('');
+  var vml='<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]-->';
+  var hdr='<div style="mso-element:header" id="h1"><p class="MsoHeader" style="text-align:center"><!--[if gte vml 1]><v:shapetype id="_x0000_t136" coordsize="21600,21600" o:spt="136" adj="10800" path="m@7,l@8,m@5,21600l@6,21600e"><v:formulas><v:f eqn="sum #0 0 10800"/><v:f eqn="prod #0 2 1"/><v:f eqn="sum 21600 0 @1"/><v:f eqn="sum 0 0 @2"/><v:f eqn="sum 21600 0 @3"/><v:f eqn="if @0 @3 0"/><v:f eqn="if @0 21600 @1"/><v:f eqn="if @0 0 @2"/><v:f eqn="if @0 @4 21600"/><v:f eqn="mid @5 @6"/><v:f eqn="mid @8 @5"/><v:f eqn="mid @7 @8"/><v:f eqn="mid @6 @7"/><v:f eqn="sum @6 0 @5"/></v:formulas><v:path textpathok="t" o:connecttype="custom" o:connectlocs="@9,0;@10,10800;@11,21600;@12,10800" o:connectangles="270,180,90,0"/><v:textpath on="t" fitshape="t"/><v:handles><v:h position="#0,bottomRight" xrange="6629,14971"/></v:handles><o:lock v:ext="edit" text="t" shapetype="t"/></v:shapetype><v:shape id="PowerPlusWaterMarkObject1" o:spid="_x0000_s2049" type="#_x0000_t136" style="position:absolute;margin-left:0;margin-top:0;width:430pt;height:95pt;rotation:315;z-index:-251658752;mso-position-horizontal:center;mso-position-horizontal-relative:margin;mso-position-vertical:center;mso-position-vertical-relative:margin" o:allowincell="f" fillcolor="#d9d9d9" stroked="f"><v:fill opacity=".5"/><v:textpath style="font-family:&quot;Georgia&quot;;font-size:1pt" string="'+WM+'"/></v:shape><![endif]--></p></div>';
+  return '<!doctype html><html xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Apex maths worksheet</title>'+vml+'<style>@page Section1{mso-header:h1;margin:2cm}div.Section1{page:Section1}body{font:12pt Arial,sans-serif;color:#172033;max-width:850px;margin:32px auto;line-height:1.5}h1{color:#102440;border-bottom:3px solid #facc15;padding-bottom:8px}article{page-break-inside:avoid;border-bottom:1px solid #ccd3dd;padding:10px 0}h3{color:#1a4fd6;margin-bottom:3px}pre{font:bold 14pt "Courier New",monospace;margin-left:30px}.wm{position:fixed;top:38%;left:0;right:0;text-align:center;font:700 84pt Georgia,serif;color:rgba(15,23,42,.07);transform:rotate(-30deg);z-index:-1;mso-hide:all;pointer-events:none}.by{text-align:center;color:#64748b;font-size:9pt;margin-top:18px}@media print{body{margin:12mm}}</style></head><body><div class="wm">'+WM+'</div>'+hdr+'<div class="Section1"><h1>Apex Primary 4 Mathematics '+(entries.length?'Selected Questions':'Question Bank')+'</h1><p>'+entries.length+' questions'+(selectedEntries().length?' selected':' in bank')+'</p>'+body+'<p class="by">Prepared by '+WM+' · Apex Educational Platform</p></div></body></html>';};
+
+/* ---------- protected (password-locked) export ---------- */
+var MODS=[['Number and Place Value',['place-value','forms','rounding']],['Operations',['addition','subtraction','barmodels']],['Measurement',['length','mass','capacity','time']]];
+function b64(u8){var s='';for(var i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s);}
+function normUser(u){return String(u).trim().toLowerCase();}
+async function encryptText(text,user,pass){var enc=new TextEncoder(),salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  var km=await crypto.subtle.importKey('raw',enc.encode(normUser(user)+String.fromCharCode(0)+pass),'PBKDF2',false,['deriveKey']);
+  var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt']);
+  var ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,enc.encode(text)));return{s:b64(salt),i:b64(iv),c:b64(ct)};}
+function innerHTMLFor(ids,title,startMode,storeKey){var root=document.documentElement.cloneNode(true);
+  ['#protectModal','#speedDock','.protect-btn','.speed-row'].forEach(function(s){Array.prototype.forEach.call(root.querySelectorAll(s),function(n){n.remove();});});
+  var qc=root.querySelector('#questions-container');if(qc)qc.innerHTML='';var cls=root.querySelector('body');if(cls)cls.className='';
+  var flags='<script>window.APEX_STUDENT=true;window.APEX_KEEP='+escapeScriptJson(ids)+';window.APEX_TITLE='+escapeScriptJson(title)+';window.APEX_STORE_KEY='+escapeScriptJson(storeKey)+';window.APEX_START_MODE='+escapeScriptJson(startMode)+';<\/script>';
+  var html='<!DOCTYPE html>\n'+root.outerHTML;return html.replace('<head>','<head>'+flags);}
+var SHELL_JS="(function(){var D=__DATA__;function d64(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}var fails=0,busy=false;document.getElementById('f').addEventListener('submit',async function(e){e.preventDefault();if(busy)return;var m=document.getElementById('m');if(!(window.crypto&&crypto.subtle)){m.textContent='Please open this file in an up-to-date browser such as Chrome, Edge, Safari or Firefox.';return}var u=document.getElementById('u').value.trim().toLowerCase(),p=document.getElementById('p').value;busy=true;m.textContent='Checking…';try{var enc=new TextEncoder();var km=await crypto.subtle.importKey('raw',enc.encode(u+String.fromCharCode(0)+p),'PBKDF2',false,['deriveKey']);var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:d64(D.s),iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:d64(D.i)},key,d64(D.c));var html=new TextDecoder().decode(pt);document.open();document.write(html);document.close();return}catch(err){fails++;m.textContent='Wrong username or password. Please try again.';await new Promise(function(r){setTimeout(r,Math.min(fails,5)*700)})}busy=false});})();";
+function shell(title,enc){var t=escapeHtml(title);return '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+t+'</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f0f4f8 url("data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'360\' height=\'260\'><text x=\'180\' y=\'135\' text-anchor=\'middle\' transform=\'rotate(-28 180 130)\' font-family=\'Georgia,serif\' font-size=\'30\' font-weight=\'700\' fill=\'%230f172a\' fill-opacity=\'0.06\'>'+WM+'</text></svg>");font-family:"Segoe UI",Roboto,system-ui,sans-serif;color:#1e293b}.card{background:#fff;border-radius:16px;border-top:6px solid #facc15;box-shadow:0 10px 40px #0f172a22;padding:28px;width:min(92vw,400px)}h1{font-size:1.25rem;color:#0f172a;margin:0 0 4px}p{color:#475569;font-size:.9rem;margin:0 0 16px}label{display:block;font-weight:700;font-size:.82rem;margin:10px 0 4px}input{width:100%;padding:11px;border:1.5px solid #d0d7e6;border-radius:9px;font-size:1rem}button{width:100%;margin-top:16px;padding:12px;border:0;border-radius:10px;background:#1a4fd6;color:#fff;font-weight:800;font-size:1rem;cursor:pointer}#m{min-height:1.3em;margin-top:10px;color:#dc2626;font-size:.88rem;font-weight:600}.by{margin-top:14px;text-align:center;color:#94a3b8;font-size:.75rem}</style></head><body><form class="card" id="f" autocomplete="off"><div style="font-size:2rem">📐</div><h1>'+t+'</h1><p>Enter the username and password your teacher gave you.</p><label for="u">Username</label><input id="u" autocapitalize="none" autocorrect="off" required><label for="p">Password</label><input id="p" type="password" required><button type="submit">🔓 Open lessons</button><div id="m" role="alert"></div><div class="by">Prepared by '+WM+' · Apex Educational Platform</div></form><script>'+SHELL_JS.replace('__DATA__',JSON.stringify(enc))+'<\/script></body></html>';}
+function el(id){return document.getElementById(id);}
+function buildModal(){if(el('protectModal'))return;var h='';
+  MODS.forEach(function(m,mi){h+='<div class="pm-mod"><h4><label><input type="checkbox" class="pm-m" data-mi="'+mi+'"> '+m[0]+'</label></h4><div class="pm-les">';m[1].forEach(function(t){h+='<label><input type="checkbox" class="pm-l" data-t="'+t+'" data-mi="'+mi+'"> '+escapeHtml(conceptData[t].title)+' <small>('+conceptData[t].questions.length+')</small></label>';});h+='</div></div>';});
+  var d=document.createElement('div');d.className='modal-overlay';d.id='protectModal';
+  d.innerHTML='<div class="modal" style="max-width:640px;max-height:90vh;overflow:auto"><h2>🔐 Create a password-protected lesson file</h2><p class="modal-sub">Choose lessons or whole modules, set a username and password, then download a new HTML file that only opens with them.</p>'+h+
+  '<label class="pm-lbl" style="display:block;margin-top:.6rem;font-weight:700;font-size:.85rem"><input type="radio" name="pmWhat" value="lessons" checked> All questions in the ticked lessons</label><label style="display:block;font-weight:700;font-size:.85rem"><input type="radio" name="pmWhat" value="ticked"> Only the questions I ticked in the question list (<span id="pmTickN">0</span>)</label>'+
+  '<div class="pm-grid" style="margin-top:.7rem"><div style="grid-column:1/-1"><label for="pmTitle">File title (shown to learners)</label><input type="text" id="pmTitle" value="Primary 4 Maths Practice"></div><div><label for="pmUser">Username</label><input type="text" id="pmUser" autocomplete="off" autocapitalize="none"></div><div><label for="pmPass">Password</label><input type="password" id="pmPass" autocomplete="new-password"></div>'+
+  '<div><label><input type="checkbox" id="pmShow"> Show password</label> <button type="button" class="btn-secondary" id="pmGen" style="margin-left:.4rem">🎲 Make a password</button></div><div><label for="pmMode">Opens in</label><select id="pmMode" style="padding:.4rem;border-radius:8px;border:1.5px solid var(--line)"><option value="practice">Practice mode</option><option value="test">Test mode</option></select></div></div>'+
+  '<div id="pmErr" class="try-msg" style="display:none"></div><div id="pmDone" class="pm-done" style="display:none"></div><div style="display:flex;gap:.5rem;justify-content:flex-end;margin-top:.9rem"><button class="btn-secondary" type="button" onclick="closeModal(\'protectModal\')">Close</button><button class="btn-primary" type="button" id="pmGo">⬇ Create protected file</button></div><p style="font-size:.74rem;color:#64748b;margin-top:.6rem">The lessons are encrypted inside the file, so the questions cannot be read without the right login. Keep the password safe: it cannot be recovered from the file.</p></div>';
+  document.body.appendChild(d);
+  d.addEventListener('change',function(e){var c=e.target;if(c.classList.contains('pm-m')){d.querySelectorAll('.pm-l[data-mi="'+c.dataset.mi+'"]').forEach(function(x){x.checked=c.checked;});}else if(c.classList.contains('pm-l')){var all=d.querySelectorAll('.pm-l[data-mi="'+c.dataset.mi+'"]'),on=d.querySelectorAll('.pm-l[data-mi="'+c.dataset.mi+'"]:checked');d.querySelector('.pm-m[data-mi="'+c.dataset.mi+'"]').checked=all.length===on.length;}});
+  el('pmShow').onchange=function(){el('pmPass').type=this.checked?'text':'password';};
+  el('pmGen').onclick=function(){var cs='abcdefghjkmnpqrstuvwxyz23456789',a=crypto.getRandomValues(new Uint8Array(8)),p='';for(var i=0;i<8;i++)p+=cs[a[i]%cs.length];el('pmPass').value=p;el('pmPass').type='text';el('pmShow').checked=true;};
+  el('pmGo').onclick=createProtected;}
+window.openProtect=function(){buildModal();el('pmTickN').textContent=selectedQuestionIds.size;el('pmDone').style.display='none';el('pmErr').style.display='none';el('protectModal').classList.add('visible');};
+function err(m){var e=el('pmErr');e.textContent=m;e.style.display='block';}
+async function createProtected(){var d=el('protectModal'),title=el('pmTitle').value.trim()||'Primary 4 Maths Practice',user=el('pmUser').value.trim(),pass=el('pmPass').value,startMode=el('pmMode').value,what=d.querySelector('input[name=pmWhat]:checked').value;el('pmErr').style.display='none';el('pmDone').style.display='none';
+  var topics=Array.prototype.map.call(d.querySelectorAll('.pm-l:checked'),function(x){return x.dataset.t;}),ids=[];
+  if(what==='ticked'){ids=Array.from(selectedQuestionIds);}else{topics.forEach(function(t){conceptData[t].questions.forEach(function(q){ids.push(q.id);});});}
+  if(!ids.length)return err(what==='ticked'?'You have not ticked any questions in the list yet.':'Tick at least one lesson or module.');
+  if(user.length<3)return err('The username needs at least 3 characters.');if(pass.length<4)return err('The password needs at least 4 characters.');
+  if(!(window.crypto&&crypto.subtle))return err('This browser cannot encrypt files here. Please use Chrome, Edge, Safari or Firefox (opened from a file or https).');
+  var btn=el('pmGo');btn.disabled=true;btn.textContent='Locking… please wait';
+  try{var storeKey='apexP4:'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36),inner=innerHTMLFor(ids,title,startMode,storeKey),enc=await encryptText(inner,user,pass),out=shell(title,enc),slug=title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'lessons';
+    downloadBlob('apex-'+slug+'-protected.html',new Blob([out],{type:'text/html;charset=utf-8'}));
+    var o=el('pmDone');o.style.display='block';o.innerHTML='✅ <b>File created</b> with '+ids.length+' questions. Share these with your learners:<br>Username: <b>'+escapeHtml(user)+'</b> &nbsp; Password: <b>'+escapeHtml(pass)+'</b>';}
+  catch(e){console.error(e);err('Something went wrong while creating the file. Please try again.');}
+  btn.disabled=false;btn.textContent='⬇ Create protected file';}
+
+/* ---------- start-up ---------- */
+var hb=document.querySelector('.user-area');if(hb&&!hb.querySelector('.protect-btn')){var pb=document.createElement('button');pb.className='btn-header protect-btn';pb.textContent='🔐 Protected export';pb.onclick=openProtect;var rs=hb.querySelector('.danger-btn');hb.insertBefore(pb,rs);}
+initSpeed();
+document.addEventListener('DOMContentLoaded',function(){if(window.APEX_KEEP){var s=window.APEX_FIRST;switchTopic(s==='all'?'all':s);if(window.APEX_START_MODE==='test')setMode('test');}});
+})();
+
+</script>
+</body>
+</html>

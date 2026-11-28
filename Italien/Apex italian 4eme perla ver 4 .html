@@ -1,0 +1,2817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apex Conversation Practice · ver 2 · Apex Educational Platform</title>
+<meta name="author" content="Dr. John Lewis">
+<meta name="description" content="Apex Educational Platform — Conversation Practice for Early Secondary learners. Six model dialogues, dual-voice text-to-speech, role-play recording studio, word bank and progress tracking. Works offline.">
+<style>
+/* =======================================================================
+   APEX CONVERSATION PRACTICE — ver 2
+   All colours are design tokens. The header/footer keep the Apex navy
+   brand frame in every theme; only the page palette changes.
+   ======================================================================= */
+
+/* ---------- 1. SHARED BRAND TOKENS (never changed by themes) ---------- */
+:root{
+  --navy:#0f172a;
+  --slate:#475569;
+  --gold:#facc15;
+  --green:#10b981;
+  --red:#dc2626;
+  --blue:#1a4fd6;
+  --violet:#8b5cf6;
+
+  --font:"Segoe UI", system-ui, -apple-system, "Helvetica Neue", Roboto, Arial, sans-serif;
+  --radius:14px;
+  --maxw:1140px;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.08);
+  --shadow:0 8px 26px rgba(15,23,42,.12);
+
+  /* Defaults (overridden by body[data-theme]) */
+  --bg:#f4f6ff;
+  --surface:#ffffff;
+  --text:#111a38;
+  --muted:#4a5878;
+  --line:#dee3f5;
+  --brand:#4338ca;
+  --brand-2:#0f766e;
+  --brand-ink:#ffffff;
+  --accent:#f59e0b;
+  --accent-ink:#3a2a00;
+  --info-soft:#ecebff;
+  --ok:#0b7a5a;
+  --ok-soft:#e3f7f0;
+  --err:#b3261e;
+  --err-soft:#fdecec;
+  --warn:#8a5a00;
+  --warn-soft:#fff5e0;
+}
+
+/* ---------- 2. AGE / ACCESSIBILITY THEMES ---------- */
+/* Early Secondary (12–15): indigo + teal, warm amber accent, low decoration */
+body[data-theme="early"]{
+  --bg:#f4f6ff;
+  --surface:#ffffff;
+  --text:#111a38;
+  --muted:#4a5878;
+  --line:#dee3f5;
+  --brand:#4338ca;
+  --brand-2:#0f766e;
+  --brand-ink:#ffffff;
+  --accent:#f59e0b;
+  --accent-ink:#3a2a00;
+  --info-soft:#ecebff;
+  --ok:#0b7a5a;
+  --ok-soft:#e3f7f0;
+  --err:#b3261e;
+  --err-soft:#fdecec;
+  --warn:#8a5a00;
+  --warn-soft:#fff5e0;
+}
+/* Senior Secondary (16–18): violet + cyan, denser contrast, calmer surfaces */
+body[data-theme="senior"]{
+  --bg:#f7f4ff;
+  --surface:#ffffff;
+  --text:#1b1236;
+  --muted:#524a70;
+  --line:#e6dffa;
+  --brand:#6d28d9;
+  --brand-2:#0e7490;
+  --brand-ink:#ffffff;
+  --accent:#fbbf24;
+  --accent-ink:#2b1d00;
+  --info-soft:#efe9ff;
+  --ok:#0b6b52;
+  --ok-soft:#e2f7f2;
+  --err:#b3261e;
+  --err-soft:#fdeaea;
+  --warn:#7a4a00;
+  --warn-soft:#fff6e2;
+}
+/* High-contrast theme for low vision / bright classrooms */
+body[data-theme="contrast"]{
+  --bg:#ffffff;
+  --surface:#ffffff;
+  --text:#000000;
+  --muted:#1a1a1a;
+  --line:#000000;
+  --brand:#0b3d91;
+  --brand-2:#004d40;
+  --brand-ink:#ffffff;
+  --accent:#ffd400;
+  --accent-ink:#000000;
+  --info-soft:#e8f0ff;
+  --ok:#005c3f;
+  --ok-soft:#e6f6ee;
+  --err:#a30000;
+  --err-soft:#ffe9e9;
+  --warn:#5a3a00;
+  --warn-soft:#fff3d0;
+}
+
+/* ---------- 3. BASE ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.55;
+  min-height:100vh;
+  position:relative;
+}
+[hidden]{display:none !important}
+img,svg{max-width:100%}
+h1,h2,h3,h4{margin:0 0 .4em;line-height:1.25}
+h1{font-size:1.35rem}
+h2{font-size:1.15rem}
+h3{font-size:1rem}
+p{margin:.35em 0}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 18px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Visible keyboard focus everywhere */
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+.app-header :focus-visible,.app-footer :focus-visible{outline-color:var(--gold)}
+
+.skip-link{
+  position:absolute;left:-9999px;top:0;z-index:100;
+  background:var(--gold);color:#0f172a;padding:10px 16px;border-radius:0 0 10px 0;font-weight:700;
+}
+.skip-link:focus{left:0}
+
+/* ---------- 4. WATERMARK (embedded in print/PDF too) ---------- */
+.watermark{
+  position:fixed;
+  inset:-25%;
+  z-index:0;
+  pointer-events:none;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='430' height='230'%3E%3Ctext x='12' y='120' font-family='Arial, Helvetica, sans-serif' font-size='26' font-weight='600' fill='%230f172a' fill-opacity='0.055' transform='rotate(-24 60 120)'%3EDr. John Lewis%3C/text%3E%3C/svg%3E");
+  background-repeat:repeat;
+  background-size:430px 230px;
+}
+
+/* ---------- 5. HEADER (brand frame — identical in every theme) ---------- */
+.app-header{
+  position:sticky;top:0;z-index:25;
+  background:var(--navy);
+  color:#e8eefc;
+  box-shadow:var(--shadow-sm);
+  border-bottom:3px solid var(--gold);
+}
+.app-header .wrap{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  min-height:66px;padding-top:9px;padding-bottom:9px;
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{
+  width:40px;height:40px;flex:0 0 40px;border-radius:12px;
+  background:linear-gradient(135deg,#1a4fd6,#8b5cf6);
+  display:grid;place-items:center;
+  color:#fff;font-weight:900;font-size:1.15rem;letter-spacing:.5px;
+  box-shadow:inset 0 0 0 2px rgba(250,204,21,.9);
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.brand-text strong{font-size:1rem;color:#fff;letter-spacing:.2px}
+.brand-text span{font-size:.76rem;color:#b9c4de}
+.header-tools{display:flex;align-items:center;gap:10px;margin-left:auto;flex-wrap:wrap}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(250,204,21,.16);color:var(--gold);
+  border:1px solid rgba(250,204,21,.5);
+  padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:800;letter-spacing:.05em;
+}
+.theme-pick{display:flex;align-items:center;gap:8px;font-size:.8rem;color:#b9c4de}
+.theme-pick select{
+  font:inherit;font-size:.82rem;padding:6px 8px;border-radius:9px;
+  border:1px solid #334155;background:#1e293b;color:#e8eefc;
+}
+
+/* ---------- 6. TABS ---------- */
+.tabs{
+  position:sticky;top:66px;z-index:20;
+  background:var(--surface);
+  border-bottom:1px solid var(--line);
+  box-shadow:var(--shadow-sm);
+}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+.tab{
+  border:0;background:transparent;font:inherit;font-weight:650;
+  color:var(--muted);padding:12px 14px;cursor:pointer;white-space:nowrap;
+  border-bottom:3px solid transparent;min-height:46px;
+}
+.tab:hover{color:var(--brand);background:var(--info-soft)}
+.tab[aria-selected="true"]{color:var(--brand);border-bottom-color:var(--brand)}
+
+/* ---------- 7. LAYOUT ---------- */
+main{position:relative;z-index:1;padding:22px 0 48px}
+.panel:focus{outline:none}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;box-shadow:var(--shadow-sm);margin-bottom:16px;
+}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row-between{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.hint{font-size:.83rem;color:var(--muted)}
+.small{font-size:.82rem}
+
+/* ---------- 8. FORM CONTROLS ---------- */
+label.field{display:flex;flex-direction:column;gap:6px;font-size:.83rem;font-weight:700;color:var(--muted)}
+select,input[type="text"],input[type="number"],input[type="range"]{
+  font:inherit;color:var(--text);background:var(--surface);
+  border:1px solid var(--line);border-radius:10px;padding:9px 10px;max-width:100%;
+}
+input[type="range"]{padding:0;height:38px;accent-color:var(--brand)}
+input[type="checkbox"]{width:20px;height:20px;accent-color:var(--brand)}
+.switch{display:inline-flex;align-items:center;gap:8px;font-size:.86rem;font-weight:650;color:var(--muted);cursor:pointer}
+
+/* ---------- 9. BUTTONS ---------- */
+.btn{
+  font:inherit;font-weight:650;border-radius:10px;border:1px solid var(--line);
+  background:var(--surface);color:var(--text);
+  padding:9px 14px;min-height:42px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:background .15s ease, transform .07s ease, filter .15s ease;
+}
+.btn:hover{background:var(--info-soft)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn-primary:hover{background:var(--brand);filter:brightness(1.1)}
+.btn-accent{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn-accent:hover{background:var(--accent);filter:brightness(1.05)}
+.btn-danger{background:var(--err);border-color:var(--err);color:#fff}
+.btn-danger:hover{background:var(--err);filter:brightness(1.08)}
+.btn.small{padding:5px 10px;min-height:34px;font-size:.82rem;border-radius:8px}
+.btn.rec{background:var(--err);border-color:var(--err);color:#fff}
+
+/* ---------- 10. DIALOGUE CARDS ---------- */
+.dlg{
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--surface);padding:14px;margin-bottom:14px;
+}
+.dlg-head{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{
+  font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+  background:var(--info-soft);color:var(--brand);
+  border:1px solid var(--line);padding:3px 9px;border-radius:999px;
+}
+.tag.ghost{background:transparent;color:var(--muted)}
+.dlg-setting{font-size:.87rem;color:var(--muted);margin:.4em 0 .6em}
+.lines{margin:6px 0 12px}
+.line{
+  display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;
+  padding:10px 0;border-bottom:1px dashed var(--line);
+}
+.line:last-child{border-bottom:0}
+.who{
+  font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;
+  padding:4px 9px;border-radius:999px;white-space:nowrap;
+  background:var(--info-soft);color:var(--brand);
+}
+.who-B{background:var(--ok-soft);color:var(--ok)}
+.bubble{flex:1 1 260px;margin:0;font-size:1rem}
+.line-actions{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.line-feedback{
+  flex:1 0 100%;margin:4px 0 0;font-size:.85rem;font-weight:650;
+  padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--info-soft);
+}
+.line-feedback.good{background:var(--ok-soft);color:var(--ok);border-color:var(--ok)}
+.line-feedback.mid{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
+.line-feedback.bad{background:var(--err-soft);color:var(--err);border-color:var(--err)}
+.word{
+  font:inherit;color:inherit;background:transparent;border:0;padding:0 1px;margin:0;
+  cursor:pointer;border-radius:4px;line-height:inherit;
+}
+.word:hover,.word:focus-visible{background:var(--accent);color:var(--accent-ink)}
+
+/* ---------- 11. STATUS BANNERS ---------- */
+.status{
+  border-radius:10px;padding:10px 12px;font-size:.87rem;font-weight:600;
+  border:1px solid var(--line);background:var(--info-soft);color:var(--brand);
+  margin-top:10px;
+}
+.status.ok{background:var(--ok-soft);color:var(--ok);border-color:var(--ok)}
+.status.warn{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
+.status.err{background:var(--err-soft);color:var(--err);border-color:var(--err)}
+
+/* ---------- 12. LIVE SUBTITLE BAR ---------- */
+.subtitle-bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:45;
+  background:rgba(15,23,42,.97);color:#e8eefc;
+  border-top:3px solid var(--gold);
+  padding:10px 0;
+  box-shadow:0 -6px 20px rgba(15,23,42,.3);
+}
+.subtitle-bar .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sub-who{
+  font-size:.7rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+  background:rgba(250,204,21,.2);color:var(--gold);
+  border:1px solid rgba(250,204,21,.55);padding:3px 9px;border-radius:999px;white-space:nowrap;
+}
+.sub-text{flex:1 1 300px;font-size:1.02rem;line-height:1.45}
+.sub-text .w{opacity:.55;transition:opacity .1s linear,color .1s linear}
+.sub-text .w.on{opacity:1;color:var(--gold);font-weight:800}
+body.has-subtitle{padding-bottom:96px}
+
+/* ---------- 13. SPEAKING STUDIO ---------- */
+.cue{
+  border:1px dashed var(--brand);border-radius:12px;padding:12px;
+  background:var(--info-soft);margin:12px 0;
+}
+.cue h3{color:var(--brand)}
+.timers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:10px}
+.timer{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:10px 12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;
+}
+.timer .clock{
+  font-size:1.7rem;font-weight:800;font-variant-numeric:tabular-nums;
+  color:var(--brand);letter-spacing:.02em;
+}
+.timer .clock.done{color:var(--err);animation:flash .6s ease 3}
+@keyframes flash{50%{opacity:.25}}
+.turn-box{
+  border:2px solid var(--accent);background:var(--warn-soft);border-radius:12px;
+  padding:12px;margin:12px 0;
+}
+.turn-box h4{margin:0 0 6px;color:var(--warn)}
+.turn-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.transcript{
+  font-size:.88rem;background:var(--surface);border:1px solid var(--line);
+  border-radius:10px;padding:10px;margin-top:8px;white-space:pre-wrap;
+}
+
+/* ---------- 14. WORD BANK / PROGRESS ---------- */
+.wordlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.wordcard{
+  border:1px solid var(--line);border-radius:12px;background:var(--surface);
+  padding:10px 12px;display:flex;flex-direction:column;gap:8px;
+}
+.wordcard strong{font-size:1.02rem;color:var(--brand)}
+.wordcard .src{font-size:.76rem;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:10px 0}
+.stat{
+  border:1px solid var(--line);border-radius:12px;background:var(--surface);
+  padding:12px;text-align:center;
+}
+.stat b{display:block;font-size:1.6rem;color:var(--brand);line-height:1.1}
+.stat span{font-size:.78rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+table.scores{width:100%;border-collapse:collapse;font-size:.88rem}
+table.scores th,table.scores td{padding:8px 6px;text-align:left;border-bottom:1px solid var(--line)}
+table.scores th{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.bar{
+  height:8px;border-radius:999px;background:var(--line);overflow:hidden;min-width:70px;
+}
+.bar > i{display:block;height:100%;background:var(--brand-2);border-radius:999px}
+
+/* ---------- 15. FOOTER + CONTACT ---------- */
+.app-footer{
+  position:relative;z-index:1;
+  background:var(--navy);color:#c7d2e6;
+  border-top:3px solid var(--gold);
+  padding:26px 0 30px;margin-top:24px;
+}
+.contact{
+  background:rgba(255,255,255,.05);
+  border:1px solid #334155;border-radius:var(--radius);
+  padding:16px;margin-bottom:18px;
+}
+.contact h3{color:#fff}
+.contact p{font-size:.86rem;color:#b9c4de}
+.contact-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+.contact-btn{
+  display:inline-flex;align-items:center;gap:10px;
+  text-decoration:none;font-weight:700;font-size:.92rem;
+  padding:11px 16px;border-radius:12px;min-height:46px;
+  border:1px solid transparent;transition:filter .15s ease, transform .07s ease;
+}
+.contact-btn:hover{filter:brightness(1.1)}
+.contact-btn:active{transform:translateY(1px)}
+.contact-btn.wa{background:#25D366;color:#04331a;border-color:#1da851}
+.contact-btn.mail{background:#e8eefc;color:#0f172a;border-color:#b9c4de}
+.contact-btn.is-disabled{background:#334155;color:#94a3b8;border-color:#475569;cursor:not-allowed}
+.contact-btn svg{width:22px;height:22px;flex:0 0 22px}
+.contact-help{margin-top:10px;font-size:.82rem;color:var(--gold);min-height:1.2em}
+.foot-line{display:flex;flex-direction:column;gap:6px;font-size:.8rem;color:#9fb0cd}
+.foot-line strong{color:#fff;font-size:.88rem}
+
+/* ---------- 16. MOTION / PRINT ---------- */
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;scroll-behavior:auto !important}
+}
+@media (max-width:640px){
+  .brand-text span{display:none}
+  .line-actions{margin-left:0;width:100%}
+  .tabs{top:0;position:static}
+  .app-header{position:static}
+}
+@media print{
+  .app-header,.tabs,.subtitle-bar,.btn,.contact-actions,.theme-pick,.skip-link{display:none !important}
+  body{background:#fff;color:#000}
+  .card,.dlg{border-color:#999;box-shadow:none}
+  .watermark{position:fixed;inset:0}
+}
+</style>
+</head>
+
+<body data-theme="early">
+<div class="watermark" aria-hidden="true"></div>
+<a class="skip-link" href="#mainContent">Skip to main content</a>
+
+<!-- ============================ HEADER ============================ -->
+<header class="app-header">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">A</div>
+      <div class="brand-text">
+        <strong>Apex Educational Platform</strong>
+        <span>Conversation Practice · Early Secondary</span>
+      </div>
+    </div>
+    <div class="header-tools">
+      <span class="chip" id="versionChip" title="File version">ver 2</span>
+      <label class="theme-pick">
+        <span>Theme</span>
+        <select id="themeSelect" aria-label="Choose a colour theme">
+          <option value="early">Early Secondary · Indigo &amp; Teal</option>
+          <option value="senior">Senior Secondary · Violet &amp; Amber</option>
+          <option value="contrast">High contrast</option>
+        </select>
+      </label>
+    </div>
+  </div>
+</header>
+
+<!-- ============================ TABS ============================ -->
+<nav class="tabs" aria-label="Main sections">
+  <div class="wrap" role="tablist" id="tablist">
+    <button class="tab" role="tab" id="tab-dialogues" aria-controls="panel-dialogues" aria-selected="true" data-panel="dialogues">📚 Dialogues</button>
+    <button class="tab" role="tab" id="tab-studio" aria-controls="panel-studio" aria-selected="false" tabindex="-1" data-panel="studio">🎭 Speaking Studio</button>
+    <button class="tab" role="tab" id="tab-words" aria-controls="panel-words" aria-selected="false" tabindex="-1" data-panel="words">📖 My Word Bank</button>
+    <button class="tab" role="tab" id="tab-progress" aria-controls="panel-progress" aria-selected="false" tabindex="-1" data-panel="progress">📈 Progress</button>
+    <button class="tab" role="tab" id="tab-help" aria-controls="panel-help" aria-selected="false" tabindex="-1" data-panel="help">❓ Help &amp; Changelog</button>
+  </div>
+</nav>
+
+<main id="mainContent">
+
+  <!-- ======================= DIALOGUES ======================= -->
+  <section id="panel-dialogues" class="panel" role="tabpanel" aria-labelledby="tab-dialogues" tabindex="0">
+    <div class="wrap">
+
+      <div class="card">
+        <h2>Voice &amp; playback settings</h2>
+        <div class="grid-3">
+          <label class="field">Voice A — preferred female
+            <select id="voiceASelect" aria-label="Voice A (preferred female voice)"></select>
+          </label>
+          <label class="field">Voice B — preferred male
+            <select id="voiceBSelect" aria-label="Voice B (preferred male voice)"></select>
+          </label>
+          <label class="field">Speech rate
+            <span class="row">
+              <input type="range" id="rateSlider" min="0.6" max="1.4" step="0.05" value="1" aria-label="Speech rate" style="flex:1 1 120px">
+              <output id="rateOut" for="rateSlider" style="font-weight:800;color:var(--brand)">1.00×</output>
+            </span>
+          </label>
+        </div>
+        <p class="hint" id="voiceStatus" role="status">Looking for installed voices…</p>
+      </div>
+
+      <div class="card">
+        <div class="row-between">
+          <h2>Six model dialogues</h2>
+          <div class="row">
+            <label class="switch"><input type="checkbox" id="speakFirstToggle"> Speak-first mode</label>
+            <label class="switch"><input type="checkbox" id="autoScrollToggle" checked> Auto-scroll subtitles</label>
+          </div>
+        </div>
+        <p class="hint">
+          Tap any word to save it to <strong>My Word Bank</strong>. Use 🔊 <em>Listen</em> on a single line,
+          🎤 <em>Say it</em> to check your pronunciation, or ▶ <em>Play full dialogue</em> to hear the whole scene.
+          In <strong>Speak-first mode</strong> you are invited to say each line yourself before the model voice plays it.
+        </p>
+        <div id="dialogueList"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================= SPEAKING STUDIO ======================= -->
+  <section id="panel-studio" class="panel" role="tabpanel" aria-labelledby="tab-studio" tabindex="0" hidden>
+    <div class="wrap">
+
+      <div class="card">
+        <h2>Speaking Studio</h2>
+        <div class="grid-3">
+          <label class="field">Dialogue
+            <select id="studioDialogue" aria-label="Choose a dialogue"></select>
+          </label>
+          <label class="field">Mode
+            <select id="studioMode" aria-label="Choose a practice mode">
+              <option value="roleplay">Role-play — you play one part</option>
+              <option value="shadow">Shadowing — repeat every line</option>
+              <option value="challenge">Challenge — your lines are hidden</option>
+            </select>
+          </label>
+          <label class="field">Your role
+            <select id="studioRole" aria-label="Choose your role"></select>
+          </label>
+        </div>
+
+        <div class="cue" id="cueCard">
+          <h3 id="cueTitle">Cue card</h3>
+          <p id="cueBody">Choose a dialogue to see your cue card.</p>
+          <div class="timers">
+            <div class="timer">
+              <span class="small" style="font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)">Preparation</span>
+              <span class="clock" id="prepClock" aria-live="off">00:30</span>
+              <div class="row">
+                <button class="btn small" id="prepStart">Start</button>
+                <button class="btn small" id="prepReset">Reset</button>
+              </div>
+            </div>
+            <div class="timer">
+              <span class="small" style="font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)">Talking</span>
+              <span class="clock" id="talkClock" aria-live="off">00:45</span>
+              <div class="row">
+                <button class="btn small" id="talkStart">Start</button>
+                <button class="btn small" id="talkReset">Reset</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:8px">
+          <button class="btn btn-primary" id="btnStartSession">● Start recording session</button>
+          <button class="btn" id="btnStopSession" disabled>■ Stop &amp; save</button>
+          <button class="btn" id="btnReplayRec" disabled>▶ Play conversation</button>
+          <button class="btn" id="btnDownloadRec" disabled>⬇ Download recording</button>
+          <button class="btn" id="btnStopSpeech">✋ Stop voice</button>
+        </div>
+
+        <div id="turnBox" class="turn-box" hidden>
+          <h4 id="turnTitle">Your turn</h4>
+          <p id="turnText" style="margin:0;font-weight:600"></p>
+          <p class="small" style="margin:6px 0 0">Speak now — <strong id="turnTimer">10</strong> seconds left.</p>
+          <div class="turn-actions">
+            <button class="btn small btn-accent" id="btnTurnDone">✔ Done, continue</button>
+            <button class="btn small" id="btnTurnSkip">⏭ Skip this line</button>
+          </div>
+        </div>
+
+        <div id="recStatus" class="status" role="status" aria-live="polite">
+          Microphone idle. Recording starts only when you press the button, so Android, iPhone and desktop browsers can ask permission safely.
+        </div>
+
+        <audio id="recAudio" controls hidden style="width:100%;margin-top:12px"></audio>
+      </div>
+
+      <div class="card">
+        <h3>Individual voice clip</h3>
+        <p class="hint">Record a single line on its own, play it back, download it, or run a speech-recognition check against the model line.</p>
+        <div class="grid-2">
+          <label class="field">Model line
+            <select id="clipLine" aria-label="Choose a line to record"></select>
+          </label>
+          <div class="row" style="align-items:flex-end">
+            <button class="btn rec" id="clipStart">● Record clip</button>
+            <button class="btn" id="clipStop" disabled>■ Stop</button>
+            <button class="btn" id="clipCheck" disabled>🎤 Check my speaking</button>
+          </div>
+        </div>
+        <audio id="clipAudio" controls hidden style="width:100%;margin-top:12px"></audio>
+        <a id="clipDownload" class="btn" hidden download style="margin-top:10px">⬇ Download clip</a>
+        <div id="clipStatus" class="status" role="status" aria-live="polite" hidden></div>
+        <div id="clipTranscript" class="transcript" hidden></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================= WORD BANK ======================= -->
+  <section id="panel-words" class="panel" role="tabpanel" aria-labelledby="tab-words" tabindex="0" hidden>
+    <div class="wrap">
+      <div class="card">
+        <div class="row-between">
+          <h2>My Word Bank</h2>
+          <div class="row">
+            <button class="btn small" id="btnWordExport">⬇ Export words (CSV)</button>
+            <button class="btn small btn-danger" id="btnWordClear">Clear all</button>
+          </div>
+        </div>
+        <p class="hint">Words you tap inside a dialogue are saved here automatically. Saved on this device only.</p>
+        <div id="wordBankList" class="wordlist"></div>
+        <p class="hint" id="wordBankEmpty">Your word bank is empty. Open <strong>Dialogues</strong> and tap any word to save it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= PROGRESS ======================= -->
+  <section id="panel-progress" class="panel" role="tabpanel" aria-labelledby="tab-progress" tabindex="0" hidden>
+    <div class="wrap">
+      <div class="card">
+        <h2>Your progress</h2>
+        <div class="stats" id="statsGrid"></div>
+        <div class="row">
+          <button class="btn" id="btnExport">⬇ Export progress (JSON)</button>
+          <button class="btn btn-danger" id="btnReset">Reset all progress</button>
+        </div>
+        <div id="progressStatus" class="status" role="status" aria-live="polite" hidden></div>
+      </div>
+
+      <div class="card">
+        <h3>Best scores</h3>
+        <div id="bestTable"><p class="hint">No scores yet. Complete a line check or a studio session to start tracking.</p></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Stopwatch</h3>
+          <p style="font-size:1.9rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--brand)" id="swDisplay">00:00.0</p>
+          <div class="row">
+            <button class="btn" id="swStart">Start</button>
+            <button class="btn" id="swReset">Reset</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Countdown timer</h3>
+          <label class="field" style="max-width:160px">Minutes
+            <input type="number" id="tmMinutes" min="1" max="60" value="5">
+          </label>
+          <p style="font-size:1.9rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--brand)" id="tmDisplay">05:00</p>
+          <div class="row">
+            <button class="btn" id="tmStart">Start</button>
+            <button class="btn" id="tmReset">Reset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= HELP / CHANGELOG ======================= -->
+  <section id="panel-help" class="panel" role="tabpanel" aria-labelledby="tab-help" tabindex="0" hidden>
+    <div class="wrap">
+      <div class="card">
+        <h2>How to use this file</h2>
+        <ol style="margin:.4em 0 .4em 1.1em;padding:0">
+          <li><strong>Dialogues</strong> — choose a voice for line A and line B, set the speech rate, then listen line by line or play the whole scene. Tap any word to save it.</li>
+          <li><strong>Say it</strong> — speak the line into your microphone; the page shows a word-match percentage against the model sentence.</li>
+          <li><strong>Speaking Studio</strong> — pick role-play, shadowing or challenge, press <em>Start recording session</em>, and the whole conversation (your voice plus the AI voice through your speakers) is recorded, playable and downloadable.</li>
+          <li><strong>My Word Bank</strong> and <strong>Progress</strong> save automatically on this device.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2>Change log</h2>
+        <h3>ver 2 — current release</h3>
+        <ul style="margin:.3em 0 .8em 1.1em;padding:0">
+          <li>Added the Speaking Studio: role-play, shadowing and challenge modes with preparation and talking timers.</li>
+          <li>Conversation recording with <code>MediaRecorder</code>: learner voice + AI voice captured together, replayable and downloadable (WebM/Opus with MP4 fallback for Android and iOS).</li>
+          <li>Individual voice clips with per-line speech-recognition word-match scoring.</li>
+          <li>Dual-voice system (Voice A preferred female / Voice B preferred male), speech-rate slider and a live subtitle bar with word-by-word highlighting.</li>
+          <li>My Word Bank (tap any word), per-activity best scores, stopwatch, countdown timer, JSON/CSV export.</li>
+          <li>Age-targeted theme variants built on shared CSS design tokens: Early Secondary (indigo &amp; teal), Senior Secondary (violet &amp; amber) and a high-contrast theme. The navy header, gold accent and footer stay identical in every theme.</li>
+          <li>Added the WhatsApp contact button (number supplied by the owner) and an email contact button with a clearly marked configuration placeholder.</li>
+          <li>Branding resolution: the brief used both “Dr. John Louis” and “Dr. John Lewis”. The author/owner field and the sample footer both read <strong>Dr. John Lewis</strong>, so that spelling is used consistently — watermark, footer and metadata.</li>
+        </ul>
+        <h3>ver 1 — base platform shell</h3>
+        <ul style="margin:.3em 0 0 1.1em;padding:0">
+          <li>Apex header, tab navigation, card layout and footer identity.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Honest limitations</h2>
+        <ul style="margin:.3em 0 0 1.1em;padding:0">
+          <li>The recorder captures the <strong>microphone</strong>. The AI voice reaches the recording through your speakers — with headphones on, only your own voice is captured. Echo cancellation is deliberately disabled so the AI voice can be picked up.</li>
+          <li>Microphone access needs a secure context: <code>https://</code> or <code>localhost</code>. Opening the file with <code>file://</code> may block the microphone in some browsers; the page tells you when that happens.</li>
+          <li>Speech recognition uses the browser engine (Chrome, Edge, Safari). Firefox does not support it; every other feature still works.</li>
+          <li>Text-to-speech voices depend on what is installed in your operating system.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================ FOOTER + CONTACT ============================ -->
+<footer class="app-footer">
+  <div class="wrap">
+    <div class="contact" id="contact">
+      <h3>Contact Dr. John Lewis</h3>
+      <p>Questions about a lesson, your progress or the speaking tasks? Send a message — the page never sends anything for you.</p>
+      <div class="contact-actions">
+        <a id="waBtn" class="contact-btn wa" href="#" target="_blank" rel="noopener noreferrer"
+           aria-label="Chat with Dr. John Lewis on WhatsApp (opens in a new tab)">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.11.82.83-3.04-.19-.31a8.19 8.19 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.23-8.23 2.2 0 4.26.86 5.81 2.42a8.16 8.16 0 0 1 2.41 5.82c0 4.54-3.7 8.21-8.23 8.21Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29Z"/>
+          </svg>
+          WhatsApp
+        </a>
+        <a id="mailBtn" class="contact-btn mail" href="#"
+           aria-label="Email Dr. John Lewis">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2 8-5.2H4l8 5.2Zm0 2.3L4 9.3V17h16V9.3l-8 5.2Z"/>
+          </svg>
+          Email
+        </a>
+      </div>
+      <p class="contact-help" id="contactHelp" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="foot-line">
+      <strong>Apex Educational Platform · Dr. John Lewis</strong>
+      <span>© <span id="yearSpan">2026</span> Apex Educational Platform · Conversation Practice · All Rights Reserved</span>
+      <span>Prepared and designed by Dr. John Lewis — Curriculum designer, Cambridge International Certified Examiner, and educational consultant.</span>
+      <span>Version ver 2 · file: apex_conversation_practice_ver2.html</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================ LIVE SUBTITLE BAR ============================ -->
+<div class="subtitle-bar" id="subtitleBar" hidden>
+  <div class="wrap">
+    <span class="sub-who" id="subtitleWho">A</span>
+    <span class="sub-text" id="subtitleText"></span>
+    <button class="btn small" id="subtitleStop">✋ Stop</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =====================================================================
+     1. CONFIGURATION — the owner can edit this block only
+     ===================================================================== */
+  var CONFIG = {
+    version: 'ver 2',
+    fileName: 'apex_conversation_practice_ver2.html',
+    brand: 'Apex Educational Platform',
+    author: 'Dr. John Lewis',
+
+    /* WhatsApp — number supplied by the owner as 0 1 2 1 1 0 0 1 1 1 2
+       (Egyptian national format 0121 100 1112). Converted to international
+       format, digits only, for the wa.me link: 20 + 1211001112.
+       >>> If the country code is different, change ONLY this line. <<< */
+    adminWhatsAppDigits: '201211001112',
+    adminWhatsAppDisplay: '+20 121 100 1112',
+
+    /* Email — NOT supplied by the owner yet.
+       Put the address here (e.g. 'john.lewis@apex-edu.org') and the email
+       button becomes live automatically. While it is empty the button shows a
+       clearly marked setup message instead of pretending to work. */
+    adminEmail: '',
+
+    whatsappPrefill:
+      'Hello Dr. John Lewis, I am using Apex Conversation Practice (ver 2) ' +
+      'and I would like some help with my speaking practice.',
+
+    storageKey: 'apex_conversation_practice_ver2'
+  };
+
+  /* =====================================================================
+     2. LEARNING CONTENT — six model dialogues
+     ===================================================================== */
+  var DIALOGUES = [
+    {
+      id: 'd1',
+      title: 'First Day at a New Secondary School',
+      level: 'A1–A2',
+      topic: 'School life',
+      setting: 'Lina is new at school. Omar introduces himself during the morning break.',
+      roles: { A: 'Omar', B: 'Lina' },
+      goal: 'Introduce yourself and ask simple questions.',
+      phrases: ['Nice to meet you.', 'Which class are you in?', 'I will show you around.'],
+      lines: [
+        { speaker: 'A', text: 'Hi! You are new here, right? I am Omar.' },
+        { speaker: 'B', text: 'Yes, it is my first day. I am Lina. Nice to meet you.' },
+        { speaker: 'A', text: 'Nice to meet you too. Which class are you in?' },
+        { speaker: 'B', text: 'I am in 8B. The building is huge and I got lost twice already!' },
+        { speaker: 'A', text: 'Do not worry. I will show you around at break.' },
+        { speaker: 'B', text: 'That would be really helpful. Thank you so much.' },
+        { speaker: 'A', text: 'No problem at all. Welcome to our school!' }
+      ]
+    },
+    {
+      id: 'd2',
+      title: 'Ordering at the School Café',
+      level: 'A1–A2',
+      topic: 'Food & drink',
+      setting: 'At the school café, a student orders lunch from the assistant.',
+      roles: { A: 'Café assistant', B: 'Student' },
+      goal: 'Order food politely and ask for the price.',
+      phrases: ['Can I have … please?', 'How much is it?', 'Could I have a receipt?'],
+      lines: [
+        { speaker: 'A', text: 'Good morning! What can I get you?' },
+        { speaker: 'B', text: 'Hi. Can I have a cheese sandwich and an orange juice, please?' },
+        { speaker: 'A', text: 'Of course. Would you like anything else?' },
+        { speaker: 'B', text: 'No, that is all, thank you. How much is it?' },
+        { speaker: 'A', text: 'That is forty-five pounds, please.' },
+        { speaker: 'B', text: 'Here you go. Could I have a receipt, please?' },
+        { speaker: 'A', text: 'Sure, here it is. Enjoy your lunch!' },
+        { speaker: 'B', text: 'Thanks a lot. Have a good day!' }
+      ]
+    },
+    {
+      id: 'd3',
+      title: 'Asking for Directions to the Library',
+      level: 'A2',
+      topic: 'Travel',
+      setting: 'A visitor stops a local person in the street to ask the way to the public library.',
+      roles: { A: 'Visitor', B: 'Local person' },
+      goal: 'Ask for and follow directions politely.',
+      phrases: ['Excuse me, could you tell me …?', 'Turn left at the traffic lights.', 'Is it far?'],
+      lines: [
+        { speaker: 'A', text: 'Excuse me, sorry to bother you. Could you tell me how to get to the public library?' },
+        { speaker: 'B', text: 'Of course. Go straight along this street, then turn left at the traffic lights.' },
+        { speaker: 'A', text: 'Left at the lights, got it. Is it far from here?' },
+        { speaker: 'B', text: 'Not really, it is about ten minutes on foot.' },
+        { speaker: 'A', text: 'Is there a bus I could take instead?' },
+        { speaker: 'B', text: 'Yes, the number twelve stops right outside.' },
+        { speaker: 'A', text: 'Perfect. Thank you very much for your help.' },
+        { speaker: 'B', text: 'You are welcome. Have a good day!' }
+      ]
+    },
+    {
+      id: 'd4',
+      title: 'Making Plans for the Weekend',
+      level: 'A2–B1',
+      topic: 'Free time',
+      setting: 'Adam calls his friend Sara to invite her to the sports centre on Saturday.',
+      roles: { A: 'Adam', B: 'Sara' },
+      goal: 'Invite someone, accept politely and arrange a time.',
+      phrases: ['Do you have any plans?', 'I would love to, but …', 'Count me in.'],
+      lines: [
+        { speaker: 'A', text: 'Hi Sara, do you have any plans for Saturday?' },
+        { speaker: 'B', text: 'Not yet. Why, what did you have in mind?' },
+        { speaker: 'A', text: 'A few of us are going to the sports centre. Do you want to come?' },
+        { speaker: 'B', text: 'I would love to, but I have to help my mum in the morning.' },
+        { speaker: 'A', text: 'That is fine, we are meeting at two in the afternoon.' },
+        { speaker: 'B', text: 'Great, count me in. Should I bring anything?' },
+        { speaker: 'A', text: 'Just comfortable clothes and some water.' },
+        { speaker: 'B', text: 'Perfect. See you there at two!' }
+      ]
+    },
+    {
+      id: 'd5',
+      title: 'Returning a Faulty Item to a Shop',
+      level: 'B1',
+      topic: 'Shopping',
+      setting: 'A customer returns a broken pair of headphones to a shop assistant.',
+      roles: { A: 'Customer', B: 'Shop assistant' },
+      goal: 'Explain a problem, ask for a refund and stay polite.',
+      phrases: ['I would like to return …', 'Do you have the receipt?', 'A refund, please.'],
+      lines: [
+        { speaker: 'A', text: 'Hello, I would like to return this pair of headphones, please.' },
+        { speaker: 'B', text: 'Certainly. Is there a problem with them?' },
+        { speaker: 'A', text: 'Yes, the left side stopped working after only two days.' },
+        { speaker: 'B', text: 'I am sorry about that. Do you have the receipt with you?' },
+        { speaker: 'A', text: 'Yes, here it is. I bought them last Friday.' },
+        { speaker: 'B', text: 'Thank you. Would you prefer a refund or an exchange?' },
+        { speaker: 'A', text: 'A refund, please.' },
+        { speaker: 'B', text: 'No problem. The money will be back on your card within three days.' }
+      ]
+    },
+    {
+      id: 'd6',
+      title: 'A Weekend Job Interview',
+      level: 'B1–B2',
+      topic: 'Work',
+      setting: 'A student is interviewed for a weekend job in a local shop.',
+      roles: { A: 'Interviewer', B: 'Candidate' },
+      goal: 'Talk about experience, strengths and availability.',
+      phrases: ['I would like to gain experience.', 'My greatest strength is …', 'I am free every weekend.'],
+      lines: [
+        { speaker: 'A', text: 'Good afternoon, please take a seat. Why do you want this weekend job?' },
+        { speaker: 'B', text: 'Good afternoon. I would like to gain experience and earn some money for my studies.' },
+        { speaker: 'A', text: 'Have you ever worked in a shop before?' },
+        { speaker: 'B', text: 'Not in a shop, but I helped at my uncle\'s café last summer.' },
+        { speaker: 'A', text: 'What would you say is your greatest strength?' },
+        { speaker: 'B', text: 'I am reliable and I learn quickly. I am also comfortable talking to customers.' },
+        { speaker: 'A', text: 'Good. Are you free on Saturday mornings?' },
+        { speaker: 'B', text: 'Yes, I am free every weekend from nine o\'clock.' },
+        { speaker: 'A', text: 'Excellent. We will call you by Friday. Thank you for coming.' },
+        { speaker: 'B', text: 'Thank you very much for your time.' }
+      ]
+    }
+  ];
+
+  /* =====================================================================
+     3. STATE + SAFE STORAGE
+     ===================================================================== */
+  function defaultState() {
+    return {
+      theme: 'early',
+      voiceA: '',
+      voiceB: '',
+      rate: 1,
+      speakFirst: false,
+      autoScroll: true,
+      turnSeconds: 10,
+      lastTab: 'dialogues',
+      wordBank: [],
+      best: {},
+      sessions: 0,
+      lineChecks: 0,
+      lastSessionDate: null
+    };
+  }
+
+  function loadState() {
+    var base = defaultState();
+    try {
+      var raw = localStorage.getItem(CONFIG.storageKey);
+      if (!raw) { return base; }
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') { return base; }
+      var merged = Object.assign(base, parsed);
+      if (!Array.isArray(merged.wordBank)) { merged.wordBank = []; }
+      if (!merged.best || typeof merged.best !== 'object') { merged.best = {}; }
+      return merged;
+    } catch (e) {
+      /* localStorage blocked (private mode, file://) — fall back to memory */
+      return base;
+    }
+  }
+
+  var state = loadState();
+
+  function saveState() {
+    try {
+      localStorage.setItem(CONFIG.storageKey, JSON.stringify(state));
+    } catch (e) {
+      /* Storage unavailable — the session still works, it just is not saved. */
+    }
+  }
+
+  /* =====================================================================
+     4. SMALL UTILITIES
+     ===================================================================== */
+  function el(id) { return document.getElementById(id); }
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function delay(ms) {
+    return new Promise(function (resolve) { setTimeout(resolve, ms); });
+  }
+
+  function clamp(n, lo, hi) { return Math.min(hi, Math.max(lo, n)); }
+
+  function setStatus(node, message, kind) {
+    if (!node) { return; }
+    node.textContent = message;
+    node.className = 'status' + (kind ? ' ' + kind : '');
+    node.hidden = false;
+  }
+
+  function getDialogue(id) {
+    for (var i = 0; i < DIALOGUES.length; i++) {
+      if (DIALOGUES[i].id === id) { return DIALOGUES[i]; }
+    }
+    return null;
+  }
+
+  function speakerName(dlg, key) {
+    return (dlg && dlg.roles && dlg.roles[key]) ? dlg.roles[key] : 'Speaker ' + key;
+  }
+
+  function todayISO() { return new Date().toISOString(); }
+
+  /* =====================================================================
+     5. THEME SWITCHING (design tokens only — structure never changes)
+     ===================================================================== */
+  var THEMES = ['early', 'senior', 'contrast'];
+
+  function applyTheme(name) {
+    if (THEMES.indexOf(name) === -1) { name = 'early'; }
+    document.body.setAttribute('data-theme', name);
+    state.theme = name;
+    saveState();
+    var sel = el('themeSelect');
+    if (sel) { sel.value = name; }
+  }
+
+  /* =====================================================================
+     6. SPEECH SYNTHESIS — voices, rate, word-by-word highlighting
+     ===================================================================== */
+  var allVoices = [];
+  var voiceSelectsBuilt = false;
+
+  var FEMALE_HINTS = ['female', 'zira', 'samantha', 'victoria', 'karen', 'moira', 'tessa',
+    'fiona', 'susan', 'serena', 'ava', 'allison', 'joanna', 'salli', 'amy', 'emma',
+    'sara', 'linda', 'heather', 'catherine', 'hazel', 'aria', 'jenny', 'michelle',
+    'sonia', 'libby', 'natasha', 'clara', 'google uk english female'];
+  var MALE_HINTS = ['male', 'david', 'daniel', 'alex', 'fred', 'mark', 'george', 'james',
+    'tom', 'oliver', 'arthur', 'guy', 'ryan', 'brian', 'christopher', 'eric', 'matthew',
+    'liam', 'gordon', 'aaron', 'adam', 'google uk english male'];
+
+  function voiceId(v) { return v.voiceURI || v.name || ''; }
+
+  function scoreVoice(v, hints) {
+    var hay = (v.name + ' ' + (v.voiceURI || '')).toLowerCase();
+    var score = 0;
+    for (var i = 0; i < hints.length; i++) {
+      if (hay.indexOf(hints[i]) !== -1) { score += (hints[i] === 'female' || hints[i] === 'male') ? 1 : 4; }
+    }
+    if (/^en/i.test(v.lang || '')) { score += 2; }
+    if (/^en-GB|^en-US/i.test(v.lang || '')) { score += 1; }
+    if (v.localService) { score += 1; }
+    return score;
+  }
+
+  function preferredVoice(pool, gender) {
+    var hints = gender === 'female' ? FEMALE_HINTS : MALE_HINTS;
+    var best = null;
+    var bestScore = -1;
+    for (var i = 0; i < pool.length; i++) {
+      var s = scoreVoice(pool[i], hints);
+      if (s > bestScore) { bestScore = s; best = pool[i]; }
+    }
+    return best || pool[0] || null;
+  }
+
+  function loadVoices() {
+    if (!('speechSynthesis' in window)) {
+      var vs = el('voiceStatus');
+      if (vs) { vs.textContent = 'This browser has no speech synthesis. All reading exercises and the recording studio still work.'; }
+      return;
+    }
+    var list;
+    try { list = window.speechSynthesis.getVoices() || []; }
+    catch (e) { list = []; }
+    if (!list.length) { return; }
+    allVoices = list;
+    buildVoiceSelects();
+  }
+
+  function buildVoiceSelects() {
+    var english = allVoices.filter(function (v) { return /^en/i.test(v.lang || ''); });
+    var pool = english.length ? english : allVoices;
+    if (!pool.length) { return; }
+
+    ['A', 'B'].forEach(function (key) {
+      var sel = el(key === 'A' ? 'voiceASelect' : 'voiceBSelect');
+      if (!sel) { return; }
+      var previous = state['voice' + key];
+      var frag = document.createDocumentFragment();
+
+      pool.forEach(function (v) {
+        var opt = document.createElement('option');
+        opt.value = voiceId(v);
+        opt.textContent = v.name + ' (' + v.lang + ')';
+        frag.appendChild(opt);
+      });
+
+      sel.innerHTML = '';
+      sel.appendChild(frag);
+
+      var match = null;
+      for (var i = 0; i < pool.length; i++) {
+        if (voiceId(pool[i]) === previous) { match = pool[i]; break; }
+      }
+      if (!match) { match = preferredVoice(pool, key === 'A' ? 'female' : 'male'); }
+      if (match) { sel.value = voiceId(match); }
+
+      state['voice' + key] = sel.value;
+      sel.onchange = function () {
+        state['voice' + key] = sel.value;
+        saveState();
+      };
+    });
+
+    voiceSelectsBuilt = true;
+    saveState();
+
+    var status = el('voiceStatus');
+    if (status) {
+      status.textContent = pool.length
+        ? pool.length + ' English voice(s) available. Voice A prefers a female voice, Voice B prefers a male voice — you can change both.'
+        : 'No English voices detected. The browser default voice will be used.';
+    }
+  }
+
+  function resolveVoice(key) {
+    if (!allVoices.length) { return null; }
+    var wanted = state['voice' + key];
+    for (var i = 0; i < allVoices.length; i++) {
+      if (voiceId(allVoices[i]) === wanted) { return allVoices[i]; }
+    }
+    return preferredVoice(allVoices, key === 'A' ? 'female' : 'male');
+  }
+
+  var stopSpeechRequested = false;
+
+  function stopAllSpeech() {
+    stopSpeechRequested = true;
+    try { window.speechSynthesis.cancel(); } catch (e) { /* ignore */ }
+  }
+
+  /* Times each word so the subtitle bar can highlight as the voice reads. */
+  function scheduleWords(text, rate, onWord) {
+    var words = String(text).split(/\s+/).filter(Boolean);
+    var timers = [];
+    var t = 110;
+    var safeRate = Math.max(0.5, rate || 1);
+
+    words.forEach(function (w, i) {
+      timers.push(setTimeout(function () {
+        try { onWord(i); } catch (e) { /* ignore */ }
+      }, t));
+      var ms = clamp(120 + w.length * 58, 120, 950) / safeRate;
+      t += ms;
+    });
+    timers.push(setTimeout(function () {
+      try { onWord(-1); } catch (e) { /* ignore */ }
+    }, t));
+
+    return { cancel: function () { timers.forEach(clearTimeout); } };
+  }
+
+  /**
+   * Speak one string. Resolves with 'end' | 'error' | 'unsupported' | 'timeout'.
+   * opts.onWord(index) receives each word index, then -1 when finished.
+   */
+  function speak(text, voiceKey, opts) {
+    opts = opts || {};
+    return new Promise(function (resolve) {
+      if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+        return resolve('unsupported');
+      }
+
+      var settled = false;
+      var scheduler = null;
+      var guard = null;
+
+      function finish(reason) {
+        if (settled) { return; }
+        settled = true;
+        if (scheduler) { scheduler.cancel(); }
+        if (guard) { clearTimeout(guard); }
+        if (opts.onWord) { try { opts.onWord(-1); } catch (e) { /* ignore */ } }
+        resolve(reason);
+      }
+
+      try {
+        var utter = new SpeechSynthesisUtterance(text);
+        var voice = resolveVoice(voiceKey);
+        if (voice) {
+          utter.voice = voice;
+          utter.lang = voice.lang || 'en-US';
+        } else {
+          utter.lang = 'en-US';
+        }
+        utter.rate = clamp(state.rate || 1, 0.5, 2);
+        utter.pitch = 1;
+        utter.volume = 1;
+
+        utter.onstart = function () {
+          if (opts.onWord) {
+            scheduler = scheduleWords(text, utter.rate, opts.onWord);
+          }
+        };
+        utter.onend = function () { finish('end'); };
+        utter.onerror = function () { finish('error'); };
+
+        try {
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+          }
+          if (window.speechSynthesis.paused) { window.speechSynthesis.resume(); }
+        } catch (e) { /* ignore */ }
+
+        window.speechSynthesis.speak(utter);
+
+        /* Watchdog: some engines never fire onend for long strings. */
+        guard = setTimeout(function () { finish('timeout'); }, 2500 + text.length * 160);
+      } catch (err) {
+        finish('error');
+      }
+    });
+  }
+
+  /* =====================================================================
+     7. LIVE SUBTITLE BAR
+     ===================================================================== */
+  var subtitleWords = [];
+
+  function showSubtitle(text, speakerLabel) {
+    var bar = el('subtitleBar');
+    var textHost = el('subtitleText');
+    var who = el('subtitleWho');
+    if (!bar || !textHost) { return; }
+
+    who.textContent = speakerLabel || 'A';
+    textHost.innerHTML = '';
+    subtitleWords = [];
+
+    String(text).split(/\s+/).filter(Boolean).forEach(function (w) {
+      var span = document.createElement('span');
+      span.className = 'w';
+      span.textContent = w + ' ';
+      textHost.appendChild(span);
+      subtitleWords.push(span);
+    });
+
+    bar.hidden = false;
+    document.body.classList.add('has-subtitle');
+  }
+
+  function setSubtitleWord(index) {
+    if (index < 0) {
+      subtitleWords.forEach(function (s) { s.classList.remove('on'); });
+      return;
+    }
+    subtitleWords.forEach(function (s, i) { s.classList.toggle('on', i === index); });
+    if (state.autoScroll && subtitleWords[index]) {
+      try {
+        subtitleWords[index].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      } catch (e) { /* ignore */ }
+    }
+  }
+
+  function hideSubtitle() {
+    var bar = el('subtitleBar');
+    if (bar) { bar.hidden = true; }
+    document.body.classList.remove('has-subtitle');
+    subtitleWords = [];
+  }
+
+  /* =====================================================================
+     8. DIALOGUE RENDERING
+     ===================================================================== */
+  function wordsToHTML(text) {
+    return String(text).split(/(\s+)/).map(function (chunk) {
+      if (/^\s+$/.test(chunk) || chunk === '') { return ' '; }
+      var clean = chunk.replace(/[^A-Za-z']/g, '');
+      if (clean.length < 2) { return esc(chunk); }
+      return '<button type="button" class="word" data-word="' + esc(clean) +
+        '" aria-label="Save ' + esc(clean) + ' to My Word Bank">' + esc(chunk) + '</button>';
+    }).join('');
+  }
+
+  function renderDialogues() {
+    var host = el('dialogueList');
+    if (!host) { return; }
+
+    host.innerHTML = DIALOGUES.map(function (d, i) {
+      var lines = d.lines.map(function (line, li) {
+        return '' +
+          '<div class="line" data-line="' + li + '">' +
+            '<span class="who who-' + line.speaker + '">' + esc(speakerName(d, line.speaker)) + '</span>' +
+            '<p class="bubble">' + wordsToHTML(line.text) + '</p>' +
+            '<div class="line-actions">' +
+              '<button class="btn small" data-act="listen" data-dlg="' + esc(d.id) + '" data-line="' + li + '"' +
+                ' aria-label="Listen to line ' + (li + 1) + ' of ' + esc(d.title) + '">🔊 Listen</button>' +
+              '<button class="btn small" data-act="say" data-dlg="' + esc(d.id) + '" data-line="' + li + '"' +
+                ' aria-label="Say line ' + (li + 1) + ' and check your speaking">🎤 Say it</button>' +
+            '</div>' +
+            '<p class="line-feedback" hidden></p>' +
+          '</div>';
+      }).join('');
+
+      return '' +
+        '<article class="dlg" data-dlg="' + esc(d.id) + '">' +
+          '<div class="dlg-head">' +
+            '<h3>' + (i + 1) + '. ' + esc(d.title) + '</h3>' +
+            '<div class="tags">' +
+              '<span class="tag">' + esc(d.level) + '</span>' +
+              '<span class="tag ghost">' + esc(d.topic) + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<p class="dlg-setting"><strong>Setting:</strong> ' + esc(d.setting) + '</p>' +
+          '<div class="lines">' + lines + '</div>' +
+          '<div class="row">' +
+            '<button class="btn btn-primary" data-act="playfull" data-dlg="' + esc(d.id) + '">▶ Play full dialogue</button>' +
+            '<button class="btn" data-act="practise" data-dlg="' + esc(d.id) + '">🎭 Practise in Speaking Studio</button>' +
+          '</div>' +
+        '</article>';
+    }).join('');
+  }
+
+  /* ---- shared playback token so any Stop button cancels everything ---- */
+  var playToken = 0;
+
+  function bumpPlayback() {
+    playToken++;
+    return playToken;
+  }
+
+  function currentPlayToken() { return playToken; }
+
+  /* =====================================================================
+     9. RECOGNITION (speech-to-text) + WORD MATCH
+     ===================================================================== */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  var recognitionBusy = false;
+
+  function tokenize(s) {
+    return String(s || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9'\s]/g, ' ')
+      .split(/\s+/)
+      .filter(Boolean);
+  }
+
+  function lcsLength(a, b) {
+    var m = a.length, n = b.length;
+    if (!m || !n) { return 0; }
+    var prev = new Array(n + 1).fill(0);
+    var cur = new Array(n + 1).fill(0);
+    for (var i = 1; i <= m; i++) {
+      for (var j = 1; j <= n; j++) {
+        cur[j] = (a[i - 1] === b[j - 1]) ? prev[j - 1] + 1 : Math.max(prev[j], cur[j - 1]);
+      }
+      var tmp = prev; prev = cur; cur = tmp;
+      cur.fill(0);
+    }
+    return prev[n];
+  }
+
+  function wordMatchPercent(spoken, target) {
+    var t = tokenize(target);
+    var s = tokenize(spoken);
+    if (!t.length) { return 0; }
+    if (!s.length) { return 0; }
+    return Math.round((lcsLength(s, t) / t.length) * 100);
+  }
+
+  /** One-shot recognition. Resolves { transcript } or { error }. */
+  function recognizeOnce() {
+    return new Promise(function (resolve) {
+      if (!SR) { return resolve({ error: 'unsupported' }); }
+      if (recognitionBusy) { return resolve({ error: 'busy' }); }
+
+      var recognition;
+      try { recognition = new SR(); }
+      catch (e) { return resolve({ error: 'init' }); }
+
+      recognitionBusy = true;
+      var settled = false;
+
+      function finish(payload) {
+        if (settled) { return; }
+        settled = true;
+        recognitionBusy = false;
+        try { recognition.stop(); } catch (e) { /* ignore */ }
+        resolve(payload);
+      }
+
+      recognition.lang = 'en-US';
+      recognition.continuous = false;
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.onresult = function (event) {
+        var text = '';
+        try {
+          for (var i = 0; i < event.results.length; i++) {
+            text += event.results[i][0].transcript + ' ';
+          }
+        } catch (e) { /* ignore */ }
+        finish({ transcript: text.trim() });
+      };
+      recognition.onerror = function (event) { finish({ error: (event && event.error) || 'error' }); };
+      recognition.onend = function () { finish({ transcript: '' }); };
+
+      try { recognition.start(); }
+      catch (e) { finish({ error: 'start' }); }
+
+      setTimeout(function () { finish({ error: 'timeout' }); }, 15000);
+    });
+  }
+
+  function recognitionErrorMessage(code) {
+    switch (code) {
+      case 'unsupported': return 'Speech recognition is not available in this browser. Try Chrome, Edge or Safari — everything else still works.';
+      case 'not-allowed': return 'Microphone permission was refused. Allow the microphone in your browser settings and try again.';
+      case 'no-speech': return 'No speech was detected. Move closer to the microphone and try again.';
+      case 'audio-capture': return 'No microphone was found on this device.';
+      case 'network': return 'Speech recognition needs a network connection in this browser.';
+      case 'busy': return 'The microphone is busy with another check. Please wait a moment.';
+      case 'timeout': return 'The check timed out. Please try again.';
+      default: return 'The speech check could not run. Please try again.';
+    }
+  }
+
+  /* =====================================================================
+     10. MICROPHONE RECORDER (conversation + individual clips)
+     ===================================================================== */
+  var MIME_CANDIDATES = [
+    'audio/webm;codecs=opus',
+    'audio/webm',
+    'audio/mp4',
+    'audio/ogg;codecs=opus',
+    'audio/mpeg'
+  ];
+
+  function pickMimeType() {
+    if (!window.MediaRecorder || !window.MediaRecorder.isTypeSupported) { return ''; }
+    for (var i = 0; i < MIME_CANDIDATES.length; i++) {
+      try {
+        if (window.MediaRecorder.isTypeSupported(MIME_CANDIDATES[i])) { return MIME_CANDIDATES[i]; }
+      } catch (e) { /* ignore */ }
+    }
+    return '';
+  }
+
+  function extensionFor(mime) {
+    if (!mime) { return 'webm'; }
+    if (mime.indexOf('mp4') !== -1) { return 'm4a'; }
+    if (mime.indexOf('ogg') !== -1) { return 'ogg'; }
+    if (mime.indexOf('mpeg') !== -1) { return 'mp3'; }
+    return 'webm';
+  }
+
+  function recordingSupported() {
+    return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+  }
+
+  function secureContextMessage() {
+    if (window.isSecureContext) { return ''; }
+    return 'Microphone access needs a secure page (https:// or localhost). ';
+  }
+
+  /* ---- conversation recorder ---- */
+  var rec = {
+    active: false,
+    paused: false,
+    recorder: null,
+    stream: null,
+    chunks: [],
+    mime: '',
+    blob: null,
+    url: '',
+
+    start: function () {
+      var self = this;
+      return new Promise(function (resolve) {
+        if (self.active) { return resolve({ ok: true }); }
+        if (!recordingSupported()) {
+          return resolve({ ok: false, reason: 'This browser cannot record audio (MediaRecorder is missing).' });
+        }
+        if (!window.isSecureContext) {
+          return resolve({ ok: false, reason: secureContextMessage() + 'Open the file from https:// or localhost, then try again.' });
+        }
+        if (recognitionBusy) {
+          return resolve({ ok: false, reason: 'A speech check is running. Wait for it to finish, then start recording.' });
+        }
+
+        navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: false,   /* let the speaker sound reach the mic */
+            noiseSuppression: false,
+            autoGainControl: false
+          }
+        }).then(function (stream) {
+          try {
+            var mime = pickMimeType();
+            var recorder = mime
+              ? new MediaRecorder(stream, { mimeType: mime })
+              : new MediaRecorder(stream);
+
+            self.stream = stream;
+            self.mime = recorder.mimeType || mime || 'audio/webm';
+            self.chunks = [];
+
+            recorder.ondataavailable = function (event) {
+              if (event.data && event.data.size > 0) { self.chunks.push(event.data); }
+            };
+            recorder.onerror = function () { /* handled on stop */ };
+
+            recorder.start(1000);
+            self.recorder = recorder;
+            self.active = true;
+            self.paused = false;
+            resolve({ ok: true });
+          } catch (err) {
+            try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) { /* ignore */ }
+            resolve({ ok: false, reason: 'The recorder could not be started on this device.' });
+          }
+        }).catch(function (err) {
+          var name = (err && err.name) || '';
+          var reason = 'Microphone permission was refused or no microphone was found.';
+          if (name === 'NotAllowedError') { reason = 'Microphone permission was refused. Allow it in the browser and try again.'; }
+          if (name === 'NotFoundError') { reason = 'No microphone was found on this device.'; }
+          if (name === 'NotReadableError') { reason = 'The microphone is already in use by another app.'; }
+          resolve({ ok: false, reason: reason + ' ' + secureContextMessage() });
+        });
+      });
+    },
+
+    pause: function () {
+      try {
+        if (this.recorder && this.recorder.state === 'recording') {
+          this.recorder.pause();
+          this.paused = true;
+        }
+      } catch (e) { /* ignore */ }
+    },
+
+    resume: function () {
+      try {
+        if (this.recorder && this.recorder.state === 'paused') {
+          this.recorder.resume();
+          this.paused = false;
+        }
+      } catch (e) { /* ignore */ }
+    },
+
+    stop: function () {
+      var self = this;
+      return new Promise(function (resolve) {
+        if (!self.recorder || self.recorder.state === 'inactive') {
+          self.active = false;
+          return resolve(self.blob);
+        }
+
+        self.recorder.onstop = function () {
+          try {
+            var type = self.mime || 'audio/webm';
+            self.blob = new Blob(self.chunks, { type: type });
+            if (self.url) { try { URL.revokeObjectURL(self.url); } catch (e) { /* ignore */ } }
+            self.url = URL.createObjectURL(self.blob);
+          } catch (e) {
+            self.blob = null;
+          }
+          self.active = false;
+          self.paused = false;
+          self.recorder = null;
+          resolve(self.blob);
+        };
+
+        try { self.recorder.stop(); }
+        catch (e) { self.active = false; resolve(null); }
+
+        try {
+          if (self.stream) { self.stream.getTracks().forEach(function (t) { t.stop(); }); }
+        } catch (e) { /* ignore */ }
+        self.stream = null;
+      });
+    }
+  };
+
+  /* ---- individual clip recorder ---- */
+  var clipRec = {
+    recorder: null,
+    stream: null,
+    chunks: [],
+    mime: '',
+    blob: null,
+    url: '',
+    active: false,
+
+    start: function () {
+      var self = this;
+      return new Promise(function (resolve) {
+        if (!recordingSupported()) {
+          return resolve({ ok: false, reason: 'This browser cannot record audio.' });
+        }
+        if (!window.isSecureContext) {
+          return resolve({ ok: false, reason: secureContextMessage() + 'Open the page from https:// or localhost.' });
+        }
+        if (rec.active) {
+          return resolve({ ok: false, reason: 'Stop the conversation session before recording a single clip.' });
+        }
+        if (recognitionBusy) {
+          return resolve({ ok: false, reason: 'A speech check is running. Please wait a moment.' });
+        }
+
+        navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+          try {
+            var mime = pickMimeType();
+            var recorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+            self.stream = stream;
+            self.mime = recorder.mimeType || mime || 'audio/webm';
+            self.chunks = [];
+            recorder.ondataavailable = function (e) {
+              if (e.data && e.data.size > 0) { self.chunks.push(e.data); }
+            };
+            recorder.start(500);
+            self.recorder = recorder;
+            self.active = true;
+            resolve({ ok: true });
+          } catch (err) {
+            try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) { /* ignore */ }
+            resolve({ ok: false, reason: 'The recorder could not be started.' });
+          }
+        }).catch(function (err) {
+          var name = (err && err.name) || '';
+          var reason = 'Microphone permission was refused or no microphone was found.';
+          if (name === 'NotAllowedError') { reason = 'Microphone permission was refused. Allow it in the browser and try again.'; }
+          resolve({ ok: false, reason: reason });
+        });
+      });
+    },
+
+    stop: function () {
+      var self = this;
+      return new Promise(function (resolve) {
+        if (!self.recorder || self.recorder.state === 'inactive') {
+          self.active = false;
+          return resolve(null);
+        }
+        self.recorder.onstop = function () {
+          try {
+            var type = self.mime || 'audio/webm';
+            self.blob = new Blob(self.chunks, { type: type });
+            if (self.url) { try { URL.revokeObjectURL(self.url); } catch (e) { /* ignore */ } }
+            self.url = URL.createObjectURL(self.blob);
+          } catch (e) { self.blob = null; }
+          self.active = false;
+          self.recorder = null;
+          resolve(self.blob);
+        };
+        try { self.recorder.stop(); } catch (e) { self.active = false; resolve(null); }
+        try { if (self.stream) { self.stream.getTracks().forEach(function (t) { t.stop(); }); } } catch (e) { /* ignore */ }
+        self.stream = null;
+      });
+    }
+  };
+
+  function downloadBlob(blob, filename) {
+    if (!blob) { return false; }
+    try {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  /* =====================================================================
+     11. TURN PROMPT WINDOW (used by speak-first and the studio)
+     ===================================================================== */
+  var turnResolver = null;
+
+  function openTurnWindow(options) {
+    return new Promise(function (resolve) {
+      var box = el('turnBox');
+      var title = el('turnTitle');
+      var text = el('turnText');
+      var timerOut = el('turnTimer');
+      var doneBtn = el('btnTurnDone');
+      var skipBtn = el('btnTurnSkip');
+      if (!box || !title || !text || !timerOut) { return resolve('skip'); }
+
+      title.textContent = options.title || 'Your turn';
+      text.textContent = options.showText === false ? '•••  (say it from memory)  •••' : (options.text || '');
+      box.hidden = false;
+
+      var remain = clamp(options.seconds || 10, 3, 120);
+      timerOut.textContent = String(remain);
+      var finished = false;
+
+      function close(result) {
+        if (finished) { return; }
+        finished = true;
+        clearInterval(tick);
+        box.hidden = true;
+        doneBtn.onclick = null;
+        skipBtn.onclick = null;
+        turnResolver = null;
+        resolve(result);
+      }
+
+      var tick = setInterval(function () {
+        if (options.isCancelled && options.isCancelled()) { return close('cancel'); }
+        remain -= 1;
+        timerOut.textContent = String(Math.max(0, remain));
+        if (remain <= 0) { close('timeout'); }
+      }, 1000);
+
+      doneBtn.onclick = function () { close('done'); };
+      skipBtn.onclick = function () { close('skip'); };
+      turnResolver = close;
+
+      try { doneBtn.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+    });
+  }
+
+  function closeTurnWindow() {
+    if (typeof turnResolver === 'function') {
+      try { turnResolver('cancel'); } catch (e) { /* ignore */ }
+      turnResolver = null;
+    }
+  }
+
+  /* =====================================================================
+     12. DIALOGUE PLAYBACK (listen / play full / speak-first)
+     ===================================================================== */
+  async function speakLine(line, dlg, token) {
+    if (token !== undefined && token !== currentPlayToken()) { return; }
+    showSubtitle(line.text, speakerName(dlg, line.speaker));
+    await speak(line.text, line.speaker, { onWord: setSubtitleWord });
+    if (token !== undefined && token !== currentPlayToken()) { return; }
+    hideSubtitle();
+  }
+
+  async function playFullDialogue(dlgId) {
+    var dlg = getDialogue(dlgId);
+    if (!dlg) { return; }
+
+    var token = bumpPlayback();
+    var speakFirst = !!state.speakFirst;
+
+    for (var i = 0; i < dlg.lines.length; i++) {
+      if (token !== currentPlayToken()) { return; }
+      var line = dlg.lines[i];
+
+      if (speakFirst) {
+        var result = await openTurnWindow({
+          title: 'Speak first — ' + speakerName(dlg, line.speaker),
+          text: line.text,
+          seconds: 8,
+          isCancelled: function () { return token !== currentPlayToken(); }
+        });
+        if (result === 'cancel' || token !== currentPlayToken()) { return; }
+      }
+
+      await speakLine(line, dlg, token);
+      if (token !== currentPlayToken()) { return; }
+      await delay(280);
+    }
+    hideSubtitle();
+  }
+
+  /* =====================================================================
+     13. SPEAKING STUDIO SESSION
+     ===================================================================== */
+  var session = {
+    running: false,
+    token: 0,
+    dlg: null,
+    mode: 'roleplay',
+    myRole: 'B'
+  };
+
+  function updateStudioRoleOptions() {
+    var dlg = getDialogue(el('studioDialogue').value);
+    var roleSel = el('studioRole');
+    if (!dlg || !roleSel) { return; }
+
+    var previous = roleSel.value || 'B';
+    roleSel.innerHTML = '';
+    ['A', 'B'].forEach(function (key) {
+      var opt = document.createElement('option');
+      opt.value = key;
+      opt.textContent = key + ' — ' + speakerName(dlg, key);
+      roleSel.appendChild(opt);
+    });
+    roleSel.value = (previous === 'A' || previous === 'B') ? previous : 'B';
+    updateCueCard();
+  }
+
+  function updateCueCard() {
+    var dlg = getDialogue(el('studioDialogue').value);
+    var mode = el('studioMode') ? el('studioMode').value : 'roleplay';
+    var myRole = el('studioRole') ? (el('studioRole').value || 'B') : 'B';
+    var title = el('cueTitle');
+    var body = el('cueBody');
+    if (!dlg || !title || !body) { return; }
+
+    var other = myRole === 'A' ? 'B' : 'A';
+    title.textContent = dlg.title + ' — ' + dlg.level;
+
+    var text = '';
+    if (mode === 'roleplay') {
+      text = 'You are ' + speakerName(dlg, myRole) + '. The AI voice plays ' +
+        speakerName(dlg, other) + '. When it is your turn, speak your line out loud; ' +
+        'the microphone keeps recording so the whole conversation can be played back.';
+    } else if (mode === 'shadow') {
+      text = 'Listen to every line and repeat it immediately, copying the rhythm and intonation. ' +
+        'The AI voice plays both parts; your voice is recorded on top.';
+    } else {
+      text = 'Challenge mode: your lines are hidden. Read the cue, then say your line from memory ' +
+        'before the timer runs out. You are ' + speakerName(dlg, myRole) + '.';
+    }
+    text += ' Goal: ' + dlg.goal + ' Useful phrases: ' + dlg.phrases.join(' · ');
+    body.textContent = text;
+  }
+
+  function setSessionButtons(running) {
+    el('btnStartSession').disabled = running;
+    el('btnStopSession').disabled = !running;
+  }
+
+  async function startSession() {
+    if (session.running) { return; }
+
+    var dlg = getDialogue(el('studioDialogue').value);
+    if (!dlg) { setStatus(el('recStatus'), 'Choose a dialogue first.', 'warn'); return; }
+
+    session.dlg = dlg;
+    session.mode = el('studioMode').value;
+    session.myRole = el('studioRole').value || 'B';
+
+    setStatus(el('recStatus'), 'Asking for microphone permission…', '');
+
+    var started = await rec.start();
+    var recording = started.ok;
+
+    if (!recording) {
+      setStatus(el('recStatus'),
+        started.reason + ' You can still run the session without recording — press “Start recording session” again after fixing the microphone.',
+        'warn');
+      /* Run the practice anyway, without recording, so the learner is never blocked. */
+    } else {
+      setStatus(el('recStatus'), '● Recording. Speak clearly — your voice and the AI voice are being captured together.', 'ok');
+    }
+
+    session.running = true;
+    var token = ++session.token;
+    setSessionButtons(true);
+
+    await runSession(token, recording);
+  }
+
+  function sessionCancelled(token) { return token !== session.token; }
+
+  async function runSession(token, recording) {
+    var dlg = session.dlg;
+    var mode = session.mode;
+    var myRole = session.myRole;
+    var completed = 0;
+
+    for (var i = 0; i < dlg.lines.length; i++) {
+      if (sessionCancelled(token)) { return; }
+      var line = dlg.lines[i];
+      var mine = (line.speaker === myRole) && (mode !== 'shadow');
+
+      if (mine) {
+        var result = await openTurnWindow({
+          title: 'Your turn — ' + speakerName(dlg, line.speaker),
+          text: line.text,
+          showText: mode !== 'challenge',
+          seconds: state.turnSeconds || 10,
+          isCancelled: function () { return sessionCancelled(token); }
+        });
+        if (result === 'cancel' || sessionCancelled(token)) { return; }
+        if (result !== 'skip') { completed++; }
+      } else {
+        await speakLine(line, dlg, undefined);
+        completed++;
+      }
+
+      if (sessionCancelled(token)) { return; }
+      await delay(320);
+    }
+
+    if (sessionCancelled(token)) { return; }
+    await finishSession(recording, Math.round((completed / dlg.lines.length) * 100));
+  }
+
+  async function finishSession(recording, score) {
+    session.running = false;
+    setSessionButtons(false);
+    hideSubtitle();
+
+    var dlg = session.dlg || getDialogue(el('studioDialogue').value);
+    var key = 'studio:' + (dlg ? dlg.id : 'x') + ':' + session.mode;
+    var label = 'Studio · ' + (dlg ? dlg.title : 'Dialogue') + ' · ' + session.mode;
+    recordBest(key, label, score);
+
+    state.sessions = (state.sessions || 0) + 1;
+    state.lastSessionDate = todayISO();
+    saveState();
+    updateStats();
+
+    if (!recording) {
+      setStatus(el('recStatus'), 'Session finished without recording (microphone unavailable). Score: ' + score + '%.', 'warn');
+      return;
+    }
+
+    var blob = await rec.stop();
+    if (blob) {
+      var audio = el('recAudio');
+      audio.src = rec.url;
+      audio.hidden = false;
+      el('btnReplayRec').disabled = false;
+      el('btnDownloadRec').disabled = false;
+      setStatus(el('recStatus'), 'Session saved · score ' + score + '%. Press ▶ Play conversation to listen, or ⬇ Download recording to keep it.', 'ok');
+    } else {
+      setStatus(el('recStatus'), 'Session finished, but the recording could not be saved on this device.', 'warn');
+    }
+  }
+
+  async function stopSession() {
+    if (!session.running) { return; }
+    session.token++;
+    session.running = false;
+    closeTurnWindow();
+    bumpPlayback();
+    stopAllSpeech();
+    hideSubtitle();
+    setSessionButtons(false);
+
+    if (rec.active) {
+      var blob = await rec.stop();
+      if (blob) {
+        var audio = el('recAudio');
+        audio.src = rec.url;
+        audio.hidden = false;
+        el('btnReplayRec').disabled = false;
+        el('btnDownloadRec').disabled = false;
+        setStatus(el('recStatus'), 'Recording stopped and saved. Press ▶ Play conversation or ⬇ Download recording.', 'ok');
+      } else {
+        setStatus(el('recStatus'), 'Recording stopped, but no audio was captured.', 'warn');
+      }
+    }
+  }
+
+  /* =====================================================================
+     14. PER-LINE "SAY IT" CHECK (recorder is paused to avoid mic clash)
+     ===================================================================== */
+  async function checkLine(dlgId, lineIndex, feedbackNode) {
+    var dlg = getDialogue(dlgId);
+    if (!dlg || !dlg.lines[lineIndex]) { return; }
+    var target = dlg.lines[lineIndex].text;
+
+    if (!SR) {
+      feedbackNode.hidden = false;
+      feedbackNode.className = 'line-feedback bad';
+      feedbackNode.textContent = recognitionErrorMessage('unsupported');
+      return;
+    }
+
+    var pausedRecorder = false;
+    if (rec.active && !rec.paused) { rec.pause(); pausedRecorder = true; }
+
+    feedbackNode.hidden = false;
+    feedbackNode.className = 'line-feedback';
+    feedbackNode.textContent = '🎤 Listening… say the line now.';
+
+    bumpPlayback();
+    stopAllSpeech();
+
+    var result = await recognizeOnce();
+
+    if (pausedRecorder) { rec.resume(); }
+
+    if (result.error) {
+      feedbackNode.className = 'line-feedback bad';
+      feedbackNode.textContent = recognitionErrorMessage(result.error);
+      return;
+    }
+
+    var pct = wordMatchPercent(result.transcript, target);
+    var kind = pct >= 80 ? 'good' : (pct >= 50 ? 'mid' : 'bad');
+    feedbackNode.className = 'line-feedback ' + kind;
+    feedbackNode.textContent = 'Heard: “' + result.transcript + '” — word match ' + pct + '%.' +
+      (pct >= 80 ? ' Excellent!' : ' Listen once more and try to match every word.');
+
+    state.lineChecks = (state.lineChecks || 0) + 1;
+    recordBest('say:' + dlgId + ':' + lineIndex,
+      'Line check · ' + dlg.title + ' · line ' + (lineIndex + 1), pct);
+    saveState();
+    updateStats();
+  }
+
+  /* =====================================================================
+     15. WORD BANK
+     ===================================================================== */
+  function addWord(word, source) {
+    var clean = String(word || '').trim();
+    if (clean.length < 2) { return; }
+    var exists = state.wordBank.some(function (w) {
+      return String(w.word).toLowerCase() === clean.toLowerCase();
+    });
+    if (exists) { return; }
+
+    state.wordBank.unshift({
+      word: clean,
+      source: source || '',
+      date: todayISO()
+    });
+    saveState();
+    renderWordBank();
+    updateStats();
+  }
+
+  function removeWord(index) {
+    if (index < 0 || index >= state.wordBank.length) { return; }
+    state.wordBank.splice(index, 1);
+    saveState();
+    renderWordBank();
+    updateStats();
+  }
+
+  function renderWordBank() {
+    var host = el('wordBankList');
+    var empty = el('wordBankEmpty');
+    if (!host) { return; }
+
+    if (!state.wordBank.length) {
+      host.innerHTML = '';
+      if (empty) { empty.hidden = false; }
+      return;
+    }
+    if (empty) { empty.hidden = true; }
+
+    host.innerHTML = state.wordBank.map(function (w, i) {
+      return '' +
+        '<div class="wordcard">' +
+          '<strong>' + esc(w.word) + '</strong>' +
+          '<span class="src">' + esc(w.source || 'Dialogue') + '</span>' +
+          '<div class="row">' +
+            '<button class="btn small" data-wordact="listen" data-idx="' + i + '" aria-label="Listen to ' + esc(w.word) + '">🔊 Listen</button>' +
+            '<button class="btn small" data-wordact="delete" data-idx="' + i + '" aria-label="Remove ' + esc(w.word) + ' from the word bank">✕ Remove</button>' +
+          '</div>' +
+        '</div>';
+    }).join('');
+  }
+
+  function exportWordsCSV() {
+    if (!state.wordBank.length) { return false; }
+    var rows = [['word', 'source', 'date']];
+    state.wordBank.forEach(function (w) {
+      rows.push([w.word, w.source || '', w.date || '']);
+    });
+    var csv = rows.map(function (r) {
+      return r.map(function (cell) {
+        return '"' + String(cell).replace(/"/g, '""') + '"';
+      }).join(',');
+    }).join('\r\n');
+
+    var blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
+    return downloadBlob(blob, 'apex_word_bank_ver2.csv');
+  }
+
+  /* =====================================================================
+     16. PROGRESS, BEST SCORES, STATS
+     ===================================================================== */
+  function recordBest(key, label, score) {
+    var existing = state.best[key];
+    if (!existing || score > existing.score) {
+      state.best[key] = { label: label, score: score, date: todayISO() };
+      saveState();
+      renderBestTable();
+    }
+  }
+
+  function renderBestTable() {
+    var host = el('bestTable');
+    if (!host) { return; }
+
+    var keys = Object.keys(state.best);
+    if (!keys.length) {
+      host.innerHTML = '<p class="hint">No scores yet. Complete a line check or a studio session to start tracking.</p>';
+      return;
+    }
+
+    keys.sort(function (a, b) {
+      var da = state.best[a].date || '';
+      var db = state.best[b].date || '';
+      if (da < db) { return 1; }
+      if (da > db) { return -1; }
+      return 0;
+    });
+
+    var rows = keys.slice(0, 30).map(function (k) {
+      var item = state.best[k];
+      var pct = clamp(item.score, 0, 100);
+      var when = '';
+      try { when = new Date(item.date).toLocaleDateString(); } catch (e) { when = ''; }
+      return '' +
+        '<tr>' +
+          '<td>' + esc(item.label) + '</td>' +
+          '<td style="min-width:110px">' +
+            '<div class="row" style="gap:8px;flex-wrap:nowrap">' +
+              '<span class="bar" style="flex:1 1 60px"><i style="width:' + pct + '%"></i></span>' +
+              '<strong>' + pct + '%</strong>' +
+            '</div>' +
+          '</td>' +
+          '<td class="small">' + esc(when) + '</td>' +
+        '</tr>';
+    }).join('');
+
+    host.innerHTML = '' +
+      '<table class="scores">' +
+        '<thead><tr><th scope="col">Activity</th><th scope="col">Best</th><th scope="col">Date</th></tr></thead>' +
+        '<tbody>' + rows + '</tbody>' +
+      '</table>';
+  }
+
+  function updateStats() {
+    var grid = el('statsGrid');
+    if (!grid) { return; }
+
+    var bestCount = Object.keys(state.best).length;
+    var stats = [
+      { value: String(state.sessions || 0), label: 'Studio sessions' },
+      { value: String(state.lineChecks || 0), label: 'Line checks' },
+      { value: String(state.wordBank.length), label: 'Words saved' },
+      { value: String(bestCount), label: 'Scored activities' }
+    ];
+
+    grid.innerHTML = stats.map(function (s) {
+      return '<div class="stat"><b>' + esc(s.value) + '</b><span>' + esc(s.label) + '</span></div>';
+    }).join('');
+
+    renderBestTable();
+  }
+
+  function exportProgress() {
+    var payload = {
+      app: 'Apex Conversation Practice',
+      version: CONFIG.version,
+      author: CONFIG.author,
+      exportedAt: todayISO(),
+      watermark: 'Dr. John Lewis',
+      data: state
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    return downloadBlob(blob, 'apex_conversation_progress_ver2.json');
+  }
+
+  function resetProgress() {
+    state = defaultState();
+    state.theme = document.body.getAttribute('data-theme') || 'early';
+    saveState();
+    updateStats();
+    renderWordBank();
+    renderBestTable();
+    setStatus(el('progressStatus'), 'Progress, scores and word bank have been reset on this device.', 'ok');
+  }
+
+  /* =====================================================================
+     17. STOPWATCH + COUNTDOWN TIMER
+     ===================================================================== */
+  function initStopwatch() {
+    var display = el('swDisplay');
+    var startBtn = el('swStart');
+    var resetBtn = el('swReset');
+    if (!display || !startBtn || !resetBtn) { return; }
+
+    var elapsed = 0;
+    var running = false;
+    var startedAt = 0;
+    var interval = null;
+
+    function format(ms) {
+      var totalTenths = Math.floor(ms / 100);
+      var tenths = totalTenths % 10;
+      var totalSeconds = Math.floor(totalTenths / 10);
+      var secs = totalSeconds % 60;
+      var mins = Math.floor(totalSeconds / 60);
+      return String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0') + '.' + tenths;
+    }
+
+    function render() { display.textContent = format(elapsed); }
+
+    function stop() {
+      if (interval) { clearInterval(interval); interval = null; }
+      running = false;
+      startBtn.textContent = 'Start';
+    }
+
+    startBtn.addEventListener('click', function () {
+      if (running) {
+        elapsed += Date.now() - startedAt;
+        stop();
+        render();
+        return;
+      }
+      running = true;
+      startedAt = Date.now();
+      startBtn.textContent = 'Pause';
+      interval = setInterval(function () {
+        render();
+        display.textContent = format(elapsed + (Date.now() - startedAt));
+      }, 100);
+    });
+
+    resetBtn.addEventListener('click', function () {
+      stop();
+      elapsed = 0;
+      render();
+    });
+
+    render();
+  }
+
+  function initCountdown() {
+    var display = el('tmDisplay');
+    var minutes = el('tmMinutes');
+    var startBtn = el('tmStart');
+    var resetBtn = el('tmReset');
+    if (!display || !minutes || !startBtn || !resetBtn) { return; }
+
+    var remain = 300;
+    var interval = null;
+    var running = false;
+
+    function format(totalSeconds) {
+      var s = Math.max(0, totalSeconds);
+      return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    }
+
+    function render() { display.textContent = format(remain); }
+
+    function stop() {
+      if (interval) { clearInterval(interval); interval = null; }
+      running = false;
+      startBtn.textContent = 'Start';
+    }
+
+    startBtn.addEventListener('click', function () {
+      if (running) { stop(); return; }
+      if (remain <= 0) { remain = clamp(parseInt(minutes.value, 10) || 5, 1, 60) * 60; }
+      running = true;
+      startBtn.textContent = 'Pause';
+      interval = setInterval(function () {
+        remain -= 1;
+        render();
+        if (remain <= 0) {
+          stop();
+          display.style.color = 'var(--err)';
+          setTimeout(function () { display.style.color = ''; }, 2500);
+        }
+      }, 1000);
+    });
+
+    resetBtn.addEventListener('click', function () {
+      stop();
+      remain = clamp(parseInt(minutes.value, 10) || 5, 1, 60) * 60;
+      render();
+    });
+
+    minutes.addEventListener('change', function () {
+      if (!running) {
+        remain = clamp(parseInt(minutes.value, 10) || 5, 1, 60) * 60;
+        render();
+      }
+    });
+
+    render();
+  }
+
+  /* Cue-card preparation and talking timers */
+  function makeCueTimer(clockId, startId, resetId, seconds) {
+    var clock = el(clockId);
+    var startBtn = el(startId);
+    var resetBtn = el(resetId);
+    if (!clock || !startBtn || !resetBtn) { return; }
+
+    var remain = seconds;
+    var interval = null;
+    var running = false;
+
+    function format(totalSeconds) {
+      var s = Math.max(0, totalSeconds);
+      return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    }
+
+    function render() { clock.textContent = format(remain); }
+
+    function stop() {
+      if (interval) { clearInterval(interval); interval = null; }
+      running = false;
+      startBtn.textContent = 'Start';
+    }
+
+    startBtn.addEventListener('click', function () {
+      if (running) { stop(); return; }
+      if (remain <= 0) { remain = seconds; }
+      running = true;
+      startBtn.textContent = 'Pause';
+      clock.classList.remove('done');
+      interval = setInterval(function () {
+        remain -= 1;
+        render();
+        if (remain <= 0) {
+          stop();
+          clock.classList.add('done');
+        }
+      }, 1000);
+    });
+
+    resetBtn.addEventListener('click', function () {
+      stop();
+      remain = seconds;
+      clock.classList.remove('done');
+      render();
+    });
+
+    render();
+  }
+
+  /* =====================================================================
+     18. CONTACT (WhatsApp + Email)
+     ===================================================================== */
+  function setContactHelp(message) {
+    var node = el('contactHelp');
+    if (node) { node.textContent = message; }
+  }
+
+  function initContact() {
+    var waBtn = el('waBtn');
+    var mailBtn = el('mailBtn');
+
+    /* ---- WhatsApp ---- */
+    if (waBtn) {
+      var digits = String(CONFIG.adminWhatsAppDigits || '').replace(/\D/g, '');
+      if (digits.length >= 8) {
+        var message = encodeURIComponent(CONFIG.whatsappPrefill);
+        waBtn.href = 'https://wa.me/' + digits + '?text=' + message;
+        waBtn.target = '_blank';
+        waBtn.rel = 'noopener noreferrer';
+        waBtn.classList.remove('is-disabled');
+        waBtn.removeAttribute('aria-disabled');
+        waBtn.setAttribute('aria-label',
+          'Chat with Dr. John Lewis on WhatsApp at ' + CONFIG.adminWhatsAppDisplay + ' (opens in a new tab)');
+        waBtn.addEventListener('click', function () {
+          setContactHelp('WhatsApp opens in a new tab with a ready-made message. Review it and press Send yourself — this page never sends anything automatically.');
+        });
+      } else {
+        waBtn.href = '#';
+        waBtn.classList.add('is-disabled');
+        waBtn.setAttribute('aria-disabled', 'true');
+        waBtn.removeAttribute('target');
+        waBtn.addEventListener('click', function (event) {
+          event.preventDefault();
+          setContactHelp('WhatsApp is not configured yet. Owner: set CONFIG.adminWhatsAppDigits in this file — digits only, international format, e.g. 201211001112.');
+        });
+      }
+    }
+
+    /* ---- Email ---- */
+    if (mailBtn) {
+      var email = String(CONFIG.adminEmail || '').trim();
+      var looksValid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+
+      if (looksValid) {
+        mailBtn.href = 'mailto:' + email +
+          '?subject=' + encodeURIComponent('Apex Conversation Practice (ver 2)') +
+          '&body=' + encodeURIComponent(CONFIG.whatsappPrefill);
+        mailBtn.classList.remove('is-disabled');
+        mailBtn.removeAttribute('aria-disabled');
+        mailBtn.setAttribute('aria-label', 'Email Dr. John Lewis at ' + email);
+        mailBtn.addEventListener('click', function () {
+          setContactHelp('Your email app will open with a ready-made message. Nothing is sent until you press Send.');
+        });
+      } else {
+        mailBtn.href = '#';
+        mailBtn.classList.add('is-disabled');
+        mailBtn.setAttribute('aria-disabled', 'true');
+        mailBtn.addEventListener('click', function (event) {
+          event.preventDefault();
+          setContactHelp('Email is not configured yet. Owner: set CONFIG.adminEmail in this file (for example "john.lewis@your-domain.org") and this button becomes live automatically.');
+        });
+      }
+    }
+  }
+
+  /* =====================================================================
+     19. TABS
+     ===================================================================== */
+  var TAB_NAMES = ['dialogues', 'studio', 'words', 'progress', 'help'];
+
+  function selectTab(name) {
+    if (TAB_NAMES.indexOf(name) === -1) { name = 'dialogues'; }
+
+    TAB_NAMES.forEach(function (t) {
+      var tab = el('tab-' + t);
+      var panel = el('panel-' + t);
+      var on = (t === name);
+      if (tab) {
+        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        tab.tabIndex = on ? 0 : -1;
+      }
+      if (panel) { panel.hidden = !on; }
+    });
+
+    state.lastTab = name;
+    saveState();
+    try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
+  }
+
+  function initTabs() {
+    var tablist = el('tablist');
+    if (!tablist) { return; }
+
+    tablist.addEventListener('click', function (event) {
+      var btn = event.target.closest('.tab');
+      if (!btn) { return; }
+      selectTab(btn.dataset.panel);
+    });
+
+    tablist.addEventListener('keydown', function (event) {
+      var keys = ['ArrowRight', 'ArrowLeft', 'Home', 'End'];
+      if (keys.indexOf(event.key) === -1) { return; }
+      event.preventDefault();
+
+      var current = TAB_NAMES.indexOf(state.lastTab);
+      if (current < 0) { current = 0; }
+      var next = current;
+
+      if (event.key === 'ArrowRight') { next = (current + 1) % TAB_NAMES.length; }
+      if (event.key === 'ArrowLeft') { next = (current - 1 + TAB_NAMES.length) % TAB_NAMES.length; }
+      if (event.key === 'Home') { next = 0; }
+      if (event.key === 'End') { next = TAB_NAMES.length - 1; }
+
+      selectTab(TAB_NAMES[next]);
+      var nextTab = el('tab-' + TAB_NAMES[next]);
+      if (nextTab) { nextTab.focus(); }
+    });
+  }
+
+  /* =====================================================================
+     20. EVENT WIRING
+     ===================================================================== */
+  function initDialogueEvents() {
+    var host = el('dialogueList');
+    if (!host) { return; }
+
+    host.addEventListener('click', async function (event) {
+      /* --- save a word --- */
+      var wordBtn = event.target.closest('.word');
+      if (wordBtn) {
+        var article = wordBtn.closest('.dlg');
+        var dlgId = article ? article.dataset.dlg : '';
+        var dlg = getDialogue(dlgId);
+        addWord(wordBtn.dataset.word, dlg ? dlg.title : '');
+        return;
+      }
+
+      var btn = event.target.closest('button[data-act]');
+      if (!btn) { return; }
+
+      var action = btn.dataset.act;
+      var dlgId2 = btn.dataset.dlg;
+      var dialogue = getDialogue(dlgId2);
+
+      if (action === 'listen') {
+        var index = parseInt(btn.dataset.line, 10);
+        var line = dialogue && dialogue.lines[index];
+        if (!line) { return; }
+        var token = bumpPlayback();
+        stopAllSpeech();
+        await speakLine(line, dialogue, token);
+        return;
+      }
+
+      if (action === 'say') {
+        var index2 = parseInt(btn.dataset.line, 10);
+        var lineEl = btn.closest('.line');
+        var feedback = lineEl ? lineEl.querySelector('.line-feedback') : null;
+        if (feedback) { await checkLine(dlgId2, index2, feedback); }
+        return;
+      }
+
+      if (action === 'playfull') {
+        await playFullDialogue(dlgId2);
+        return;
+      }
+
+      if (action === 'practise') {
+        if (el('studioDialogue')) {
+          el('studioDialogue').value = dlgId2;
+          updateStudioRoleOptions();
+        }
+        selectTab('studio');
+        return;
+      }
+    });
+  }
+
+  function initVoiceControls() {
+    var rateSlider = el('rateSlider');
+    var rateOut = el('rateOut');
+    if (rateSlider) {
+      rateSlider.value = String(state.rate || 1);
+      if (rateOut) { rateOut.textContent = Number(state.rate || 1).toFixed(2) + '×'; }
+      rateSlider.addEventListener('input', function () {
+        var v = parseFloat(rateSlider.value) || 1;
+        state.rate = v;
+        if (rateOut) { rateOut.textContent = v.toFixed(2) + '×'; }
+        saveState();
+      });
+    }
+
+    var speakFirst = el('speakFirstToggle');
+    if (speakFirst) {
+      speakFirst.checked = !!state.speakFirst;
+      speakFirst.addEventListener('change', function () {
+        state.speakFirst = speakFirst.checked;
+        saveState();
+      });
+    }
+
+    var autoScroll = el('autoScrollToggle');
+    if (autoScroll) {
+      autoScroll.checked = state.autoScroll !== false;
+      autoScroll.addEventListener('change', function () {
+        state.autoScroll = autoScroll.checked;
+        saveState();
+      });
+    }
+  }
+
+  function initStudio() {
+    var dlgSelect = el('studioDialogue');
+    if (!dlgSelect) { return; }
+
+    dlgSelect.innerHTML = DIALOGUES.map(function (d) {
+      return '<option value="' + esc(d.id) + '">' + esc(d.title) + ' · ' + esc(d.level) + '</option>';
+    }).join('');
+
+    dlgSelect.addEventListener('change', updateStudioRoleOptions);
+    el('studioMode').addEventListener('change', updateCueCard);
+    el('studioRole').addEventListener('change', updateCueCard);
+
+    el('btnStartSession').addEventListener('click', startSession);
+    el('btnStopSession').addEventListener('click', stopSession);
+
+    el('btnReplayRec').addEventListener('click', function () {
+      var audio = el('recAudio');
+      if (!audio || !audio.src) { return; }
+      audio.hidden = false;
+      try { audio.currentTime = 0; audio.play(); }
+      catch (e) {
+        setStatus(el('recStatus'), 'The browser blocked playback. Press play on the audio player directly.', 'warn');
+      }
+    });
+
+    el('btnDownloadRec').addEventListener('click', function () {
+      if (!rec.blob) { return; }
+      var name = 'apex_conversation_' + new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-') +
+        '.' + extensionFor(rec.mime);
+      var ok = downloadBlob(rec.blob, name);
+      setStatus(el('recStatus'), ok ? 'Download started: ' + name : 'The download could not start in this browser.', ok ? 'ok' : 'warn');
+    });
+
+    el('btnStopSpeech').addEventListener('click', function () {
+      bumpPlayback();
+      stopAllSpeech();
+      hideSubtitle();
+      closeTurnWindow();
+    });
+
+    /* ---- clip recorder ---- */
+    var clipLineSelect = el('clipLine');
+    clipLineSelect.innerHTML = DIALOGUES.map(function (d) {
+      return d.lines.map(function (line, i) {
+        return '<option value="' + esc(d.id + ':' + i) + '">' + esc(d.title) +
+          ' · line ' + (i + 1) + ' (' + esc(speakerName(d, line.speaker)) + ')</option>';
+      }).join('');
+    }).join('');
+
+    clipLineSelect.addEventListener('change', function () {
+      el('clipCheck').disabled = !clipRec.blob;
+    });
+
+    el('clipStart').addEventListener('click', async function () {
+      setStatus(el('clipStatus'), 'Asking for microphone permission…', '');
+      var started = await clipRec.start();
+      if (!started.ok) {
+        setStatus(el('clipStatus'), started.reason, 'err');
+        return;
+      }
+      el('clipStart').disabled = true;
+      el('clipStop').disabled = false;
+      el('clipCheck').disabled = true;
+      el('clipTranscript').hidden = true;
+      setStatus(el('clipStatus'), '● Recording your clip… press Stop when you have finished.', 'ok');
+    });
+
+    el('clipStop').addEventListener('click', async function () {
+      var blob = await clipRec.stop();
+      el('clipStart').disabled = false;
+      el('clipStop').disabled = true;
+
+      if (!blob) {
+        setStatus(el('clipStatus'), 'No audio was captured.', 'warn');
+        return;
+      }
+
+      var audio = el('clipAudio');
+      audio.src = clipRec.url;
+      audio.hidden = false;
+
+      var dl = el('clipDownload');
+      dl.href = clipRec.url;
+      dl.download = 'apex_clip_' + Date.now() + '.' + extensionFor(clipRec.mime);
+      dl.hidden = false;
+
+      el('clipCheck').disabled = false;
+      setStatus(el('clipStatus'), 'Clip saved. Play it back, download it, or run the speech check.', 'ok');
+    });
+
+    el('clipCheck').addEventListener('click', async function () {
+      var value = el('clipLine').value || '';
+      var parts = value.split(':');
+      var dlg = getDialogue(parts[0]);
+      var idx = parseInt(parts[1], 10);
+      if (!dlg || !dlg.lines[idx]) { return; }
+
+      if (!SR) {
+        setStatus(el('clipStatus'), recognitionErrorMessage('unsupported'), 'err');
+        return;
+      }
+
+      setStatus(el('clipStatus'), '🎤 Listening — say the line again now.', '');
+      var result = await recognizeOnce();
+
+      if (result.error) {
+        setStatus(el('clipStatus'), recognitionErrorMessage(result.error), 'err');
+        return;
+      }
+
+      var pct = wordMatchPercent(result.transcript, dlg.lines[idx].text);
+      var kind = pct >= 80 ? 'ok' : (pct >= 50 ? 'warn' : 'err');
+      setStatus(el('clipStatus'), 'Word match ' + pct + '% against the model line.', kind);
+
+      var transcriptBox = el('clipTranscript');
+      transcriptBox.hidden = false;
+      transcriptBox.textContent = 'You said: “' + result.transcript + '”\nModel line: “' + dlg.lines[idx].text + '”';
+
+      state.lineChecks = (state.lineChecks || 0) + 1;
+      recordBest('clip:' + value, 'Voice clip · ' + dlg.title + ' · line ' + (idx + 1), pct);
+      saveState();
+      updateStats();
+    });
+  }
+
+  function initWordBank() {
+    var host = el('wordBankList');
+    if (host) {
+      host.addEventListener('click', function (event) {
+        var btn = event.target.closest('button[data-wordact]');
+        if (!btn) { return; }
+        var idx = parseInt(btn.dataset.idx, 10);
+        if (btn.dataset.wordact === 'delete') {
+          removeWord(idx);
+          return;
+        }
+        if (btn.dataset.wordact === 'listen') {
+          var item = state.wordBank[idx];
+          if (!item) { return; }
+          showSubtitle(item.word, 'Word');
+          speak(item.word, 'A', { onWord: setSubtitleWord }).then(function () { hideSubtitle(); });
+        }
+      });
+    }
+
+    var exportBtn = el('btnWordExport');
+    if (exportBtn) { exportBtn.addEventListener('click', exportWordsCSV); }
+
+    var clearBtn = el('btnWordClear');
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function () {
+        state.wordBank = [];
+        saveState();
+        renderWordBank();
+        updateStats();
+      });
+    }
+  }
+
+  function initProgressPanel() {
+    var exportBtn = el('btnExport');
+    if (exportBtn) {
+      exportBtn.addEventListener('click', function () {
+        var ok = exportProgress();
+        setStatus(el('progressStatus'), ok ? 'Progress file downloaded.' : 'The download could not start in this browser.', ok ? 'ok' : 'warn');
+      });
+    }
+
+    var resetBtn = el('btnReset');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        resetBtn.dataset.armed = resetBtn.dataset.armed === '1' ? '' : '1';
+        if (resetBtn.dataset.armed === '1') {
+          resetBtn.textContent = 'Press again to confirm reset';
+          setStatus(el('progressStatus'), 'This will erase saved words, scores and settings on this device. Press the button once more to confirm.', 'warn');
+          setTimeout(function () {
+            if (resetBtn.dataset.armed === '1') {
+              resetBtn.dataset.armed = '';
+              resetBtn.textContent = 'Reset all progress';
+            }
+          }, 6000);
+        } else {
+          resetBtn.textContent = 'Reset all progress';
+          resetProgress();
+        }
+      });
+    }
+  }
+
+  function initMisc() {
+    var themeSelect = el('themeSelect');
+    if (themeSelect) {
+      themeSelect.value = state.theme || 'early';
+      themeSelect.addEventListener('change', function () { applyTheme(themeSelect.value); });
+    }
+
+    var yearSpan = el('yearSpan');
+    if (yearSpan) { yearSpan.textContent = String(new Date().getFullYear()); }
+
+    var versionChip = el('versionChip');
+    if (versionChip) { versionChip.textContent = CONFIG.version; }
+
+    var subtitleStop = el('subtitleStop');
+    if (subtitleStop) {
+      subtitleStop.addEventListener('click', function () {
+        bumpPlayback();
+        session.token++;
+        closeTurnWindow();
+        stopAllSpeech();
+        hideSubtitle();
+        if (session.running) { stopSession(); }
+      });
+    }
+
+    /* Keep the console clean if the page is opened without speech support. */
+    window.addEventListener('beforeunload', function () {
+      try { window.speechSynthesis.cancel(); } catch (e) { /* ignore */ }
+      if (rec.active) { try { rec.stop(); } catch (e) { /* ignore */ } }
+      if (clipRec.active) { try { clipRec.stop(); } catch (e) { /* ignore */ } }
+    });
+  }
+
+  /* =====================================================================
+     21. BOOT
+     ===================================================================== */
+  function boot() {
+    applyTheme(state.theme || 'early');
+
+    renderDialogues();
+    initDialogueEvents();
+    initVoiceControls();
+    initStudio();
+    initWordBank();
+    initProgressPanel();
+    initTabs();
+    initMisc();
+    initContact();
+    initStopwatch();
+    initCountdown();
+    makeCueTimer('prepClock', 'prepStart', 'prepReset', 30);
+    makeCueTimer('talkClock', 'talkStart', 'talkReset', 45);
+
+    updateStudioRoleOptions();
+    renderWordBank();
+    updateStats();
+    renderBestTable();
+
+    selectTab(state.lastTab || 'dialogues');
+
+    /* Voices: load now, and again whenever the engine reports a change. */
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      try {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      } catch (e) { /* ignore */ }
+      /* Android and some desktop browsers populate voices late. */
+      setTimeout(loadVoices, 500);
+      setTimeout(loadVoices, 1600);
+      setTimeout(loadVoices, 3200);
+    } else {
+      var vs = el('voiceStatus');
+      if (vs) { vs.textContent = 'This browser has no speech synthesis. Reading buttons will be silent, but every other feature still works.'; }
+    }
+
+    if (!SR) {
+      var recStatus = el('recStatus');
+      if (recStatus) {
+        recStatus.textContent += ' Note: speech recognition is not available in this browser, so word-match checks will be skipped.';
+      }
+    }
+
+    if (!voiceSelectsBuilt) {
+      var vs2 = el('voiceStatus');
+      if (vs2) { vs2.textContent = 'No voices reported yet. Tap anywhere on the page if the list stays empty.'; }
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+
+})();
+</script>
+</body>
+</html>

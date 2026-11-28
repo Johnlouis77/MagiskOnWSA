@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Italiano 4° anno · Piattaforma Educativa Apex</title>
+<style>
+:root{
+  --navy:#0f172a; --slate:#475569; --pale:#f0f4f8; --line:#d0d7e6;
+  --gold:#facc15; --green:#10b981; --red:#dc2626; --blue:#1a4fd6;
+  --blue-soft:#e8eefc; --green-soft:#e6f6ee; --red-soft:#fdecea; --violet:#8b5cf6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--pale);color:#1e293b;font-family:"Segoe UI",Roboto,system-ui,sans-serif;line-height:1.55;font-size:16px;display:flex;flex-direction:column;overflow-x:hidden;}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:1;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='260'><text x='180' y='135' text-anchor='middle' transform='rotate(-28 180 130)' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%230f172a' fill-opacity='0.055'>Dr. John Louis</text></svg>")}
+button{cursor:pointer;font:inherit;border:none;}
+
+/* English subtitles */
+.en-sub{display:none;font-size:.78rem;color:#64748b;font-style:italic;font-weight:500;margin-top:.25rem;line-height:1.45}
+body.show-en .en-sub{display:block}
+.lesson-en{border-left:3px solid #cbd5e1;padding-left:.75rem;margin-top:.8rem}
+.lesson-en p{margin-bottom:.35rem;color:#64748b;font-size:.8rem}
+.lesson-en ul{margin-left:1.2rem;color:#64748b;font-size:.8rem}
+
+/* Header */
+.apex-header{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;padding:18px 30px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:4px solid var(--gold);position:relative;z-index:10}
+.brand{display:flex;align-items:center;gap:12px}
+.logo-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:#ffffff18;font-size:1.5rem}
+.brand h1{font-size:1.5rem}.brand h1 span{color:var(--gold)}
+.brand .sub{display:block;font-size:.8rem;opacity:.85;font-weight:400}
+.user-area{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.status-badge,.btn-header{padding:8px 18px;border-radius:30px;background:#ffffff1c;color:#fff;border:1px solid #ffffff33;font-size:.85rem;font-weight:600;transition:.18s}
+.btn-header:hover{background:#ffffff2e}
+.danger-btn{background:#dc2626;border-color:#dc2626}.danger-btn:hover{background:#b91c1c}
+.protect-btn{background:var(--violet);border-color:var(--violet)}.protect-btn:hover{background:#7c3aed}
+.en-btn{background:#059669;border-color:#059669}.en-btn:hover{background:#047857}
+
+/* Hub Bar */
+.hub-bar{background:#fff;padding:1rem 2rem .8rem;border-bottom:1px solid var(--line);text-align:center;position:relative;z-index:5}
+.hub-bar h2{font-size:1.8rem;color:var(--navy);font-weight:800}.hub-bar h2 span{color:var(--blue)}
+.mode-switch-wrap{margin-top:.5rem;display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.mode-switch{display:inline-flex;background:#eef2f8;border-radius:999px;padding:4px;border:1.5px solid var(--line)}
+.mode-btn{border:none;background:transparent;font-size:.88rem;font-weight:700;padding:.4rem 1.3rem;border-radius:999px;color:var(--slate);transition:.2s;cursor:pointer;}
+.mode-btn.active{background:#fff;color:var(--blue);box-shadow:0 2px 6px rgba(26,79,214,.18)}
+.mode-btn.active[data-mode="test"]{background:#ea580c;color:#fff}
+.mode-hint{font-size:.76rem;color:var(--slate);font-style:italic}
+.voice-panel{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin:.5rem auto 0;color:#334155;font-size:.83rem;}
+
+/* Navigation */
+.concept-tabs{display:flex;flex-wrap:wrap;gap:.5rem;padding:.8rem 2rem;background:#fff;border-bottom:1px solid var(--line);justify-content:center;position:relative;z-index:5}
+.concept-tab{border:1.5px solid var(--line);border-radius:40px;padding:.5rem 1.1rem;background:#fff;color:var(--slate);font-weight:700;font-size:.85rem;transition:.18s;cursor:pointer;}
+.concept-tab:hover{border-color:var(--blue);color:var(--blue)}
+.concept-tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* Sub-tabs */
+.sub-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem;justify-content:center;}
+.sub-tab{border:1px solid var(--line);background:#fff;color:var(--slate);padding:.4rem 1rem;border-radius:8px;font-size:.85rem;font-weight:600;cursor:pointer;}
+.sub-tab.active{background:var(--blue-soft);border-color:var(--blue);color:var(--blue);}
+
+/* Main Content */
+main{max-width:1200px;margin:1.3rem auto 0;padding:0 1rem;flex:1;width:100%;position:relative;z-index:1}
+.section-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;margin-bottom:.8rem}
+.section-head h2{font-size:1.15rem;color:var(--navy)}
+.progress-wrap{display:flex;align-items:center;gap:.7rem;font-size:.76rem;color:var(--slate);margin-bottom:1rem}
+.progress-bar{flex:1;height:8px;background:#e2e8f2;border-radius:999px;overflow:hidden}
+.progress-bar>div{height:100%;width:0%;background:linear-gradient(90deg,var(--blue),#3b82f6);border-radius:999px;transition:.3s}
+
+/* Comprehension Layout */
+.comp-layout{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start;}
+@media(max-width:900px){.comp-layout{grid-template-columns:1fr;}}
+.comp-pass{position:sticky;top:10px;background:#fff;padding:1.5rem;border-radius:12px;border:1px solid var(--line);line-height:1.8;font-size:1.05rem;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.05);}
+.comp-pass:hover{background:#f8fafc;}
+.comp-pass h3{color:var(--blue);margin-bottom:1rem;font-size:1.2rem;border-bottom:2px solid var(--blue-soft);padding-bottom:0.5rem;}
+.pass-selector{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;}
+.pass-btn{padding:0.4rem 0.8rem;border-radius:20px;border:1px solid var(--line);background:#fff;font-weight:600;color:var(--slate);cursor:pointer;}
+.pass-btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+
+/* Questions */
+.q-card{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.8rem;overflow:hidden;transition:box-shadow .2s;position:relative}
+.q-card.correct{border-left:5px solid var(--green)}
+.q-card.wrong{border-left:5px solid var(--red)}
+.q-card.unanswered{border-left:5px solid var(--line)}
+.q-header{display:flex;align-items:center;gap:.7rem;padding:.8rem 1rem;cursor:pointer;user-select:none}
+.q-num{flex-shrink:0;width:30px;height:30px;border-radius:8px;background:var(--blue-soft);color:var(--blue);font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+.q-card.correct .q-num{background:var(--green-soft);color:var(--green)}
+.q-card.wrong .q-num{background:var(--red-soft);color:var(--red)}
+.q-label{flex:1;font-size:.9rem;font-weight:600;color:var(--navy)}
+.q-status{font-size:.72rem;font-weight:700;padding:.2rem .5rem;border-radius:999px}
+.q-status.correct{background:var(--green-soft);color:var(--green)}
+.q-status.wrong{background:var(--red-soft);color:var(--red)}
+.q-status.unanswered{background:#f0f3f9;color:var(--slate)}
+.q-chev{flex-shrink:0;color:var(--slate);font-size:.75rem;transition:transform .2s}
+.q-card.open .q-chev{transform:rotate(180deg)}
+.q-body{display:none;padding:0 1rem 1rem;border-top:1px solid var(--line)}
+.q-card.open .q-body{display:block}
+
+.choices{list-style:none;margin:.4rem 0}
+.choices li{margin:.3rem 0}
+.choices button{display:flex;width:100%;text-align:left;gap:.5rem;font-size:.9rem;padding:.55rem .8rem;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:#1e293b;transition:.15s;align-items:flex-start}
+.choices button:hover:not(:disabled){border-color:var(--blue);background:var(--blue-soft)}
+.choices button:disabled{cursor:default}
+.choices button .letter{font-weight:800;color:var(--blue);flex-shrink:0;width:1.2rem}
+.choices button.picked-correct{border-color:var(--green);background:var(--green-soft)}
+.choices button.picked-correct .letter{color:var(--green)}
+.choices button.picked-wrong{border-color:var(--red);background:var(--red-soft)}
+.choices button.picked-wrong .letter{color:var(--red)}
+.choices button.show-correct{border-color:var(--green);background:#f0faf5}
+
+.input-group{display:flex;gap:10px;align-items:center;margin-top:10px}
+.input-group input{flex:1;padding:10px 14px;border:2px solid var(--line);border-radius:8px;font-size:1rem;outline:none}
+.btn-submit{background:var(--blue);color:#fff;border:none;padding:10px 20px;border-radius:8px;font-weight:700;cursor:pointer;}
+.feedback{margin-top:.7rem;padding:.7rem .9rem;border-radius:8px;font-size:.85rem}
+.feedback.correct{background:var(--green-soft);border:1px solid #b7e4cd}
+.feedback.wrong{background:var(--red-soft);border:1px solid #f5c6c0}
+.feedback .title{font-weight:800;margin-bottom:.3rem;display:block}
+.feedback.correct .title{color:var(--green)}
+.feedback.wrong .title{color:var(--red)}
+
+/* Lessons */
+.lesson-box{background:#fff;border-left:5px solid var(--gold);padding:1.5rem;border-radius:12px;margin-bottom:1.5rem;box-shadow:0 2px 8px rgba(0,0,0,0.05);position:relative;}
+.lesson-box h3{color:var(--navy);margin-bottom:0.8rem;}
+.lesson-box p{margin-bottom:0.5rem;color:var(--slate);}
+.lesson-box ul{margin-left: 1.5rem; margin-bottom: 0.5rem; color: var(--slate);}
+.listen-btn{position:absolute;top:1.5rem;right:1.5rem;background:var(--blue);color:#fff;border:none;padding:.4rem .8rem;border-radius:8px;font-weight:600;cursor:pointer;font-size:.8rem;}
+
+/* Description Cards */
+.desc-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:1rem;margin-bottom:1.5rem;}
+.desc-card{background:#fff;border:2px solid var(--line);border-radius:12px;padding:1rem;text-align:center;cursor:pointer;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,0.05);}
+.desc-card:hover{border-color:var(--blue);transform:translateY(-3px);box-shadow:0 6px 15px rgba(26,79,214,0.15);}
+.desc-card .emoji{font-size:4rem;margin-bottom:0.5rem;}
+.desc-card p{font-size:0.9rem;color:var(--slate);font-weight:600;}
+
+/* Vocab Cards */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(180px, 1fr));gap:1rem;margin-bottom:2rem;}
+.vocab-card{background:#fff;border:2px solid var(--line);border-radius:12px;padding:1rem;text-align:center;cursor:pointer;transition:.2s;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.vocab-card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 4px 12px rgba(26,79,214,0.15);}
+.vocab-card .v-emoji{font-size:2.5rem;margin-bottom:0.5rem;}
+.vocab-card h4{color:var(--blue);font-size:1.1rem;margin-bottom:0.3rem;}
+.vocab-card p{font-size:0.85rem;color:var(--slate);}
+
+/* Unit Cards */
+.unit-card{background:#fff;border-radius:12px;padding:1.5rem;margin-bottom:1.5rem;box-shadow:0 4px 12px rgba(0,0,0,0.05);border-left:5px solid var(--violet);}
+.unit-card h3{color:var(--violet);margin-bottom:1rem;font-size:1.2rem;}
+
+/* Robot Chat Widget */
+#robotFab{position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:2rem;box-shadow:0 4px 15px rgba(0,0,0,0.3);z-index:1000;cursor:pointer;transition:.2s;}
+#robotFab:hover{transform:scale(1.1);}
+#robotChat{position:fixed;right:20px;bottom:90px;width:350px;height:450px;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.2);display:none;flex-direction:column;z-index:1000;overflow:hidden;border:1px solid var(--line);}
+#robotChat.open{display:flex;}
+.chat-header{background:var(--navy);color:#fff;padding:12px;font-weight:bold;display:flex;justify-content:space-between;align-items:center;}
+.chat-messages{flex:1;padding:15px;overflow-y:auto;background:#f8fafc;display:flex;flex-direction:column;gap:10px;}
+.message{max-width:85%;padding:10px 14px;border-radius:15px;font-size:0.9rem;line-height:1.4;}
+.message.bot{background:#e8eefc;color:#172554;align-self:flex-start;border-bottom-left-radius:2px;}
+.message.user{background:#d1fae5;color:#064e3b;align-self:flex-end;border-bottom-right-radius:2px;}
+.chat-input-area{padding:10px;background:#fff;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;}
+.chat-input-area input{flex:1;padding:10px;border:1px solid var(--line);border-radius:20px;outline:none;font-size:0.9rem;}
+.chat-input-area button{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;border:none;display:flex;align-items:center;justify-content:center;font-size:1.1rem;cursor:pointer;}
+.chat-input-area button.mic-btn{background:var(--red);}
+.chat-input-area button.mic-btn.recording{animation:pulse 1s infinite;}
+@keyframes pulse{0%{transform:scale(1);}50%{transform:scale(1.1);}100%{transform:scale(1);}}
+
+/* Modals */
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:2000;padding:1rem}
+.modal-overlay.visible{display:flex}
+.modal{background:#fff;border-radius:14px;max-width:500px;width:100%;padding:1.5rem;}
+.pm-grid{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:1rem;}
+.pm-grid label{font-weight:700;font-size:.85rem;margin-bottom:0.3rem;display:block;}
+.pm-grid input{width:100%;padding:.6rem;border:1.5px solid #cbd5e1;border-radius:8px;}
+
+/* Feedback & Footer */
+#praise{position:fixed;top:14%;left:50%;transform:translate(-50%,-20px) scale(.8);opacity:0;pointer-events:none;z-index:9999;font-size:1.8rem;font-weight:800;padding:.6rem 1.4rem;border-radius:999px;color:#fff;transition:all .25s}
+#praise.show{opacity:1;transform:translate(-50%,0) scale(1)}
+#praise.good{background:#16a34a}
+#praise.bad{background:#dc2626}
+#sndBtn{position:fixed;left:10px;bottom:10px;z-index:999;border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:.4rem .8rem;font-weight:700;color:#1e3a8a;cursor:pointer;box-shadow:0 2px 6px #0002}
+.apex-footer{margin-top:3rem;padding:2rem 1rem;background:var(--navy);color:#fff;text-align:center;border-top:4px solid var(--gold);position:relative;z-index:1}
+</style>
+</head>
+<body class="show-en">
+
+<header class="apex-header">
+  <div class="brand">
+    <span class="logo-icon">🇮🇹</span>
+    <div>
+      <h1>Apex <span>Educativo</span></h1>
+      <span class="sub">📘 Italiano · 4° anno</span>
+    </div>
+  </div>
+  <div class="user-area">
+    <span class="status-badge">📊 <span id="headerProgress">0 / 0</span></span>
+    <button class="btn-header en-btn" id="enBtn" onclick="toggleEN()">🇬🇧 English: ON</button>
+    <button class="btn-header protect-btn" onclick="openProtect()">🔐 Esportazione Protetta</button>
+    <button class="btn-header danger-btn" onclick="resetAll()">↺ Ricomincia</button>
+  </div>
+</header>
+
+<div class="hub-bar">
+  <h2>Italiano <span>4° anno</span></h2>
+  <div class="mode-switch-wrap">
+    <div class="mode-switch">
+      <button class="mode-btn active" data-mode="practice" onclick="setMode('practice')">📚 Esercitazione</button>
+      <button class="mode-btn" data-mode="test" onclick="setMode('test')">📝 Modalità Test</button>
+    </div>
+    <div class="mode-hint" id="modeHint">Modalità esercitazione: suoni e correzione immediata.</div>
+    <div class="voice-panel">
+      <label for="speechRate">Velocità:</label>
+      <input id="speechRate" type="range" min="0.50" max="1.20" step="0.05" value="0.85">
+      <output id="speechRateLabel">0.85×</output>
+      <span class="voice-status" id="voiceStatus">Verifica della voce…</span>
+    </div>
+  </div>
+</div>
+
+<nav class="concept-tabs" id="concept-tabs">
+  <button class="concept-tab active" data-topic="comprehension">📖 Comprensione</button>
+  <button class="concept-tab" data-topic="grammar">🔠 Grammatica</button>
+  <button class="concept-tab" data-topic="description">👁️ Descrizione</button>
+  <button class="concept-tab" data-topic="vocabulary">📚 Vocabolario</button>
+  <button class="concept-tab" data-topic="future">🚀 Unità (Futuro)</button>
+</nav>
+
+<main>
+  <div class="section-head">
+    <h2 id="section-title">Comprensione Scritta</h2>
+    <span class="hint" id="sectionHint">Seleziona un testo o cliccalo per ascoltarlo.</span>
+  </div>
+  <div class="progress-wrap">
+    <span id="progress-label">0 / 0</span>
+    <div class="progress-bar"><div id="progress-fill"></div></div>
+  </div>
+
+  <div id="content-area"></div>
+
+  <div class="results-panel" id="resultsPanel" style="display:none; margin-top:20px; border-top:2px solid var(--line); padding-top:20px;">
+    <div style="background:var(--navy);color:#fff;border-radius:14px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;">
+      <span>Punteggio Globale</span>
+      <span style="font-size:2rem;font-weight:700" id="final-score">0/0</span>
+    </div>
+  </div>
+
+  <div id="action-buttons" style="display:flex;gap:10px;margin-top:20px;justify-content:center;padding-bottom:2rem;">
+    <button class="btn-submit" onclick="submitTest()">📤 Invia il test</button>
+    <button class="btn-submit" style="background:#eef2f8; color:var(--navy);" onclick="resetCurrentTopic()">🔄 Ricomincia</button>
+  </div>
+</main>
+
+<footer class="apex-footer">
+  <div style="font-size:1.5rem; font-family:Georgia, serif; color:var(--gold); font-style:italic;">Dr. John Louis</div>
+  <p style="font-size:0.8rem; margin-top:5px; opacity:0.8;">Ideatore di programmi · Cambridge International</p>
+</footer>
+
+<!-- Global Robot Chat Widget -->
+<div id="robotFab" onclick="toggleRobot()">🤖</div>
+<div id="robotChat">
+  <div class="chat-header">
+    <span>🤖 Apex - Assistente</span>
+    <button onclick="toggleRobot()" style="background:none;color:#fff;font-size:1.2rem;cursor:pointer;">×</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="message bot">Ciao Perla! Sono Apex. Fammi una domanda o clicca sul microfono per parlare!</div>
+  </div>
+  <div class="chat-input-area">
+    <input type="text" id="chatInput" placeholder="Scrivi qui..." onkeypress="handleChatEnter(event)">
+    <button class="mic-btn" id="micBtn" onclick="toggleSpeechRecognition()" title="Parla">🎤</button>
+    <button onclick="sendChatMessage()" title="Invia">➤</button>
+  </div>
+</div>
+
+<!-- Modals -->
+<div class="modal-overlay" id="protectModal">
+  <div class="modal">
+    <h2>🔐 Crea un file protetto</h2>
+    <p style="font-size:0.85rem; color:var(--slate); margin-bottom:1rem;">Gli studenti dovranno inserire queste credenziali per aprire il file.</p>
+    <div class="pm-grid">
+      <div><label>Titolo del file</label><input type="text" id="pmTitle" value="Italiano 4° anno - Verifica"></div>
+      <div><label>Nome utente</label><input type="text" id="pmUser" value="studente"></div>
+      <div><label>Password</label><input type="password" id="pmPass" value="1234"></div>
+    </div>
+    <div style="display:flex; gap:0.5rem; margin-top:1.5rem; justify-content:flex-end;">
+      <button class="btn-submit" style="background:#eef2f8; color:var(--navy);" onclick="document.getElementById('protectModal').classList.remove('visible')">Annulla</button>
+      <button class="btn-submit" onclick="generateProtectedFile()">Genera il file</button>
+    </div>
+  </div>
+</div>
+
+<div id="speechCaption" style="position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,0.92);color:#fff;padding:10px 20px;border-radius:30px;font-size:1.1rem;font-weight:600;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.4);max-width:85%;width:max-content;z-index:2000;display:none;" aria-live="polite"></div>
+<div id="praise"></div>
+<button id="sndBtn" type="button" onclick="toggleSound()">🔔 Suoni: ON</button>
+
+<script>
+// ==========================================
+// 1. DATI (10 testi, 120 grammatica, 30 descrizione, 30 vocabolario)
+// ==========================================
+const COMPREHENSION = [
+  {
+    title: "1. Mio zio Marco",
+    text: "Mio zio si chiama Marco. È molto alto e forte! Ha i capelli corti, neri e grigi, una piccola barba e gli occhi marroni. Oggi indossa la sua camicia blu preferita. Mio zio Marco è molto gentile. Gli piace molto giocare a calcio con me nel fine settimana, e ha un piccolo cane molto divertente che si chiama Rex. Adoro passare del tempo con mio zio Marco!",
+    textEN: "My uncle is called Marco. He is very tall and strong! He has short hair, black and grey, a small beard and brown eyes. Today he is wearing his favourite blue shirt. My uncle Marco is very kind. He loves playing football with me at the weekend, and he has a very funny little dog called Rex. I love spending time with my uncle Marco!",
+    questions: [
+      { id: 'c1', q: "Com'è fisicamente lo zio Marco?", en: "What does uncle Marco look like physically?", options: ['Basso e magro', 'Alto e forte', 'Alto e magro'], correct: 'Alto e forte', explanation: "Il testo dice: «È molto alto e forte!»" },
+      { id: 'c2', q: "Di che colore è la sua camicia?", en: "What colour is his shirt?", options: ['Rossa', 'Verde', 'Blu'], correct: 'Blu', explanation: "Indossa la sua camicia blu preferita." },
+      { id: 'c3', q: "Marco ha un gatto che si chiama Rex.", en: "Marco has a cat called Rex.", options: ['Vero', 'Falso'], correct: 'Falso', explanation: "È un piccolo cane (non un gatto)." },
+      { id: 'c4', q: "Cosa gli piace fare nel fine settimana?", en: "What does he like doing at the weekend?", options: ['Leggere', 'Giocare a calcio', 'Dormire'], correct: 'Giocare a calcio', explanation: "Gli piace giocare a calcio con me." }
+    ]
+  },
+  {
+    title: "2. Mia cugina Sara",
+    text: "Ecco mia cugina Sara. Ha 9 anni. Sara è di statura media. Ha i capelli lunghi biondi e lisci. I suoi occhi sono grandi e verdi. Ha un naso piccolo e delle lentiggini sulle guance. Oggi Sara indossa un bel vestito con dei fiori e dei sandali marroni. Porta anche un piccolo cappellino rosa.",
+    textEN: "This is my cousin Sara. She is 9 years old. Sara is of medium height. She has long, straight blonde hair. Her eyes are big and green. She has a small nose and freckles on her cheeks. Today Sara is wearing a pretty dress with flowers and brown sandals. She is also wearing a small pink cap.",
+    questions: [
+      { id: 'c5', q: "Quanti anni ha Sara?", en: "How old is Sara?", options: ['7 anni', '8 anni', '9 anni'], correct: '9 anni', explanation: "Ha 9 anni." },
+      { id: 'c6', q: "Di che colore sono i suoi capelli?", en: "What colour is her hair?", options: ['Castani', 'Biondi', 'Rossi'], correct: 'Biondi', explanation: "Ha i capelli lunghi biondi." },
+      { id: 'c7', q: "Cosa porta Sara in testa?", en: "What is Sara wearing on her head?", options: ['Un cappello', 'Un cappellino rosa', 'Una cuffia'], correct: 'Un cappellino rosa', explanation: "Porta un piccolo cappellino rosa." },
+      { id: 'c8', q: "Sara ha gli occhi azzurri.", en: "Sara has blue eyes.", options: ['Vero', 'Falso'], correct: 'Falso', explanation: "I suoi occhi sono grandi e verdi." }
+    ]
+  },
+  {
+    title: "3. I nuovi amici di Leo",
+    text: "Ciao! Mi chiamo Leo. Oggi vi presento i miei due grandi amici di scuola. Ecco Sara. È francese. Sara è piccola e ha i capelli biondi e gli occhi azzurri. È molto gentile! Ecco Kenji. È giapponese. Kenji è alto e magro. Ha i capelli neri e gli occhi marroni. Io sono canadese. Sono alto come Kenji!",
+    textEN: "Hello! My name is Leo. Today I want to introduce my two great school friends. This is Sara. She is French. Sara is small and she has blonde hair and blue eyes. She is very kind! This is Kenji. He is Japanese. Kenji is tall and slim. He has black hair and brown eyes. I am Canadian. I am as tall as Kenji!",
+    questions: [
+      { id: 'c9', q: "Qual è la nazionalità di Kenji?", en: "What is Kenji's nationality?", options: ['Francese', 'Canadese', 'Giapponese'], correct: 'Giapponese', explanation: "Kenji è giapponese." },
+      { id: 'c10', q: "Com'è Sara?", en: "What does Sara look like?", options: ['Alta e forte', 'Piccola', 'Media'], correct: 'Piccola', explanation: "Sara è piccola." },
+      { id: 'c11', q: "Leo è piccolo.", en: "Leo is small.", options: ['Vero', 'Falso'], correct: 'Falso', explanation: "Leo dice: «Sono alto come Kenji!»" },
+      { id: 'c12', q: "Chi ha i capelli neri?", en: "Who has black hair?", options: ['Leo', 'Sara', 'Kenji'], correct: 'Kenji', explanation: "Kenji ha i capelli neri." }
+    ]
+  },
+  {
+    title: "4. La giornata di Pablo",
+    text: "Pablo si sveglia alle 7. Fa colazione e va a scuola in autobus. A mezzogiorno mangia alla mensa con i suoi amici. Nel pomeriggio ha una lezione di matematica. Dopo la scuola fa i compiti e gioca a calcio nel parco.",
+    textEN: "Pablo wakes up at 7 o'clock. He has breakfast and goes to school by bus. At midday he eats in the canteen with his friends. In the afternoon he has a maths lesson. After school he does his homework and plays football in the park.",
+    questions: [
+      { id: 'c13', q: "A che ora si sveglia Pablo?", en: "What time does Pablo wake up?", options: ['Alle 6', 'Alle 7', 'Alle 8'], correct: 'Alle 7', explanation: "Si sveglia alle 7." },
+      { id: 'c14', q: "Come va a scuola?", en: "How does he go to school?", options: ['In treno', 'In autobus', 'A piedi'], correct: 'In autobus', explanation: "Va a scuola in autobus." },
+      { id: 'c15', q: "Dove mangia a mezzogiorno?", en: "Where does he eat at midday?", options: ['A casa', 'Alla mensa', 'Al ristorante'], correct: 'Alla mensa', explanation: "Mangia alla mensa con i suoi amici." },
+      { id: 'c16', q: "Quale sport pratica Pablo?", en: "Which sport does Pablo play?", options: ['Il tennis', 'Il basket', 'Il calcio'], correct: 'Il calcio', explanation: "Gioca a calcio nel parco." }
+    ]
+  },
+  {
+    title: "5. Il fine settimana di Giulietta",
+    text: "Il sabato, Giulietta va al mercato con sua madre. Compra della frutta e della verdura. Nel pomeriggio legge un libro a casa. La domenica fa visita ai suoi nonni. Pranzano insieme e Giulietta racconta la sua scuola.",
+    textEN: "On Saturday, Giulietta goes to the market with her mother. She buys fruit and vegetables. In the afternoon she reads a book at home. On Sunday she visits her grandparents. They have lunch together and Giulietta talks about her school.",
+    questions: [
+      { id: 'c17', q: "Con chi va al mercato?", en: "Who does she go to the market with?", options: ['Con suo padre', 'Con sua madre', 'Con sua sorella'], correct: 'Con sua madre', explanation: "Va al mercato con sua madre." },
+      { id: 'c18', q: "Cosa fa il sabato pomeriggio?", en: "What does she do on Saturday afternoon?", options: ['Legge', 'Gioca', 'Dorme'], correct: 'Legge', explanation: "Nel pomeriggio legge un libro." },
+      { id: 'c19', q: "Chi va a trovare la domenica?", en: "Who does she visit on Sunday?", options: ['I suoi amici', 'I suoi cugini', 'I suoi nonni'], correct: 'I suoi nonni', explanation: "Fa visita ai suoi nonni." },
+      { id: 'c20', q: "Compra frutta e verdura.", en: "She buys fruit and vegetables.", options: ['Vero', 'Falso'], correct: 'Vero', explanation: "Compra della frutta e della verdura." }
+    ]
+  },
+  {
+    title: "6. Il carnevale",
+    text: "Oggi è carnevale! Mehdi è mascherato da pirata. Ha un cappello nero e una benda sull'occhio. Louis è mascherato da supereroe, con un mantello rosso. Camminano per la strada con molti altri bambini. Ci sono musica e coriandoli dappertutto. È bellissimo!",
+    textEN: "Today it is carnival! Mehdi is dressed as a pirate. He has a black hat and a patch over his eye. Louis is dressed as a superhero, with a red cape. They walk along the street with many other children. There is music and confetti everywhere. It is wonderful!",
+    questions: [
+      { id: 'c21', q: "In cosa è mascherato Mehdi?", en: "What is Mehdi dressed as?", options: ['Da supereroe', 'Da pirata', 'Da clown'], correct: 'Da pirata', explanation: "Mehdi è mascherato da pirata." },
+      { id: 'c22', q: "Di che colore è il mantello di Louis?", en: "What colour is Louis's cape?", options: ['Blu', 'Nero', 'Rosso'], correct: 'Rosso', explanation: "Louis ha un mantello rosso." },
+      { id: 'c23', q: "Cosa c'è nella strada?", en: "What is there in the street?", options: ['La pioggia', 'Musica e coriandoli', 'Degli animali'], correct: 'Musica e coriandoli', explanation: "Ci sono musica e coriandoli dappertutto." },
+      { id: 'c24', q: "Louis è mascherato da pirata.", en: "Louis is dressed as a pirate.", options: ['Vero', 'Falso'], correct: 'Falso', explanation: "Louis è mascherato da supereroe." }
+    ]
+  },
+  {
+    title: "7. La mia camera",
+    text: "La mia camera è piccola ma molto carina. Le pareti sono blu. C'è un letto, un grande armadio e una scrivania per fare i compiti. Sulla scrivania ci sono molti libri e matite. Ho anche un poster del mio animale preferito: la tigre.",
+    textEN: "My bedroom is small but very pretty. The walls are blue. There is a bed, a big wardrobe and a desk for doing my homework. On the desk there are lots of books and pencils. I also have a poster of my favourite animal: the tiger.",
+    questions: [
+      { id: 'c25', q: "Di che colore sono le pareti?", en: "What colour are the walls?", options: ['Rosse', 'Blu', 'Verdi'], correct: 'Blu', explanation: "Le pareti sono blu." },
+      { id: 'c26', q: "Dove fa i compiti?", en: "Where does she do her homework?", options: ['Sul letto', 'Sulla scrivania', 'Per terra'], correct: 'Sulla scrivania', explanation: "C'è una scrivania per fare i compiti." },
+      { id: 'c27', q: "Qual è il suo animale preferito?", en: "What is her favourite animal?", options: ['Il leone', 'Il gatto', 'La tigre'], correct: 'La tigre', explanation: "Ha un poster della tigre, il suo animale preferito." },
+      { id: 'c28', q: "La sua camera è molto grande.", en: "Her bedroom is very big.", options: ['Vero', 'Falso'], correct: 'Falso', explanation: "La sua camera è piccola." }
+    ]
+  },
+  {
+    title: "8. In panetteria",
+    text: "Ogni mattina mio padre va in panetteria. Compra una baguette di pane fresco e due cornetti. A volte prende anche una torta al cioccolato per la merenda. Adoro il profumo del pane caldo!",
+    textEN: "Every morning my father goes to the bakery. He buys a fresh baguette and two croissants. Sometimes he also gets a chocolate cake for the afternoon snack. I love the smell of warm bread!",
+    questions: [
+      { id: 'c29', q: "Chi va in panetteria?", en: "Who goes to the bakery?", options: ['Mia madre', 'Mio padre', 'Mio fratello'], correct: 'Mio padre', explanation: "È mio padre che va in panetteria." },
+      { id: 'c30', q: "Cosa compra sempre?", en: "What does he always buy?", options: ['Del formaggio', 'Una baguette e due cornetti', 'Della frutta'], correct: 'Una baguette e due cornetti', explanation: "Compra una baguette di pane fresco e due cornetti." },
+      { id: 'c31', q: "Quale torta prende a volte?", en: "Which cake does he sometimes get?", options: ['Al cioccolato', 'Alle fragole', 'Al limone'], correct: 'Al cioccolato', explanation: "Prende una torta al cioccolato." },
+      { id: 'c32', q: "Mi piace il profumo del pane caldo.", en: "I like the smell of warm bread.", options: ['Vero', 'Falso'], correct: 'Vero', explanation: "Il testo dice: «Adoro il profumo del pane caldo!»" }
+    ]
+  },
+  {
+    title: "9. Il mio lavoro dei sogni",
+    text: "Da grande voglio fare il veterinario. Adoro gli animali, soprattutto i cani e i gatti. Un veterinario cura gli animali malati. Devo studiare molto a scuola per realizzare questo sogno, soprattutto in scienze.",
+    textEN: "When I grow up I want to be a vet. I love animals, especially dogs and cats. A vet looks after sick animals. I have to work hard at school to make this dream come true, especially in science.",
+    questions: [
+      { id: 'c33', q: "Qual è il lavoro dei sogni?", en: "What is the dream job?", options: ['Medico', 'Veterinario', 'Professore'], correct: 'Veterinario', explanation: "Da grande voglio fare il veterinario." },
+      { id: 'c34', q: "Quali animali preferisce?", en: "Which animals does he prefer?", options: ['Gli uccelli', 'I pesci', 'I cani e i gatti'], correct: 'I cani e i gatti', explanation: "Adoro gli animali, soprattutto i cani e i gatti." },
+      { id: 'c35', q: "Quale materia è importante per questo lavoro?", en: "Which school subject is important for this job?", options: ['La musica', 'Le scienze', 'Lo sport'], correct: 'Le scienze', explanation: "Bisogna studiare scienze." },
+      { id: 'c36', q: "Un veterinario cura gli animali.", en: "A vet looks after animals.", options: ['Vero', 'Falso'], correct: 'Vero', explanation: "È la definizione di veterinario." }
+    ]
+  },
+  {
+    title: "10. Le vacanze al mare",
+    text: "Quest'estate andiamo al mare. Mia sorella e io siamo molto contenti. Andremo a nuotare, fare castelli di sabbia e mangiare i gelati. La sera andiamo al ristorante con i nostri genitori. Spero che faccia bello e caldo!",
+    textEN: "This summer we are going to the seaside. My sister and I are very happy. We are going to swim, build sandcastles and eat ice creams. In the evening we go to a restaurant with our parents. I hope the weather will be sunny and warm!",
+    questions: [
+      { id: 'c37', q: "Dove vanno quest'estate?", en: "Where are they going this summer?", options: ['In montagna', 'Al mare', 'In campagna'], correct: 'Al mare', explanation: "Quest'estate andiamo al mare." },
+      { id: 'c38', q: "Con chi della famiglia andranno?", en: "Who in the family is going too?", options: ['Con suo fratello', 'Con sua sorella', 'Con suo cugino'], correct: 'Con sua sorella', explanation: "Mia sorella e io siamo molto contenti." },
+      { id: 'c39', q: "Cosa mangeranno?", en: "What will they eat?", options: ['Delle pizze', 'Dei gelati', 'Delle caramelle'], correct: 'Dei gelati', explanation: "Andremo a mangiare i gelati." },
+      { id: 'c40', q: "Sperano che piova.", en: "They hope it will rain.", options: ['Vero', 'Falso'], correct: 'Falso', explanation: "Spero che faccia bello e caldo!" }
+    ]
+  }
+];
+
+const GRAMMAR = {
+  'etre': {
+    title: "Il verbo Essere",
+    lesson: `<p><strong>Il verbo ESSERE</strong> si usa per descrivere una persona (altezza, carattere, nazionalità) o una cosa.</p>
+    <ul><li>Io <strong>sono</strong></li><li>Tu <strong>sei</strong></li><li>Lui/Lei <strong>è</strong></li><li>Noi <strong>siamo</strong></li><li>Voi <strong>siete</strong></li><li>Loro <strong>sono</strong></li></ul>`,
+    lessonEN: `<p><strong>The verb ESSERE (to be)</strong> is used to describe a person (height, character, nationality) or a thing.</p>
+    <ul><li>Io <strong>sono</strong> — I am</li><li>Tu <strong>sei</strong> — you are</li><li>Lui/Lei <strong>è</strong> — he/she is</li><li>Noi <strong>siamo</strong> — we are</li><li>Voi <strong>siete</strong> — you are</li><li>Loro <strong>sono</strong> — they are</li></ul>`,
+    questions: Array.from({length: 30}, (_, i) => {
+      const qs = [
+        { q: "Io ... alto.", en: "I ... tall.", options: ['sei', 'sono', 'è'], correct: 'sono', exp: "Con 'Io' si usa 'sono'." },
+        { q: "Lei ... molto gentile.", en: "She ... very kind.", options: ['sono', 'sei', 'è'], correct: 'è', exp: "Con 'Lei' si usa 'è'." },
+        { q: "Noi ... canadesi.", en: "We ... Canadian.", options: ['siamo', 'sono', 'siete'], correct: 'siamo', exp: "Con 'Noi' si usa 'siamo'." },
+        { q: "Loro ... alti.", en: "They ... tall.", options: ['siamo', 'sono', 'è'], correct: 'sono', exp: "Con 'Loro' si usa 'sono'." },
+        { q: "Tu ... mio amico.", en: "You ... my friend.", type: 'text', correct: 'sei', exp: "Con 'Tu' il verbo essere diventa 'sei'." },
+        { q: "Lui ... piccolo.", en: "He ... small.", options: ['sei', 'è', 'sono'], correct: 'è', exp: "Con 'Lui' il verbo essere diventa 'è'." },
+        { q: "Voi ... francesi.", en: "You ... French.", options: ['sono', 'siete', 'siamo'], correct: 'siete', exp: "Con 'Voi' il verbo essere diventa 'siete'." },
+        { q: "Maria ... contenta.", en: "Maria ... happy.", options: ['è', 'sei', 'sono'], correct: 'è', exp: "Maria = Lei, quindi 'è'." },
+        { q: "Io non ... triste.", en: "I ... not sad.", options: ['sono', 'è', 'sei'], correct: 'sono', exp: "Forma negativa: Io non sono." },
+        { q: "Noi ... a scuola.", en: "We ... at school.", options: ['siamo', 'siete', 'sono'], correct: 'siamo', exp: "Con 'Noi' è 'siamo'." },
+        { q: "Tu ... un alunno.", en: "You ... a pupil.", options: ['sei', 'è', 'sono'], correct: 'sei', exp: "Con 'Tu' è 'sei'." },
+        { q: "Loro ... amiche.", en: "They ... friends.", options: ['sono', 'siamo', 'siete'], correct: 'sono', exp: "Con 'Loro' è 'sono'." },
+        { q: "Io ... in Italia.", en: "I ... in Italy.", options: ['sono', 'sei', 'è'], correct: 'sono', exp: "Io sono in Italia." },
+        { q: "Il gatto ... nero.", en: "The cat ... black.", options: ['è', 'sei', 'sono'], correct: 'è', exp: "Il gatto = Lui, quindi 'è'." },
+        { q: "Voi ... pronti?", en: "Are you ... ready?", options: ['siete', 'sono', 'siamo'], correct: 'siete', exp: "Voi siete pronti." },
+        { q: "Noi non ... malati.", en: "We ... not ill.", options: ['siamo', 'siete', 'sono'], correct: 'siamo', exp: "Noi non siamo." },
+        { q: "Tu ... a casa.", en: "You ... at home.", options: ['sei', 'è', 'sono'], correct: 'sei', exp: "Tu sei a casa." },
+        { q: "Loro ... molto intelligenti.", en: "They ... very intelligent.", options: ['sono', 'siamo', 'siete'], correct: 'sono', exp: "Loro sono intelligenti." },
+        { q: "Completa: Io ... un ragazzo.", en: "Complete: I ... a boy.", type: 'text', correct: 'sono', exp: "Io sono." },
+        { q: "Completa: Lei ... mia sorella.", en: "Complete: She ... my sister.", type: 'text', correct: 'è', exp: "Lei è." },
+        { q: "Completa: Noi ... qui.", en: "Complete: We ... here.", type: 'text', correct: 'siamo', exp: "Noi siamo." },
+        { q: "Completa: Voi ... gentili.", en: "Complete: You ... kind.", type: 'text', correct: 'siete', exp: "Voi siete." },
+        { q: "Completa: Loro ... alti.", en: "Complete: They ... tall.", type: 'text', correct: 'sono', exp: "Loro sono." },
+        { q: "Sofia ... italiana.", en: "Sofia ... Italian.", options: ['è', 'sei', 'sono'], correct: 'è', exp: "Sofia = Lei, quindi 'è'." },
+        { q: "Io ... molto contento oggi.", en: "I ... very happy today.", options: ['sono', 'sei', 'è'], correct: 'sono', exp: "Io sono." },
+        { q: "Tu ... stanco?", en: "Are you ... tired?", options: ['sei', 'è', 'sono'], correct: 'sei', exp: "Tu sei." },
+        { q: "Noi ... in classe.", en: "We ... in the classroom.", options: ['siamo', 'siete', 'sono'], correct: 'siamo', exp: "Noi siamo." },
+        { q: "I bambini ... fuori.", en: "The children ... outside.", options: ['sono', 'siamo', 'siete'], correct: 'sono', exp: "I bambini = Loro, quindi 'sono'." },
+        { q: "Voi ... miei amici.", en: "You ... my friends.", options: ['siete', 'sono', 'siamo'], correct: 'siete', exp: "Voi siete." },
+        { q: "Io ... il migliore!", en: "I ... the best!", options: ['sono', 'sei', 'è'], correct: 'sono', exp: "Io sono." }
+      ];
+      return { id: 'ge' + (i+1), ...qs[i] };
+    })
+  },
+  'avoir': {
+    title: "Il verbo Avere",
+    lesson: `<p><strong>Il verbo AVERE</strong> si usa per parlare dell'età, delle parti del corpo (occhi, capelli) e del possesso.</p>
+    <ul><li>Io <strong>ho</strong></li><li>Tu <strong>hai</strong></li><li>Lui/Lei <strong>ha</strong></li><li>Noi <strong>abbiamo</strong></li><li>Voi <strong>avete</strong></li><li>Loro <strong>hanno</strong></li></ul>`,
+    lessonEN: `<p><strong>The verb AVERE (to have)</strong> is used to talk about age, parts of the body (eyes, hair) and possession.</p>
+    <ul><li>Io <strong>ho</strong> — I have</li><li>Tu <strong>hai</strong> — you have</li><li>Lui/Lei <strong>ha</strong> — he/she has</li><li>Noi <strong>abbiamo</strong> — we have</li><li>Voi <strong>avete</strong> — you have</li><li>Loro <strong>hanno</strong> — they have</li></ul>`,
+    questions: Array.from({length: 30}, (_, i) => {
+      const qs = [
+        { q: "Io ... 10 anni.", en: "I ... 10 years old.", options: ['ho', 'hai', 'ha'], correct: 'ho', exp: "Con 'Io' si usa 'ho'." },
+        { q: "Tu ... gli occhi marroni.", en: "You ... brown eyes.", options: ['ho', 'hai', 'ha'], correct: 'hai', exp: "Con 'Tu' si usa 'hai'." },
+        { q: "Lei ... i capelli lunghi.", en: "She ... long hair.", options: ['ho', 'hai', 'ha'], correct: 'ha', exp: "Con 'Lei' si usa 'ha'." },
+        { q: "Loro ... un cane.", en: "They ... a dog.", options: ['abbiamo', 'avete', 'hanno'], correct: 'hanno', exp: "Con 'Loro' si usa 'hanno'." },
+        { q: "Noi ... una grande casa.", en: "We ... a big house.", type: 'text', correct: 'abbiamo', exp: "Con 'Noi' il verbo avere diventa 'abbiamo'." },
+        { q: "Voi ... delle penne.", en: "You ... some pens.", options: ['avete', 'hanno', 'abbiamo'], correct: 'avete', exp: "Con 'Voi' è 'avete'." },
+        { q: "Leo ... 9 anni.", en: "Leo ... 9 years old.", options: ['hai', 'ha', 'ho'], correct: 'ha', exp: "Leo = Lui, quindi 'ha'." },
+        { q: "Io ... un fratello.", en: "I ... a brother.", options: ['ho', 'hai', 'ha'], correct: 'ho', exp: "Con 'Io' è 'ho'." },
+        { q: "Loro ... dei giocattoli.", en: "They ... some toys.", options: ['hanno', 'avete', 'abbiamo'], correct: 'hanno', exp: "Con 'Loro' è 'hanno'." },
+        { q: "Tu non ... un gatto.", en: "You ... not have a cat.", options: ['hai', 'ha', 'ho'], correct: 'hai', exp: "Forma negativa con 'Tu': Tu non hai." },
+        { q: "Io ... fame.", en: "I ... hungry.", options: ['ho', 'hai', 'ha'], correct: 'ho', exp: "Avere fame: Io ho fame." },
+        { q: "Tu ... sete.", en: "You ... thirsty.", options: ['hai', 'ha', 'ho'], correct: 'hai', exp: "Avere sete: Tu hai sete." },
+        { q: "Lui ... paura.", en: "He ... afraid.", options: ['ha', 'hai', 'ho'], correct: 'ha', exp: "Avere paura: Lui ha paura." },
+        { q: "Noi ... ragione.", en: "We ... right.", options: ['abbiamo', 'avete', 'hanno'], correct: 'abbiamo', exp: "Avere ragione: Noi abbiamo ragione." },
+        { q: "Voi ... torto.", en: "You ... wrong.", options: ['avete', 'hanno', 'abbiamo'], correct: 'avete', exp: "Avere torto: Voi avete torto." },
+        { q: "Loro ... fortuna.", en: "They ... lucky.", options: ['hanno', 'avete', 'abbiamo'], correct: 'hanno', exp: "Avere fortuna: Loro hanno fortuna." },
+        { q: "Completa: Io ... un libro.", en: "Complete: I ... a book.", type: 'text', correct: 'ho', exp: "Io ho." },
+        { q: "Completa: Lei ... degli amici.", en: "Complete: She ... some friends.", type: 'text', correct: 'ha', exp: "Lei ha." },
+        { q: "Completa: Noi ... una macchina.", en: "Complete: We ... a car.", type: 'text', correct: 'abbiamo', exp: "Noi abbiamo." },
+        { q: "Completa: Voi ... delle domande.", en: "Complete: You ... some questions.", type: 'text', correct: 'avete', exp: "Voi avete." },
+        { q: "Completa: Loro ... delle caramelle.", en: "Complete: They ... some sweets.", type: 'text', correct: 'hanno', exp: "Loro hanno." },
+        { q: "Marco ... 12 anni.", en: "Marco ... 12 years old.", options: ['hai', 'ha', 'ho'], correct: 'ha', exp: "Marco = Lui, quindi 'ha'." },
+        { q: "Io ... gli occhi verdi.", en: "I ... green eyes.", options: ['ho', 'hai', 'ha'], correct: 'ho', exp: "Io ho." },
+        { q: "Tu ... un cane?", en: "Do you ... a dog?", options: ['hai', 'ha', 'ho'], correct: 'hai', exp: "Tu hai." },
+        { q: "Noi ... molti compiti.", en: "We ... a lot of homework.", options: ['abbiamo', 'avete', 'hanno'], correct: 'abbiamo', exp: "Noi abbiamo." },
+        { q: "Le ragazze ... dei vestiti.", en: "The girls ... dresses.", options: ['hanno', 'avete', 'abbiamo'], correct: 'hanno', exp: "Le ragazze = Loro, quindi 'hanno'." },
+        { q: "Voi ... un bel giardino.", en: "You ... a lovely garden.", options: ['avete', 'hanno', 'abbiamo'], correct: 'avete', exp: "Voi avete." },
+        { q: "Io non ... tempo.", en: "I ... no time.", options: ['ho', 'hai', 'ha'], correct: 'ho', exp: "Io non ho." },
+        { q: "Tu ... i capelli biondi.", en: "You ... blonde hair.", options: ['hai', 'ha', 'ho'], correct: 'hai', exp: "Tu hai." },
+        { q: "Loro non ... animali.", en: "They ... no animals.", options: ['hanno', 'avete', 'abbiamo'], correct: 'hanno', exp: "Loro non hanno." }
+      ];
+      return { id: 'ga' + (i+1), ...qs[i] };
+    })
+  },
+  'pays': {
+    title: "Preposizioni (Paesi)",
+    lesson: `<p>Per dire dove si abita o dove si va, si usano di solito queste preposizioni:</p>
+    <ul><li><strong>IN</strong> : quasi tutti i paesi (in Italia, in Francia, in Giappone, in Canada, in Egitto).</li>
+    <li><strong>NEGLI / NEI / NELLE</strong> : paesi al plurale (negli Stati Uniti, nei Paesi Bassi, nelle Filippine).</li>
+    <li><strong>A</strong> : alcune isole e città-stato (a Cuba, a Cipro, a Malta).</li></ul>`,
+    lessonEN: `<p>To say where you live or where you are going, these prepositions are usually used:</p>
+    <ul><li><strong>IN</strong> : almost all countries (in Italia = in Italy, in Francia = in France, in Giappone = in Japan, in Canada, in Egitto = in Egypt).</li>
+    <li><strong>NEGLI / NEI / NELLE</strong> : plural countries (negli Stati Uniti = in the USA, nei Paesi Bassi = in the Netherlands, nelle Filippine = in the Philippines).</li>
+    <li><strong>A</strong> : some islands and city-states (a Cuba = to Cuba, a Cipro = to Cyprus, a Malta = to Malta).</li></ul>`,
+    questions: Array.from({length: 30}, (_, i) => {
+      const qs = [
+        { q: "Vado ... Francia.", en: "I am going ... France.", options: ['in', 'a', 'negli'], correct: 'in', exp: "Con i paesi si usa 'in': in Francia." },
+        { q: "Abitano ... Canada.", en: "They live ... Canada.", options: ['in', 'a', 'negli'], correct: 'in', exp: "In Canada." },
+        { q: "Andiamo ... Stati Uniti.", en: "We are going ... the United States.", options: ['in', 'a', 'negli'], correct: 'negli', exp: "Paese plurale: negli Stati Uniti." },
+        { q: "Lei abita ... Marocco.", en: "She lives ... Morocco.", options: ['in', 'a', 'negli'], correct: 'in', exp: "In Marocco." },
+        { q: "Vai ... Cuba.", en: "You are going ... Cuba.", options: ['in', 'a', 'negli'], correct: 'a', exp: "Alcune isole usano 'a': a Cuba." },
+        { q: "Vado ... Giappone.", en: "I am going ... Japan.", options: ['in', 'a', 'negli'], correct: 'in', exp: "In Giappone." },
+        { q: "Lui abita ... Egitto.", en: "He lives ... Egypt.", options: ['in', 'a', 'negli'], correct: 'in', exp: "In Egitto." },
+        { q: "Loro vanno ... Messico.", en: "They are going ... Mexico.", options: ['in', 'a', 'negli'], correct: 'in', exp: "In Messico." },
+        { q: "Abitiamo ... Spagna.", en: "We live ... Spain.", options: ['in', 'a', 'negli'], correct: 'in', exp: "In Spagna." },
+        { q: "Andate ... Paesi Bassi.", en: "You are going ... the Netherlands.", options: ['in', 'a', 'nei'], correct: 'nei', exp: "Paese plurale maschile: nei Paesi Bassi." },
+        { q: "Vado ... Cina.", en: "I am going ... China.", options: ['in', 'a', 'negli'], correct: 'in', exp: "In Cina." },
+        { q: "Abitano ... Brasile.", en: "They live ... Brazil.", options: ['in', 'a', 'negli'], correct: 'in', exp: "In Brasile." },
+        { q: "Lei va ... Cipro.", en: "She is going ... Cyprus.", options: ['in', 'a', 'negli'], correct: 'a', exp: "Isola: a Cipro." },
+        { q: "Vado ... Portogallo.", en: "I am going ... Portugal.", options: ['in', 'a', 'negli'], correct: 'in', exp: "In Portogallo." },
+        { q: "Abiti ... Grecia.", en: "You live ... Greece.", options: ['in', 'a', 'negli'], correct: 'in', exp: "In Grecia." },
+        { q: "Andiamo ... Filippine.", en: "We are going ... the Philippines.", options: ['in', 'a', 'nelle'], correct: 'nelle', exp: "Paese plurale femminile: nelle Filippine." },
+        { q: "Completa: Vado ... Francia.", en: "Complete: I am going ... France.", type: 'text', correct: 'in', exp: "In Francia." },
+        { q: "Completa: Lui va ... Canada.", en: "Complete: He is going ... Canada.", type: 'text', correct: 'in', exp: "In Canada." },
+        { q: "Completa: Loro vanno ... Stati Uniti.", en: "Complete: They are going ... the United States.", type: 'text', correct: 'negli', exp: "Negli Stati Uniti." },
+        { q: "Completa: Andiamo ... Italia.", en: "Complete: We are going ... Italy.", type: 'text', correct: 'in', exp: "In Italia." },
+        { q: "Completa: Voi andate ... Marocco.", en: "Complete: You are going ... Morocco.", type: 'text', correct: 'in', exp: "In Marocco." },
+        { q: "Lui abita ... Malta.", en: "He lives ... Malta.", options: ['in', 'a', 'negli'], correct: 'a', exp: "Isola: a Malta." },
+        { q: "Vado ... Lussemburgo.", en: "I am going ... Luxembourg.", options: ['in', 'a', 'negli'], correct: 'in', exp: "In Lussemburgo." },
+        { q: "Lei abita ... Svizzera.", en: "She lives ... Switzerland.", options: ['in', 'a', 'negli'], correct: 'in', exp: "In Svizzera." },
+        { q: "Andiamo ... Vietnam.", en: "We are going ... Vietnam.", options: ['in', 'a', 'negli'], correct: 'in', exp: "In Vietnam." },
+        { q: "Vai ... India.", en: "You are going ... India.", options: ['in', 'a', 'negli'], correct: 'in', exp: "In India." },
+        { q: "Abitano ... Senegal.", en: "They live ... Senegal.", options: ['in', 'a', 'negli'], correct: 'in', exp: "In Senegal." },
+        { q: "Vado ... Australia.", en: "I am going ... Australia.", options: ['in', 'a', 'negli'], correct: 'in', exp: "In Australia." },
+        { q: "Lei va ... Perù.", en: "She is going ... Peru.", options: ['in', 'a', 'negli'], correct: 'in', exp: "In Perù." },
+        { q: "Andate ... Emirati Arabi Uniti.", en: "You are going ... the United Arab Emirates.", options: ['in', 'a', 'negli'], correct: 'negli', exp: "Paese plurale: negli Emirati Arabi Uniti." }
+      ];
+      return { id: 'gp' + (i+1), ...qs[i] };
+    })
+  },
+  'nationalites': {
+    title: "Le Nazionalità",
+    lesson: `<p>Gli aggettivi di nazionalità si accordano in genere (maschile / femminile).</p>
+    <ul><li>Lui è <strong>italiano</strong> / Lei è <strong>italiana</strong></li>
+    <li>Lui è <strong>francese</strong> / Lei è <strong>francese</strong></li>
+    <li>Lui è <strong>marocchino</strong> / Lei è <strong>marocchina</strong></li>
+    <li>Lui è <strong>canadese</strong> / Lei è <strong>canadese</strong></li></ul>`,
+    lessonEN: `<p>Nationality adjectives agree in gender (masculine / feminine).</p>
+    <ul><li>Lui è <strong>italiano</strong> — he is Italian / Lei è <strong>italiana</strong> — she is Italian</li>
+    <li>Lui è <strong>francese</strong> — he is French / Lei è <strong>francese</strong> — she is French</li>
+    <li>Lui è <strong>marocchino</strong> — he is Moroccan / Lei è <strong>marocchina</strong> — she is Moroccan</li>
+    <li>Lui è <strong>canadese</strong> — he is Canadian / Lei è <strong>canadese</strong> — she is Canadian</li></ul>`,
+    questions: Array.from({length: 30}, (_, i) => {
+      const qs = [
+        { q: "Marco abita in Italia. È ...", en: "Marco lives in Italy. He is ...", options: ['italiano', 'italiana', 'italiani'], correct: 'italiano', exp: "Marco è un ragazzo: maschile." },
+        { q: "Lea abita in Marocco. È ...", en: "Lea lives in Morocco. She is ...", options: ['marocchino', 'marocchina', 'marocchini'], correct: 'marocchina', exp: "Lea è una ragazza: femminile." },
+        { q: "Emma è ...", en: "Emma is ...", options: ['francese', 'francesi', 'francesa'], correct: 'francese', exp: "Emma è una ragazza: francese (invariabile)." },
+        { q: "Tommaso è ...", en: "Tommaso is ...", options: ['canadese', 'canadesi', 'canadesa'], correct: 'canadese', exp: "Canadese è uguale per maschile e femminile." },
+        { q: "Sono un ragazzo. Sono ...", en: "I am a boy. I am ...", options: ['inglese', 'inglesi'], correct: 'inglese', exp: "Al maschile singolare: inglese." },
+        { q: "Sei una ragazza. Sei ...", en: "You are a girl. You are ...", options: ['spagnolo', 'spagnola'], correct: 'spagnola', exp: "Al femminile: spagnola." },
+        { q: "Kenji abita in Giappone. È ...", en: "Kenji lives in Japan. He is ...", options: ['giapponese', 'giapponesi'], correct: 'giapponese', exp: "Kenji è un ragazzo: giapponese." },
+        { q: "Yuki e Aki sono ...", en: "Yuki and Aki are ...", options: ['giapponese', 'giapponesi'], correct: 'giapponesi', exp: "Al plurale: giapponesi." },
+        { q: "Lui abita in Germania. È ...", en: "He lives in Germany. He is ...", options: ['tedesco', 'tedesca'], correct: 'tedesco', exp: "Maschile: tedesco." },
+        { q: "Lei abita in Germania. È ...", en: "She lives in Germany. She is ...", options: ['tedesco', 'tedesca'], correct: 'tedesca', exp: "Femminile: tedesca." },
+        { q: "Lui abita in Cina. È ...", en: "He lives in China. He is ...", options: ['cinese', 'cinesi'], correct: 'cinese', exp: "Maschile singolare: cinese." },
+        { q: "Loro abitano in Cina. Sono ...", en: "They live in China. They are ...", options: ['cinese', 'cinesi'], correct: 'cinesi', exp: "Plurale: cinesi." },
+        { q: "Lui abita in Brasile. È ...", en: "He lives in Brazil. He is ...", options: ['brasiliano', 'brasiliana'], correct: 'brasiliano', exp: "Maschile: brasiliano." },
+        { q: "Lei abita in Brasile. È ...", en: "She lives in Brazil. She is ...", options: ['brasiliano', 'brasiliana'], correct: 'brasiliana', exp: "Femminile: brasiliana." },
+        { q: "Lui abita in Egitto. È ...", en: "He lives in Egypt. He is ...", options: ['egiziano', 'egiziana'], correct: 'egiziano', exp: "Maschile: egiziano." },
+        { q: "Lei abita in Egitto. È ...", en: "She lives in Egypt. She is ...", options: ['egiziano', 'egiziana'], correct: 'egiziana', exp: "Femminile: egiziana." },
+        { q: "Completa: Lui è ... (Italia).", en: "Complete: He is ... (Italy).", type: 'text', correct: 'italiano', exp: "Maschile: italiano." },
+        { q: "Completa: Lei è ... (Italia).", en: "Complete: She is ... (Italy).", type: 'text', correct: 'italiana', exp: "Femminile: italiana." },
+        { q: "Completa: Lui è ... (Marocco).", en: "Complete: He is ... (Morocco).", type: 'text', correct: 'marocchino', exp: "Maschile: marocchino." },
+        { q: "Completa: Lei è ... (Marocco).", en: "Complete: She is ... (Morocco).", type: 'text', correct: 'marocchina', exp: "Femminile: marocchina." },
+        { q: "Lui abita negli Stati Uniti. È ...", en: "He lives in the United States. He is ...", options: ['americano', 'americana'], correct: 'americano', exp: "Maschile: americano." },
+        { q: "Lei abita negli Stati Uniti. È ...", en: "She lives in the United States. She is ...", options: ['americano', 'americana'], correct: 'americana', exp: "Femminile: americana." },
+        { q: "Lui abita in Spagna. È ...", en: "He lives in Spain. He is ...", options: ['spagnolo', 'spagnola'], correct: 'spagnolo', exp: "Maschile: spagnolo." },
+        { q: "Lei abita in Spagna. È ...", en: "She lives in Spain. She is ...", options: ['spagnolo', 'spagnola'], correct: 'spagnola', exp: "Femminile: spagnola." },
+        { q: "Lui abita in Italia. È ...", en: "He lives in Italy. He is ...", options: ['italiano', 'italiana'], correct: 'italiano', exp: "Maschile: italiano." },
+        { q: "Lei abita in Italia. È ...", en: "She lives in Italy. She is ...", options: ['italiano', 'italiana'], correct: 'italiana', exp: "Femminile: italiana." },
+        { q: "Lui abita in Canada. È ...", en: "He lives in Canada. He is ...", options: ['canadese', 'canadesi'], correct: 'canadese', exp: "Maschile singolare: canadese." },
+        { q: "Loro abitano in Canada. Sono ...", en: "They live in Canada. They are ...", options: ['canadese', 'canadesi'], correct: 'canadesi', exp: "Plurale: canadesi." },
+        { q: "Lui abita in Inghilterra. È ...", en: "He lives in England. He is ...", options: ['inglese', 'inglesi'], correct: 'inglese', exp: "Maschile singolare: inglese." },
+        { q: "Loro abitano in Inghilterra. Sono ...", en: "They live in England. They are ...", options: ['inglese', 'inglesi'], correct: 'inglesi', exp: "Plurale: inglesi." }
+      ];
+      return { id: 'gn' + (i+1), ...qs[i] };
+    })
+  }
+};
+
+const DESCRIPTION = {
+  lesson: `<p>Per descrivere qualcuno, si usa il verbo <strong>AVERE</strong> per i capelli e gli occhi, e il verbo <strong>ESSERE</strong> per l'altezza e il carattere.</p>
+  <p>Esempio: <em>Lei <strong>è</strong> alta e <strong>ha</strong> i capelli biondi e gli occhi azzurri.</em></p>`,
+  lessonEN: `<p>To describe someone, use the verb <strong>AVERE</strong> (to have) for hair and eyes, and the verb <strong>ESSERE</strong> (to be) for height and character.</p>
+  <p>Example: <em>Lei <strong>è</strong> alta e <strong>ha</strong> i capelli biondi e gli occhi azzurri. = She is tall and she has blonde hair and blue eyes.</em></p>`,
+  cards: [
+    { emoji: "👦🏼", text: "Capelli biondi, Occhi azzurri", en: "Blonde hair, blue eyes", speak: "Lui ha i capelli biondi e gli occhi azzurri." },
+    { emoji: "👦🏿", text: "Capelli neri corti, Occhi marroni", en: "Short black hair, brown eyes", speak: "Lui ha i capelli neri e corti, e gli occhi marroni." },
+    { emoji: "👧🏻", text: "Capelli lunghi rossi, Occhi verdi", en: "Long red hair, green eyes", speak: "Lei ha i capelli lunghi e rossi, e gli occhi verdi." },
+    { emoji: "👩🏼", text: "Capelli lisci biondi, Occhi azzurri", en: "Straight blonde hair, blue eyes", speak: "Lei ha i capelli lisci e biondi, e gli occhi azzurri." }
+  ],
+  questions: Array.from({length: 30}, (_, i) => {
+    const qs = [
+      { q: "Descrivi questa persona (capelli e occhi) : <br><span style='font-size:3rem;'>👦🏼</span>", en: "Describe this person (hair and eyes).", type: 'text', correct: "capelli biondi occhi azzurri", exp: "Lui ha i capelli biondi e gli occhi azzurri." },
+      { q: "Descrivi questa persona : <br><span style='font-size:3rem;'>👦🏿</span>", en: "Describe this person (hair and eyes).", type: 'text', correct: "capelli neri occhi marroni", exp: "Lui ha i capelli neri e corti, e gli occhi marroni." },
+      { q: "Completa: Lei ... i capelli lunghi.", en: "Complete: She ... long hair.", options: ['ha', 'è', 'hanno'], correct: 'ha', exp: "Si usa 'avere' per i capelli." },
+      { q: "Completa: Lui ... gli occhi verdi.", en: "Complete: He ... green eyes.", options: ['ha', 'è', 'hai'], correct: 'ha', exp: "Si usa 'avere' per gli occhi." },
+      { q: "Metti in ordine: azzurri / Io ho / gli occhi", en: "Put in order: blue / I have / the eyes", type: 'text', correct: "Io ho gli occhi azzurri", exp: "La frase corretta è 'Io ho gli occhi azzurri'." },
+      { q: "Metti in ordine: neri / Lei ha / i capelli", en: "Put in order: black / She has / the hair", type: 'text', correct: "Lei ha i capelli neri", exp: "La frase corretta è 'Lei ha i capelli neri'." },
+      { q: "Lei ha i capelli ... (colore dell'oro)", en: "She has ... hair (the colour of gold).", options: ['biondi', 'neri', 'rossi'], correct: 'biondi', exp: "L'oro si associa al biondo." },
+      { q: "Lui ha gli occhi ... (colore del cielo)", en: "He has ... eyes (the colour of the sky).", options: ['marroni', 'verdi', 'azzurri'], correct: 'azzurri', exp: "Il cielo è azzurro." },
+      { q: "I capelli non sono corti, sono ...", en: "The hair is not short, it is ...", options: ['lunghi', 'biondi', 'neri'], correct: 'lunghi', exp: "Il contrario di corto è lungo." },
+      { q: "Lea è ... (altezza)", en: "Lea is ... (height)", options: ['alta', 'alto'], correct: 'alta', exp: "Lea è una ragazza: alta." },
+      { q: "Tom è ... (altezza)", en: "Tom is ... (height)", options: ['basso', 'bassa'], correct: 'basso', exp: "Tom è un ragazzo: basso." },
+      { q: "Lei ... molto gentile.", en: "She ... very kind.", options: ['è', 'ha'], correct: 'è', exp: "Il carattere usa il verbo 'essere'." },
+      { q: "Lui ... un naso grande.", en: "He ... a big nose.", options: ['ha', 'è'], correct: 'ha', exp: "Le parti del corpo usano il verbo 'avere'." },
+      { q: "Noi ... gli occhi marroni.", en: "We ... brown eyes.", options: ['abbiamo', 'siamo'], correct: 'abbiamo', exp: "Parti del corpo: avere. Noi abbiamo." },
+      { q: "Loro ... i capelli rossi.", en: "They ... red hair.", options: ['hanno', 'sono'], correct: 'hanno', exp: "Parti del corpo: avere. Loro hanno." },
+      { q: "Metti in ordine: lunghi / Lei ha / i capelli", en: "Put in order: long / She has / the hair", type: 'text', correct: "Lei ha i capelli lunghi", exp: "Lei ha i capelli lunghi." },
+      { q: "Metti in ordine: verdi / Lui ha / gli occhi", en: "Put in order: green / He has / the eyes", type: 'text', correct: "Lui ha gli occhi verdi", exp: "Lui ha gli occhi verdi." },
+      { q: "Io ho i capelli ... (colore della notte)", en: "I have ... hair (the colour of night).", options: ['neri', 'bianchi', 'rossi'], correct: 'neri', exp: "La notte è nera." },
+      { q: "Tu hai gli occhi ... (colore dell'erba)", en: "You have ... eyes (the colour of grass).", options: ['azzurri', 'verdi', 'marroni'], correct: 'verdi', exp: "L'erba è verde." },
+      { q: "Lui è ... (altezza) e forte.", en: "He is ... and strong.", options: ['alto', 'alta'], correct: 'alto', exp: "È un ragazzo: alto." },
+      { q: "Lei è ... (altezza) e magra.", en: "She is ... and slim.", options: ['bassa', 'basso'], correct: 'bassa', exp: "È una ragazza: bassa." },
+      { q: "Maria ... gli occhi azzurri e i capelli biondi.", en: "Maria ... blue eyes and blonde hair.", options: ['ha', 'è'], correct: 'ha', exp: "Descrizione fisica: avere. Maria ha." },
+      { q: "Paolo ... molto alto.", en: "Paolo ... very tall.", options: ['è', 'ha'], correct: 'è', exp: "Altezza: essere. Paolo è." },
+      { q: "Come sono i capelli di questa ragazza ? <br><span style='font-size:3rem;'>👧🏻</span>", en: "What is this girl's hair like?", options: ['Biondi', 'Neri', 'Rossi'], correct: 'Rossi', exp: "Lei ha i capelli rossi." },
+      { q: "Come sono gli occhi di questo ragazzo ? <br><span style='font-size:3rem;'>👦🏼</span>", en: "What are this boy's eyes like?", options: ['Marroni', 'Verdi', 'Azzurri'], correct: 'Azzurri', exp: "Lui ha gli occhi azzurri." },
+      { q: "Io ... i capelli corti.", en: "I ... short hair.", options: ['ho', 'sono'], correct: 'ho', exp: "Avere: Io ho." },
+      { q: "Tu ... molto simpatico.", en: "You ... very friendly.", options: ['sei', 'hai'], correct: 'sei', exp: "Carattere: essere. Tu sei." },
+      { q: "Voi ... gli occhi neri.", en: "You ... black eyes.", options: ['avete', 'siete'], correct: 'avete', exp: "Avere: Voi avete." },
+      { q: "Loro ... i capelli grigi.", en: "They ... grey hair.", options: ['hanno', 'sono'], correct: 'hanno', exp: "Avere: Loro hanno." },
+      { q: "Il gatto ... gli occhi verdi.", en: "The cat ... green eyes.", options: ['ha', 'è'], correct: 'ha', exp: "Avere: Il gatto ha." }
+    ];
+    return { id: 'd' + (i+1), ...qs[i] };
+  })
+};
+
+const VOCABULARY = {
+  words: [
+    { word: "La scuola", translation: "School", emoji: "🏫", meaning: "Il luogo dove si va per imparare.", example: "Vado a scuola la mattina." },
+    { word: "Un amico", translation: "A friend", emoji: "🧑‍🤝‍🧑", meaning: "Una persona con cui ami passare il tempo.", example: "Il mio amico si chiama Paolo." },
+    { word: "Un libro", translation: "A book", emoji: "📖", meaning: "Un oggetto con delle pagine da leggere.", example: "Leggo un libro interessante." },
+    { word: "Giocare", translation: "To play", emoji: "⚽", meaning: "Divertirsi con dei giochi.", example: "Mi piace giocare a calcio." },
+    { word: "Mangiare", translation: "To eat", emoji: "🍎", meaning: "Prendere del cibo.", example: "Mangiamo una mela." },
+    { word: "Bere", translation: "To drink", emoji: "💧", meaning: "Ingoiare un liquido.", example: "Bevo un bicchiere di acqua." },
+    { word: "Alto", translation: "Tall / Big", emoji: "🦒", meaning: "Chi ha una statura elevata.", example: "Mio padre è alto." },
+    { word: "Piccolo", translation: "Small", emoji: "🐁", meaning: "Chi ha una statura bassa.", example: "Il topo è piccolo." },
+    { word: "Contento", translation: "Happy", emoji: "😊", meaning: "Chi prova gioia.", example: "Sono contento di vederti." },
+    { word: "Triste", translation: "Sad", emoji: "😢", meaning: "Chi prova dolore.", example: "È triste perché piove." },
+    { word: "La casa", translation: "The house", emoji: "🏠", meaning: "Il posto dove si abita.", example: "La mia casa è grande." },
+    { word: "Un cane", translation: "A dog", emoji: "🐶", meaning: "Un animale domestico.", example: "Il cane gioca in giardino." },
+    { word: "Rosso", translation: "Red", emoji: "🔴", meaning: "Il colore del sangue.", example: "La mela è rossa." },
+    { word: "Azzurro", translation: "Blue", emoji: "🔵", meaning: "Il colore del cielo.", example: "Il cielo è azzurro." },
+    { word: "Il sole", translation: "The sun", emoji: "☀️", meaning: "La stella che dà luce.", example: "Il sole splende." }
+  ],
+  questions: Array.from({length: 30}, (_, i) => {
+    const qs = [
+      { q: "Cosa significa 'La scuola' ?", en: "What does 'La scuola' mean?", options: ['School', 'House', 'Park'], correct: 'School', exp: "La scuola = School." },
+      { q: "Un amico è ...", en: "A friend is ...", options: ['Un nemico', 'Una persona che si ama', 'Un professore'], correct: 'Una persona che si ama', exp: "Un amico è una persona cara." },
+      { q: "Io leggo un ...", en: "I read a ...", options: ['libro', 'cane', 'rosso'], correct: 'libro', exp: "Si legge un libro." },
+      { q: "Giocare significa ...", en: "'Giocare' means ...", options: ['To sleep', 'To eat', 'To play'], correct: 'To play', exp: "Giocare = To play." },
+      { q: "Il contrario di 'Alto' è ...", en: "The opposite of 'Alto' is ...", options: ['Piccolo', 'Grosso', 'Lungo'], correct: 'Piccolo', exp: "Alto ≠ Piccolo." },
+      { q: "Quando sono felice, sono ...", en: "When I am happy, I am ...", options: ['Triste', 'Contento', 'Stanco'], correct: 'Contento', exp: "Contento = Happy." },
+      { q: "Quando piango, sono ...", en: "When I cry, I am ...", options: ['Contento', 'Triste', 'Alto'], correct: 'Triste', exp: "Triste = Sad." },
+      { q: "La mia ... è grande.", en: "My ... is big.", options: ['casa', 'mangiare', 'bere'], correct: 'casa', exp: "Il posto dove si abita." },
+      { q: "Il cane è un animale.", en: "The dog is an animal.", options: ['Vero', 'Falso'], correct: 'Vero', exp: "Sì, è un animale." },
+      { q: "Il colore del cielo è ...", en: "The colour of the sky is ...", options: ['Rosso', 'Azzurro', 'Verde'], correct: 'Azzurro', exp: "Il cielo è azzurro." },
+      { q: "La fragola è di che colore ?", en: "What colour is the strawberry?", options: ['Azzurra', 'Rossa', 'Gialla'], correct: 'Rossa', exp: "La fragola è rossa." },
+      { q: "La scuola è un luogo per ...", en: "School is a place for ...", options: ['Dormire', 'Imparare', 'Mangiare'], correct: 'Imparare', exp: "Ci si va per studiare." },
+      { q: "Mangiare significa ...", en: "'Mangiare' means ...", options: ['To drink', 'To eat', 'To play'], correct: 'To eat', exp: "Mangiare = To eat." },
+      { q: "Bere significa ...", en: "'Bere' means ...", options: ['To eat', 'To drink', 'To sleep'], correct: 'To drink', exp: "Bere = To drink." },
+      { q: "Quale animale abbaia ?", en: "Which animal barks?", options: ['Il gatto', 'Il cane', 'L\'uccello'], correct: 'Il cane', exp: "Il cane abbaia." },
+      { q: "Ho un ... che si chiama Rex.", en: "I have a ... called Rex.", options: ['cane', 'libro', 'amico'], correct: 'cane', exp: "Rex è un cane." },
+      { q: "Il sole splende di giorno.", en: "The sun shines during the day.", options: ['Vero', 'Falso'], correct: 'Vero', exp: "Il sole splende di giorno." },
+      { q: "Un piccolo animale è ...", en: "A small animal is ...", options: ['Grande', 'Piccolo', 'Grosso'], correct: 'Piccolo', exp: "Piccolo = Small." },
+      { q: "Io bevo dell'...", en: "I drink some ...", options: ['acqua', 'pane', 'libro'], correct: 'acqua', exp: "Si beve acqua." },
+      { q: "Una persona gentile è un'...", en: "A kind person is a ...", options: ['amica', 'nemica', 'casa'], correct: 'amica', exp: "Amica = Friend." },
+      { q: "Il colore del sangue è ...", en: "The colour of blood is ...", options: ['Azzurro', 'Rosso', 'Nero'], correct: 'Rosso', exp: "Il sangue è rosso." },
+      { q: "Dove abitiamo ?", en: "Where do we live?", options: ['In una scuola', 'In una casa', 'In un libro'], correct: 'In una casa', exp: "Abitiamo in una casa." },
+      { q: "La parola 'Contento' in inglese è ...", en: "The word 'Contento' in English is ...", options: ['Sad', 'Happy', 'Angry'], correct: 'Happy', exp: "Contento = Happy." },
+      { q: "La parola 'Triste' in inglese è ...", en: "The word 'Triste' in English is ...", options: ['Happy', 'Sad', 'Tired'], correct: 'Sad', exp: "Triste = Sad." },
+      { q: "Gioco con il mio ...", en: "I play with my ...", options: ['amico', 'libro', 'scuola'], correct: 'amico', exp: "Gioco con il mio amico." },
+      { q: "Il contrario di 'Contento' è ...", en: "The opposite of 'Contento' is ...", options: ['Triste', 'Alto', 'Piccolo'], correct: 'Triste', exp: "Contento ≠ Triste." },
+      { q: "Quale oggetto si legge ?", en: "Which object do you read?", options: ['Un libro', 'Un cane', 'Una mela'], correct: 'Un libro', exp: "Si legge un libro." },
+      { q: "Il cielo è ...", en: "The sky is ...", options: ['rosso', 'azzurro', 'verde'], correct: 'azzurro', exp: "Il cielo è azzurro." },
+      { q: "Un ragazzo molto alto è ...", en: "A very tall boy is ...", options: ['Piccolo', 'Alto', 'Contento'], correct: 'Alto', exp: "È alto." },
+      { q: "Io ... a scuola.", en: "I ... to school.", options: ['vado', 'mangio', 'bevo'], correct: 'vado', exp: "Vado a scuola." }
+    ];
+    return { id: 'v' + (i+1), ...qs[i] };
+  })
+};
+
+const UNITS = {
+  'unit1': {
+    title: "Unità 1 : I corrispondenti",
+    lesson: `<p><strong>Obiettivi :</strong> Presentarsi, dire cosa piace, presentare la propria famiglia, parlare del materiale scolastico.</p>
+    <p><strong>Lessico :</strong> Le caratteristiche fisiche, i nomi dei paesi, le nazionalità, i mestieri.</p>
+    <p><strong>Lingua :</strong> Essere / Avere, maschile / femminile, verbi in -are.</p>`,
+    lessonEN: `<p><strong>Objectives:</strong> Introduce yourself, say what you like, present your family, talk about school supplies.</p>
+    <p><strong>Vocabulary:</strong> Physical features, country names, nationalities, jobs.</p>
+    <p><strong>Language:</strong> Essere / Avere, masculine / feminine, -are verbs.</p>`,
+    questions: [
+      { id: 'u1q1', q: "Come ci si presenta ?", en: "How do you introduce yourself?", options: ['Mi chiamo...', 'Ho...', 'Sono...'], correct: 'Mi chiamo...', explanation: "Per dare il proprio nome si dice 'Mi chiamo'." },
+      { id: 'u1q2', q: "Qual è il mestiere di chi cura i malati ?", en: "Which job looks after sick people?", options: ['Il professore', 'Il medico', 'Il panettiere'], correct: 'Il medico', explanation: "Il medico cura i malati." },
+      { id: 'u1q3', q: "Traduci 'A teacher' in italiano.", en: "Translate 'A teacher' into Italian.", type: 'text', correct: 'insegnante', explanation: "Un insegnante insegna (anche: professore)." },
+      { id: 'u1q4', q: "Qual è la nazionalità di una persona che abita in Francia ?", en: "What is the nationality of a person living in France?", options: ['Francese', 'Inglese', 'Italiano'], correct: 'Francese', explanation: "In Francia si è francesi." },
+      { id: 'u1q5', q: "Coniuga 'amare' con 'Io' (solo il verbo).", en: "Conjugate 'amare' with 'Io' (verb only).", type: 'text', correct: 'amo', explanation: "Io amo (verbo in -are)." }
+    ]
+  },
+  'unit2': {
+    title: "Unità 2 : Buona giornata !",
+    lesson: `<p><strong>Obiettivi :</strong> Parlare delle attività quotidiane, dire l'ora, parlare della scuola.</p>
+    <p><strong>Lessico :</strong> I momenti della giornata, i trasporti, le materie scolastiche, l'ora.</p>
+    <p><strong>Lingua :</strong> I verbi riflessivi (alzarsi, svegliarsi), è / non è.</p>`,
+    lessonEN: `<p><strong>Objectives:</strong> Talk about daily activities, tell the time, talk about school.</p>
+    <p><strong>Vocabulary:</strong> Times of day, transport, school subjects, the time.</p>
+    <p><strong>Language:</strong> Reflexive verbs (alzarsi = to get up, svegliarsi = to wake up), è / non è.</p>`,
+    questions: [
+      { id: 'u2q1', q: "Come si dice 'I wake up' ?", en: "How do you say 'I wake up'?", options: ['Mi alzo', 'Mi sveglio', 'Mi lavo'], correct: 'Mi sveglio', explanation: "Svegliarsi = to wake up." },
+      { id: 'u2q2', q: "Quale trasporto viaggia sui binari ?", en: "Which means of transport runs on rails?", options: ['L\'autobus', 'Il treno', 'L\'auto'], correct: 'Il treno', explanation: "Il treno viaggia sui binari." },
+      { id: 'u2q3', q: "Quale materia studia i numeri ?", en: "Which subject studies numbers?", options: ['L\'italiano', 'La matematica', 'La storia'], correct: 'La matematica', explanation: "La matematica studia i numeri." },
+      { id: 'u2q4', q: "Sono le 12:00. È ...", en: "It is 12:00. It is ...", options: ['mezzogiorno', 'mezzanotte', 'mattina'], correct: 'mezzogiorno', explanation: "Le 12 di giorno sono mezzogiorno." },
+      { id: 'u2q5', q: "Completa : Io ... alzo alle 7.", en: "Complete: I get up at 7.", type: 'text', correct: 'mi', explanation: "Verbo riflessivo: Io mi alzo." }
+    ]
+  },
+  'unit3': {
+    title: "Unità 3 : Il carnevale",
+    lesson: `<p><strong>Obiettivi :</strong> Riconoscere un evento, dire cosa si farà, descrivere un costume.</p>
+    <p><strong>Lessico :</strong> I mesi, il carnevale, gli ingredienti, i vestiti.</p>
+    <p><strong>Lingua :</strong> Il futuro vicino (andare + infinito), bisogna + nome.</p>`,
+    lessonEN: `<p><strong>Objectives:</strong> Recognise an event, say what you are going to do, describe a costume.</p>
+    <p><strong>Vocabulary:</strong> Months, carnival, ingredients, clothes.</p>
+    <p><strong>Language:</strong> The near future (andare + infinitive), bisogna + noun (it is necessary).</p>`,
+    questions: [
+      { id: 'u3q1', q: "Qual è il primo mese dell'anno ?", en: "What is the first month of the year?", options: ['Febbraio', 'Gennaio', 'Marzo'], correct: 'Gennaio', explanation: "Gennaio è il primo mese." },
+      { id: 'u3q2', q: "Per fare una torta ... della farina.", en: "To make a cake you ... some flour.", options: ['bisogna', 'è', 'ha'], correct: 'bisogna', explanation: "L'espressione è 'bisogna'." },
+      { id: 'u3q3', q: "Futuro vicino : Io ... andare al carnevale.", en: "Near future: I ... to go to the carnival.", options: ['vado', 'vai', 'va'], correct: 'vado', explanation: "Futuro vicino: Io vado a + infinito." },
+      { id: 'u3q4', q: "Quale vestito si porta in testa ?", en: "Which item of clothing is worn on the head?", options: ['I pantaloni', 'Un cappello', 'Le scarpe'], correct: 'Un cappello', explanation: "Il cappello si porta in testa." },
+      { id: 'u3q5', q: "Traduci 'a dress'.", en: "Translate 'a dress'.", type: 'text', correct: 'un vestito', explanation: "Un vestito è un indumento." }
+    ]
+  }
+};
+
+// ==========================================
+// 2. STATO & UTILITÀ
+// ==========================================
+let currentTopic = 'comprehension';
+let currentPassage = 0;
+let currentGrammarSub = 'etre';
+let currentUnitSub = 'unit1';
+let mode = 'practice';
+let testSubmitted = false;
+let questionStates = {};
+let soundEnabled = true;
+let audioCtx = null;
+let recognition = null;
+let isRecording = false;
+
+const PRAISE_WORDS = ['Bravo !', 'Bene !', 'Molto bene !', 'Eccellente !', 'Magnifico !'];
+const WRONG_WORDS = ['Non è corretto, riprova.', 'Ops, non è così.', 'Quasi ! Riprova.', 'Non è la risposta giusta.'];
+
+function initAudio() {
+  if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if(audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function playSound(type) {
+  if(!soundEnabled) return;
+  initAudio();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.connect(gain); gain.connect(audioCtx.destination);
+
+  if(type === 'correct') {
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(1320, audioCtx.currentTime + 0.1);
+    gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+    osc.start(); osc.stop(audioCtx.currentTime + 0.3);
+  } else if(type === 'wrong') {
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(250, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.2);
+    gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+    osc.start(); osc.stop(audioCtx.currentTime + 0.3);
+  }
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById('sndBtn').textContent = soundEnabled ? '🔔 Suoni: ON' : '🔕 Suoni: OFF';
+  if(soundEnabled) playSound('correct');
+}
+
+function toggleEN() {
+  document.body.classList.toggle('show-en');
+  const on = document.body.classList.contains('show-en');
+  document.getElementById('enBtn').textContent = on ? '🇬🇧 English: ON' : '🇬🇧 English: OFF';
+}
+
+function showPraise(text, type) {
+  const p = document.getElementById('praise');
+  p.textContent = text;
+  p.className = 'show ' + type;
+  clearTimeout(p._t);
+  p._t = setTimeout(() => { p.className = ''; }, 1500);
+}
+
+function speakText(text) {
+  const caption = document.getElementById('speechCaption');
+  if (caption) {
+    caption.textContent = text.substring(0, 60) + (text.length > 60 ? '...' : '');
+    caption.style.display = 'block';
+    clearTimeout(window._captionTimer);
+    window._captionTimer = setTimeout(() => { caption.style.display = 'none'; }, 4000);
+  }
+
+  if (!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'it-IT';
+  let rate = parseFloat(document.getElementById('speechRate').value) || 0.85;
+  utterance.rate = rate;
+  let voices = speechSynthesis.getVoices();
+  let itVoice = voices.find(v => v.lang.includes('it'));
+  if (itVoice) utterance.voice = itVoice;
+  speechSynthesis.speak(utterance);
+}
+
+function persistProgress() {
+  try { localStorage.setItem('apexItalian', JSON.stringify({states: questionStates})); } catch(e) {}
+}
+
+// ==========================================
+// 3. LOGICA DI RENDERING
+// ==========================================
+function setMode(m) {
+  mode = m;
+  testSubmitted = false;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+  document.getElementById('modeHint').textContent = (m === 'practice')
+    ? 'Modalità esercitazione: suoni e correzione immediata.'
+    : 'Modalità test: nessun aiuto. Correzione alla fine.';
+  render();
+}
+
+function switchTopic(topic) {
+  currentTopic = topic;
+  testSubmitted = false;
+  document.querySelectorAll('.concept-tab').forEach(b => b.classList.toggle('active', b.dataset.topic === topic));
+  document.getElementById('resultsPanel').style.display = 'none';
+  render();
+  window.scrollTo(0,0);
+}
+
+function switchGrammarSub(sub) {
+  currentGrammarSub = sub;
+  render();
+}
+
+function switchUnitSub(sub) {
+  currentUnitSub = sub;
+  render();
+}
+
+function render() {
+  const area = document.getElementById('content-area');
+  area.innerHTML = '';
+
+  if (currentTopic === 'comprehension') renderComprehension(area);
+  else if (currentTopic === 'grammar') renderGrammar(area);
+  else if (currentTopic === 'description') renderDescription(area);
+  else if (currentTopic === 'vocabulary') renderVocabulary(area);
+  else if (currentTopic === 'future') renderFuture(area);
+
+  updateProgress();
+}
+
+function renderComprehension(container) {
+  let selectorHtml = `<div class="pass-selector">`;
+  COMPREHENSION.forEach((p, i) => {
+    selectorHtml += `<button class="pass-btn ${i === currentPassage ? 'active' : ''}" onclick="changePassage(${i})">${p.title}</button>`;
+  });
+  selectorHtml += `</div>`;
+
+  let p = COMPREHENSION[currentPassage];
+
+  let html = selectorHtml;
+  html += `<div class="comp-layout">`;
+  html += `<div class="comp-pass" onclick="readSelectedText(event)" onmouseup="handleSelection()">`;
+  html += `<h3>${p.title}</h3>`;
+  html += `<p>${p.text}</p>`;
+  html += `<p class="en-sub">${p.textEN}</p>`;
+  html += `<div style="font-size:0.8rem; color:var(--slate); margin-top:1rem; font-style:italic;">💡 Clicca per ascoltare, oppure seleziona una parola.</div>`;
+  html += `</div>`;
+
+  html += `<div class="comp-qs">`;
+  p.questions.forEach((q, idx) => {
+    html += renderQuestionHTML(q, idx);
+  });
+  html += `</div></div>`;
+
+  container.innerHTML = html;
+}
+
+function changePassage(i) {
+  currentPassage = i;
+  render();
+}
+
+function readSelectedText(e) {
+  let sel = window.getSelection().toString();
+  if(sel && sel.trim().length > 0) speakText(sel);
+  else speakText(COMPREHENSION[currentPassage].text);
+}
+
+function handleSelection() {
+  let sel = window.getSelection().toString();
+  if(sel && sel.trim().length > 0) speakText(sel);
+}
+
+function renderGrammar(container) {
+  let tabsHtml = `<div class="sub-tabs">`;
+  for(let key in GRAMMAR) {
+    tabsHtml += `<button class="sub-tab ${key === currentGrammarSub ? 'active' : ''}" onclick="switchGrammarSub('${key}')">${GRAMMAR[key].title}</button>`;
+  }
+  tabsHtml += `</div>`;
+
+  let g = GRAMMAR[currentGrammarSub];
+
+  let tempDiv = document.createElement('div');
+  tempDiv.innerHTML = g.lesson;
+  let plainLessonText = tempDiv.textContent || tempDiv.innerText || "";
+
+  let html = tabsHtml;
+  html += `<div class="lesson-box">
+    <button class="listen-btn" onclick="speakText(\`${plainLessonText}\`)">🔊 Ascolta</button>
+    <h3>📖 ${g.title}</h3>
+    ${g.lesson}
+    <div class="en-sub lesson-en">${g.lessonEN || ''}</div>
+  </div>`;
+
+  html += `<div id="grammar-questions">`;
+  g.questions.forEach((q, idx) => {
+    html += renderQuestionHTML(q, idx);
+  });
+  html += `</div>`;
+  container.innerHTML = html;
+}
+
+function renderDescription(container) {
+  let html = `<div class="lesson-box">
+    <button class="listen-btn" onclick="speakText('${DESCRIPTION.lesson.replace(/'/g, "\\'").replace(/<[^>]*>?/gm, '')}')">🔊 Ascolta</button>
+    <h3>📖 Lezione : Descrivere i capelli e gli occhi</h3>
+    ${DESCRIPTION.lesson}
+    <div class="en-sub lesson-en">${DESCRIPTION.lessonEN}</div>
+  </div>`;
+
+  html += `<div class="desc-grid">`;
+  DESCRIPTION.cards.forEach(c => {
+    html += `<div class="desc-card" onclick="speakText('${c.speak}')">
+      <div class="emoji">${c.emoji}</div>
+      <p>${c.text}</p>
+      <span class="en-sub">${c.en}</span>
+      <div style="font-size:0.75rem; color:var(--blue); margin-top:0.5rem;">🔊 Clicca</div>
+    </div>`;
+  });
+  html += `</div>`;
+
+  html += `<div id="desc-questions">`;
+  DESCRIPTION.questions.forEach((q, idx) => {
+    html += renderQuestionHTML(q, idx);
+  });
+  html += `</div>`;
+  container.innerHTML = html;
+}
+
+function renderVocabulary(container) {
+  let html = `<h3 style="margin-bottom:1rem; color:var(--navy);">📚 Clicca su una parola per ascoltarla e vedere il significato</h3>`;
+  html += `<div class="vocab-grid">`;
+  VOCABULARY.words.forEach(w => {
+    html += `<div class="vocab-card" onclick="explainWord('${w.word}', '${w.meaning}', '${w.example}')">
+      <div class="v-emoji">${w.emoji}</div>
+      <h4>${w.word}</h4>
+      <p>${w.translation}</p>
+    </div>`;
+  });
+  html += `</div>`;
+
+  html += `<h3 style="margin-bottom:1rem; color:var(--navy);">✍️ Esercizi</h3>`;
+  html += `<div id="vocab-questions">`;
+  VOCABULARY.questions.forEach((q, idx) => {
+    html += renderQuestionHTML(q, idx);
+  });
+  html += `</div>`;
+  container.innerHTML = html;
+}
+
+function explainWord(word, meaning, example) {
+  speakText(`${word}. ${meaning}. Per esempio : ${example}`);
+  showPraise(`🔊 ${word}`, 'good');
+}
+
+function renderFuture(container) {
+  let tabsHtml = `<div class="sub-tabs">`;
+  for(let key in UNITS) {
+    tabsHtml += `<button class="sub-tab ${key === currentUnitSub ? 'active' : ''}" onclick="switchUnitSub('${key}')">${UNITS[key].title}</button>`;
+  }
+  tabsHtml += `</div>`;
+
+  let u = UNITS[currentUnitSub];
+
+  let tempDiv = document.createElement('div');
+  tempDiv.innerHTML = u.lesson;
+  let plainLessonText = tempDiv.textContent || tempDiv.innerText || "";
+
+  let html = tabsHtml;
+  html += `<div class="lesson-box">
+    <button class="listen-btn" onclick="speakText(\`${plainLessonText}\`)">🔊 Ascolta</button>
+    <h3>📖 ${u.title}</h3>
+    ${u.lesson}
+    <div class="en-sub lesson-en">${u.lessonEN || ''}</div>
+  </div>`;
+
+  html += `<h3 style="margin-bottom:1rem; color:var(--navy);">✍️ Esercizi dell'unità</h3>`;
+  html += `<div id="unit-questions">`;
+  u.questions.forEach((q, idx) => {
+    html += renderQuestionHTML(q, idx);
+  });
+  html += `</div>`;
+
+  container.innerHTML = html;
+}
+
+// ==========================================
+// 4. LOGICA DELLE DOMANDE
+// ==========================================
+function renderQuestionHTML(q, idx) {
+  let st = questionStates[q.id] || { answered: false };
+  let feedback = (mode === 'practice' || testSubmitted) && st.answered;
+
+  let html = `<article class="q-card ${feedback ? (st.correct ? 'correct' : 'wrong') : (st.answered ? 'answered-neutral' : 'unanswered')}" id="card-${q.id}">`;
+  html += `<div class="q-header" onclick="toggleCard('${q.id}')">`;
+  html += `<span class="q-num">${idx + 1}</span>`;
+  html += `<span class="q-label">${q.q}<span class="en-sub">${q.en || ''}</span></span>`;
+  html += `<button style="border:1px solid #cbd5e1; background:#f8fafc; color:#1e40af; border-radius:8px; padding:0.2rem 0.5rem; font-weight:700; font-size:0.8rem; margin:0 0.5rem;" onclick="event.stopPropagation();speakText('${q.q.replace(/'/g, "\\'").replace(/<[^>]*>?/gm, '')}')">🔊</button>`;
+  html += `<span class="q-status ${st.answered ? (feedback ? (st.correct ? 'correct' : 'wrong') : 'answered-neutral') : 'unanswered'}">`;
+  html += `${st.answered ? (feedback ? (st.correct ? 'Corretto' : 'Errore') : 'Risposto') : 'Da fare'}</span>`;
+  html += `<span class="q-chev">▼</span></div>`;
+
+  html += `<div class="q-body">`;
+
+  if (q.options) {
+    html += `<ul class="choices">`;
+    q.options.forEach((o, i) => {
+      let picked = st.userAnswer === o;
+      let cls = feedback ? (o === q.correct ? 'show-correct' : (picked ? 'picked-wrong' : '')) : (picked ? 'picked-correct' : '');
+      html += `<li><button class="${cls}" ${feedback ? 'disabled' : ''} onclick="checkAnswer('${q.id}', '${o.replace(/'/g, "\\'")}')"><span class="letter">${String.fromCharCode(65 + i)}</span><span>${o}</span></button></li>`;
+    });
+    html += `</ul>`;
+  } else {
+    html += `<div class="prompt">Scrivi la tua risposta :</div>`;
+    html += `<div class="input-group"><input id="input-${q.id}" type="text" placeholder="La tua risposta..." value="${st.userAnswer || ''}" ${feedback ? 'disabled' : ''}>`;
+    if (!feedback) html += `<button class="btn-submit" onclick="checkInputAnswer('${q.id}')">Verifica</button>`;
+    html += `</div>`;
+  }
+
+  if (feedback) {
+    html += `<div class="feedback ${st.correct ? 'correct' : 'wrong'}">`;
+    html += `<span class="title">${st.correct ? '✅ Bravo !' : '❌ Continua a provare'}</span>`;
+    html += `<p>${q.explanation || 'Risposta verificata.'}</p>`;
+    if (!st.correct) html += `<p class="answer-line">La risposta giusta era : <b>${q.correct}</b></p>`;
+    html += `</div>`;
+  }
+
+  html += `</div></article>`;
+  return html;
+}
+
+function toggleCard(qId) {
+  let card = document.getElementById('card-' + qId);
+  if (card) card.classList.toggle('open');
+}
+
+function checkAnswer(id, ans) {
+  let q = findQuestion(id);
+  if (q) attempt(id, ans === q.correct, ans);
+}
+
+function checkInputAnswer(id) {
+  let el = document.getElementById('input-' + id);
+  if (!el) return;
+  let q = findQuestion(id);
+  if (!q) return;
+
+  let userVal = el.value.trim().toLowerCase();
+  let correctVal = q.correct.toLowerCase();
+
+  let isCorrect = userVal.replace(/\s+/g, ' ') === correctVal.replace(/\s+/g, ' ');
+
+  if (!el.value.trim()) { el.focus(); return; }
+  attempt(id, isCorrect, el.value.trim());
+}
+
+function attempt(id, ok, ans) {
+  let st = questionStates[id] || {};
+  if (st.answered) return;
+
+  questionStates[id] = { answered: true, correct: ok, userAnswer: ans };
+
+  if(ok) {
+    playSound('correct');
+    let msg = PRAISE_WORDS[Math.floor(Math.random() * PRAISE_WORDS.length)];
+    showPraise(msg, 'good');
+    speakText(msg);
+  } else {
+    playSound('wrong');
+    let msg = WRONG_WORDS[Math.floor(Math.random() * WRONG_WORDS.length)];
+    showPraise(msg, 'bad');
+    speakText(msg);
+  }
+
+  persistProgress();
+  render();
+
+  let card = document.getElementById('card-' + id);
+  if(card) card.classList.add('open');
+}
+
+function findQuestion(qId) {
+  let allQ = [
+    ...COMPREHENSION.flatMap(p => p.questions),
+    ...Object.values(GRAMMAR).flatMap(g => g.questions),
+    ...DESCRIPTION.questions,
+    ...VOCABULARY.questions,
+    ...Object.values(UNITS).flatMap(u => u.questions)
+  ];
+  return allQ.find(q => q.id === qId);
+}
+
+// ==========================================
+// 5. AZIONI GLOBALI
+// ==========================================
+function submitTest() {
+  testSubmitted = true;
+  let total = 0, right = 0;
+
+  if(currentTopic === 'comprehension') {
+    let p = COMPREHENSION[currentPassage];
+    total = p.questions.length;
+    right = p.questions.filter(q => questionStates[q.id] && questionStates[q.id].correct).length;
+  } else if(currentTopic === 'grammar') {
+    let g = GRAMMAR[currentGrammarSub];
+    total = g.questions.length;
+    right = g.questions.filter(q => questionStates[q.id] && questionStates[q.id].correct).length;
+  } else if(currentTopic === 'description') {
+    total = DESCRIPTION.questions.length;
+    right = DESCRIPTION.questions.filter(q => questionStates[q.id] && questionStates[q.id].correct).length;
+  } else if(currentTopic === 'vocabulary') {
+    total = VOCABULARY.questions.length;
+    right = VOCABULARY.questions.filter(q => questionStates[q.id] && questionStates[q.id].correct).length;
+  } else if(currentTopic === 'future') {
+    let u = UNITS[currentUnitSub];
+    total = u.questions.length;
+    right = u.questions.filter(q => questionStates[q.id] && questionStates[q.id].correct).length;
+  }
+
+  document.getElementById('final-score').textContent = `${right}/${total}`;
+  document.getElementById('resultsPanel').style.display = 'block';
+  render();
+}
+
+function resetCurrentTopic() {
+  questionStates = {};
+  testSubmitted = false;
+  document.getElementById('resultsPanel').style.display = 'none';
+  persistProgress();
+  render();
+}
+
+function resetAll() {
+  if (!confirm('Vuoi davvero azzerare tutto ?')) return;
+  resetCurrentTopic();
+}
+
+function updateProgress() {
+  let total = 0, done = 0;
+
+  if(currentTopic === 'comprehension') {
+    let p = COMPREHENSION[currentPassage];
+    total = p.questions.length;
+    done = p.questions.filter(q => questionStates[q.id] && questionStates[q.id].answered).length;
+  } else if(currentTopic === 'grammar') {
+    let g = GRAMMAR[currentGrammarSub];
+    total = g.questions.length;
+    done = g.questions.filter(q => questionStates[q.id] && questionStates[q.id].answered).length;
+  } else if(currentTopic === 'description') {
+    total = DESCRIPTION.questions.length;
+    done = DESCRIPTION.questions.filter(q => questionStates[q.id] && questionStates[q.id].answered).length;
+  } else if(currentTopic === 'vocabulary') {
+    total = VOCABULARY.questions.length;
+    done = VOCABULARY.questions.filter(q => questionStates[q.id] && questionStates[q.id].answered).length;
+  } else if(currentTopic === 'future') {
+    let u = UNITS[currentUnitSub];
+    total = u.questions.length;
+    done = u.questions.filter(q => questionStates[q.id] && questionStates[q.id].answered).length;
+  }
+
+  document.getElementById('progress-label').textContent = `${done} / ${total} completati`;
+  document.getElementById('progress-fill').style.width = (total ? (done / total * 100) : 0) + '%';
+  document.getElementById('headerProgress').textContent = `${done} / ${total}`;
+}
+
+// ==========================================
+// 6. ROBOT CHAT & RICONOSCIMENTO VOCALE
+// ==========================================
+function toggleRobot() {
+  const chat = document.getElementById('robotChat');
+  chat.classList.toggle('open');
+  if(chat.classList.contains('open')) {
+    document.getElementById('chatInput').focus();
+  }
+}
+
+function handleChatEnter(e) {
+  if(e.key === 'Enter') sendChatMessage();
+}
+
+function sendChatMessage() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if(!text) return;
+
+  const chat = document.getElementById('chatMessages');
+  chat.innerHTML += `<div class="message user">${text}</div>`;
+  input.value = '';
+  chat.scrollTop = chat.scrollHeight;
+
+  setTimeout(() => {
+    let reply = getBotReply(text);
+    chat.innerHTML += `<div class="message bot">${reply}</div>`;
+    chat.scrollTop = chat.scrollHeight;
+    speakText(reply);
+  }, 500);
+}
+
+function getBotReply(text) {
+  let t = text.toLowerCase();
+
+  // 1. Saluti e conversazione
+  if(t.includes('arrivederci') || t.includes('a dopo') || t.includes('ciao ciao')) return "Arrivederci Perla ! A presto per nuove lezioni !";
+  if(t.includes('buongiorno') || t.includes('ciao') || t.includes('salve')) return "Ciao Perla ! Come stai oggi ?";
+  if(t.includes('come stai') || t.includes('come va')) return "Sto molto bene, grazie Perla ! E tu, come stai ?";
+  if(t.includes('bene') || t.includes('sì') || t.includes('si')) return "Che bello ! Cosa ti piace fare a scuola ?";
+  if(t.includes('mi chiamo') || t.includes('sono perla')) return "Piacere Perla ! Io sono Apex, il tuo assistente. Di cosa vuoi parlare ?";
+  if(t.includes('anni')) return "È una bella età, Perla ! Ti piacciono gli animali ?";
+  if(t.includes('grazie')) return "Con piacere Perla ! Sono qui per aiutarti.";
+  if(t.includes('aiuto') || t.includes('aiutare')) return "Posso aiutarti Perla ! Fammi una domanda sul verbo essere, avere, i paesi, le descrizioni, oppure chiedimi del tempo, della mia famiglia, ecc.";
+
+  // 2. Grammatica
+  if(t.includes('essere')) return "Il verbo essere : io sono, tu sei, lui/lei è, noi siamo, voi siete, loro sono.";
+  if(t.includes('avere')) return "Il verbo avere : io ho, tu hai, lui/lei ha, noi abbiamo, voi avete, loro hanno.";
+  if(t.includes('paesi') || t.includes('preposizion')) return "Per i paesi : IN si usa quasi sempre (in Italia, in Francia). NEGLI/NEI/NELLE per i paesi al plurale (negli Stati Uniti). A per alcune isole (a Cuba).";
+  if(t.includes('nazionalit')) return "Le nazionalità si accordano : Lui è italiano, lei è italiana. Lui è francese, lei è francese.";
+
+  // 3. Descrizione
+  if(t.includes('descrizion') || t.includes('capelli') || t.includes('occhi')) return "Per descrivere si usa 'avere' : Lui ha i capelli biondi e gli occhi azzurri. Lei ha i capelli neri.";
+
+  // 4. Lessico
+  if(t.includes('tempo') || t.includes('meteo')) return "Oggi c'è il sole ! Ma a volte piove e fa freddo in inverno.";
+  if(t.includes('famiglia')) return "La mia famiglia è grande. Ho un padre, una madre, un fratello e una sorella. E tu Perla, hai fratelli o sorelle ?";
+  if(t.includes('animal') || t.includes('cane') || t.includes('gatto')) return "Mi piacciono molto gli animali. Ho un cane che si chiama Rex. È molto gentile. Qual è il tuo animale preferito Perla ?";
+  if(t.includes('color')) return "I colori : rosso, blu, verde, giallo, nero, bianco, arancione, rosa, marrone, grigio. Qual è il tuo colore preferito ?";
+  if(t.includes('scuola')) return "A scuola imparo l'italiano, la matematica, la storia e le scienze. Mi piace molto leggere. E tu Perla, qual è la tua materia preferita ?";
+  if(t.includes('cibo') || t.includes('mangiar')) return "Adoro mangiare la pizza e i gelati. E tu Perla, cosa ti piace mangiare ?";
+  if(t.includes('sport')) return "Faccio sport nel fine settimana. Mi piace giocare a calcio e a tennis. Ti piace lo sport Perla ?";
+  if(t.includes('vacanz')) return "Durante le vacanze estive vado al mare con la mia famiglia. È fantastico ! Dove vai in vacanza ?";
+  if(t.includes('ora') || t.includes('ore')) return "Per dire l'ora : È l'una, sono le due... e a mezzogiorno sono le dodici !";
+  if(t.includes('numer') || t.includes('cifr')) return "I numeri da 1 a 10 : uno, due, tre, quattro, cinque, sei, sette, otto, nove, dieci.";
+  if(t.includes('contento') || t.includes('triste') || t.includes('umore')) return "Oggi sono molto contento di parlare con te ! E tu, come ti senti ?";
+
+  // Fallback
+  return "Non ho capito bene Perla. Puoi chiedermi aiuto sul verbo essere, avere, i paesi, le descrizioni, oppure parlarmi del tempo !";
+}
+
+// Speech Recognition (voce → testo)
+if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  recognition = new SpeechRecognition();
+  recognition.lang = 'it-IT';
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+
+  recognition.onresult = (event) => {
+    const text = event.results[0][0].transcript;
+    document.getElementById('chatInput').value = text;
+    sendChatMessage();
+  };
+
+  recognition.onend = () => {
+    isRecording = false;
+    document.getElementById('micBtn').classList.remove('recording');
+    document.getElementById('micBtn').style.background = 'var(--red)';
+  };
+
+  recognition.onerror = (event) => {
+    console.error(event.error);
+    isRecording = false;
+    document.getElementById('micBtn').classList.remove('recording');
+    document.getElementById('micBtn').style.background = 'var(--red)';
+  };
+}
+
+function toggleSpeechRecognition() {
+  if(!recognition) {
+    alert("Il riconoscimento vocale non è supportato dal tuo browser. Usa Chrome o Edge.");
+    return;
+  }
+  if(isRecording) {
+    recognition.stop();
+  } else {
+    recognition.start();
+    isRecording = true;
+    document.getElementById('micBtn').classList.add('recording');
+    document.getElementById('micBtn').style.background = 'var(--green)';
+  }
+}
+
+// ==========================================
+// 7. SICUREZZA / ESPORTAZIONE
+// ==========================================
+function b64(u8){var s='';for(var i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s);}
+function normUser(u){return String(u).trim().toLowerCase();}
+async function encryptText(text,user,pass){
+  var enc=new TextEncoder(),salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  var km=await crypto.subtle.importKey('raw',enc.encode(normUser(user)+String.fromCharCode(0)+pass),'PBKDF2',false,['deriveKey']);
+  var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt']);
+  var ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,enc.encode(text)));
+  return{s:b64(salt),i:b64(iv),c:b64(ct)};
+}
+
+function openProtect() {
+  document.getElementById('protectModal').classList.add('visible');
+}
+
+async function generateProtectedFile() {
+  let title = document.getElementById('pmTitle').value;
+  let user = document.getElementById('pmUser').value;
+  let pass = document.getElementById('pmPass').value;
+
+  if(!user || !pass) { alert('Compila nome utente e password.'); return; }
+
+  try {
+    let root = document.documentElement.cloneNode(true);
+    ['protectModal', 'speechCaption', 'praise', 'sndBtn', 'robotFab', 'robotChat'].forEach(id => {
+      let el = root.querySelector('#'+id);
+      if(el) el.remove();
+    });
+    let qc = root.querySelector('#content-area');
+    if(qc) qc.innerHTML = '';
+
+    let flags = `<script>window.APEX_STUDENT = true;<\/script>`;
+    let html = '<!DOCTYPE html>\n' + root.outerHTML;
+    html = html.replace('<head>', '<head>' + flags);
+
+    let enc = await encryptText(html, user, pass);
+
+    let shellHTML = `
+      <!DOCTYPE html>
+      <html lang="it">
+      <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>${title}</title>
+        <style>
+          body { margin:0; min-height:100vh; display:grid; place-items:center; background:#f0f4f8; font-family:"Segoe UI", sans-serif; color:#1e293b; }
+          .card { background:#fff; border-radius:16px; border-top:6px solid #facc15; box-shadow:0 10px 40px #0f172a22; padding:28px; width:min(92vw,400px); }
+          h1 { font-size:1.25rem; color:#0f172a; margin:0 0 4px; }
+          p { color:#475569; font-size:.9rem; margin:0 0 16px; }
+          label { display:block; font-weight:700; font-size:.82rem; margin:10px 0 4px; }
+          input { width:100%; padding:11px; border:1.5px solid #d0d7e6; border-radius:9px; font-size:1rem; box-sizing:border-box; }
+          button { width:100%; margin-top:16px; padding:12px; border:0; border-radius:10px; background:#1a4fd6; color:#fff; font-weight:800; font-size:1rem; cursor:pointer; }
+          #m { min-height:1.3em; margin-top:10px; color:#dc2626; font-size:.88rem; font-weight:600; }
+        </style>
+      </head>
+      <body>
+        <form class="card" id="f" autocomplete="off">
+          <div style="font-size:2rem">🔐</div>
+          <h1>${title}</h1>
+          <p>Inserisci il nome utente e la password forniti dal tuo insegnante.</p>
+          <label for="u">Nome utente</label>
+          <input id="u" required>
+          <label for="p">Password</label>
+          <input id="p" type="password" required>
+          <button type="submit">Apri</button>
+          <div id="m" role="alert"></div>
+        </form>
+        <script>
+          (function(){
+            var D = ${JSON.stringify(enc)};
+            function d64(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+            document.getElementById('f').addEventListener('submit', async function(e){
+              e.preventDefault();
+              var m = document.getElementById('m');
+              m.textContent = 'Verifica in corso...';
+              var u = document.getElementById('u').value.trim().toLowerCase(), p = document.getElementById('p').value;
+              try {
+                var enc = new TextEncoder();
+                var km = await crypto.subtle.importKey('raw', enc.encode(u + String.fromCharCode(0) + p), 'PBKDF2', false, ['deriveKey']);
+                var key = await crypto.subtle.deriveKey({name:'PBKDF2',salt:d64(D.s),iterations:200000,hash:'SHA-256'}, km, {name:'AES-GCM',length:256}, false, ['decrypt']);
+                var pt = await crypto.subtle.decrypt({name:'AES-GCM',iv:d64(D.i)}, key, d64(D.c));
+                var html = new TextDecoder().decode(pt);
+                document.open(); document.write(html); document.close();
+              } catch(err) {
+                m.textContent = 'Errore : nome utente o password non corretti.';
+              }
+            });
+          })();
+        <\/script>
+      </body>
+      </html>
+    `;
+
+    let blob = new Blob([shellHTML], {type: 'text/html;charset=utf-8'});
+    let a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = title.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-protetto.html';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { a.remove(); URL.revokeObjectURL(a.href); }, 500);
+
+    document.getElementById('protectModal').classList.remove('visible');
+  } catch(e) {
+    console.error(e);
+    alert('Errore durante la creazione del file.');
+  }
+}
+
+// ==========================================
+// 8. INIT
+// ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    let saved = JSON.parse(localStorage.getItem('apexItalian') || 'null');
+    if (saved && saved.states) questionStates = saved.states;
+  } catch(e) {}
+
+  let sr = document.getElementById('speechRate');
+  let srl = document.getElementById('speechRateLabel');
+  if(sr && srl) {
+    sr.addEventListener('input', () => { srl.textContent = Number(sr.value).toFixed(2) + '×'; });
+  }
+
+  if (window.speechSynthesis) {
+    window.speechSynthesis.onvoiceschanged = () => {
+      let count = speechSynthesis.getVoices().filter(v => v.lang.includes('it')).length;
+      document.getElementById('voiceStatus').textContent = count ? `${count} voci IT disponibili` : 'Nessuna voce IT trovata';
+    };
+  }
+
+  document.querySelectorAll('.concept-tab').forEach(b => {
+    b.addEventListener('click', () => switchTopic(b.dataset.topic));
+  });
+
+  render();
+});
+</script>
+</body>
+</html>

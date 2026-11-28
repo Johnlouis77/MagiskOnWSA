@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="secondary">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Apex Educational Platform · Italiano 4° anno · ver 1</title>
+<style>
+/* ============================================================
+   APEX EDUCATIONAL PLATFORM — DESIGN TOKENS
+   All colours are centralised here as CSS custom properties.
+   The shared shell (header, footer, layout, typography) never
+   changes between age themes — only the token values do.
+   ============================================================ */
+:root{
+  /* --- non-colour shell tokens (identical for every age theme) --- */
+  --shell-max: 1140px;
+  --sp-1:.25rem; --sp-2:.5rem; --sp-3:.75rem; --sp-4:1rem; --sp-5:1.5rem; --sp-6:2rem;
+  --radius-sm:8px; --radius:14px; --radius-lg:20px;
+  --fs-base:16px;
+  --shadow-1: 0 1px 2px rgba(15,23,42,.06), 0 10px 30px rgba(15,23,42,.07);
+  --shadow-2: 0 18px 50px rgba(2,6,23,.30);
+  --transition: 160ms ease;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --deco-opacity: 0;
+}
+
+/* ---------- SECONDARY (default) ---------- */
+[data-theme="secondary"]{
+  --bg:#eef2f9;          --surface:#ffffff;      --surface-2:#f7f9fd;
+  --ink:#0f172a;         --ink-soft:#475569;     --line:#d0d7e6;
+  --brand:#1a4fd6;       --brand-ink:#ffffff;    --brand-soft:#e8eefc;
+  --accent:#8b5cf6;      --accent-soft:#f1ecfe;
+  --ok:#047857;          --ok-soft:#e6f6ee;
+  --err:#b91c1c;         --err-soft:#fdecea;
+  --warn:#b45309;        --warn-soft:#fef3c7;
+  --focus:#1a4fd6;
+  --header-bg: linear-gradient(135deg,#0f172a 0%,#1a4fd6 100%);
+  --header-ink:#ffffff;
+  --radius:14px; --radius-lg:20px; --fs-base:16px; --deco-opacity:0;
+}
+
+/* ---------- EARLY PRIMARY ---------- */
+[data-theme="early"]{
+  --bg:#fff5f8;          --surface:#ffffff;      --surface-2:#fff9fc;
+  --ink:#3b1140;         --ink-soft:#6b3a72;     --line:#f2d3e4;
+  --brand:#c2185b;       --brand-ink:#ffffff;    --brand-soft:#ffe4ef;
+  --accent:#b45309;      --accent-soft:#fff3d6;
+  --ok:#0f7a4f;          --ok-soft:#e3f8ee;
+  --err:#b3261e;         --err-soft:#fdecea;
+  --warn:#8a4b00;        --warn-soft:#fff2cc;
+  --focus:#c2185b;
+  --header-bg: linear-gradient(135deg,#9c1458 0%,#c2185b 100%);
+  --header-ink:#ffffff;
+  --radius:22px; --radius-lg:30px; --fs-base:18px; --deco-opacity:1;
+}
+
+/* ---------- UPPER PRIMARY ---------- */
+[data-theme="upper"]{
+  --bg:#eafaf4;          --surface:#ffffff;      --surface-2:#f4fdfa;
+  --ink:#0b3b34;         --ink-soft:#2f6159;     --line:#c3e8dd;
+  --brand:#0f766e;       --brand-ink:#ffffff;    --brand-soft:#d9f2ec;
+  --accent:#c2410c;      --accent-soft:#ffe8d9;
+  --ok:#0f7a4f;          --ok-soft:#e0f7ec;
+  --err:#b3261e;         --err-soft:#fdecea;
+  --warn:#8a5300;        --warn-soft:#fff2cc;
+  --focus:#0f766e;
+  --header-bg: linear-gradient(135deg,#0b4f4a 0%,#0f766e 100%);
+  --header-ink:#ffffff;
+  --radius:18px; --radius-lg:26px; --fs-base:17px; --deco-opacity:.65;
+}
+
+/* ---------- ADULT ---------- */
+[data-theme="adult"]{
+  --bg:#f6f6f4;          --surface:#ffffff;      --surface-2:#fafaf8;
+  --ink:#1c1917;         --ink-soft:#57534e;     --line:#e0ded9;
+  --brand:#334155;       --brand-ink:#ffffff;    --brand-soft:#e8ebf0;
+  --accent:#0f766e;      --accent-soft:#e3f2f0;
+  --ok:#15803d;          --ok-soft:#e8f5ec;
+  --err:#b91c1c;         --err-soft:#fdecea;
+  --warn:#92400e;        --warn-soft:#fdf3e3;
+  --focus:#334155;
+  --header-bg: linear-gradient(135deg,#1f2937 0%,#334155 100%);
+  --header-ink:#ffffff;
+  --radius:10px; --radius-lg:14px; --fs-base:16px; --deco-opacity:0;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; font-family:var(--font); font-size:var(--fs-base); line-height:1.55;
+  background:var(--bg); color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{margin:0 0 .4rem; line-height:1.25; font-weight:800; letter-spacing:-.01em}
+p{margin:0 0 .75rem}
+ul{margin:.25rem 0 .75rem; padding-left:1.2rem}
+a{color:var(--brand)}
+img,svg{max-width:100%}
+
+.skip-link{
+  position:absolute; left:-9999px; top:0; z-index:100;
+  background:var(--brand); color:var(--brand-ink); padding:.7rem 1.1rem;
+  border-radius:0 0 var(--radius) 0; font-weight:700;
+}
+.skip-link:focus{left:0}
+
+:focus-visible{outline:3px solid var(--focus); outline-offset:2px; border-radius:4px}
+
+/* ============================================================
+   HEADER (brand anchor — structure identical in every theme)
+   ============================================================ */
+.apex-header{background:var(--header-bg); color:var(--header-ink); box-shadow:var(--shadow-1)}
+.apex-header__inner{
+  max-width:var(--shell-max); margin:0 auto; padding:var(--sp-4);
+  display:flex; gap:var(--sp-4); flex-wrap:wrap; align-items:center; justify-content:space-between;
+}
+.brand{display:flex; gap:var(--sp-3); align-items:center; min-width:0}
+.brand__mark{
+  width:52px; height:52px; flex:0 0 auto; border-radius:calc(var(--radius) + 4px);
+  background:#fff; color:var(--brand); display:grid; place-items:center;
+  font-weight:900; font-size:1.5rem; box-shadow:0 6px 18px rgba(0,0,0,.22);
+}
+.brand__text{min-width:0}
+.brand__name{
+  margin:0; font-size:.72rem; font-weight:800; letter-spacing:.13em;
+  text-transform:uppercase; opacity:.88;
+}
+.brand__title{margin:0; font-size:clamp(1.1rem,2.6vw,1.5rem); font-weight:900}
+.brand__sub{margin:0; font-size:.8rem; opacity:.85}
+
+.header-actions{display:flex; gap:var(--sp-2); flex-wrap:wrap; align-items:center}
+.header-actions label{font-size:.78rem; font-weight:700; opacity:.9}
+
+select, input[type="text"], input[type="search"], textarea{
+  font:inherit; color:var(--ink); background:var(--surface);
+  border:1px solid var(--line); border-radius:var(--radius-sm);
+  padding:.5rem .65rem; width:100%;
+}
+select{width:auto; min-width:11rem}
+textarea{min-height:5rem; resize:vertical}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:.45rem;
+  padding:.55rem .95rem; border-radius:999px; border:1px solid var(--line);
+  background:var(--surface); color:var(--ink); font:inherit; font-weight:700;
+  cursor:pointer; transition:background var(--transition), border-color var(--transition), transform var(--transition);
+  text-decoration:none; line-height:1.2;
+}
+.btn:hover:not(:disabled){border-color:var(--brand); background:var(--brand-soft)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.5; cursor:not-allowed}
+.btn--primary{background:var(--brand); color:var(--brand-ink); border-color:transparent}
+.btn--primary:hover:not(:disabled){background:var(--brand); filter:brightness(1.08); border-color:transparent}
+.btn--ok{background:var(--ok); color:#fff; border-color:transparent}
+.btn--ok:hover:not(:disabled){filter:brightness(1.08); background:var(--ok)}
+.btn--danger{background:var(--err); color:#fff; border-color:transparent}
+.btn--danger:hover:not(:disabled){filter:brightness(1.08); background:var(--err)}
+.btn--wa{background:#128c7e; color:#fff; border-color:transparent}
+.btn--wa:hover:not(:disabled){filter:brightness(1.08); background:#128c7e; border-color:transparent}
+.btn--ghost{
+  background:rgba(255,255,255,.16); color:#fff; border:1px solid rgba(255,255,255,.5);
+}
+.btn--ghost:hover:not(:disabled){background:rgba(255,255,255,.28); border-color:#fff}
+.btn--sm{padding:.35rem .7rem; font-size:.85rem}
+.btn--icon{padding:.4rem .6rem; border-radius:50%; font-size:1rem; line-height:1}
+
+/* ============================================================
+   TABS / TOOLBAR
+   ============================================================ */
+.tabs-wrap{max-width:var(--shell-max); margin:0 auto; padding:var(--sp-4) var(--sp-4) 0}
+.tabs{
+  display:flex; gap:.5rem; overflow-x:auto; padding-bottom:.4rem;
+  scrollbar-width:thin; -webkit-overflow-scrolling:touch;
+}
+.tab{
+  white-space:nowrap; padding:.5rem .9rem; border-radius:999px;
+  border:1px solid var(--line); background:var(--surface); color:var(--ink-soft);
+  font:inherit; font-weight:700; font-size:.88rem; cursor:pointer;
+  transition:background var(--transition), color var(--transition), border-color var(--transition);
+}
+.tab:hover{border-color:var(--brand); color:var(--ink)}
+.tab[aria-pressed="true"]{background:var(--brand); color:var(--brand-ink); border-color:transparent}
+.deco{opacity:var(--deco-opacity); transition:opacity var(--transition)}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.wrap{
+  max-width:var(--shell-max); margin:0 auto; padding:var(--sp-4);
+  display:grid; gap:var(--sp-4); grid-template-columns:1fr; align-items:start;
+}
+@media (min-width:960px){
+  .wrap{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+}
+.col{display:grid; gap:var(--sp-4); min-width:0}
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+.card{
+  background:var(--surface); border:1px solid var(--line);
+  border-radius:var(--radius-lg); box-shadow:var(--shadow-1);
+  padding:var(--sp-4);
+}
+.card__title{font-size:1.02rem; display:flex; align-items:center; gap:.4rem}
+.card__hint{margin:0 0 .75rem; font-size:.88rem; color:var(--ink-soft)}
+.card__note{font-size:.78rem; color:var(--ink-soft); margin:.6rem 0 0}
+
+.toolbar{display:flex; gap:var(--sp-2); flex-wrap:wrap; align-items:center; margin-bottom:var(--sp-3)}
+.toolbar .grow{flex:1 1 12rem; min-width:0}
+.toolbar label{font-size:.8rem; font-weight:700; color:var(--ink-soft)}
+
+/* ============================================================
+   QUIZ
+   ============================================================ */
+.qhead{display:flex; gap:.4rem; flex-wrap:wrap; margin-bottom:var(--sp-3)}
+.pill{
+  display:inline-flex; align-items:center; gap:.3rem;
+  padding:.24rem .7rem; border-radius:999px; font-size:.76rem; font-weight:800;
+  background:var(--brand-soft); color:var(--brand); border:1px solid transparent;
+}
+.pill--soft{background:var(--surface-2); color:var(--ink-soft); border-color:var(--line)}
+.pill--mode{background:var(--accent-soft); color:var(--accent)}
+
+.passage{
+  margin:0 0 var(--sp-3); padding:var(--sp-3) var(--sp-4);
+  border-left:5px solid var(--accent); background:var(--accent-soft);
+  border-radius:0 var(--radius) var(--radius) 0; font-size:.95rem; font-style:italic;
+}
+.qprompt{font-size:1.06rem; font-weight:800; margin:0 0 var(--sp-4)}
+
+.options{display:grid; gap:.6rem; margin-bottom:var(--sp-4)}
+.option{
+  display:flex; align-items:center; gap:.7rem; width:100%; text-align:left;
+  padding:.7rem .85rem; border:2px solid var(--line); border-radius:var(--radius);
+  background:var(--surface); color:var(--ink); font:inherit; font-weight:600;
+  cursor:pointer; transition:border-color var(--transition), background var(--transition);
+}
+.option:hover:not(:disabled){border-color:var(--brand); background:var(--brand-soft)}
+.option:disabled{cursor:default}
+.option__key{
+  width:1.9rem; height:1.9rem; flex:0 0 auto; border-radius:50%;
+  background:var(--surface-2); border:1px solid var(--line);
+  display:grid; place-items:center; font-size:.82rem; font-weight:800;
+}
+.option.is-selected{border-color:var(--brand); background:var(--brand-soft)}
+.option.is-correct{border-color:var(--ok); background:var(--ok-soft)}
+.option.is-correct .option__key{background:var(--ok); color:#fff; border-color:var(--ok)}
+.option.is-wrong{border-color:var(--err); background:var(--err-soft)}
+.option.is-wrong .option__key{background:var(--err); color:#fff; border-color:var(--err)}
+.option.is-dim{opacity:.6}
+
+.feedback{
+  border-radius:var(--radius); padding:.85rem 1rem;
+  border-left:5px solid var(--line); background:var(--surface-2);
+  margin-bottom:var(--sp-4); font-size:.92rem;
+}
+.feedback.is-ok{border-left-color:var(--ok); background:var(--ok-soft)}
+.feedback.is-err{border-left-color:var(--err); background:var(--err-soft)}
+.feedback strong{display:block; margin-bottom:.2rem}
+
+.hintbox{
+  border-radius:var(--radius); padding:.7rem .9rem; margin-bottom:var(--sp-4);
+  background:var(--warn-soft); border-left:5px solid var(--warn); font-size:.9rem;
+}
+.qactions{display:flex; gap:var(--sp-2); flex-wrap:wrap; justify-content:space-between}
+
+.empty{
+  text-align:center; padding:var(--sp-6) var(--sp-3); color:var(--ink-soft);
+}
+.empty .empty__icon{font-size:2.4rem; display:block; margin-bottom:.5rem; opacity:var(--deco-opacity,1)}
+
+.result-head{display:flex; gap:var(--sp-4); align-items:center; flex-wrap:wrap; margin-bottom:var(--sp-4)}
+.score-ring{
+  width:96px; height:96px; border-radius:50%; flex:0 0 auto;
+  display:grid; place-items:center; font-weight:900; font-size:1.4rem;
+  background:conic-gradient(var(--ok) calc(var(--pct,0) * 1%), var(--surface-2) 0);
+  position:relative; color:var(--ink);
+}
+.score-ring::after{
+  content:""; position:absolute; inset:10px; border-radius:50%; background:var(--surface);
+}
+.score-ring span{position:relative; z-index:1}
+.review{display:grid; gap:.6rem; margin-top:var(--sp-4)}
+.review__item{
+  border:1px solid var(--line); border-radius:var(--radius); padding:.7rem .85rem;
+  background:var(--surface-2); font-size:.9rem;
+}
+.review__item.is-ok{border-left:5px solid var(--ok)}
+.review__item.is-err{border-left:5px solid var(--err)}
+.review__item p{margin:.25rem 0 0}
+
+/* ============================================================
+   PROGRESS
+   ============================================================ */
+.bar{
+  height:12px; border-radius:999px; background:var(--surface-2);
+  border:1px solid var(--line); overflow:hidden; margin:.4rem 0 .6rem;
+}
+.bar__fill{height:100%; width:0%; background:var(--brand); transition:width .35s ease}
+.statline{display:flex; justify-content:space-between; gap:.5rem; font-size:.85rem; color:var(--ink-soft)}
+.topicbars{display:grid; gap:.5rem; margin-top:var(--sp-3)}
+.topicbar{display:grid; grid-template-columns:auto 1fr auto; gap:.5rem; align-items:center; font-size:.82rem}
+.topicbar .bar{height:8px; margin:0}
+.topicbar__name{white-space:nowrap; font-weight:700; color:var(--ink-soft)}
+
+/* ============================================================
+   DIALOGUE / RECORDER
+   ============================================================ */
+.turn{
+  display:grid; grid-template-columns:auto 1fr auto; gap:.6rem; align-items:start;
+  padding:.6rem .7rem; border-radius:var(--radius); border:1px solid var(--line);
+  background:var(--surface-2); margin-bottom:.5rem;
+}
+.turn--you{border-left:5px solid var(--accent)}
+.turn--ai{border-left:5px solid var(--brand)}
+.turn__who{font-size:1.1rem; line-height:1.4}
+.turn__it{font-weight:700; margin:0}
+.turn__en{font-size:.8rem; color:var(--ink-soft); margin:.1rem 0 0}
+.rec-status{
+  font-size:.85rem; padding:.5rem .7rem; border-radius:var(--radius-sm);
+  background:var(--surface-2); border:1px dashed var(--line); margin:.6rem 0; min-height:2.4rem;
+}
+.rec-dot{
+  display:inline-block; width:.6rem; height:.6rem; border-radius:50%;
+  background:var(--err); margin-right:.35rem; animation:pulse 1.1s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.rec-controls{display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.4rem}
+.rec-controls .btn{flex:0 1 auto}
+.checkline{display:flex; gap:.5rem; align-items:flex-start; font-size:.85rem; margin:.6rem 0}
+.checkline input{margin-top:.25rem}
+
+/* ============================================================
+   CONTACT / WHATSAPP
+   ============================================================ */
+.warn-box{
+  background:var(--warn-soft); border-left:5px solid var(--warn);
+  border-radius:var(--radius-sm); padding:.7rem .85rem; font-size:.85rem;
+  margin:0 0 var(--sp-3);
+}
+.field{margin-bottom:.6rem}
+.field label{display:block; font-size:.8rem; font-weight:700; margin-bottom:.2rem; color:var(--ink-soft)}
+.status{font-size:.85rem; margin:.4rem 0 .6rem}
+.status.is-ok{color:var(--ok); font-weight:700}
+.status.is-err{color:var(--err); font-weight:700}
+.mono{
+  font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size:.85rem; word-break:break-all;
+}
+
+/* ============================================================
+   DIALOGS
+   ============================================================ */
+dialog{
+  border:none; padding:0; border-radius:var(--radius-lg); width:min(620px,92vw);
+  max-height:85vh; background:var(--surface); color:var(--ink); box-shadow:var(--shadow-2);
+}
+dialog::backdrop{background:rgba(15,23,42,.55)}
+.dialog__head{
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  padding:var(--sp-4); border-bottom:1px solid var(--line);
+}
+.dialog__head h2{margin:0; font-size:1.05rem}
+.dialog__body{padding:var(--sp-4); overflow:auto; max-height:calc(85vh - 4.5rem)}
+.dialog__body h3{font-size:.95rem; margin-top:var(--sp-4)}
+.dialog__body h3:first-child{margin-top:0}
+.dialog__body li{font-size:.9rem; margin-bottom:.3rem}
+
+/* ============================================================
+   FOOTER (brand anchor — identical in every theme)
+   ============================================================ */
+.apex-footer{
+  margin-top:var(--sp-6); background:var(--surface); border-top:1px solid var(--line);
+}
+.apex-footer__inner{
+  max-width:var(--shell-max); margin:0 auto; padding:var(--sp-5) var(--sp-4);
+  display:flex; gap:var(--sp-3); flex-wrap:wrap; justify-content:space-between;
+  font-size:.83rem; color:var(--ink-soft);
+}
+.apex-footer__inner p{margin:0}
+.apex-footer strong{color:var(--ink)}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+.toast{
+  position:fixed; left:50%; bottom:1.2rem; transform:translateX(-50%) translateY(140%);
+  background:var(--ink); color:var(--surface); padding:.7rem 1.1rem;
+  border-radius:999px; font-size:.87rem; font-weight:700; z-index:200;
+  transition:transform .25s ease; max-width:92vw; text-align:center;
+  box-shadow:var(--shadow-2);
+}
+.toast.is-on{transform:translateX(-50%) translateY(0)}
+
+/* ============================================================
+   MOTION PREFERENCES
+   ============================================================ */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important; animation-iteration-count:1 !important;
+    transition-duration:.001ms !important; scroll-behavior:auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- ===================== HEADER ===================== -->
+<header class="apex-header" role="banner">
+  <div class="apex-header__inner">
+    <div class="brand">
+      <div class="brand__mark" aria-hidden="true">A</div>
+      <div class="brand__text">
+        <p class="brand__name">Apex Educational Platform</p>
+        <h1 class="brand__title">Italiano · 4° anno</h1>
+        <p class="brand__sub">Interactive learning <span class="deco" aria-hidden="true">✨</span> <span id="versionPillHeader">ver 1</span></p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <label for="themeSelect">Theme</label>
+      <select id="themeSelect" aria-label="Choose the age-appropriate colour theme">
+        <option value="early">Early primary</option>
+        <option value="upper">Upper primary</option>
+        <option value="secondary">Secondary</option>
+        <option value="adult">Adult</option>
+      </select>
+      <button type="button" class="btn btn--ghost btn--sm" id="btnWhatsAppHeader">💬 WhatsApp</button>
+      <button type="button" class="btn btn--ghost btn--sm" id="btnChangelog">📋 Changelog</button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== TOPIC TABS ===================== -->
+<div class="tabs-wrap">
+  <nav class="tabs" id="topicTabs" aria-label="Topic navigation"></nav>
+</div>
+
+<!-- ===================== MAIN ===================== -->
+<main id="main" class="wrap">
+  <div class="col">
+    <!-- TOOLBAR + QUIZ -->
+    <section class="card" aria-labelledby="quizTitle">
+      <h2 id="quizTitle" class="card__title">🎯 Esercizi interattivi</h2>
+      <div class="toolbar">
+        <div class="grow">
+          <label for="searchInput">Search questions</label>
+          <input type="search" id="searchInput" placeholder="e.g. futuro, passato, sinonimo…" autocomplete="off">
+        </div>
+        <div>
+          <label for="modeSelect">Mode</label>
+          <select id="modeSelect">
+            <option value="practice">Practice (instant feedback)</option>
+            <option value="test">Test (feedback at the end)</option>
+          </select>
+        </div>
+      </div>
+      <div id="quizArea" aria-live="polite"></div>
+    </section>
+
+    <!-- ROLE-PLAY + RECORDING -->
+    <section class="card" aria-labelledby="rpTitle">
+      <h2 id="rpTitle" class="card__title">🎙️ Role-play &amp; recording <span class="deco" aria-hidden="true">🎧</span></h2>
+      <p class="card__hint">
+        Listen to the AI turns, answer out loud, and record the whole conversation so you can
+        play it back and download it. Recording always starts from your tap.
+      </p>
+      <div id="dialogueList"></div>
+
+      <div class="checkline">
+        <input type="checkbox" id="recSystemAudio">
+        <label for="recSystemAudio">
+          Also capture the AI voice (system / tab audio). Desktop Chrome or Edge only — you will be
+          asked to share audio. On phones and tablets the microphone records your voice; the AI voice
+          may only be faintly audible.
+        </label>
+      </div>
+
+      <div class="rec-status" id="recStatus" role="status" aria-live="polite">Ready. Tap “Start recording” to begin.</div>
+
+      <div class="rec-controls">
+        <button type="button" class="btn btn--primary" id="btnRecStart">⏺ Start recording</button>
+        <button type="button" class="btn btn--danger" id="btnRecStop" disabled>⏹ Stop</button>
+        <button type="button" class="btn" id="btnRecPlay" disabled>▶ Play back</button>
+        <button type="button" class="btn" id="btnRecDownload" disabled>⬇ Download</button>
+        <button type="button" class="btn" id="btnRecDelete" disabled>🗑 Delete</button>
+      </div>
+
+      <audio id="recPlayer" controls hidden style="width:100%;margin-top:.8rem"></audio>
+
+      <hr style="border:none;border-top:1px solid var(--line);margin:1rem 0">
+      <p class="card__hint" style="margin-bottom:.4rem">
+        <strong>Dictation (optional).</strong> The microphone is shared, so dictation and recording
+        can never run at the same time — starting one stops the other.
+      </p>
+      <button type="button" class="btn btn--sm" id="btnStt" aria-pressed="false">🎤 Start dictation (it-IT)</button>
+      <textarea id="sttOut" aria-label="Dictation transcript" placeholder="Your dictated Italian will appear here…" style="margin-top:.5rem"></textarea>
+    </section>
+  </div>
+
+  <div class="col">
+    <!-- PROGRESS -->
+    <section class="card" aria-labelledby="progTitle">
+      <h2 id="progTitle" class="card__title">📈 Il tuo progresso</h2>
+      <div class="bar" role="progressbar" aria-labelledby="progTitle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progBarWrap">
+        <div class="bar__fill" id="progFill"></div>
+      </div>
+      <div class="statline">
+        <span id="progAnswered">0 of 0 answered</span>
+        <span id="progCorrect">0 correct</span>
+      </div>
+      <div class="topicbars" id="topicBars"></div>
+      <button type="button" class="btn btn--sm" id="btnResetProgress" style="margin-top:.9rem">↺ Reset progress</button>
+    </section>
+
+    <!-- WHATSAPP CONTACT -->
+    <section class="card" id="contactCard" aria-labelledby="contactTitle">
+      <h2 id="contactTitle" class="card__title">💬 Contatta il docente</h2>
+      <p class="card__hint">Questions about the course? Write to Dr. Louis on WhatsApp.</p>
+
+      <div class="status" id="waStatus" role="status" aria-live="polite"></div>
+
+      <div id="waSetup">
+        <p class="warn-box">
+          ⚠️ <strong>Setup needed.</strong> The number supplied by the owner
+          (<span class="mono" id="waSupplied">01211001112</span>) is a <em>national</em> number with no
+          country code, so a valid <code>wa.me</code> link cannot be built from it automatically.
+          Enter the international form below (country code + number, digits only). Example format:
+          <span class="mono">39</span> + <span class="mono">1211001112</span>.
+        </p>
+        <div class="field">
+          <label for="waCC">Country code (digits only, no “+”)</label>
+          <input type="text" id="waCC" inputmode="numeric" autocomplete="off" placeholder="e.g. 39">
+        </div>
+        <div class="field">
+          <label for="waNum">Phone number (national, digits only — a leading 0 is dropped automatically)</label>
+          <input type="text" id="waNum" inputmode="numeric" autocomplete="off" value="01211001112">
+        </div>
+        <button type="button" class="btn btn--primary btn--sm" id="waSave">Save number</button>
+      </div>
+
+      <div id="waReady" hidden>
+        <p class="card__hint" style="margin-bottom:.4rem">
+          Configured number: <span class="mono" id="waShown"></span>
+          <button type="button" class="btn btn--sm" id="waChange" style="margin-left:.4rem">Change</button>
+        </p>
+      </div>
+
+      <button type="button" class="btn btn--wa" id="waOpen" disabled style="margin-top:.5rem">💬 Open WhatsApp chat</button>
+
+      <p class="card__note">
+        A prefilled message opens in a new tab. <strong>You</strong> review it and press
+        <strong>Send</strong> inside WhatsApp — this page never sends anything automatically.
+      </p>
+    </section>
+  </div>
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="apex-footer">
+  <div class="apex-footer__inner">
+    <p><strong>Apex Educational Platform</strong> · Dr. John Louis</p>
+    <p>© <span id="yearNow">2026</span> Apex Educational Platform · Italiano 4° anno · <span id="versionPillFooter">ver 1</span></p>
+  </div>
+</footer>
+
+<!-- ===================== DIALOGS ===================== -->
+<dialog id="changelogDialog" aria-labelledby="clTitle">
+  <div class="dialog__head">
+    <h2 id="clTitle">📋 Change log</h2>
+    <button type="button" class="btn btn--icon" id="clClose" aria-label="Close change log">✕</button>
+  </div>
+  <div class="dialog__body">
+    <h3>ver 1 — initial release</h3>
+    <ul>
+      <li>Six Italian topics with 18 questions, hints and answer explanations.</li>
+      <li>Practice and Test modes, live scoring, per-topic progress saved on this device.</li>
+      <li>Four age-targeted colour themes driven by centralised CSS custom properties.</li>
+      <li>Role-play studio: Italian text-to-speech, whole-conversation recording, playback and download.</li>
+      <li>Optional dictation (speech-to-text) that never competes with the recorder for the microphone.</li>
+      <li>WhatsApp contact card with a configurable international number and a setup placeholder.</li>
+      <li>Keyboard focus rings, ARIA labels, reduced-motion support, fully offline.</li>
+    </ul>
+    <h3>Known browser limits (honest notes)</h3>
+    <ul>
+      <li>Speech synthesis cannot be captured directly by the browser. Use the “system audio” option on desktop, or accept mic-only recordings on mobile.</li>
+      <li>Microphone access needs a secure context (<code>https://</code>, <code>localhost</code>, or a file opened directly in the browser).</li>
+      <li>WhatsApp opens the chat, but the message is sent only when you tap Send inside WhatsApp.</li>
+    </ul>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     CONFIG — owner-supplied values
+     ============================================================ */
+  var CONFIG = {
+    version: 'ver 1',
+    storageKey: 'apex.italiano4.ver1',
+    /*
+     * WhatsApp admin number in INTERNATIONAL format, digits only
+     * (no "+", no spaces, no leading 0).
+     *
+     * Left EMPTY on purpose: the digits supplied by the owner
+     * ("01211001112") are a NATIONAL number without a country code,
+     * so a valid wa.me link must not be invented. The contact card
+     * shows a clear setup placeholder instead, and the owner (or a
+     * teacher) can store the international form locally.
+     */
+    adminWhatsAppIntl: '',
+    /* The digits exactly as supplied by the owner (used to pre-fill the form): */
+    suppliedNationalNumber: '01211001112'
+  };
+
+  /* ============================================================
+     SMALL HELPERS
+     ============================================================ */
+  function $(id) { return document.getElementById(id); }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('is-on');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('is-on'); }, 4200);
+  }
+
+  /* ============================================================
+     DATA
+     ============================================================ */
+  var TOPICS = [
+    { id: 'primi',        icon: '🌱', label: 'Primi Passi' },
+    { id: 'comprensione', icon: '📖', label: 'Comprensione' },
+    { id: 'grammatica',   icon: '🔠', label: 'Grammatica' },
+    { id: 'descrizione',  icon: '👁️', label: 'Descrizione' },
+    { id: 'vocabolario',  icon: '📚', label: 'Vocabolario' },
+    { id: 'futuro',       icon: '🚀', label: 'Unità (Futuro)' }
+  ];
+
+  var READING_PASSAGE =
+    'Ciao! Mi chiamo Giulia e abito a Bologna. Ogni mattina vado a scuola in bicicletta. ' +
+    'Dopo la scuola studio italiano e matematica. Nel tempo libero leggo romanzi gialli.';
+
+  var QUESTIONS = [
+    /* ---- Primi Passi ---- */
+    { id: 'p1', topic: 'primi', prompt: 'Buongiorno! Come stai?',
+      options: ['Mi chiamo Marco.', 'Sto bene, grazie.', 'Ho dodici anni.', 'Sono di Roma.'],
+      answer: 1,
+      hint: 'The question asks about your state — not your name, age or city.',
+      explain: '“Come stai?” asks how you are. “Sto bene, grazie” = “I am well, thank you.”' },
+    { id: 'p2', topic: 'primi', prompt: 'Di dove sei?',
+      options: ['Ho vent’anni.', 'Sto bene, grazie.', 'Sono di Napoli.', 'Mi piace la pizza.'],
+      answer: 2,
+      hint: '“Di dove” asks about origin.',
+      explain: '“Di dove sei?” = “Where are you from?” → “Sono di Napoli.”' },
+    { id: 'p3', topic: 'primi', prompt: 'Che ore sono? (14:30)',
+      options: ['Sono le quattro e mezza.', 'Sono le tre meno un quarto.', 'È mezzogiorno e mezzo.', 'Sono le due e mezza.'],
+      answer: 3,
+      hint: '14:30 in the afternoon is the same as 2:30.',
+      explain: '14:30 → “le due e mezza” (2:30 pm).' },
+
+    /* ---- Comprensione ---- */
+    { id: 'c1', topic: 'comprensione', passage: READING_PASSAGE, prompt: 'Come va a scuola Giulia?',
+      options: ['In autobus.', 'In bicicletta.', 'A piedi.', 'In treno.'],
+      answer: 1,
+      hint: 'Look for the means of transport in the second sentence.',
+      explain: 'The text says “vado a scuola in bicicletta” — she goes by bike.' },
+    { id: 'c2', topic: 'comprensione', passage: READING_PASSAGE, prompt: 'Cosa legge Giulia nel tempo libero?',
+      options: ['Fumetti.', 'Poesie.', 'Romanzi gialli.', 'Giornali.'],
+      answer: 2,
+      hint: 'The last sentence names the genre.',
+      explain: '“Nel tempo libero leggo romanzi gialli” — she reads detective novels.' },
+    { id: 'c3', topic: 'comprensione', passage: READING_PASSAGE, prompt: 'Dove abita Giulia?',
+      options: ['A Milano.', 'A Roma.', 'A Firenze.', 'A Bologna.'],
+      answer: 3,
+      hint: 'The city is mentioned in the first sentence.',
+      explain: '“Abito a Bologna” — she lives in Bologna.' },
+
+    /* ---- Grammatica ---- */
+    { id: 'g1', topic: 'grammatica', prompt: 'Ieri ___ andato al cinema con Luca.',
+      options: ['ho', 'sono', 'era', 'avevo'],
+      answer: 1,
+      hint: 'Verbs of movement form the passato prossimo with “essere”.',
+      explain: '“Andare” takes “essere”: “sono andato”. The participle agrees with the masculine subject.' },
+    { id: 'g2', topic: 'grammatica', prompt: 'Se avessi più tempo, ___ in palestra ogni giorno.',
+      options: ['vado', 'andrei', 'andrò', 'andavo'],
+      answer: 1,
+      hint: 'This is a hypothetical period (periodo ipotetico del secondo tipo).',
+      explain: 'Imperfetto congiuntivo + condizionale presente: “Se avessi… andrei”.' },
+    { id: 'g3', topic: 'grammatica', prompt: 'Il libro ___ ho letto ieri è molto bello.',
+      options: ['cui', 'che', 'il quale', 'quello'],
+      answer: 1,
+      hint: 'The relative pronoun is the direct object of “ho letto”.',
+      explain: '“Che” is the invariable relative pronoun used as a direct object: “il libro che ho letto”.' },
+
+    /* ---- Descrizione ---- */
+    { id: 'd1', topic: 'descrizione', prompt: 'La casa ___ un grande giardino.',
+      options: ['è', 'ha', 'sono', 'hanno'],
+      answer: 1,
+      hint: 'Possession uses “avere”, not “essere”.',
+      explain: '“Avere” expresses possession: “La casa ha un grande giardino.”' },
+    { id: 'd2', topic: 'descrizione', prompt: 'Le finestre della cucina sono ___.',
+      options: ['aperto', 'aperta', 'aperti', 'aperte'],
+      answer: 3,
+      hint: '“Finestre” is feminine plural.',
+      explain: 'Adjectives agree in gender and number: “finestre” (f. pl.) → “aperte”.' },
+    { id: 'd3', topic: 'descrizione', prompt: 'Marco è un ragazzo alto, con i capelli ___.',
+      options: ['corto', 'corta', 'corti', 'corte'],
+      answer: 2,
+      hint: '“Capelli” is masculine plural.',
+      explain: '“Capelli” (m. pl.) → “corti”.' },
+
+    /* ---- Vocabolario ---- */
+    { id: 'v1', topic: 'vocabolario', prompt: 'Qual è il contrario di “semplice”?',
+      options: ['facile', 'complicato', 'veloce', 'tranquillo'],
+      answer: 1,
+      hint: 'Think of something hard to understand.',
+      explain: 'The opposite of “semplice” (simple) is “complicato” (complicated).' },
+    { id: 'v2', topic: 'vocabolario', prompt: 'Quale parola è un sinonimo di “felice”?',
+      options: ['contento', 'stanco', 'arrabbiato', 'triste'],
+      answer: 0,
+      hint: 'Only one option has a positive meaning.',
+      explain: '“Contento” and “felice” both mean happy.' },
+    { id: 'v3', topic: 'vocabolario', prompt: 'Di solito prendiamo un caffè al ___.',
+      options: ['supermercato', 'bar', 'ufficio', 'cinema'],
+      answer: 1,
+      hint: 'In Italy you drink coffee standing at the counter of this place.',
+      explain: 'You take a coffee “al bar” — at the café.' },
+
+    /* ---- Unità (Futuro) ---- */
+    { id: 'f1', topic: 'futuro', prompt: 'Domani ___ (noi) a Roma in treno.',
+      options: ['andremo', 'andiamo', 'siamo andati', 'andavamo'],
+      answer: 0,
+      hint: '“Domani” signals a future action with “noi”.',
+      explain: 'Futuro semplice of “andare”, 1st person plural: “andremo”.' },
+    { id: 'f2', topic: 'futuro', prompt: 'Quando avrò diciotto anni, ___ la patente.',
+      options: ['prendo', 'ho preso', 'prenderò', 'prendevo'],
+      answer: 2,
+      hint: 'The main clause also needs the future.',
+      explain: 'Futuro semplice of “prendere”, 1st person singular: “prenderò”.' },
+    { id: 'f3', topic: 'futuro', prompt: 'Fra un’ora i tuoi amici ___.',
+      options: ['arrivano', 'sono arrivati', 'arrivavano', 'arriveranno'],
+      answer: 3,
+      hint: '“Fra un’ora” points to the future.',
+      explain: 'Futuro semplice of “arrivare”, 3rd person plural: “arriveranno”.' }
+  ];
+
+  var DIALOGUE = {
+    title: 'Al bar — ordinare e fare due chiacchiere',
+    turns: [
+      { who: 'ai',  it: 'Buongiorno! Benvenuto al Bar Centrale. Cosa desidera?',
+        en: 'Good morning! Welcome to Bar Centrale. What would you like?' },
+      { who: 'you', it: 'Buongiorno, prendo un cappuccino e un cornetto, per favore.',
+        en: 'Good morning, I’ll have a cappuccino and a croissant, please.' },
+      { who: 'ai',  it: 'Certamente. Desidera altro?',
+        en: 'Certainly. Would you like anything else?' },
+      { who: 'you', it: 'No, grazie. Quant’è?',
+        en: 'No, thank you. How much is it?' },
+      { who: 'ai',  it: 'Sono tre euro e cinquanta. Paga alla cassa, per favore.',
+        en: 'It’s three euros fifty. Please pay at the till.' }
+    ]
+  };
+
+  /* ============================================================
+     STATE + PERSISTENCE (defensive localStorage)
+     ============================================================ */
+  var state = {
+    theme: 'secondary',
+    mode: 'practice',
+    topic: 'all',
+    search: '',
+    progress: {},          /* questionId -> { correct:boolean, chosen:number } */
+    contact: { intl: '' }  /* validated international number, digits only */
+  };
+
+  function safeGet(key) {
+    try { return window.localStorage.getItem(key); }
+    catch (e) { return null; }
+  }
+  function safeSet(key, value) {
+    try { window.localStorage.setItem(key, value); return true; }
+    catch (e) { return false; }
+  }
+
+  function loadState() {
+    var raw = safeGet(CONFIG.storageKey);
+    if (!raw) return;
+    var obj;
+    try { obj = JSON.parse(raw); } catch (e) { return; }
+    if (!obj || typeof obj !== 'object') return;
+
+    if (typeof obj.theme === 'string' && ['early', 'upper', 'secondary', 'adult'].indexOf(obj.theme) !== -1) {
+      state.theme = obj.theme;
+    }
+    if (obj.mode === 'practice' || obj.mode === 'test') state.mode = obj.mode;
+    if (obj.progress && typeof obj.progress === 'object') {
+      Object.keys(obj.progress).forEach(function (k) {
+        var v = obj.progress[k];
+        if (v && typeof v === 'object' && typeof v.correct === 'boolean') {
+          state.progress[k] = { correct: v.correct, chosen: Number(v.chosen) || 0 };
+        }
+      });
+    }
+    if (obj.contact && typeof obj.contact === 'object' && typeof obj.contact.intl === 'string') {
+      state.contact.intl = obj.contact.intl.replace(/\D/g, '');
+    }
+  }
+
+  function saveState() {
+    safeSet(CONFIG.storageKey, JSON.stringify({
+      theme: state.theme,
+      mode: state.mode,
+      progress: state.progress,
+      contact: state.contact
+    }));
+  }
+
+  /* ============================================================
+     THEME
+     ============================================================ */
+  function applyTheme(name) {
+    var allowed = ['early', 'upper', 'secondary', 'adult'];
+    var theme = allowed.indexOf(name) === -1 ? 'secondary' : name;
+    state.theme = theme;
+    document.documentElement.setAttribute('data-theme', theme);
+    var sel = $('themeSelect');
+    if (sel) sel.value = theme;
+  }
+
+  /* ============================================================
+     TOPIC TABS
+     ============================================================ */
+  function topicById(id) {
+    for (var i = 0; i < TOPICS.length; i++) if (TOPICS[i].id === id) return TOPICS[i];
+    return { id: id, icon: '•', label: id };
+  }
+
+  function renderTabs() {
+    var nav = $('topicTabs');
+    if (!nav) return;
+    var html = '<button type="button" class="tab" data-topic="all" aria-pressed="' +
+      (state.topic === 'all') + '">🏠 Tutti</button>';
+    TOPICS.forEach(function (t) {
+      html += '<button type="button" class="tab" data-topic="' + esc(t.id) + '" aria-pressed="' +
+        (state.topic === t.id) + '">' + t.icon + ' ' + esc(t.label) + '</button>';
+    });
+    nav.innerHTML = html;
+
+    Array.prototype.forEach.call(nav.querySelectorAll('.tab'), function (btn) {
+      btn.addEventListener('click', function () {
+        state.topic = btn.getAttribute('data-topic');
+        renderTabs();
+        resetSession();
+      });
+    });
+  }
+
+  /* ============================================================
+     QUIZ ENGINE
+     ============================================================ */
+  var session = {
+    list: [],
+    i: 0,
+    picks: {},       /* questionId -> chosen index (this session) */
+    recorded: {},    /* questionId -> true once progress was written */
+    revealed: false,
+    finished: false
+  };
+
+  function currentList() {
+    var s = state.search.toLowerCase();
+    return QUESTIONS.filter(function (q) {
+      if (state.topic !== 'all' && q.topic !== state.topic) return false;
+      if (s) {
+        var hay = (q.prompt + ' ' + (q.passage || '') + ' ' + q.options.join(' ') +
+          ' ' + q.hint + ' ' + q.explain).toLowerCase();
+        if (hay.indexOf(s) === -1) return false;
+      }
+      return true;
+    });
+  }
+
+  function resetSession() {
+    session.list = currentList();
+    session.i = 0;
+    session.picks = {};
+    session.recorded = {};
+    session.revealed = false;
+    session.finished = false;
+    renderQuiz();
+    renderProgress();
+  }
+
+  function recordAnswer(q, chosen) {
+    if (session.recorded[q.id]) return;
+    session.recorded[q.id] = true;
+    var correct = chosen === q.answer;
+    var prev = state.progress[q.id];
+    if (!prev || !prev.correct) {
+      state.progress[q.id] = { correct: correct, chosen: chosen };
+    } else {
+      state.progress[q.id].chosen = chosen;
+    }
+    saveState();
+    renderProgress();
+  }
+
+  function renderQuiz() {
+    var area = $('quizArea');
+    if (!area) return;
+
+    if (!session.list.length) {
+      area.innerHTML =
+        '<div class="empty"><span class="empty__icon" aria-hidden="true">🔍</span>' +
+        '<p><strong>No questions match your search.</strong></p>' +
+        '<p>Try a different word, or choose another topic above.</p></div>';
+      return;
+    }
+
+    if (session.finished) { renderResults(area); return; }
+
+    var q = session.list[session.i];
+    var t = topicById(q.topic);
+    var picked = session.picks[q.id];
+    var hasPick = (typeof picked === 'number');
+    var revealed = session.revealed && hasPick;
+
+    var html = '';
+    html += '<div class="qhead">';
+    html += '<span class="pill">' + t.icon + ' ' + esc(t.label) + '</span>';
+    html += '<span class="pill pill--soft">Domanda ' + (session.i + 1) + ' / ' + session.list.length + '</span>';
+    html += '<span class="pill pill--mode">' + (state.mode === 'practice' ? 'Pratica' : 'Verifica') + '</span>';
+    html += '</div>';
+
+    if (q.passage) {
+      html += '<blockquote class="passage" lang="it">' + esc(q.passage) + '</blockquote>';
+    }
+
+    html += '<p class="qprompt" lang="it" id="qPrompt">' + esc(q.prompt) + '</p>';
+
+    html += '<div class="options" role="group" aria-labelledby="qPrompt">';
+    q.options.forEach(function (opt, idx) {
+      var cls = 'option';
+      if (revealed) {
+        if (idx === q.answer) cls += ' is-correct';
+        else if (idx === picked) cls += ' is-wrong';
+        else cls += ' is-dim';
+      } else if (hasPick && idx === picked) {
+        cls += ' is-selected';
+      }
+      html += '<button type="button" class="' + cls + '" data-index="' + idx + '"' +
+        (revealed ? ' disabled' : '') +
+        ' aria-pressed="' + (hasPick && idx === picked) + '">' +
+        '<span class="option__key" aria-hidden="true">' + String.fromCharCode(65 + idx) + '</span>' +
+        '<span lang="it">' + esc(opt) + '</span></button>';
+    });
+    html += '</div>';
+
+    /* feedback (practice mode only, after answering) */
+    if (revealed) {
+      var ok = picked === q.answer;
+      html += '<div class="feedback ' + (ok ? 'is-ok' : 'is-err') + '" role="status">';
+      html += '<strong>' + (ok ? '✅ Corretto!' : '❌ Non ancora.') + '</strong>';
+      if (!ok) {
+        html += '<span lang="it">Risposta giusta: <strong>' + esc(q.options[q.answer]) + '</strong></span><br>';
+      }
+      html += '<span>' + esc(q.explain) + '</span>';
+      html += '</div>';
+    }
+
+    html += '<div class="hintbox" id="hintBox" hidden><strong>💡 Suggerimento:</strong> ' + esc(q.hint) + '</div>';
+
+    html += '<div class="qactions">';
+    html += '<button type="button" class="btn btn--sm" id="btnHint">💡 Suggerimento</button>';
+    html += '<button type="button" class="btn btn--primary" id="btnNext"' + (hasPick ? '' : ' disabled') + '>' +
+      (session.i === session.list.length - 1 ? 'Vedi risultati' : 'Avanti →') + '</button>';
+    html += '</div>';
+
+    area.innerHTML = html;
+
+    /* bind options */
+    Array.prototype.forEach.call(area.querySelectorAll('.option'), function (btn) {
+      btn.addEventListener('click', function () {
+        chooseOption(parseInt(btn.getAttribute('data-index'), 10));
+      });
+    });
+
+    var hintBtn = $('btnHint');
+    if (hintBtn) {
+      hintBtn.addEventListener('click', function () {
+        var box = $('hintBox');
+        if (!box) return;
+        var open = box.hasAttribute('hidden') === false;
+        if (open) { box.setAttribute('hidden', ''); hintBtn.setAttribute('aria-expanded', 'false'); }
+        else { box.removeAttribute('hidden'); hintBtn.setAttribute('aria-expanded', 'true'); }
+      });
+      hintBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    var nextBtn = $('btnNext');
+    if (nextBtn) nextBtn.addEventListener('click', nextQuestion);
+  }
+
+  function chooseOption(idx) {
+    var q = session.list[session.i];
+    if (!q) return;
+    if (session.revealed) return;                 /* locked after reveal in practice mode */
+
+    session.picks[q.id] = idx;
+
+    if (state.mode === 'practice') {
+      session.revealed = true;
+      recordAnswer(q, idx);
+    }
+    renderQuiz();
+
+    /* move focus to the Next button so keyboard users are not stranded */
+    var nextBtn = $('btnNext');
+    if (nextBtn && !nextBtn.disabled) {
+      try { nextBtn.focus({ preventScroll: true }); } catch (e) { nextBtn.focus(); }
+    }
+  }
+
+  function nextQuestion() {
+    var q = session.list[session.i];
+    if (!q) return;
+    var picked = session.picks[q.id];
+    if (typeof picked !== 'number') return;
+
+    if (state.mode === 'test') recordAnswer(q, picked);
+
+    if (session.i < session.list.length - 1) {
+      session.i += 1;
+      session.revealed = false;
+      renderQuiz();
+      var area = $('quizArea');
+      if (area) area.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    } else {
+      session.finished = true;
+      renderQuiz();
+      renderProgress();
+    }
+  }
+
+  function renderResults(area) {
+    var total = session.list.length;
+    var correct = 0;
+    session.list.forEach(function (q) {
+      if (session.picks[q.id] === q.answer) correct += 1;
+    });
+    var pct = total ? Math.round((correct / total) * 100) : 0;
+
+    var html = '<div class="result-head">';
+    html += '<div class="score-ring" style="--pct:' + pct + '" role="img" aria-label="Score ' +
+      pct + ' percent"><span>' + pct + '%</span></div>';
+    html += '<div><h3 style="margin-bottom:.2rem">Risultato: ' + correct + ' / ' + total + '</h3>';
+    html += '<p style="margin:0;color:var(--ink-soft);font-size:.9rem">' +
+      (pct >= 80 ? 'Ottimo lavoro! 🎉' : pct >= 50 ? 'Buon lavoro — continua così. 💪' : 'Ripassa e riprova: ce la farai! 📚') +
+      '</p></div></div>';
+
+    html += '<div class="review">';
+    session.list.forEach(function (q, i) {
+      var chosen = session.picks[q.id];
+      var ok = chosen === q.answer;
+      html += '<div class="review__item ' + (ok ? 'is-ok' : 'is-err') + '">';
+      html += '<strong>' + (i + 1) + '. ' + esc(q.prompt) + '</strong>';
+      html += '<p>Tua risposta: <span lang="it">' +
+        esc(typeof chosen === 'number' ? q.options[chosen] : '—') + '</span>' +
+        (ok ? ' ✅' : ' ❌') + '</p>';
+      if (!ok) {
+        html += '<p>Risposta giusta: <strong lang="it">' + esc(q.options[q.answer]) + '</strong></p>';
+      }
+      html += '<p style="color:var(--ink-soft)">' + esc(q.explain) + '</p>';
+      html += '</div>';
+    });
+    html += '</div>';
+
+    html += '<div class="qactions" style="margin-top:1rem">' +
+      '<button type="button" class="btn btn--primary" id="btnRestart">↺ Ricomincia</button>' +
+      '</div>';
+
+    area.innerHTML = html;
+
+    var restart = $('btnRestart');
+    if (restart) restart.addEventListener('click', resetSession);
+  }
+
+  /* ============================================================
+     PROGRESS PANEL
+     ============================================================ */
+  function renderProgress() {
+    var total = QUESTIONS.length;
+    var answered = 0, correct = 0;
+
+    Object.keys(state.progress).forEach(function (k) {
+      if (!state.progress[k]) return;
+      answered += 1;
+      if (state.progress[k].correct) correct += 1;
+    });
+
+    var pct = total ? Math.round((answered / total) * 100) : 0;
+    var fill = $('progFill');
+    if (fill) fill.style.width = pct + '%';
+
+    var wrap = $('progBarWrap');
+    if (wrap) wrap.setAttribute('aria-valuenow', String(pct));
+
+    var a = $('progAnswered');
+    if (a) a.textContent = answered + ' of ' + total + ' answered';
+    var c = $('progCorrect');
+    if (c) c.textContent = correct + ' correct';
+
+    var bars = $('topicBars');
+    if (bars) {
+      var html = '';
+      TOPICS.forEach(function (t) {
+        var qs = QUESTIONS.filter(function (q) { return q.topic === t.id; });
+        var done = qs.filter(function (q) { return state.progress[q.id]; }).length;
+        var ok = qs.filter(function (q) { return state.progress[q.id] && state.progress[q.id].correct; }).length;
+        var p = qs.length ? Math.round((done / qs.length) * 100) : 0;
+        html += '<div class="topicbar">' +
+          '<span class="topicbar__name">' + t.icon + ' ' + esc(t.label) + '</span>' +
+          '<span class="bar"><span class="bar__fill" style="width:' + p + '%"></span></span>' +
+          '<span>' + ok + '/' + qs.length + '</span>' +
+          '</div>';
+      });
+      bars.innerHTML = html;
+    }
+  }
+
+  /* ============================================================
+     SPEECH SYNTHESIS (Italian) — voices loaded via voiceschanged
+     ============================================================ */
+  var voices = [];
+
+  function loadVoices() {
+    try {
+      voices = (window.speechSynthesis && window.speechSynthesis.getVoices()) || [];
+    } catch (e) {
+      voices = [];
+    }
+  }
+
+  function pickItalianVoice() {
+    if (!voices.length) loadVoices();
+    for (var i = 0; i < voices.length; i++) {
+      if (/^it([-_]|$)/i.test(voices[i].lang || '')) return voices[i];
+    }
+    return null;
+  }
+
+  function speak(text) {
+    if (!('speechSynthesis' in window)) {
+      toast('Speech synthesis is not available in this browser.');
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'it-IT';
+      u.rate = 0.95;
+      var v = pickItalianVoice();
+      if (v) u.voice = v;
+      u.onerror = function () { /* silent — autoplay/voice errors must not break the page */ };
+      window.speechSynthesis.speak(u);
+    } catch (e) {
+      toast('Could not play the audio on this device.');
+    }
+  }
+
+  /* ============================================================
+     DIALOGUE RENDERING
+     ============================================================ */
+  function renderDialogue() {
+    var host = $('dialogueList');
+    if (!host) return;
+
+    var html = '<p class="card__hint" style="margin-bottom:.5rem"><strong lang="it">' +
+      esc(DIALOGUE.title) + '</strong></p>';
+
+    DIALOGUE.turns.forEach(function (turn, idx) {
+      var isYou = turn.who === 'you';
+      html += '<div class="turn ' + (isYou ? 'turn--you' : 'turn--ai') + '">';
+      html += '<span class="turn__who" aria-hidden="true">' + (isYou ? '🧑' : '🤖') + '</span>';
+      html += '<div><p class="turn__it" lang="it">' + esc(turn.it) + '</p>' +
+        '<p class="turn__en">' + esc(turn.en) + '</p></div>';
+      html += '<button type="button" class="btn btn--sm btn--icon" data-speak="' + idx +
+        '" aria-label="Play turn ' + (idx + 1) + ' in Italian">🔊</button>';
+      html += '</div>';
+    });
+
+    host.innerHTML = html;
+
+    Array.prototype.forEach.call(host.querySelectorAll('[data-speak]'), function (btn) {
+      btn.addEventListener('click', function () {
+        var i = parseInt(btn.getAttribute('data-speak'), 10);
+        var t = DIALOGUE.turns[i];
+        if (t) speak(t.it);
+      });
+    });
+  }
+
+  /* ============================================================
+     RECORDER — MediaRecorder with MIME fallback and optional
+     system-audio mixing (desktop only)
+     ============================================================ */
+  var rec = {
+    active: false,
+    mr: null,
+    chunks: [],
+    streams: [],
+    ctx: null,
+    blob: null,
+    blobUrl: null,
+    ext: 'webm',
+    timerId: null,
+    startedAt: 0
+  };
+
+  function pickMime() {
+    if (typeof window.MediaRecorder === 'undefined' || !MediaRecorder.isTypeSupported) return '';
+    var candidates = [
+      'audio/webm;codecs=opus',
+      'audio/webm',
+      'audio/mp4',
+      'audio/ogg;codecs=opus',
+      'audio/ogg'
+    ];
+    for (var i = 0; i < candidates.length; i++) {
+      try {
+        if (MediaRecorder.isTypeSupported(candidates[i])) return candidates[i];
+      } catch (e) { /* ignore */ }
+    }
+    return '';
+  }
+
+  function setRecStatus(msg, isLive) {
+    var el = $('recStatus');
+    if (!el) return;
+    if (isLive) {
+      el.innerHTML = '<span class="rec-dot" aria-hidden="true"></span>' + esc(msg);
+    } else {
+      el.textContent = msg;
+    }
+  }
+
+  function updateRecButtons() {
+    var start = $('btnRecStart');
+    var stop = $('btnRecStop');
+    var play = $('btnRecPlay');
+    var dl = $('btnRecDownload');
+    var del = $('btnRecDelete');
+    var stt = $('btnStt');
+
+    if (start) start.disabled = rec.active;
+    if (stop) stop.disabled = !rec.active;
+    if (play) play.disabled = rec.active || !rec.blobUrl;
+    if (dl) dl.disabled = rec.active || !rec.blobUrl;
+    if (del) del.disabled = rec.active || !rec.blobUrl;
+    if (stt) stt.disabled = rec.active;
+  }
+
+  function tickTimer() {
+    if (!rec.active) return;
+    var secs = Math.floor((Date.now() - rec.startedAt) / 1000);
+    var mm = String(Math.floor(secs / 60)).padStart(2, '0');
+    var ss = String(secs % 60).padStart(2, '0');
+    setRecStatus('Recording… ' + mm + ':' + ss + ' — tap Stop when the conversation is finished.', true);
+  }
+
+  function cleanupStreams() {
+    rec.streams.forEach(function (s) {
+      try { s.getTracks().forEach(function (t) { t.stop(); }); } catch (e) { /* ignore */ }
+    });
+    rec.streams = [];
+    if (rec.ctx) {
+      try { rec.ctx.close(); } catch (e) { /* ignore */ }
+      rec.ctx = null;
+    }
+  }
+
+  function startRecording() {
+    if (rec.active) return;
+
+    if (!window.isSecureContext) {
+      setRecStatus('Microphone blocked: the page must be opened over https://, localhost, or directly as a file in the browser.');
+      toast('Microphone needs a secure context (https:// or localhost).');
+      return;
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setRecStatus('This browser does not expose microphone access (getUserMedia). Recording is unavailable.');
+      return;
+    }
+    if (typeof window.MediaRecorder === 'undefined') {
+      setRecStatus('MediaRecorder is not supported in this browser, so recording cannot start.');
+      return;
+    }
+
+    stopDictation(); /* avoid a microphone clash */
+    setRecStatus('Requesting microphone permission…');
+
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (micStream) {
+      rec.streams = [micStream];
+      var recordStream = micStream;
+      var wantSystem = $('recSystemAudio') && $('recSystemAudio').checked;
+
+      var afterSystem = function () {
+        var mime = pickMime();
+        rec.ext = (mime.indexOf('mp4') !== -1) ? 'm4a' : (mime.indexOf('ogg') !== -1 ? 'ogg' : 'webm');
+
+        try {
+          rec.mr = mime ? new MediaRecorder(recordStream, { mimeType: mime })
+                        : new MediaRecorder(recordStream);
+        } catch (e) {
+          cleanupStreams();
+          setRecStatus('This browser refused to start the recorder. Try Chrome, Edge or Firefox.');
+          return;
+        }
+
+        rec.chunks = [];
+        rec.mr.ondataavailable = function (ev) {
+          if (ev.data && ev.data.size > 0) rec.chunks.push(ev.data);
+        };
+        rec.mr.onerror = function () {
+          setRecStatus('A recording error occurred. The audio may be incomplete.');
+        };
+        rec.mr.onstop = finishRecording;
+
+        try {
+          rec.mr.start(250);
+        } catch (e) {
+          cleanupStreams();
+          setRecStatus('Could not start recording on this device.');
+          return;
+        }
+
+        rec.active = true;
+        rec.startedAt = Date.now();
+        if (rec.timerId) clearInterval(rec.timerId);
+        rec.timerId = setInterval(tickTimer, 500);
+        tickTimer();
+        updateRecButtons();
+      };
+
+      if (wantSystem && navigator.mediaDevices.getDisplayMedia) {
+        navigator.mediaDevices.getDisplayMedia({ audio: true, video: true }).then(function (dispStream) {
+          dispStream.getVideoTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+          var audioTracks = dispStream.getAudioTracks();
+          if (!audioTracks.length) {
+            toast('No system audio was shared — recording the microphone only.');
+            afterSystem();
+            return;
+          }
+          try {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            rec.ctx = new AC();
+            var dest = rec.ctx.createMediaStreamDestination();
+            rec.ctx.createMediaStreamSource(micStream).connect(dest);
+            rec.ctx.createMediaStreamSource(dispStream).connect(dest);
+            rec.streams.push(dispStream);
+            recordStream = dest.stream;
+          } catch (e) {
+            toast('Audio mixing failed — recording the microphone only.');
+          }
+          afterSystem();
+        }).catch(function () {
+          toast('System audio was not shared — recording the microphone only.');
+          afterSystem();
+        });
+      } else {
+        afterSystem();
+      }
+    }).catch(function (err) {
+      var name = (err && err.name) ? err.name : '';
+      if (name === 'NotAllowedError' || name === 'SecurityError') {
+        setRecStatus('Microphone permission was denied. Allow the microphone in your browser settings and try again.');
+      } else if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+        setRecStatus('No microphone was found on this device.');
+      } else if (name === 'NotReadableError') {
+        setRecStatus('The microphone is busy — close other apps or tabs using it and try again.');
+      } else {
+        setRecStatus('Could not access the microphone (' + (name || 'unknown error') + ').');
+      }
+      updateRecButtons();
+    });
+  }
+
+  function finishRecording() {
+    rec.active = false;
+    if (rec.timerId) { clearInterval(rec.timerId); rec.timerId = null; }
+    cleanupStreams();
+
+    var type = (rec.mr && rec.mr.mimeType) ? rec.mr.mimeType : 'audio/webm';
+    try {
+      rec.blob = new Blob(rec.chunks, { type: type });
+    } catch (e) {
+      rec.blob = null;
+    }
+
+    if (rec.blobUrl) {
+      try { URL.revokeObjectURL(rec.blobUrl); } catch (e) { /* ignore */ }
+      rec.blobUrl = null;
+    }
+
+    if (rec.blob && rec.blob.size > 0) {
+      try { rec.blobUrl = URL.createObjectURL(rec.blob); } catch (e) { rec.blobUrl = null; }
+    }
+
+    var player = $('recPlayer');
+    if (player && rec.blobUrl) {
+      player.src = rec.blobUrl;
+      player.hidden = false;
+    }
+
+    if (rec.blobUrl) {
+      setRecStatus('Recording saved (' + Math.round(rec.blob.size / 1024) + ' KB). Play it back or download it.');
+    } else {
+      setRecStatus('Recording finished, but no audio was captured. Please try again.');
+    }
+    updateRecButtons();
+  }
+
+  function stopRecording() {
+    if (!rec.active || !rec.mr) return;
+    try { rec.mr.stop(); } catch (e) { finishRecording(); }
+  }
+
+  function timestamp() {
+    var d = new Date();
+    function p(n) { return String(n).padStart(2, '0'); }
+    return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' +
+      p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds());
+  }
+
+  function downloadRecording() {
+    if (!rec.blobUrl) return;
+    var a = document.createElement('a');
+    a.href = rec.blobUrl;
+    a.download = 'apex-italiano4-dialogo-' + timestamp() + '.' + rec.ext;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    toast('Download started.');
+  }
+
+  function deleteRecording() {
+    if (rec.blobUrl) {
+      try { URL.revokeObjectURL(rec.blobUrl); } catch (e) { /* ignore */ }
+    }
+    rec.blobUrl = null;
+    rec.blob = null;
+    var player = $('recPlayer');
+    if (player) { player.pause(); player.removeAttribute('src'); player.hidden = true; }
+    setRecStatus('Recording deleted. Ready to start again.');
+    updateRecButtons();
+  }
+
+  /* ============================================================
+     DICTATION (speech-to-text) — mutually exclusive with the recorder
+     ============================================================ */
+  var dictation = { rec: null, active: false };
+
+  function stopDictation() {
+    if (dictation.rec && dictation.active) {
+      try { dictation.rec.stop(); } catch (e) { /* ignore */ }
+    }
+    dictation.active = false;
+    var btn = $('btnStt');
+    if (btn) { btn.textContent = '🎤 Start dictation (it-IT)'; btn.setAttribute('aria-pressed', 'false'); }
+  }
+
+  function toggleDictation() {
+    if (rec.active) {
+      toast('Stop the recording before using dictation — they share the microphone.');
+      return;
+    }
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      toast('Speech recognition is not available in this browser. Try Chrome or Edge.');
+      return;
+    }
+
+    if (dictation.active) { stopDictation(); return; }
+
+    try {
+      dictation.rec = new SR();
+    } catch (e) {
+      toast('Could not start dictation on this device.');
+      return;
+    }
+
+    dictation.rec.lang = 'it-IT';
+    dictation.rec.interimResults = true;
+    dictation.rec.continuous = false;
+
+    var out = $('sttOut');
+    var btn = $('btnStt');
+
+    dictation.rec.onresult = function (ev) {
+      var text = '';
+      for (var i = ev.resultIndex; i < ev.results.length; i++) {
+        text += ev.results[i][0].transcript;
+      }
+      if (out) out.value = text;
+    };
+    dictation.rec.onerror = function (ev) {
+      var code = (ev && ev.error) ? ev.error : 'unknown';
+      if (code === 'not-allowed' || code === 'service-not-allowed') {
+        toast('Microphone permission for dictation was denied.');
+      } else if (code === 'no-speech') {
+        toast('No speech detected — try again.');
+      } else {
+        toast('Dictation error: ' + code);
+      }
+      dictation.active = false;
+      if (btn) { btn.textContent = '🎤 Start dictation (it-IT)'; btn.setAttribute('aria-pressed', 'false'); }
+    };
+    dictation.rec.onend = function () {
+      dictation.active = false;
+      if (btn) { btn.textContent = '🎤 Start dictation (it-IT)'; btn.setAttribute('aria-pressed', 'false'); }
+    };
+
+    try {
+      dictation.rec.start();
+      dictation.active = true;
+      if (btn) { btn.textContent = '⏹ Stop dictation'; btn.setAttribute('aria-pressed', 'true'); }
+    } catch (e) {
+      toast('Dictation could not start. It may already be running.');
+    }
+  }
+
+  /* ============================================================
+     WHATSAPP CONTACT
+     ============================================================ */
+  function normalizeIntl(cc, num) {
+    var c = String(cc || '').replace(/\D/g, '');
+    var n = String(num || '').replace(/\D/g, '');
+    if (n.charAt(0) === '0') n = n.slice(1);
+    var full = c + n;
+    if (!/^[1-9]\d{7,14}$/.test(full)) return '';
+    return full;
+  }
+
+  function waMessage() {
+    var topic = (state.topic === 'all')
+      ? 'the course in general'
+      : topicById(state.topic).label;
+    return 'Hello Dr. Louis, I am using the Apex Italiano 4° anno platform (' +
+      CONFIG.version + '). I would like to ask about: ' + topic + '.';
+  }
+
+  function renderContact() {
+    var intl = state.contact.intl || CONFIG.adminWhatsAppIntl || '';
+    intl = String(intl).replace(/\D/g, '');
+    var valid = /^[1-9]\d{7,14}$/.test(intl);
+
+    var status = $('waStatus');
+    var setup = $('waSetup');
+    var ready = $('waReady');
+    var openBtn = $('waOpen');
+    var shown = $('waShown');
+
+    var supplied = $('waSupplied');
+    if (supplied) supplied.textContent = CONFIG.suppliedNationalNumber;
+
+    if (valid) {
+      if (status) {
+        status.textContent = '✅ WhatsApp number configured.';
+        status.className = 'status is-ok';
+      }
+      if (setup) setup.hidden = true;
+      if (ready) ready.hidden = false;
+      if (shown) shown.textContent = '+' + intl;
+      if (openBtn) openBtn.disabled = false;
+    } else {
+      if (status) {
+        status.textContent = '⚠️ No valid international number yet — WhatsApp cannot be opened.';
+        status.className = 'status is-err';
+      }
+      if (setup) setup.hidden = false;
+      if (ready) ready.hidden = true;
+      if (openBtn) openBtn.disabled = true;
+    }
+  }
+
+  function saveContactNumber() {
+    var ccEl = $('waCC');
+    var numEl = $('waNum');
+    var intl = normalizeIntl(ccEl ? ccEl.value : '', numEl ? numEl.value : '');
+
+    if (!intl) {
+      toast('That is not a valid international number. Use digits only, with the country code and no leading 0.');
+      var st = $('waStatus');
+      if (st) {
+        st.textContent = '❌ Invalid number. Example: country code 39 + 1211001112 → 391211001112.';
+        st.className = 'status is-err';
+      }
+      return;
+    }
+
+    state.contact.intl = intl;
+    saveState();
+    renderContact();
+    toast('WhatsApp number saved on this device.');
+  }
+
+  function openWhatsApp() {
+    var intl = state.contact.intl || CONFIG.adminWhatsAppIntl || '';
+    intl = String(intl).replace(/\D/g, '');
+    if (!/^[1-9]\d{7,14}$/.test(intl)) {
+      toast('Add a valid international number in the contact card first.');
+      return;
+    }
+    var url = 'https://wa.me/' + intl + '?text=' + encodeURIComponent(waMessage());
+    var a = document.createElement('a');
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    toast('WhatsApp opened in a new tab — review the message and press Send.');
+  }
+
+  /* ============================================================
+     INIT + EVENT BINDING
+     ============================================================ */
+  function init() {
+    loadState();
+
+    /* footer year + version labels */
+    var y = $('yearNow');
+    if (y) y.textContent = String(new Date().getFullYear());
+    var vh = $('versionPillHeader');
+    if (vh) vh.textContent = CONFIG.version;
+    var vf = $('versionPillFooter');
+    if (vf) vf.textContent = CONFIG.version;
+
+    /* theme */
+    applyTheme(state.theme);
+    var themeSel = $('themeSelect');
+    if (themeSel) {
+      themeSel.addEventListener('change', function () {
+        applyTheme(themeSel.value);
+        saveState();
+      });
+    }
+
+    /* mode */
+    var modeSel = $('modeSelect');
+    if (modeSel) {
+      modeSel.value = state.mode;
+      modeSel.addEventListener('change', function () {
+        state.mode = modeSel.value === 'test' ? 'test' : 'practice';
+        saveState();
+        resetSession();
+      });
+    }
+
+    /* search (debounced) */
+    var searchEl = $('searchInput');
+    if (searchEl) {
+      var t = null;
+      searchEl.addEventListener('input', function () {
+        if (t) clearTimeout(t);
+        t = setTimeout(function () {
+          state.search = searchEl.value.trim();
+          resetSession();
+        }, 250);
+      });
+    }
+
+    /* reset progress */
+    var rp = $('btnResetProgress');
+    if (rp) {
+      rp.addEventListener('click', function () {
+        state.progress = {};
+        saveState();
+        resetSession();
+        renderProgress();
+        toast('Progress reset on this device.');
+      });
+    }
+
+    /* changelog dialog */
+    var dlg = $('changelogDialog');
+    var openCl = $('btnChangelog');
+    var closeCl = $('clClose');
+    if (openCl && dlg && typeof dlg.showModal === 'function') {
+      openCl.addEventListener('click', function () {
+        try { dlg.showModal(); } catch (e) { toast('Could not open the change log.'); }
+      });
+    }
+    if (closeCl && dlg) {
+      closeCl.addEventListener('click', function () {
+        try { dlg.close(); } catch (e) { /* ignore */ }
+      });
+    }
+
+    /* whatsapp */
+    var waHeader = $('btnWhatsAppHeader');
+    if (waHeader) {
+      waHeader.addEventListener('click', function () {
+        var card = $('contactCard');
+        if (card) {
+          card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          var firstInput = $('waCC');
+          if (firstInput && !$('waSetup').hidden) {
+            try { firstInput.focus({ preventScroll: true }); } catch (e) { firstInput.focus(); }
+          }
+        }
+      });
+    }
+    var waSave = $('waSave');
+    if (waSave) waSave.addEventListener('click', saveContactNumber);
+    var waOpen = $('waOpen');
+    if (waOpen) waOpen.addEventListener('click', openWhatsApp);
+    var waChange = $('waChange');
+    if (waChange) {
+      waChange.addEventListener('click', function () {
+        var setup = $('waSetup');
+        if (setup) setup.hidden = false;
+        var cc = $('waCC');
+        if (cc) cc.focus();
+      });
+    }
+
+    /* recorder buttons */
+    var bStart = $('btnRecStart');
+    if (bStart) bStart.addEventListener('click', startRecording);
+    var bStop = $('btnRecStop');
+    if (bStop) bStop.addEventListener('click', stopRecording);
+    var bPlay = $('btnRecPlay');
+    if (bPlay) {
+      bPlay.addEventListener('click', function () {
+        var player = $('recPlayer');
+        if (!player || !rec.blobUrl) return;
+        player.hidden = false;
+        try { player.play(); } catch (e) { toast('Tap the audio player to play the recording.'); }
+      });
+    }
+    var bDl = $('btnRecDownload');
+    if (bDl) bDl.addEventListener('click', downloadRecording);
+    var bDel = $('btnRecDelete');
+    if (bDel) bDel.addEventListener('click', deleteRecording);
+    var bStt = $('btnStt');
+    if (bStt) bStt.addEventListener('click', toggleDictation);
+
+    /* speech synthesis voices */
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      try {
+        window.speechSynthesis.addEventListener('voiceschanged', loadVoices);
+      } catch (e) { /* older Safari */ }
+    }
+
+    /* render everything */
+    renderTabs();
+    renderDialogue();
+    renderContact();
+    resetSession();
+    renderProgress();
+    updateRecButtons();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>

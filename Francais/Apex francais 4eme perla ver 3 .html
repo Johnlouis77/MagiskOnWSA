@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Français 4ème année · Plateforme Éducative Apex</title>
+<style>
+:root{
+  --navy:#0f172a; --slate:#475569; --pale:#f0f4f8; --line:#d0d7e6;
+  --gold:#facc15; --green:#10b981; --red:#dc2626; --blue:#1a4fd6;
+  --blue-soft:#e8eefc; --green-soft:#e6f6ee; --red-soft:#fdecea; --violet:#8b5cf6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--pale);color:#1e293b;font-family:"Segoe UI",Roboto,system-ui,sans-serif;line-height:1.55;font-size:16px;display:flex;flex-direction:column;overflow-x:hidden;}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:1;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='260'><text x='180' y='135' text-anchor='middle' transform='rotate(-28 180 130)' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%230f172a' fill-opacity='0.055'>Dr. John Louis</text></svg>")}
+button{cursor:pointer;font:inherit;border:none;}
+
+/* Header */
+.apex-header{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;padding:18px 30px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:4px solid var(--gold);position:relative;z-index:10}
+.brand{display:flex;align-items:center;gap:12px}
+.logo-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:#ffffff18;font-size:1.5rem}
+.brand h1{font-size:1.5rem}.brand h1 span{color:var(--gold)}
+.brand .sub{display:block;font-size:.8rem;opacity:.85;font-weight:400}
+.user-area{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.status-badge,.btn-header{padding:8px 18px;border-radius:30px;background:#ffffff1c;color:#fff;border:1px solid #ffffff33;font-size:.85rem;font-weight:600;transition:.18s}
+.btn-header:hover{background:#ffffff2e}
+.danger-btn{background:#dc2626;border-color:#dc2626}.danger-btn:hover{background:#b91c1c}
+.protect-btn{background:var(--violet);border-color:var(--violet)}.protect-btn:hover{background:#7c3aed}
+
+/* Hub Bar */
+.hub-bar{background:#fff;padding:1rem 2rem .8rem;border-bottom:1px solid var(--line);text-align:center;position:relative;z-index:5}
+.hub-bar h2{font-size:1.8rem;color:var(--navy);font-weight:800}.hub-bar h2 span{color:var(--blue)}
+.mode-switch-wrap{margin-top:.5rem;display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.mode-switch{display:inline-flex;background:#eef2f8;border-radius:999px;padding:4px;border:1.5px solid var(--line)}
+.mode-btn{border:none;background:transparent;font-size:.88rem;font-weight:700;padding:.4rem 1.3rem;border-radius:999px;color:var(--slate);transition:.2s;cursor:pointer;}
+.mode-btn.active{background:#fff;color:var(--blue);box-shadow:0 2px 6px rgba(26,79,214,.18)}
+.mode-btn.active[data-mode="test"]{background:#ea580c;color:#fff}
+.mode-hint{font-size:.76rem;color:var(--slate);font-style:italic}
+.voice-panel{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin:.5rem auto 0;color:#334155;font-size:.83rem;}
+
+/* Navigation */
+.concept-tabs{display:flex;flex-wrap:wrap;gap:.5rem;padding:.8rem 2rem;background:#fff;border-bottom:1px solid var(--line);justify-content:center;position:relative;z-index:5}
+.concept-tab{border:1.5px solid var(--line);border-radius:40px;padding:.5rem 1.1rem;background:#fff;color:var(--slate);font-weight:700;font-size:.85rem;transition:.18s;cursor:pointer;}
+.concept-tab:hover{border-color:var(--blue);color:var(--blue)}
+.concept-tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* Sub-tabs (Grammar) */
+.sub-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem;justify-content:center;}
+.sub-tab{border:1px solid var(--line);background:#fff;color:var(--slate);padding:.4rem 1rem;border-radius:8px;font-size:.85rem;font-weight:600;cursor:pointer;}
+.sub-tab.active{background:var(--blue-soft);border-color:var(--blue);color:var(--blue);}
+
+/* Main Content */
+main{max-width:1200px;margin:1.3rem auto 0;padding:0 1rem;flex:1;width:100%;position:relative;z-index:1}
+.section-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;margin-bottom:.8rem}
+.section-head h2{font-size:1.15rem;color:var(--navy)}
+.progress-wrap{display:flex;align-items:center;gap:.7rem;font-size:.76rem;color:var(--slate);margin-bottom:1rem}
+.progress-bar{flex:1;height:8px;background:#e2e8f2;border-radius:999px;overflow:hidden}
+.progress-bar>div{height:100%;width:0%;background:linear-gradient(90deg,var(--blue),#3b82f6);border-radius:999px;transition:.3s}
+
+/* Comprehension Layout */
+.comp-layout{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start;}
+@media(max-width:900px){.comp-layout{grid-template-columns:1fr;}}
+.comp-pass{position:sticky;top:10px;background:#fff;padding:1.5rem;border-radius:12px;border:1px solid var(--line);line-height:1.8;font-size:1.05rem;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.05);}
+.comp-pass:hover{background:#f8fafc;}
+.comp-pass h3{color:var(--blue);margin-bottom:1rem;font-size:1.2rem;border-bottom:2px solid var(--blue-soft);padding-bottom:0.5rem;}
+.pass-selector{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;}
+.pass-btn{padding:0.4rem 0.8rem;border-radius:20px;border:1px solid var(--line);background:#fff;font-weight:600;color:var(--slate);cursor:pointer;}
+.pass-btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+
+/* Questions */
+.q-card{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.8rem;overflow:hidden;transition:box-shadow .2s;position:relative}
+.q-card.correct{border-left:5px solid var(--green)}
+.q-card.wrong{border-left:5px solid var(--red)}
+.q-card.unanswered{border-left:5px solid var(--line)}
+.q-header{display:flex;align-items:center;gap:.7rem;padding:.8rem 1rem;cursor:pointer;user-select:none}
+.q-num{flex-shrink:0;width:30px;height:30px;border-radius:8px;background:var(--blue-soft);color:var(--blue);font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+.q-card.correct .q-num{background:var(--green-soft);color:var(--green)}
+.q-card.wrong .q-num{background:var(--red-soft);color:var(--red)}
+.q-label{flex:1;font-size:.9rem;font-weight:600;color:var(--navy)}
+.q-status{font-size:.72rem;font-weight:700;padding:.2rem .5rem;border-radius:999px}
+.q-status.correct{background:var(--green-soft);color:var(--green)}
+.q-status.wrong{background:var(--red-soft);color:var(--red)}
+.q-status.unanswered{background:#f0f3f9;color:var(--slate)}
+.q-chev{flex-shrink:0;color:var(--slate);font-size:.75rem;transition:transform .2s}
+.q-card.open .q-chev{transform:rotate(180deg)}
+.q-body{display:none;padding:0 1rem 1rem;border-top:1px solid var(--line)}
+.q-card.open .q-body{display:block}
+
+.choices{list-style:none;margin:.4rem 0}
+.choices li{margin:.3rem 0}
+.choices button{display:flex;width:100%;text-align:left;gap:.5rem;font-size:.9rem;padding:.55rem .8rem;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:#1e293b;transition:.15s;align-items:flex-start}
+.choices button:hover:not(:disabled){border-color:var(--blue);background:var(--blue-soft)}
+.choices button:disabled{cursor:default}
+.choices button .letter{font-weight:800;color:var(--blue);flex-shrink:0;width:1.2rem}
+.choices button.picked-correct{border-color:var(--green);background:var(--green-soft)}
+.choices button.picked-correct .letter{color:var(--green)}
+.choices button.picked-wrong{border-color:var(--red);background:var(--red-soft)}
+.choices button.picked-wrong .letter{color:var(--red)}
+.choices button.show-correct{border-color:var(--green);background:#f0faf5}
+
+.input-group{display:flex;gap:10px;align-items:center;margin-top:10px}
+.input-group input{flex:1;padding:10px 14px;border:2px solid var(--line);border-radius:8px;font-size:1rem;outline:none}
+.btn-submit{background:var(--blue);color:#fff;border:none;padding:10px 20px;border-radius:8px;font-weight:700;cursor:pointer;}
+.feedback{margin-top:.7rem;padding:.7rem .9rem;border-radius:8px;font-size:.85rem}
+.feedback.correct{background:var(--green-soft);border:1px solid #b7e4cd}
+.feedback.wrong{background:var(--red-soft);border:1px solid #f5c6c0}
+.feedback .title{font-weight:800;margin-bottom:.3rem;display:block}
+.feedback.correct .title{color:var(--green)}
+.feedback.wrong .title{color:var(--red)}
+
+/* Lessons */
+.lesson-box{background:#fff;border-left:5px solid var(--gold);padding:1.5rem;border-radius:12px;margin-bottom:1.5rem;box-shadow:0 2px 8px rgba(0,0,0,0.05);position:relative;}
+.lesson-box h3{color:var(--navy);margin-bottom:0.8rem;}
+.lesson-box p{margin-bottom:0.5rem;color:var(--slate);}
+.listen-btn{position:absolute;top:1.5rem;right:1.5rem;background:var(--blue);color:#fff;border:none;padding:.4rem .8rem;border-radius:8px;font-weight:600;cursor:pointer;font-size:.8rem;}
+
+/* Description Cards */
+.desc-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:1rem;margin-bottom:1.5rem;}
+.desc-card{background:#fff;border:2px solid var(--line);border-radius:12px;padding:1rem;text-align:center;cursor:pointer;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,0.05);}
+.desc-card:hover{border-color:var(--blue);transform:translateY(-3px);box-shadow:0 6px 15px rgba(26,79,214,0.15);}
+.desc-card .emoji{font-size:4rem;margin-bottom:0.5rem;}
+.desc-card p{font-size:0.9rem;color:var(--slate);font-weight:600;}
+
+/* Vocab Cards */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(180px, 1fr));gap:1rem;margin-bottom:2rem;}
+.vocab-card{background:#fff;border:2px solid var(--line);border-radius:12px;padding:1rem;text-align:center;cursor:pointer;transition:.2s;}
+.vocab-card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 4px 12px rgba(26,79,214,0.15);}
+.vocab-card h4{color:var(--blue);font-size:1.1rem;margin-bottom:0.3rem;}
+.vocab-card p{font-size:0.85rem;color:var(--slate);}
+
+/* Future Lessons */
+.unit-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));gap:1.5rem;margin-bottom:2rem;}
+.unit-card{background:#fff;border-radius:12px;padding:1.5rem;border-top:5px solid var(--violet);box-shadow:0 4px 12px rgba(0,0,0,0.05);}
+.unit-card h3{color:var(--violet);margin-bottom:1rem;font-size:1.2rem;}
+.unit-card ul{list-style-type:none;padding:0;}
+.unit-card li{margin-bottom:0.5rem;padding-left:1.5rem;position:relative;font-size:0.9rem;}
+.unit-card li::before{content:'👉';position:absolute;left:0;font-size:0.8rem;top:2px;}
+
+/* Robot Chat Widget */
+#robotFab{position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:2rem;box-shadow:0 4px 15px rgba(0,0,0,0.3);z-index:1000;cursor:pointer;transition:.2s;}
+#robotFab:hover{transform:scale(1.1);}
+#robotChat{position:fixed;right:20px;bottom:90px;width:350px;height:450px;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.2);display:none;flex-direction:column;z-index:1000;overflow:hidden;border:1px solid var(--line);}
+#robotChat.open{display:flex;}
+.chat-header{background:var(--navy);color:#fff;padding:12px;font-weight:bold;display:flex;justify-content:space-between;align-items:center;}
+.chat-messages{flex:1;padding:15px;overflow-y:auto;background:#f8fafc;display:flex;flex-direction:column;gap:10px;}
+.message{max-width:85%;padding:10px 14px;border-radius:15px;font-size:0.9rem;line-height:1.4;}
+.message.bot{background:#e8eefc;color:#172554;align-self:flex-start;border-bottom-left-radius:2px;}
+.message.user{background:#d1fae5;color:#064e3b;align-self:flex-end;border-bottom-right-radius:2px;}
+.chat-input-area{padding:10px;background:#fff;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;}
+.chat-input-area input{flex:1;padding:10px;border:1px solid var(--line);border-radius:20px;outline:none;font-size:0.9rem;}
+.chat-input-area button{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;border:none;display:flex;align-items:center;justify-content:center;font-size:1.1rem;cursor:pointer;}
+.chat-input-area button.mic-btn{background:var(--red);}
+.chat-input-area button.mic-btn.recording{animation:pulse 1s infinite;}
+@keyframes pulse{0%{transform:scale(1);}50%{transform:scale(1.1);}100%{transform:scale(1);}}
+
+/* Modals */
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:2000;padding:1rem}
+.modal-overlay.visible{display:flex}
+.modal{background:#fff;border-radius:14px;max-width:500px;width:100%;padding:1.5rem;}
+.pm-grid{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:1rem;}
+.pm-grid label{font-weight:700;font-size:.85rem;margin-bottom:0.3rem;display:block;}
+.pm-grid input{width:100%;padding:.6rem;border:1.5px solid #cbd5e1;border-radius:8px;}
+
+/* Feedback & Footer */
+#praise{position:fixed;top:14%;left:50%;transform:translate(-50%,-20px) scale(.8);opacity:0;pointer-events:none;z-index:9999;font-size:1.8rem;font-weight:800;padding:.6rem 1.4rem;border-radius:999px;color:#fff;transition:all .25s}
+#praise.show{opacity:1;transform:translate(-50%,0) scale(1)}
+#praise.good{background:#16a34a}
+#praise.bad{background:#dc2626}
+#sndBtn{position:fixed;left:10px;bottom:10px;z-index:999;border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:.4rem .8rem;font-weight:700;color:#1e3a8a;cursor:pointer;box-shadow:0 2px 6px #0002}
+.apex-footer{margin-top:3rem;padding:2rem 1rem;background:var(--navy);color:#fff;text-align:center;border-top:4px solid var(--gold);position:relative;z-index:1}
+</style>
+</head>
+<body>
+
+<header class="apex-header">
+  <div class="brand">
+    <span class="logo-icon">🇫🇷</span>
+    <div>
+      <h1>Apex <span>Éducatif</span></h1>
+      <span class="sub">📘 Français · 4ème année</span>
+    </div>
+  </div>
+  <div class="user-area">
+    <span class="status-badge">📊 <span id="headerProgress">0 / 0</span></span>
+    <button class="btn-header protect-btn" onclick="openProtect()">🔐 Export Sécurisé</button>
+    <button class="btn-header danger-btn" onclick="resetAll()">↺ Recommencer</button>
+  </div>
+</header>
+
+<div class="hub-bar">
+  <h2>Français <span>4ème année</span></h2>
+  <div class="mode-switch-wrap">
+    <div class="mode-switch">
+      <button class="mode-btn active" data-mode="practice" onclick="setMode('practice')">📚 Entraînement</button>
+      <button class="mode-btn" data-mode="test" onclick="setMode('test')">📝 Mode Test</button>
+    </div>
+    <div class="mode-hint" id="modeHint">Mode entraînement : sons et correction immédiate.</div>
+    <div class="voice-panel">
+      <label for="speechRate">Vitesse :</label>
+      <input id="speechRate" type="range" min="0.50" max="1.20" step="0.05" value="0.85">
+      <output id="speechRateLabel">0.85×</output>
+      <span class="voice-status" id="voiceStatus">Vérification de la voix…</span>
+    </div>
+  </div>
+</div>
+
+<nav class="concept-tabs" id="concept-tabs">
+  <button class="concept-tab active" data-topic="comprehension">📖 Compréhension</button>
+  <button class="concept-tab" data-topic="grammar">🔠 Grammaire</button>
+  <button class="concept-tab" data-topic="description">👁️ Description</button>
+  <button class="concept-tab" data-topic="vocabulary">📚 Vocabulaire</button>
+  <button class="concept-tab" data-topic="future">🚀 Leçons Futures</button>
+</nav>
+
+<main>
+  <div class="section-head">
+    <h2 id="section-title">Compréhension Écrite</h2>
+    <span class="hint" id="sectionHint">Sélectionnez un texte ou cliquez dessus pour l'écouter.</span>
+  </div>
+  <div class="progress-wrap">
+    <span id="progress-label">0 / 0</span>
+    <div class="progress-bar"><div id="progress-fill"></div></div>
+  </div>
+
+  <div id="content-area"></div>
+
+  <div class="results-panel" id="resultsPanel" style="display:none; margin-top:20px; border-top:2px solid var(--line); padding-top:20px;">
+    <div style="background:var(--navy);color:#fff;border-radius:14px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;">
+      <span>Score Global</span>
+      <span style="font-size:2rem;font-weight:700" id="final-score">0/0</span>
+    </div>
+  </div>
+
+  <div id="action-buttons" style="display:flex;gap:10px;margin-top:20px;justify-content:center;padding-bottom:2rem;">
+    <button class="btn-submit" onclick="submitTest()">📤 Soumettre le test</button>
+    <button class="btn-submit" style="background:#eef2f8; color:var(--navy);" onclick="resetCurrentTopic()">🔄 Recommencer</button>
+  </div>
+</main>
+
+<footer class="apex-footer">
+  <div style="font-size:1.5rem; font-family:Georgia, serif; color:var(--gold); font-style:italic;">Dr. John Louis</div>
+  <p style="font-size:0.8rem; margin-top:5px; opacity:0.8;">Concepteur de programmes · Cambridge International</p>
+</footer>
+
+<!-- Global Robot Chat Widget -->
+<div id="robotFab" onclick="toggleRobot()">🤖</div>
+<div id="robotChat">
+  <div class="chat-header">
+    <span>🤖 Apex - Assistant</span>
+    <button onclick="toggleRobot()" style="background:none;color:#fff;font-size:1.2rem;cursor:pointer;">×</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="message bot">Bonjour ! Je suis Apex. Pose-moi une question ou clique sur le micro pour parler !</div>
+  </div>
+  <div class="chat-input-area">
+    <input type="text" id="chatInput" placeholder="Écris ici..." onkeypress="handleChatEnter(event)">
+    <button class="mic-btn" id="micBtn" onclick="toggleSpeechRecognition()" title="Parler">🎤</button>
+    <button onclick="sendChatMessage()" title="Envoyer">➤</button>
+  </div>
+</div>
+
+<!-- Modals -->
+<div class="modal-overlay" id="protectModal">
+  <div class="modal">
+    <h2>🔐 Créer un fichier protégé</h2>
+    <p style="font-size:0.85rem; color:var(--slate); margin-bottom:1rem;">Les élèves devront entrer ces identifiants pour ouvrir le fichier.</p>
+    <div class="pm-grid">
+      <div><label>Titre du fichier</label><input type="text" id="pmTitle" value="Français 4ème - Évaluation"></div>
+      <div><label>Nom d'utilisateur</label><input type="text" id="pmUser" value="eleve"></div>
+      <div><label>Mot de passe</label><input type="password" id="pmPass" value="1234"></div>
+    </div>
+    <div style="display:flex; gap:0.5rem; margin-top:1.5rem; justify-content:flex-end;">
+      <button class="btn-submit" style="background:#eef2f8; color:var(--navy);" onclick="document.getElementById('protectModal').classList.remove('visible')">Annuler</button>
+      <button class="btn-submit" onclick="generateProtectedFile()">Générer le fichier</button>
+    </div>
+  </div>
+</div>
+
+<div id="speechCaption" style="position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,0.92);color:#fff;padding:10px 20px;border-radius:30px;font-size:1.1rem;font-weight:600;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.4);max-width:85%;width:max-content;z-index:2000;display:none;" aria-live="polite"></div>
+<div id="praise"></div>
+<button id="sndBtn" type="button" onclick="toggleSound()">🔔 Sons : ON</button>
+
+<script>
+// ==========================================
+// 1. DATA LAYER (From Image & Previous Data)
+// ==========================================
+const COMPREHENSION = [
+  {
+    title: "1. Mon Oncle Marc",
+    text: "Mon oncle s'appelle Marc. Il est très grand et fort ! Il a des cheveux courts, noirs et gris, une petite barbe et des yeux marron. Aujourd'hui, il porte sa chemise bleue préférée. Mon oncle Marc est très gentil. Il aime beaucoup jouer au football avec moi le week-end, et il a un petit chien très rigolo qui s'appelle Rex. J'adore passer du temps avec mon oncle Marc !",
+    questions: [
+      { id: 'c1', q: "Comment est l'oncle Marc physiquement ?", options: ['Petit et maigre', 'Grand et fort', 'Grand et mince'], correct: 'Grand et fort', hint: "Regardez la 2ème phrase.", explanation: "Le texte dit : « Il est très grand et fort ! »" },
+      { id: 'c2', q: "Quelle est la couleur de sa chemise ?", options: ['Rouge', 'Verte', 'Bleue'], correct: 'Bleue', hint: "Cherchez le mot 'chemise'.", explanation: "Il porte sa chemise bleue préférée." },
+      { id: 'c3', q: "Marc a un chat qui s'appelle Rex.", options: ['Vrai', 'Faux'], correct: 'Faux', hint: "Lisez la fin du texte.", explanation: "C'est un petit chien (pas un chat) qui s'appelle Rex." },
+      { id: 'c4', q: "Qu'aime faire Marc le week-end ?", options: ['Lire', 'Jouer au foot', 'Dormir'], correct: 'Jouer au foot', hint: "Cherchez 'week-end'.", explanation: "Il aime jouer au football avec moi." }
+    ]
+  },
+  {
+    title: "2. Ma cousine Sarah",
+    text: "Voici ma cousine Sarah. Elle a 9 ans. Sarah est de taille moyenne. Elle a de longs cheveux blonds et lisses. Ses yeux sont grands et verts. Elle a un petit nez et des taches de rousseur sur les joues. Aujourd'hui, Sarah porte une jolie robe avec des fleurs et des sandales marron. Elle porte aussi une petite casquette rose.",
+    questions: [
+      { id: 'c5', q: "Quel âge a Sarah ?", options: ['7 ans', '8 ans', '9 ans'], correct: '9 ans', hint: "Première phrase.", explanation: "Elle a 9 ans." },
+      { id: 'c6', q: "De quelle couleur sont ses cheveux ?", options: ['Bruns', 'Blonds', 'Roux'], correct: 'Blonds', hint: "Cherchez 'cheveux'.", explanation: "Elle a de longs cheveux blonds." },
+      { id: 'c7', q: "Que porte Sarah sur la tête ?", options: ['Un chapeau', 'Une casquette rose', 'Un bonnet'], correct: 'Une casquette rose', hint: "Dernière phrase.", explanation: "Elle porte une petite casquette rose." },
+      { id: 'c8', q: "Sarah a les yeux bleus.", options: ['Vrai', 'Faux'], correct: 'Faux', hint: "Regardez la couleur des yeux.", explanation: "Ses yeux sont grands et verts." }
+    ]
+  },
+  {
+    title: "3. Les nouveaux amis de Léo",
+    text: "Bonjour ! Je m'appelle Léo. Aujourd'hui, je vous présente mes deux grands amis d'école. Voici Sarah. Elle est française. Sarah est petite et elle a les cheveux blonds et les yeux bleus. Elle est très gentille ! Voici Kenji. Il est japonais. Kenji est grand et mince. Il a les cheveux noirs et les yeux marrons. Moi, je suis canadien. Je suis grand comme Kenji !",
+    questions: [
+      { id: 'c9', q: "Quelle est la nationalité de Kenji ?", options: ['Français', 'Canadien', 'Japonais'], correct: 'Japonais', hint: "Lisez sa description.", explanation: "Kenji est japonais." },
+      { id: 'c10', q: "Comment est Sarah ?", options: ['Grande et forte', 'Petite', 'Moyenne'], correct: 'Petite', hint: "Regardez la description de Sarah.", explanation: "Sarah est petite." },
+      { id: 'c11', q: "Léo est petit.", options: ['Vrai', 'Faux'], correct: 'Faux', hint: "Lisez la dernière phrase.", explanation: "Léo dit : « Je suis grand comme Kenji ! »" },
+      { id: 'c12', q: "Qui a les cheveux noirs ?", options: ['Léo', 'Sarah', 'Kenji'], correct: 'Kenji', hint: "Cherchez la couleur noire.", explanation: "Kenji a les cheveux noirs." }
+    ]
+  },
+  {
+    title: "4. Mon animal de compagnie",
+    text: "J'ai un chat qui s'appelle Minou. Il est blanc et gris. Il a de grands yeux verts. Minou est très paresseux. Il dort toute la journée sur le canapé. Le soir, il aime jouer avec une petite balle rouge. J'adore mon chat !",
+    questions: [
+      { id: 'c13', q: "Quel animal est Minou ?", options: ['Un chien', 'Un chat', 'Un lapin'], correct: 'Un chat', hint: "Première phrase.", explanation: "C'est un chat." },
+      { id: 'c14', q: "De quelle couleur est Minou ?", options: ['Noir et blanc', 'Blanc et gris', 'Roux'], correct: 'Blanc et gris', hint: "Deuxième phrase.", explanation: "Il est blanc et gris." },
+      { id: 'c15', q: "Minou est très actif.", options: ['Vrai', 'Faux'], correct: 'Faux', hint: "Cherchez un adjectif de caractère.", explanation: "Le texte dit qu'il est très paresseux." }
+    ]
+  },
+  {
+    title: "5. Ma journée d'école",
+    text: "Le matin, je me réveille à 7 heures. Je prends mon petit-déjeuner et je me brosse les dents. Ensuite, je vais à l'école avec mon sac à dos. À midi, je mange à la cantine. L'après-midi, j'apprends les mathématiques et le français. Après l'école, je rentre à la maison.",
+    questions: [
+      { id: 'c16', q: "À quelle heure je me réveille ?", options: ['6h', '7h', '8h'], correct: '7h', hint: "Première phrase.", explanation: "Je me réveille à 7 heures." },
+      { id: 'c17', q: "Où je mange à midi ?", options: ['À la maison', 'À la cantine', 'Au parc'], correct: 'À la cantine', hint: "Cherchez le mot 'midi'.", explanation: "À midi, je mange à la cantine." },
+      { id: 'c18', q: "Quelles matières j'apprends l'après-midi ?", options: ['Le sport', 'Les maths et le français', 'La musique'], correct: 'Les maths et le français', hint: "Cherchez 'l'après-midi'.", explanation: "J'apprends les mathématiques et le français." }
+    ]
+  },
+  {
+    title: "6. Ma famille",
+    text: "Voici ma famille. Mon père s'appelle Paul. Il est médecin. Ma mère s'appelle Marie. Elle est professeur. J'ai un frère, Lucas, qui a 12 ans, et une petite sœur, Emma, qui a 5 ans. Nous habitons dans une grande maison avec un jardin. Nous avons aussi un chien.",
+    questions: [
+      { id: 'c19', q: "Quel est le métier du père ?", options: ['Professeur', 'Médecin', 'Policier'], correct: 'Médecin', hint: "Regardez la description du père.", explanation: "Il est médecin." },
+      { id: 'c20', q: "Quel âge a Lucas ?", options: ['5 ans', '10 ans', '12 ans'], correct: '12 ans', hint: "Cherchez le frère.", explanation: "Lucas a 12 ans." },
+      { id: 'c21', q: "Ils habitent dans un appartement.", options: ['Vrai', 'Faux'], correct: 'Faux', hint: "Où habitent-ils ?", explanation: "Ils habitent dans une grande maison." }
+    ]
+  },
+  {
+    title: "7. Les vacances d'été",
+    text: "En été, il fait très chaud. J'adore les vacances d'été ! Je vais à la plage avec mes parents. Je nage dans la mer et je construis des châteaux de sable. Je mange aussi beaucoup de glaces à la vanille. Le soir, nous regardons le coucher du soleil.",
+    questions: [
+      { id: 'c22', q: "Quel temps fait-il en été ?", options: ['Froid', 'Chaud', 'Il pleut'], correct: 'Chaud', hint: "Première phrase.", explanation: "Il fait très chaud." },
+      { id: 'c23', q: "Où vais-je pendant les vacances ?", options: ['À la montagne', 'À la plage', 'À la campagne'], correct: 'À la plage', hint: "Je vais avec mes parents...", explanation: "Je vais à la plage." },
+      { id: 'c24', q: "Quel goût de glace je préfère ?", options: ['Chocolat', 'Fraise', 'Vanille'], correct: 'Vanille', hint: "Cherchez le mot 'glaces'.", explanation: "Je mange des glaces à la vanille." }
+    ]
+  },
+  {
+    title: "8. Mon repas préféré",
+    text: "Mon repas préféré est le déjeuner du dimanche. Ma grand-mère prépare un poulet rôti délicieux. Nous mangeons des pommes de terre et des haricots verts. Pour le dessert, elle fait un gâteau au chocolat. C'est vraiment bon !",
+    questions: [
+      { id: 'c25', q: "Quel est mon repas préféré ?", options: ['Le petit-déjeuner', 'Le déjeuner du dimanche', 'Le dîner'], correct: 'Le déjeuner du dimanche', hint: "Première phrase.", explanation: "C'est le déjeuner du dimanche." },
+      { id: 'c26', q: "Qui prépare le repas ?", options: ['Ma mère', 'Mon père', 'Ma grand-mère'], correct: 'Ma grand-mère', hint: "Deuxième phrase.", explanation: "Ma grand-mère prépare le poulet." },
+      { id: 'c27', q: "Le dessert est une tarte aux pommes.", options: ['Vrai', 'Faux'], correct: 'Faux', hint: "Cherchez 'dessert'.", explanation: "C'est un gâteau au chocolat." }
+    ]
+  },
+  {
+    title: "9. La météo",
+    text: "Aujourd'hui, il pleut beaucoup. Le ciel est gris. Je prends mon parapluie et je mets mes bottes. J'aime quand il pleut parce que je peux sauter dans les flaques d'eau. Mais j'espère qu'il fera beau demain pour aller au parc.",
+    questions: [
+      { id: 'c28', q: "Quel temps fait-il aujourd'hui ?", options: ['Il neige', 'Il pleut', 'Il fait soleil'], correct: 'Il pleut', hint: "Première phrase.", explanation: "Il pleut beaucoup." },
+      { id: 'c29', q: "Que prends-je pour sortir ?", options: ['Un chapeau', 'Un parapluie', 'Des lunettes'], correct: 'Un parapluie', hint: "Cherchez 'Je prends'.", explanation: "Je prends mon parapluie." },
+      { id: 'c30', q: "J'aime sauter dans les flaques d'eau.", options: ['Vrai', 'Faux'], correct: 'Vrai', hint: "Pourquoi j'aime la pluie ?", explanation: "J'aime quand il pleut pour sauter dans les flaques." }
+    ]
+  },
+  {
+    title: "10. Le week-end",
+    text: "Le samedi matin, je fais du sport avec mon père. Nous jouons au tennis. L'après-midi, je retrouve mes amis au parc. Le dimanche, je reste à la maison. Je lis des bandes dessinées et je joue aux jeux vidéo. Le week-end est génial !",
+    questions: [
+      { id: 'c31', q: "Que fais-je le samedi matin ?", options: ['Je dors', 'Je fais du sport', 'Je lis'], correct: 'Je fais du sport', hint: "Première phrase.", explanation: "Je fais du sport avec mon père." },
+      { id: 'c32', q: "Quel sport je pratique avec mon père ?", options: ['Le football', 'Le tennis', 'La natation'], correct: 'Le tennis', hint: "Deuxième phrase.", explanation: "Nous jouons au tennis." },
+      { id: 'c33', q: "Le dimanche, je vais à l'école.", options: ['Vrai', 'Faux'], correct: 'Faux', hint: "Que fais-je le dimanche ?", explanation: "Le dimanche, je reste à la maison." }
+    ]
+  }
+];
+
+const GRAMMAR = {
+  'etre': {
+    title: "Le verbe Être",
+    lesson: `<p><strong>Le verbe ÊTRE</strong> est utilisé pour décrire une personne (taille, caractère, nationalité).</p>
+    <ul><li>Je <strong>suis</strong></li><li>Tu <strong>es</strong></li><li>Il/Elle/On <strong>est</strong></li><li>Nous <strong>sommes</strong></li><li>Vous <strong>êtes</strong></li><li>Ils/Elles <strong>sont</strong></li></ul>
+    <p>Exemple : Je <strong>suis</strong> grand. Elle <strong>est</strong> gentille.</p>`,
+    questions: [
+      { id: 'ge1', q: "Je ... grand.", options: ['es', 'suis', 'est'], correct: 'suis', explanation: "Avec 'Je', on utilise 'suis'." },
+      { id: 'ge2', q: "Elle ... très gentille.", options: ['suis', 'es', 'est'], correct: 'est', explanation: "Avec 'Elle', on utilise 'est'." },
+      { id: 'ge3', q: "Nous ... canadiens.", options: ['sommes', 'sont', 'êtes'], correct: 'sommes', explanation: "Avec 'Nous', on utilise 'sommes'." },
+      { id: 'ge4', q: "Ils ... grands.", options: ['sommes', 'sont', 'est'], correct: 'sont', explanation: "Avec 'Ils', on utilise 'sont'." }
+    ]
+  },
+  'avoir': {
+    title: "Le verbe Avoir",
+    lesson: `<p><strong>Le verbe AVOIR</strong> est utilisé pour parler de l'âge, des parties du corps (yeux, cheveux) et de la possession.</p>
+    <ul><li>J'<strong>ai</strong></li><li>Tu <strong>as</strong></li><li>Il/Elle/On <strong>a</strong></li><li>Nous <strong>avons</strong></li><li>Vous <strong>avez</strong></li><li>Ils/Elles <strong>ont</strong></li></ul>
+    <p>Exemple : J'<strong>ai</strong> 10 ans. Il <strong>a</strong> les yeux bleus.</p>`,
+    questions: [
+      { id: 'ga1', q: "J' ... 10 ans.", options: ['ai', 'as', 'a'], correct: 'ai', explanation: "Avec 'Je', on utilise 'ai'." },
+      { id: 'ga2', q: "Tu ... les yeux marron.", options: ['ai', 'as', 'a'], correct: 'as', explanation: "Avec 'Tu', on utilise 'as'." },
+      { id: 'ga3', q: "Elle ... les cheveux longs.", options: ['ai', 'as', 'a'], correct: 'a', explanation: "Avec 'Elle', on utilise 'a'." },
+      { id: 'ga4', q: "Ils ... un chien.", options: ['avons', 'avez', 'ont'], correct: 'ont', explanation: "Avec 'Ils', on utilise 'ont'." }
+    ]
+  },
+  'pays': {
+    title: "Les Prépositions (Pays)",
+    lesson: `<p>Pour dire où l'on habite, on utilise des prépositions différentes selon le pays :</p>
+    <ul><li><strong>EN</strong> : Pays féminins (la France -> <strong>en</strong> France) et pays commençant par une voyelle (l'Égypte -> <strong>en</strong> Égypte).</li>
+    <li><strong>AU</strong> : Pays masculins (le Canada -> <strong>au</strong> Canada).</li>
+    <li><strong>AUX</strong> : Pays au pluriel (les États-Unis -> <strong>aux</strong> États-Unis).</li></ul>`,
+    questions: [
+      { id: 'gp1', q: "Je vais ... France.", options: ['en', 'au', 'aux'], correct: 'en', explanation: "La France est féminin : en France." },
+      { id: 'gp2', q: "Il habite ... Canada.", options: ['en', 'au', 'aux'], correct: 'au', explanation: "Le Canada est masculin : au Canada." },
+      { id: 'gp3', q: "Nous allons ... États-Unis.", options: ['en', 'au', 'aux'], correct: 'aux', explanation: "Les États-Unis est pluriel : aux États-Unis." },
+      { id: 'gp4', q: "Elle habite ... Maroc.", options: ['en', 'au', 'aux'], correct: 'au', explanation: "Le Maroc est masculin : au Maroc." }
+    ]
+  },
+  'nationalites': {
+    title: "Les Nationalités",
+    lesson: `<p>Les adjectifs de nationalité s'accordent en genre (masculin/féminin) et en nombre avec le sujet.</p>
+    <ul><li>Il est <strong>français</strong> / Elle est <strong>française</strong></li>
+    <li>Il est <strong>italien</strong> / Elle est <strong>italienne</strong></li>
+    <li>Il est <strong>marocain</strong> / Elle est <strong>marocaine</strong></li>
+    <li>Il est <strong>canadien</strong> / Elle est <strong>canadienne</strong></li></ul>`,
+    questions: [
+      { id: 'gn1', q: "Marco habite en Italie. Il est ...", options: ['italien', 'italienne', 'italiens'], correct: 'italien', explanation: "Marco est un garçon, on utilise le masculin." },
+      { id: 'gn2', q: "Léa habite au Maroc. Elle est ...", options: ['marocain', 'marocaine', 'marocains'], correct: 'marocaine', explanation: "Léa est une fille, on utilise le féminin." },
+      { id: 'gn3', q: "Emma est ...", options: ['français', 'française', 'françaises'], correct: 'française', explanation: "Emma est une fille, on utilise le féminin." },
+      { id: 'gn4', q: "Thomas est ...", options: ['canadien', 'canadienne', 'canadiens'], correct: 'canadien', explanation: "Thomas est un garçon, on utilise le masculin." }
+    ]
+  }
+};
+
+const DESCRIPTION = {
+  lesson: `<p>Pour décrire quelqu'un, on utilise le verbe <strong>AVOIR</strong>.</p><p>Exemple : <em>Elle <strong>a</strong> les cheveux blonds et les yeux bleus.</em></p>`,
+  cards: [
+    { emoji: "👦🏼", text: "Cheveux blonds, Yeux bleus", speak: "Il a les cheveux blonds et les yeux bleus." },
+    { emoji: "👦🏿", text: "Cheveux noirs courts, Yeux marron", speak: "Il a les cheveux noirs et courts, et les yeux marron." },
+    { emoji: "👧🏻", text: "Cheveux longs roux, Yeux verts", speak: "Elle a les cheveux longs et roux, et les yeux verts." },
+    { emoji: "👩🏼", text: "Cheveux lisses blonds, Yeux bleus", speak: "Elle a les cheveux lisses et blonds, et les yeux bleus." }
+  ],
+  questions: [
+    { id: 'd1', q: "Décris cette personne (cheveux et yeux) : <br><span style='font-size:3rem;'>👦🏼</span>", type: 'text', correct: "cheveux blonds yeux bleus", hint: "Regarde les cheveux (blonds) et les yeux (bleus).", explanation: "Il a les cheveux blonds et les yeux bleus." },
+    { id: 'd2', q: "Décris cette personne : <br><span style='font-size:3rem;'>👦🏿</span>", type: 'text', correct: "cheveux noirs yeux marron", hint: "Les cheveux sont noirs et courts.", explanation: "Il a les cheveux noirs et courts, et les yeux marron." },
+    { id: 'd3', q: "Complète : Elle ... les cheveux longs.", options: ['a', 'est', 'ont'], correct: 'a', explanation: "On utilise 'avoir' pour les cheveux." },
+    { id: 'd4', q: "Complète : Il ... les yeux verts.", options: ['a', 'est', 'as'], correct: 'a', explanation: "On utilise 'avoir' pour les yeux." },
+    { id: 'd5', q: "Mets dans l'ordre : bleus / J'ai / les yeux", type: 'text', correct: "J'ai les yeux bleus", explanation: "La phrase correcte est 'J'ai les yeux bleus'." },
+    { id: 'd6', q: "Mets dans l'ordre : noirs / Elle a / les cheveux", type: 'text', correct: "Elle a les cheveux noirs", explanation: "La phrase correcte est 'Elle a les cheveux noirs'." }
+  ]
+};
+
+const VOCABULARY = {
+  words: [
+    { word: "L'école", translation: "School", meaning: "Le lieu où on va pour apprendre.", example: "Je vais à l'école le matin." },
+    { word: "Un ami", translation: "A friend", meaning: "Une personne avec qui on aime passer du temps.", example: "Mon ami s'appelle Paul." },
+    { word: "Un livre", translation: "A book", meaning: "Un objet avec des pages pour lire.", example: "Je lis un livre intéressant." },
+    { word: "Jouer", translation: "To play", meaning: "S'amuser avec des jeux.", example: "J'aime jouer au football." },
+    { word: "Manger", translation: "To eat", meaning: "Prendre de la nourriture.", example: "Nous mangeons une pomme." },
+    { word: "Boire", translation: "To drink", meaning: "Avaler un liquide.", example: "Je bois de l'eau." },
+    { word: "Grand", translation: "Tall / Big", meaning: "Qui a une taille élevée.", example: "Mon père est grand." },
+    { word: "Petit", translation: "Small", meaning: "Qui a une taille basse.", example: "La souris est petite." },
+    { word: "Content", translation: "Happy", meaning: "Qui ressent de la joie.", example: "Je suis content de te voir." },
+    { word: "Triste", translation: "Sad", meaning: "Qui ressent de la peine.", example: "Il est triste car il pleut." },
+    { word: "La maison", translation: "The house", meaning: "Le bâtiment où l'on habite.", example: "Ma maison est grande." },
+    { word: "Un chien", translation: "A dog", meaning: "Un animal de compagnie.", example: "Le chien joue dans le jardin." },
+    { word: "Rouge", translation: "Red", meaning: "La couleur du sang.", example: "La pomme est rouge." },
+    { word: "Bleu", translation: "Blue", meaning: "La couleur du ciel.", example: "Le ciel est bleu." },
+    { word: "Le soleil", translation: "The sun", meaning: "L'étoile qui donne de la lumière.", example: "Le soleil brille." }
+  ],
+  questions: [
+    { id: 'v1', q: "Que signifie 'L'école' ?", options: ['School', 'House', 'Park'], correct: 'School', explanation: "L'école = School." },
+    { id: 'v2', q: "Un ami, c'est...", options: ['Un ennemi', 'Une personne qu\'on aime', 'Un professeur'], correct: 'Une personne qu\'on aime', explanation: "Un ami est une personne proche." },
+    { id: 'v3', q: "Je lis un ...", options: ['livre', 'chien', 'rouge'], correct: 'livre', explanation: "On lit un livre." },
+    { id: 'v4', q: "Jouer signifie...", options: ['To sleep', 'To eat', 'To play'], correct: 'To play', explanation: "Jouer = To play." },
+    { id: 'v5', q: "Le contraire de 'Grand' est...", options: ['Petit', 'Gros', 'Long'], correct: 'Petit', explanation: "Grand ≠ Petit." },
+    { id: 'v6', q: "Quand je suis heureux, je suis...", options: ['Triste', 'Content', 'Fatigué'], correct: 'Content', explanation: "Content = Happy." },
+    { id: 'v7', q: "Quand je pleure, je suis...", options: ['Content', 'Triste', 'Grand'], correct: 'Triste', explanation: "Triste = Sad." },
+    { id: 'v8', q: "Ma ... est grande.", options: ['maison', 'manger', 'boire'], correct: 'maison', explanation: "L'endroit où on habite." },
+    { id: 'v9', q: "Le chien est un animal.", options: ['Vrai', 'Faux'], correct: 'Vrai', explanation: "Oui, c'est un animal." },
+    { id: 'v10', q: "La couleur du ciel est...", options: ['Rouge', 'Bleu', 'Vert'], correct: 'Bleu', explanation: "Le ciel est bleu." },
+    { id: 'v11', q: "La fraise est de quelle couleur ?", options: ['Bleu', 'Rouge', 'Jaune'], correct: 'Rouge', explanation: "La fraise est rouge." },
+    { id: 'v12', q: "L'école est un lieu pour...", options: ['Dormir', 'Apprendre', 'Manger'], correct: 'Apprendre', explanation: "On y va pour étudier." },
+    { id: 'v13', q: "Manger signifie...", options: ['To drink', 'To eat', 'To play'], correct: 'To eat', explanation: "Manger = To eat." },
+    { id: 'v14', q: "Boire signifie...", options: ['To eat', 'To drink', 'To sleep'], correct: 'To drink', explanation: "Boire = To drink." },
+    { id: 'v15', q: "Quel animal aboie ?", options: ['Le chat', 'Le chien', 'L\'oiseau'], correct: 'Le chien', explanation: "Le chien aboie." },
+    { id: 'v16', q: "J'ai un ... qui s'appelle Rex.", options: ['chien', 'livre', 'ami'], correct: 'chien', explanation: "Rex est un chien." },
+    { id: 'v17', q: "Le soleil brille le jour.", options: ['Vrai', 'Faux'], correct: 'Vrai', explanation: "Le soleil brille le jour." },
+    { id: 'v18', q: "Un petit animal est...", options: ['Grand', 'Petit', 'Gros'], correct: 'Petit', explanation: "Petit = Small." },
+    { id: 'v19', q: "Je bois de l'...", options: ['eau', 'pain', 'livre'], correct: 'eau', explanation: "Je bois de l'eau." },
+    { id: 'v20', q: "Une personne gentille est une ...", options: ['amie', 'ennemie', 'maison'], correct: 'amie', explanation: "Amie = Friend." },
+    { id: 'v21', q: "La couleur du sang est...", options: ['Bleu', 'Rouge', 'Noir'], correct: 'Rouge', explanation: "Le sang est rouge." },
+    { id: 'v22', q: "Où habitons-nous ?", options: ['Dans une école', 'Dans une maison', 'Dans un livre'], correct: 'Dans une maison', explanation: "Nous habitons dans une maison." },
+    { id: 'v23', q: "Le mot 'Content' en anglais est...", options: ['Sad', 'Happy', 'Angry'], correct: 'Happy', explanation: "Content = Happy." },
+    { id: 'v24', q: "Le mot 'Triste' en anglais est...", options: ['Happy', 'Sad', 'Tired'], correct: 'Sad', explanation: "Triste = Sad." },
+    { id: 'v25', q: "Je joue avec mon ...", options: ['ami', 'livre', 'école'], correct: 'ami', explanation: "Je joue avec mon ami." },
+    { id: 'v26', q: "Le contraire de 'Content' est...", options: ['Triste', 'Grand', 'Petit'], correct: 'Triste', explanation: "Content ≠ Triste." },
+    { id: 'v27', q: "Quel objet lit-on ?", options: ['Un livre', 'Un chien', 'Une pomme'], correct: 'Un livre', explanation: "On lit un livre." },
+    { id: 'v28', q: "Le ciel est ...", options: ['rouge', 'bleu', 'vert'], correct: 'bleu', explanation: "Le ciel est bleu." },
+    { id: 'v29', q: "Un garçon très grand est...", options: ['Petit', 'Grand', 'Content'], correct: 'Grand', explanation: "Il est grand." },
+    { id: 'v30', q: "Je ... à l'école.", options: ['vais', 'mange', 'bois'], correct: 'vais', explanation: "Je vais à l'école." }
+  ]
+};
+
+const FUTURE = [
+  {
+    unit: "Unité 1",
+    title: "Les correspondant(e)s de Lilly et Manon",
+    icon: "✉️",
+    objectives: ["Se présenter", "Dire ce qu'on aime ou pas", "Présenter sa famille", "Parler du matériel scolaire"],
+    communication: ["Décrire une personne", "Dire et demander sa nationalité", "Parler de ses talents"],
+    lexique: ["Les caractéristiques physiques", "Les noms de pays", "Les nationalités", "Les métiers", "Les activités"],
+    langue: ["Le verbe Être et Avoir", "Le masculin et le féminin", "Les verbes en -er"],
+    phonetique: "Les sons [s] et [z]"
+  },
+  {
+    unit: "Unité 2",
+    title: "Bonne journée à Pablo et Juliette !",
+    icon: "⏰",
+    objectives: ["Parler de ses activités quotidiennes", "Dire et demander comment on va", "Parler des activités en classe", "Parler de son emploi du temps"],
+    communication: ["Parler de ses activités", "Demander l'heure", "L'emploi du temps"],
+    lexique: ["Les moments de la journée", "Les transports", "Les matières scolaires", "L'heure", "Les nombres de 21 à 69"],
+    langue: ["Les verbes pronominaux", "C'est / ce n'est pas", "Le verbe préférer"],
+    phonetique: "Les sons [t] et [d]"
+  },
+  {
+    unit: "Unité 3",
+    title: "Mehdi et Louis au carnaval",
+    icon: "🎭",
+    objectives: ["Repérer un événement dans le calendrier", "Dire et demander ce qu'on va faire", "Décrire un déguisement"],
+    communication: ["Parler du carnaval", "Demander des ingrédients", "Décrire des vêtements"],
+    lexique: ["Les mois de l'année", "Les activités du carnaval", "Les ustensiles de cuisine", "Les ingrédients", "Les vêtements et accessoires"],
+    langue: ["Le futur proche (aller + infinitif)", "Il faut + nom", "Le pluriel des noms"],
+    phonetique: "Les sons [ã] et [ʒ]"
+  }
+];
+
+// ==========================================
+// 2. STATE & UTILS
+// ==========================================
+let currentTopic = 'comprehension';
+let currentPassage = 0;
+let currentGrammarSub = 'etre';
+let mode = 'practice';
+let testSubmitted = false;
+let questionStates = {};
+let soundEnabled = true;
+let audioCtx = null;
+let recognition = null;
+let isRecording = false;
+
+function initAudio() {
+  if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if(audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function playSound(type) {
+  if(!soundEnabled) return;
+  initAudio();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  
+  if(type === 'correct') {
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(1320, audioCtx.currentTime + 0.1);
+    gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+    osc.start(); osc.stop(audioCtx.currentTime + 0.3);
+  } else if(type === 'wrong') {
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(250, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.2);
+    gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+    osc.start(); osc.stop(audioCtx.currentTime + 0.3);
+  }
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById('sndBtn').textContent = soundEnabled ? '🔔 Sons : ON' : '🔕 Sons : OFF';
+  if(soundEnabled) playSound('correct');
+}
+
+function showPraise(text, type) {
+  const p = document.getElementById('praise');
+  p.textContent = text;
+  p.className = 'show ' + type;
+  clearTimeout(p._t);
+  p._t = setTimeout(() => { p.className = ''; }, 1500);
+}
+
+function speakText(text) {
+  const caption = document.getElementById('speechCaption');
+  if (caption) {
+    caption.textContent = text;
+    caption.style.display = 'block';
+    clearTimeout(window._captionTimer);
+    window._captionTimer = setTimeout(() => { caption.style.display = 'none'; }, 4000);
+  }
+  
+  if (!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'fr-FR';
+  let rate = parseFloat(document.getElementById('speechRate').value) || 0.85;
+  utterance.rate = rate;
+  let voices = speechSynthesis.getVoices();
+  let frVoice = voices.find(v => v.lang.includes('fr'));
+  if (frVoice) utterance.voice = frVoice;
+  speechSynthesis.speak(utterance);
+}
+
+function persistProgress() {
+  try { localStorage.setItem('apexFrenchUpgraded', JSON.stringify({states: questionStates})); } catch(e) {}
+}
+
+// ==========================================
+// 3. RENDER LOGIC
+// ==========================================
+function setMode(m) {
+  mode = m;
+  testSubmitted = false;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+  document.getElementById('modeHint').textContent = (m === 'practice') 
+    ? 'Mode entraînement : sons et correction immédiate.' 
+    : 'Mode test : pas d\'indices. Correction à la fin.';
+  render();
+}
+
+function switchTopic(topic) {
+  currentTopic = topic;
+  testSubmitted = false;
+  document.querySelectorAll('.concept-tab').forEach(b => b.classList.toggle('active', b.dataset.topic === topic));
+  document.getElementById('resultsPanel').style.display = 'none';
+  render();
+  window.scrollTo(0,0);
+}
+
+function switchGrammarSub(sub) {
+  currentGrammarSub = sub;
+  render();
+}
+
+function render() {
+  const area = document.getElementById('content-area');
+  area.innerHTML = '';
+  
+  if (currentTopic === 'comprehension') renderComprehension(area);
+  else if (currentTopic === 'grammar') renderGrammar(area);
+  else if (currentTopic === 'description') renderDescription(area);
+  else if (currentTopic === 'vocabulary') renderVocabulary(area);
+  else if (currentTopic === 'future') renderFuture(area);
+  
+  updateProgress();
+}
+
+function renderComprehension(container) {
+  let selectorHtml = `<div class="pass-selector">`;
+  COMPREHENSION.forEach((p, i) => {
+    selectorHtml += `<button class="pass-btn ${i === currentPassage ? 'active' : ''}" onclick="changePassage(${i})">${p.title}</button>`;
+  });
+  selectorHtml += `</div>`;
+  
+  let p = COMPREHENSION[currentPassage];
+  
+  let html = selectorHtml;
+  html += `<div class="comp-layout">`;
+  html += `<div class="comp-pass" onclick="readSelectedText(event)" onmouseup="handleSelection()">`;
+  html += `<h3>${p.title}</h3>`;
+  html += `<p>${p.text}</p>`;
+  html += `<div style="font-size:0.8rem; color:var(--slate); margin-top:1rem; font-style:italic;">💡 Cliquez pour écouter, ou sélectionnez un mot pour l'écouter.</div>`;
+  html += `</div>`;
+  
+  html += `<div class="comp-qs">`;
+  p.questions.forEach((q, idx) => {
+    html += renderQuestionHTML(q, idx);
+  });
+  html += `</div></div>`;
+  
+  container.innerHTML = html;
+}
+
+function changePassage(i) {
+  currentPassage = i;
+  render();
+}
+
+function readSelectedText(e) {
+  let sel = window.getSelection().toString();
+  if(sel && sel.trim().length > 0) speakText(sel);
+  else speakText(COMPREHENSION[currentPassage].text);
+}
+
+function handleSelection() {
+  let sel = window.getSelection().toString();
+  if(sel && sel.trim().length > 0) speakText(sel);
+}
+
+function renderGrammar(container) {
+  let tabsHtml = `<div class="sub-tabs">`;
+  for(let key in GRAMMAR) {
+    tabsHtml += `<button class="sub-tab ${key === currentGrammarSub ? 'active' : ''}" onclick="switchGrammarSub('${key}')">${GRAMMAR[key].title}</button>`;
+  }
+  tabsHtml += `</div>`;
+  
+  let g = GRAMMAR[currentGrammarSub];
+  
+  let html = tabsHtml;
+  html += `<div class="lesson-box">
+    <button class="listen-btn" onclick="speakText('${g.lesson.replace(/'/g, "\\'").replace(/<[^>]*>?/gm, '')}')">🔊 Écouter</button>
+    <h3>📖 ${g.title}</h3>
+    ${g.lesson}
+  </div>`;
+  
+  html += `<div id="grammar-questions">`;
+  g.questions.forEach((q, idx) => {
+    html += renderQuestionHTML(q, idx);
+  });
+  html += `</div>`;
+  container.innerHTML = html;
+}
+
+function renderDescription(container) {
+  let html = `<div class="lesson-box">
+    <button class="listen-btn" onclick="speakText('${DESCRIPTION.lesson.replace(/'/g, "\\'").replace(/<[^>]*>?/gm, '')}')">🔊 Écouter</button>
+    <h3>📖 Leçon : Décrire les Cheveux et les Yeux</h3>
+    ${DESCRIPTION.lesson}
+  </div>`;
+  
+  html += `<div class="desc-grid">`;
+  DESCRIPTION.cards.forEach(c => {
+    html += `<div class="desc-card" onclick="speakText('${c.speak}')">
+      <div class="emoji">${c.emoji}</div>
+      <p>${c.text}</p>
+      <div style="font-size:0.75rem; color:var(--blue); margin-top:0.5rem;">🔊 Cliquez pour entendre</div>
+    </div>`;
+  });
+  html += `</div>`;
+  
+  html += `<div id="desc-questions">`;
+  DESCRIPTION.questions.forEach((q, idx) => {
+    html += renderQuestionHTML(q, idx);
+  });
+  html += `</div>`;
+  container.innerHTML = html;
+}
+
+function renderVocabulary(container) {
+  let html = `<h3 style="margin-bottom:1rem; color:var(--navy);">📚 Cliquez sur un mot pour l'écouter et voir sa signification</h3>`;
+  html += `<div class="vocab-grid">`;
+  VOCABULARY.words.forEach(w => {
+    html += `<div class="vocab-card" onclick="explainWord('${w.word}', '${w.meaning}', '${w.example}')">
+      <h4>${w.word}</h4>
+      <p>${w.translation}</p>
+    </div>`;
+  });
+  html += `</div>`;
+  
+  html += `<h3 style="margin-bottom:1rem; color:var(--navy);">✍️ Exercices (30 questions)</h3>`;
+  html += `<div id="vocab-questions">`;
+  VOCABULARY.questions.forEach((q, idx) => {
+    html += renderQuestionHTML(q, idx);
+  });
+  html += `</div>`;
+  container.innerHTML = html;
+}
+
+function explainWord(word, meaning, example) {
+  speakText(`${word}. ${meaning}. Par exemple : ${example}`);
+  showPraise(`🔊 ${word}`, 'good');
+}
+
+function renderFuture(container) {
+  let html = `<div class="lesson-box">
+    <h3>🚀 Leçons Futures (Tableau des contenus)</h3>
+    <p>Voici les prochaines unités de ton livre. Découvre les objectifs et le vocabulaire !</p>
+  </div>`;
+  
+  html += `<div class="unit-grid">`;
+  FUTURE.forEach(u => {
+    html += `<div class="unit-card">
+      <div style="font-size:3rem; text-align:center; margin-bottom:0.5rem;">${u.icon}</div>
+      <h3 style="text-align:center;">${u.unit}</h3>
+      <h4 style="color:var(--navy); margin-bottom:1rem; text-align:center;">${u.title}</h4>
+      <div style="margin-bottom:0.5rem;"><strong>🎯 Objectifs :</strong> ${u.objectives.join(', ')}.</div>
+      <div style="margin-bottom:0.5rem;"><strong>💬 Communication :</strong> ${u.communication.join(', ')}.</div>
+      <div style="margin-bottom:0.5rem;"><strong>📚 Lexique :</strong> ${u.lexique.join(', ')}.</div>
+      <div style="margin-bottom:0.5rem;"><strong>📐 Langue :</strong> ${u.langue.join(', ')}.</div>
+      <div style="margin-bottom:0.5rem;"><strong>🔊 Phonétique :</strong> ${u.phonetique}.</div>
+    </div>`;
+  });
+  html += `</div>`;
+  
+  container.innerHTML = html;
+}
+
+// ==========================================
+// 4. QUESTION LOGIC
+// ==========================================
+function renderQuestionHTML(q, idx) {
+  let st = questionStates[q.id] || { answered: false };
+  let feedback = (mode === 'practice' || testSubmitted) && st.answered;
+  
+  let html = `<article class="q-card ${feedback ? (st.correct ? 'correct' : 'wrong') : (st.answered ? 'answered-neutral' : 'unanswered')}" id="card-${q.id}">`;
+  html += `<div class="q-header" onclick="toggleCard('${q.id}')">`;
+  html += `<span class="q-num">${idx + 1}</span>`;
+  html += `<span class="q-label">${q.q}</span>`;
+  html += `<button style="border:1px solid #cbd5e1; background:#f8fafc; color:#1e40af; border-radius:8px; padding:0.2rem 0.5rem; font-weight:700; font-size:0.8rem; margin:0 0.5rem;" onclick="event.stopPropagation();speakText('${q.q.replace(/'/g, "\\'").replace(/<[^>]*>?/gm, '')}')">🔊</button>`;
+  html += `<span class="q-status ${st.answered ? (feedback ? (st.correct ? 'correct' : 'wrong') : 'answered-neutral') : 'unanswered'}">`;
+  html += `${st.answered ? (feedback ? (st.correct ? 'Correct' : 'Erreur') : 'Répondu') : 'À faire'}</span>`;
+  html += `<span class="q-chev">▼</span></div>`;
+  
+  html += `<div class="q-body">`;
+  
+  if (q.options) {
+    html += `<ul class="choices">`;
+    q.options.forEach((o, i) => {
+      let picked = st.userAnswer === o;
+      let cls = feedback ? (o === q.correct ? 'show-correct' : (picked ? 'picked-wrong' : '')) : (picked ? 'picked-correct' : '');
+      html += `<li><button class="${cls}" ${feedback ? 'disabled' : ''} onclick="checkAnswer('${q.id}', '${o.replace(/'/g, "\\'")}')"><span class="letter">${String.fromCharCode(65 + i)}</span><span>${o}</span></button></li>`;
+    });
+    html += `</ul>`;
+  } else {
+    html += `<div class="prompt">Écrivez votre réponse :</div>`;
+    html += `<div class="input-group"><input id="input-${q.id}" type="text" placeholder="Votre réponse..." value="${st.userAnswer || ''}" ${feedback ? 'disabled' : ''}>`;
+    if (!feedback) html += `<button class="btn-submit" onclick="checkInputAnswer('${q.id}')">Vérifier</button>`;
+    html += `</div>`;
+  }
+
+  if (feedback) {
+    html += `<div class="feedback ${st.correct ? 'correct' : 'wrong'}">`;
+    html += `<span class="title">${st.correct ? '✅ Bravo !' : '❌ Continue tes efforts'}</span>`;
+    html += `<p>${q.explanation || 'Réponse vérifiée.'}</p>`;
+    if (!st.correct) html += `<p class="answer-line">La bonne réponse était : <b>${q.correct}</b></p>`;
+    html += `</div>`;
+  } else if (mode === 'practice' && q.hint) {
+     html += `<div style="margin-top:10px;"><button onclick="showHint('${q.id}')" style="border:1px solid #facc15; background:#fffbea; color:#854d0e; border-radius:8px; padding:0.4rem 0.7rem; font-size:0.8rem; font-weight:700;">💡 Indice</button></div>`;
+     html += `<div id="hint-${q.id}" style="display:none; margin-top:10px; padding:10px; background:#ecfeff; border:1px solid #67e8f9; border-radius:8px; font-size:0.85rem; color:#155e75;">${q.hint}</div>`;
+  }
+  
+  html += `</div></article>`;
+  return html;
+}
+
+function toggleCard(qId) {
+  let card = document.getElementById('card-' + qId);
+  if (card) card.classList.toggle('open');
+}
+
+function showHint(id) {
+  let el = document.getElementById('hint-' + id);
+  if(el) el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+function checkAnswer(id, ans) {
+  let q = findQuestion(id);
+  if (q) attempt(id, ans === q.correct, ans);
+}
+
+function checkInputAnswer(id) {
+  let el = document.getElementById('input-' + id);
+  if (!el) return;
+  let q = findQuestion(id);
+  if (!q) return;
+  
+  let userVal = el.value.trim().toLowerCase();
+  let correctVal = q.correct.toLowerCase();
+  
+  // Basic normalization (ignores extra spaces)
+  let isCorrect = userVal.replace(/\s+/g, ' ') === correctVal.replace(/\s+/g, ' ');
+  
+  if (!el.value.trim()) { el.focus(); return; }
+  attempt(id, isCorrect, el.value.trim());
+}
+
+function attempt(id, ok, ans) {
+  let st = questionStates[id] || {};
+  if (st.answered) return;
+  
+  questionStates[id] = { answered: true, correct: ok, userAnswer: ans };
+  
+  if(ok) {
+    playSound('correct');
+    showPraise('Magnifique ! 🌟', 'good');
+  } else {
+    playSound('wrong');
+    showPraise('Essaie encore 💪', 'bad');
+  }
+  
+  persistProgress();
+  render();
+  
+  let card = document.getElementById('card-' + id);
+  if(card) card.classList.add('open');
+}
+
+function findQuestion(qId) {
+  let allQ = [...COMPREHENSION.flatMap(p => p.questions), ...GRAMMAR.etre.questions, ...GRAMMAR.avoir.questions, ...GRAMMAR.pays.questions, ...GRAMMAR.nationalites.questions, ...DESCRIPTION.questions, ...VOCABULARY.questions];
+  return allQ.find(q => q.id === qId);
+}
+
+// ==========================================
+// 5. GLOBAL ACTIONS
+// ==========================================
+function submitTest() {
+  testSubmitted = true;
+  let total = 0, right = 0;
+  
+  if(currentTopic === 'comprehension') {
+    let p = COMPREHENSION[currentPassage];
+    total = p.questions.length;
+    right = p.questions.filter(q => questionStates[q.id] && questionStates[q.id].correct).length;
+  } else if(currentTopic === 'grammar') {
+    let g = GRAMMAR[currentGrammarSub];
+    total = g.questions.length;
+    right = g.questions.filter(q => questionStates[q.id] && questionStates[q.id].correct).length;
+  } else if(currentTopic === 'description') {
+    total = DESCRIPTION.questions.length;
+    right = DESCRIPTION.questions.filter(q => questionStates[q.id] && questionStates[q.id].correct).length;
+  } else if(currentTopic === 'vocabulary') {
+    total = VOCABULARY.questions.length;
+    right = VOCABULARY.questions.filter(q => questionStates[q.id] && questionStates[q.id].correct).length;
+  }
+  
+  document.getElementById('final-score').textContent = `${right}/${total}`;
+  document.getElementById('resultsPanel').style.display = 'block';
+  render();
+}
+
+function resetCurrentTopic() {
+  questionStates = {};
+  testSubmitted = false;
+  document.getElementById('resultsPanel').style.display = 'none';
+  persistProgress();
+  render();
+}
+
+function resetAll() {
+  if (!confirm('Voulez-vous vraiment tout réinitialiser ?')) return;
+  resetCurrentTopic();
+}
+
+function updateProgress() {
+  let total = 0, done = 0;
+  
+  if(currentTopic === 'comprehension') {
+    let p = COMPREHENSION[currentPassage];
+    total = p.questions.length;
+    done = p.questions.filter(q => questionStates[q.id] && questionStates[q.id].answered).length;
+  } else if(currentTopic === 'grammar') {
+    let g = GRAMMAR[currentGrammarSub];
+    total = g.questions.length;
+    done = g.questions.filter(q => questionStates[q.id] && questionStates[q.id].answered).length;
+  } else if(currentTopic === 'description') {
+    total = DESCRIPTION.questions.length;
+    done = DESCRIPTION.questions.filter(q => questionStates[q.id] && questionStates[q.id].answered).length;
+  } else if(currentTopic === 'vocabulary') {
+    total = VOCABULARY.questions.length;
+    done = VOCABULARY.questions.filter(q => questionStates[q.id] && questionStates[q.id].answered).length;
+  } else if(currentTopic === 'future') {
+    document.getElementById('progress-label').textContent = `Découverte`;
+    document.getElementById('progress-fill').style.width = `100%`;
+    document.getElementById('headerProgress').textContent = `Découverte`;
+    return;
+  }
+  
+  document.getElementById('progress-label').textContent = `${done} / ${total} terminé(s)`;
+  document.getElementById('progress-fill').style.width = (total ? (done / total * 100) : 0) + '%';
+  document.getElementById('headerProgress').textContent = `${done} / ${total}`;
+}
+
+// ==========================================
+// 6. ROBOT CHAT & SPEECH RECOGNITION
+// ==========================================
+function toggleRobot() {
+  const chat = document.getElementById('robotChat');
+  chat.classList.toggle('open');
+  if(chat.classList.contains('open')) {
+    document.getElementById('chatInput').focus();
+  }
+}
+
+function handleChatEnter(e) {
+  if(e.key === 'Enter') sendChatMessage();
+}
+
+function sendChatMessage() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if(!text) return;
+  
+  const chat = document.getElementById('chatMessages');
+  chat.innerHTML += `<div class="message user">${text}</div>`;
+  input.value = '';
+  chat.scrollTop = chat.scrollHeight;
+  
+  setTimeout(() => {
+    let reply = getBotReply(text);
+    chat.innerHTML += `<div class="message bot">${reply}</div>`;
+    chat.scrollTop = chat.scrollHeight;
+    speakText(reply);
+  }, 500);
+}
+
+function getBotReply(text) {
+  let t = text.toLowerCase();
+  
+  if(t.includes('bonjour') || t.includes('salut')) return "Bonjour ! Comment vas-tu aujourd'hui ?";
+  if(t.includes('ça va') || t.includes('bien') || t.includes('oui')) return "C'est super ! Tu aimes l'école ?";
+  if(t.includes("je m'appelle") || t.includes("moi c'est")) return "Enchanté ! Moi c'est Apex. Tu as quel âge ?";
+  if(t.includes('ans')) return "Génial ! Tu aimes jouer avec tes amis ?";
+  if(t.includes('au revoir') || t.includes('bye')) return "Au revoir ! À bientôt pour de nouvelles leçons !";
+  if(t.includes('merci')) return "Avec plaisir !";
+  
+  // Help with specific topics
+  if(t.includes('être') || t.includes('etre')) return "Le verbe être : Je suis, tu es, il/elle est, nous sommes, vous êtes, ils/elles sont.";
+  if(t.includes('avoir')) return "Le verbe avoir : J'ai, tu as, il/elle a, nous avons, vous avez, ils/elles ont.";
+  if(t.includes('pays') || t.includes('préposition') || t.includes('preposition')) return "Pour les pays : EN pour le féminin (en France), AU pour le masculin (au Canada), AUX pour le pluriel (aux États-Unis).";
+  if(t.includes('description') || t.includes('cheveux') || t.includes('yeux')) return "Pour décrire, on utilise 'avoir' : Il a les cheveux blonds et les yeux bleus.";
+  
+  return "Je n'ai pas bien compris. Tu peux me demander de l'aide sur le verbe être, avoir, les pays ou les descriptions !";
+}
+
+// Speech Recognition (Voice to Text)
+if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  recognition = new SpeechRecognition();
+  recognition.lang = 'fr-FR';
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+
+  recognition.onresult = (event) => {
+    const text = event.results[0][0].transcript;
+    document.getElementById('chatInput').value = text;
+    sendChatMessage();
+  };
+
+  recognition.onend = () => {
+    isRecording = false;
+    document.getElementById('micBtn').classList.remove('recording');
+    document.getElementById('micBtn').style.background = 'var(--red)';
+  };
+
+  recognition.onerror = (event) => {
+    console.error(event.error);
+    isRecording = false;
+    document.getElementById('micBtn').classList.remove('recording');
+    document.getElementById('micBtn').style.background = 'var(--red)';
+  };
+}
+
+function toggleSpeechRecognition() {
+  if(!recognition) {
+    alert("La reconnaissance vocale n'est pas supportée par votre navigateur. Utilisez Chrome ou Edge.");
+    return;
+  }
+  if(isRecording) {
+    recognition.stop();
+  } else {
+    recognition.start();
+    isRecording = true;
+    document.getElementById('micBtn').classList.add('recording');
+    document.getElementById('micBtn').style.background = 'var(--green)';
+  }
+}
+
+// ==========================================
+// 7. SECURITY / EXPORT
+// ==========================================
+function b64(u8){var s='';for(var i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s);}
+function normUser(u){return String(u).trim().toLowerCase();}
+async function encryptText(text,user,pass){
+  var enc=new TextEncoder(),salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  var km=await crypto.subtle.importKey('raw',enc.encode(normUser(user)+String.fromCharCode(0)+pass),'PBKDF2',false,['deriveKey']);
+  var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt']);
+  var ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,enc.encode(text)));
+  return{s:b64(salt),i:b64(iv),c:b64(ct)};
+}
+
+function openProtect() {
+  document.getElementById('protectModal').classList.add('visible');
+}
+
+async function generateProtectedFile() {
+  let title = document.getElementById('pmTitle').value;
+  let user = document.getElementById('pmUser').value;
+  let pass = document.getElementById('pmPass').value;
+  
+  if(!user || !pass) { alert('Remplissez le nom d\'utilisateur et le mot de passe.'); return; }
+  
+  try {
+    let root = document.documentElement.cloneNode(true);
+    ['protectModal', 'speechCaption', 'praise', 'sndBtn', 'robotFab', 'robotChat'].forEach(id => {
+      let el = root.querySelector('#'+id);
+      if(el) el.remove();
+    });
+    let qc = root.querySelector('#content-area');
+    if(qc) qc.innerHTML = '';
+    
+    let flags = `<script>window.APEX_STUDENT = true;<\/script>`;
+    let html = '<!DOCTYPE html>\n' + root.outerHTML;
+    html = html.replace('<head>', '<head>' + flags);
+    
+    let enc = await encryptText(html, user, pass);
+    
+    let shellHTML = `
+      <!DOCTYPE html>
+      <html lang="fr">
+      <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>${title}</title>
+        <style>
+          body { margin:0; min-height:100vh; display:grid; place-items:center; background:#f0f4f8; font-family:"Segoe UI", sans-serif; color:#1e293b; }
+          .card { background:#fff; border-radius:16px; border-top:6px solid #facc15; box-shadow:0 10px 40px #0f172a22; padding:28px; width:min(92vw,400px); }
+          h1 { font-size:1.25rem; color:#0f172a; margin:0 0 4px; }
+          p { color:#475569; font-size:.9rem; margin:0 0 16px; }
+          label { display:block; font-weight:700; font-size:.82rem; margin:10px 0 4px; }
+          input { width:100%; padding:11px; border:1.5px solid #d0d7e6; border-radius:9px; font-size:1rem; box-sizing:border-box; }
+          button { width:100%; margin-top:16px; padding:12px; border:0; border-radius:10px; background:#1a4fd6; color:#fff; font-weight:800; font-size:1rem; cursor:pointer; }
+          #m { min-height:1.3em; margin-top:10px; color:#dc2626; font-size:.88rem; font-weight:600; }
+        </style>
+      </head>
+      <body>
+        <form class="card" id="f" autocomplete="off">
+          <div style="font-size:2rem">🔐</div>
+          <h1>${title}</h1>
+          <p>Entrez le nom d'utilisateur et le mot de passe fournis par votre professeur.</p>
+          <label for="u">Nom d'utilisateur</label>
+          <input id="u" required>
+          <label for="p">Mot de passe</label>
+          <input id="p" type="password" required>
+          <button type="submit">Ouvrir</button>
+          <div id="m" role="alert"></div>
+        </form>
+        <script>
+          (function(){
+            var D = ${JSON.stringify(enc)};
+            function d64(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+            document.getElementById('f').addEventListener('submit', async function(e){
+              e.preventDefault();
+              var m = document.getElementById('m');
+              m.textContent = 'Vérification...';
+              var u = document.getElementById('u').value.trim().toLowerCase(), p = document.getElementById('p').value;
+              try {
+                var enc = new TextEncoder();
+                var km = await crypto.subtle.importKey('raw', enc.encode(u + String.fromCharCode(0) + p), 'PBKDF2', false, ['deriveKey']);
+                var key = await crypto.subtle.deriveKey({name:'PBKDF2',salt:d64(D.s),iterations:200000,hash:'SHA-256'}, km, {name:'AES-GCM',length:256}, false, ['decrypt']);
+                var pt = await crypto.subtle.decrypt({name:'AES-GCM',iv:d64(D.i)}, key, d64(D.c));
+                var html = new TextDecoder().decode(pt);
+                document.open(); document.write(html); document.close();
+              } catch(err) {
+                m.textContent = 'Erreur : Nom ou mot de passe incorrect.';
+              }
+            });
+          })();
+        <\/script>
+      </body>
+      </html>
+    `;
+    
+    let blob = new Blob([shellHTML], {type: 'text/html;charset=utf-8'});
+    let a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = title.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-protege.html';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { a.remove(); URL.revokeObjectURL(a.href); }, 500);
+    
+    document.getElementById('protectModal').classList.remove('visible');
+  } catch(e) {
+    console.error(e);
+    alert('Erreur lors de la création du fichier.');
+  }
+}
+
+// ==========================================
+// 8. INIT
+// ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    let saved = JSON.parse(localStorage.getItem('apexFrenchUpgraded') || 'null');
+    if (saved && saved.states) questionStates = saved.states;
+  } catch(e) {}
+  
+  let sr = document.getElementById('speechRate');
+  let srl = document.getElementById('speechRateLabel');
+  if(sr && srl) {
+    sr.addEventListener('input', () => { srl.textContent = Number(sr.value).toFixed(2) + '×'; });
+  }
+  
+  if (window.speechSynthesis) {
+    window.speechSynthesis.onvoiceschanged = () => {
+      let count = speechSynthesis.getVoices().filter(v => v.lang.includes('fr')).length;
+      document.getElementById('voiceStatus').textContent = count ? `${count} voix FR disponible(s)` : 'Pas de voix FR trouvée';
+    };
+  }
+  
+  document.querySelectorAll('.concept-tab').forEach(b => {
+    b.addEventListener('click', () => switchTopic(b.dataset.topic));
+  });
+  
+  render();
+});
+</script>
+</body>
+</html>

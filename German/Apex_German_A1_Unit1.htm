@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deutsch A1 · Unit 1 · Apex Educational Platform</title>
+<style>
+:root{--navy:#0f172a;--slate:#475569;--pale:#f0f4f8;--line:#d0d7e6;--gold:#facc15;--green:#10b981;--red:#dc2626;--blue:#1a4fd6;--bs:#e8eefc;--gs:#e6f6ee;--rs:#fdecea;--v:#8b5cf6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--pale);color:#1e293b;font:16px/1.55 "Segoe UI",Roboto,system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='260'><text x='180' y='135' text-anchor='middle' transform='rotate(-28 180 130)' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%230f172a' fill-opacity='0.055'>Dr. John Louis</text></svg>")}
+button{cursor:pointer;font:inherit;border:none}
+.en-sub{display:none;font-size:.78rem;color:#64748b;font-style:italic;margin-top:.2rem}
+body.show-en .en-sub{display:block}
+.tw{cursor:help;border-bottom:1px dotted rgba(26,79,214,.45)}.tw:hover{background:#fef9c3}
+body.no-hover .tw{border:0;cursor:inherit}body.no-hover .tw:hover{background:0}
+#wordTip{position:fixed;z-index:9998;pointer-events:none;background:#0f172a;color:var(--gold);font-weight:800;padding:.4rem .8rem;border-radius:9px;opacity:0;transition:opacity .12s;max-width:280px}
+#wordTip.show{opacity:1}#wordTip small{display:block;color:#cbd5e1;font-weight:600;font-size:.72rem}
+header{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;padding:16px 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:4px solid var(--gold);position:relative;z-index:10}
+header h1{font-size:1.4rem}header h1 span{color:var(--gold)}header small{display:block;font-size:.8rem;opacity:.85}
+.ua{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hb{padding:7px 16px;border-radius:30px;background:#ffffff1c;color:#fff;border:1px solid #ffffff33;font-size:.82rem;font-weight:600}
+.hb:hover{background:#ffffff33}.hb.g{background:#059669}.hb.c{background:#0891b2}.hb.c.off{background:#475569}.hb.p{background:var(--v)}.hb.r{background:var(--red)}
+.hub{background:#fff;padding:.8rem 1rem;border-bottom:1px solid var(--line);text-align:center;position:relative;z-index:5}
+.hub h2{font-size:1.6rem;color:var(--navy)}.hub h2 span{color:var(--blue)}
+.ms{display:inline-flex;background:#eef2f8;border-radius:999px;padding:4px;border:1.5px solid var(--line);margin-top:.4rem}
+.mb{background:0;font-weight:700;font-size:.86rem;padding:.4rem 1.2rem;border-radius:999px;color:var(--slate)}
+.mb.active{background:#fff;color:var(--blue)}.mb.active[data-m=test]{background:#ea580c;color:#fff}
+.vp{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem;font-size:.82rem;margin-top:.4rem}
+.tabs,.sub{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.tabs{padding:.8rem 1rem;background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:5}
+.ct{border:1.5px solid var(--line);border-radius:40px;padding:.5rem 1.1rem;background:#fff;color:var(--slate);font-weight:700;font-size:.85rem}
+.ct.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.sub{margin-bottom:1rem}.st{border:1px solid var(--line);background:#fff;color:var(--slate);padding:.4rem 1rem;border-radius:8px;font-weight:600;font-size:.85rem}
+.st.active{background:var(--bs);border-color:var(--blue);color:var(--blue)}
+main{max-width:1100px;margin:1.2rem auto 0;padding:0 1rem;flex:1;width:100%;position:relative;z-index:1}
+.sh{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.6rem}.sh h2{font-size:1.15rem;color:var(--navy)}
+.pw{display:flex;align-items:center;gap:.7rem;font-size:.76rem;color:var(--slate);margin-bottom:1rem}
+.pb{flex:1;height:8px;background:#e2e8f2;border-radius:999px;overflow:hidden}.pb>div{height:100%;width:0;background:linear-gradient(90deg,var(--blue),#3b82f6);transition:.3s}
+.ex{margin-bottom:1.6rem}.ex>h3{color:var(--navy);display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.num{background:var(--gold);color:var(--navy);border-radius:6px;padding:0 .5rem;font-weight:800}
+.chip{font-size:.7rem;background:var(--bs);color:var(--blue);border-radius:999px;padding:.1rem .6rem;font-weight:700}
+.ins{background:#fff;border-left:5px solid var(--gold);border-radius:10px;padding:.8rem 1rem;margin:.5rem 0;color:var(--slate);box-shadow:0 2px 8px #0000000d}
+.ins b{color:var(--navy)}.ins .btn{margin:.2rem .2rem 0 0}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem;margin:.6rem 0}
+.card{background:#fff;border:2px solid var(--line);border-radius:12px;padding:.7rem;text-align:center;cursor:pointer;transition:.18s}
+.card:hover{border-color:var(--blue);transform:translateY(-2px)}.card .e{font-size:2.2rem}.card b{display:block;color:var(--blue)}.card .en{display:none;font-size:.74rem;color:#059669;font-weight:800;text-transform:uppercase}
+body.show-en .card .en{display:block}.card small{display:block;color:var(--slate);font-size:.72rem}
+table.tb{border-collapse:collapse;margin:.5rem 0;background:#fff}.tb td,.tb th{border:1px solid var(--line);padding:.35rem .8rem;text-align:left}.tb th{background:#fdf6d8}.tb u{color:var(--red);text-decoration:none;font-weight:800}
+.snake{font:700 1.15rem monospace;background:#fff;padding:.7rem;border-radius:10px;word-break:break-all;line-height:2}
+.snake span{cursor:pointer;padding:1px 0}.snake span.hl{background:#fde68a}.snake.sol .s{background:#86efac}
+textarea{width:100%;min-height:70px;padding:.6rem;border:1.5px solid var(--line);border-radius:8px;font:inherit}
+.q{background:#fff;border:1px solid var(--line);border-left:5px solid var(--line);border-radius:12px;margin-bottom:.6rem;overflow:hidden}
+.q.correct{border-left-color:var(--green)}.q.wrong{border-left-color:var(--red)}
+.qh{display:flex;align-items:center;gap:.6rem;padding:.7rem 1rem;cursor:pointer}
+.qn{width:28px;height:28px;border-radius:8px;background:var(--bs);color:var(--blue);font-weight:800;font-size:.8rem;display:grid;place-items:center;flex-shrink:0}
+.q.correct .qn{background:var(--gs);color:var(--green)}.q.wrong .qn{background:var(--rs);color:var(--red)}
+.ql{flex:1;font-size:.92rem;font-weight:600;color:var(--navy)}
+.qs{font-size:.72rem;font-weight:700;padding:.2rem .5rem;border-radius:999px;background:#f0f3f9;color:var(--slate)}
+.qs.correct{background:var(--gs);color:var(--green)}.qs.wrong{background:var(--rs);color:var(--red)}
+.sp{border:1px solid #cbd5e1;background:#f8fafc;color:#1e40af;border-radius:8px;padding:.15rem .5rem;font-weight:700}
+.qb{display:none;padding:0 1rem 1rem;border-top:1px solid var(--line)}.q.open .qb{display:block}
+.ch{list-style:none;margin:.4rem 0}.ch li{margin:.3rem 0}
+.ch button{display:flex;width:100%;text-align:left;gap:.5rem;padding:.5rem .8rem;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:#1e293b}
+.ch button:hover:not(:disabled){border-color:var(--blue);background:var(--bs)}.ch button b{color:var(--blue);width:1.2rem}
+.ch .pc{border-color:var(--green);background:var(--gs)}.ch .pw2{border-color:var(--red);background:var(--rs)}.ch .sc{border-color:var(--green);background:#f0faf5}
+.ig{display:flex;gap:10px;margin-top:8px}.ig input{flex:1;padding:9px 12px;border:2px solid var(--line);border-radius:8px;font-size:1rem}
+.btn{background:var(--blue);color:#fff;padding:9px 18px;border-radius:8px;font-weight:700}
+.fb{margin-top:.6rem;padding:.6rem .9rem;border-radius:8px;font-size:.85rem}.fb.correct{background:var(--gs)}.fb.wrong{background:var(--rs)}.fb b{display:block}
+#res{display:none;margin-top:18px;border-top:2px solid var(--line);padding-top:16px}
+.sc2{background:var(--navy);color:#fff;border-radius:14px;padding:12px 20px;display:flex;justify-content:space-between;font-size:1.6rem;font-weight:700}
+.amp{display:flex;gap:1rem;flex-wrap:wrap;margin-top:.6rem}.amp div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.5rem 1rem;font-weight:700}
+#fab{position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;background:var(--navy);color:#fff;font-size:2rem;z-index:1000;box-shadow:0 4px 15px #0004}
+#chat{position:fixed;right:20px;bottom:90px;width:340px;height:430px;background:#fff;border-radius:12px;box-shadow:0 10px 30px #0003;display:none;flex-direction:column;z-index:1000;overflow:hidden;border:1px solid var(--line)}
+#chat.open{display:flex}.chh{background:var(--navy);color:#fff;padding:12px;font-weight:700;display:flex;justify-content:space-between}
+#msgs{flex:1;padding:12px;overflow-y:auto;background:#f8fafc;display:flex;flex-direction:column;gap:8px}
+.m{max-width:85%;padding:9px 13px;border-radius:14px;font-size:.88rem}.m.bot{background:var(--bs);color:#172554;align-self:flex-start}.m.user{background:#d1fae5;color:#064e3b;align-self:flex-end}
+.cin{padding:8px;display:flex;gap:6px;border-top:1px solid var(--line)}.cin input{flex:1;padding:9px;border:1px solid var(--line);border-radius:20px}
+.cin button{width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff}.cin .mic{background:var(--red)}
+.mo{position:fixed;inset:0;background:#0f172a8c;display:none;align-items:center;justify-content:center;z-index:2000;padding:1rem}.mo.v{display:flex}
+.mod{background:#fff;border-radius:14px;max-width:480px;width:100%;padding:1.4rem}.mod label{display:block;font-weight:700;font-size:.85rem;margin:.7rem 0 .2rem}.mod input{width:100%;padding:.6rem;border:1.5px solid #cbd5e1;border-radius:8px}
+#praise{position:fixed;top:14%;left:50%;transform:translateX(-50%);opacity:0;pointer-events:none;z-index:9999;font-size:1.7rem;font-weight:800;padding:.5rem 1.3rem;border-radius:999px;color:#fff;transition:.25s}
+#praise.show{opacity:1}#praise.good{background:#16a34a}#praise.bad{background:#dc2626}
+#snd{position:fixed;left:10px;bottom:10px;z-index:999;border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:.4rem .8rem;font-weight:700;color:#1e3a8a}
+#cap{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#0f172af0;color:#fff;padding:10px 20px;border-radius:18px;font-weight:600;text-align:center;max-width:88%;z-index:2000;display:none}
+#cap .ce{font-size:.82rem;color:var(--gold);font-style:italic;margin-top:3px}#cap .ce:empty{display:none}
+footer{margin-top:3rem;padding:1.6rem 1rem;background:var(--navy);color:#fff;text-align:center;border-top:4px solid var(--gold);position:relative;z-index:1}
+</style></head>
+<body class="show-en">
+<header><div><h1>Apex <span>Educational</span></h1><small>🇩🇪 Deutsch A1 · Unit 1 · Hallo! Ich bin Nicole …</small></div>
+<div class="ua"><span class="hb">📊 <span id="hp">0 / 0</span></span>
+<button class="hb g" id="enB" onclick="togEN()">🇬🇧 English: ON</button>
+<button class="hb c" id="hvB" onclick="togHover()">🔍 Translate: ON</button>
+<button class="hb p" id="prB" onclick="openP()">🔐 Protected export</button>
+<button class="hb r" onclick="resetAll()">↺ Restart</button></div></header>
+<div class="hub"><h2>Deutsch <span>A1 · Unit 1</span></h2>
+<div class="ms"><button class="mb active" data-m="practice" onclick="setMode('practice')">📚 Practice</button><button class="mb" data-m="test" onclick="setMode('test')">📝 Test mode</button></div>
+<div style="font-size:.76rem;color:var(--slate);font-style:italic" id="mh"></div>
+<div class="vp"><label for="rate">Speed:</label><input id="rate" type="range" min=".5" max="1.2" step=".05" value=".85"><output id="rl">0.85×</output><span id="vs"></span></div></div>
+<nav class="tabs" id="tabs"></nav>
+<main><div class="sh"><h2 id="st"></h2><span id="sht" style="font-size:.85rem;color:var(--slate)"></span></div>
+<div class="pw"><span id="pl"></span><div class="pb"><div id="pf"></div></div></div>
+<div id="area"></div>
+<div id="res"><div class="sc2"><span>Score</span><span id="fs"></span></div><div class="amp" id="amp"></div></div>
+<div style="display:flex;gap:10px;margin:20px 0;justify-content:center"><button class="btn" onclick="submitTest()">📤 Submit</button><button class="btn" style="background:#eef2f8;color:var(--navy)" onclick="resetPage()">🔄 Restart page</button></div></main>
+<footer><div style="font:italic 1.5rem Georgia,serif;color:var(--gold)">Dr. John Louis</div><p style="font-size:.8rem;opacity:.8">Menschen A1.1 · Modul 1 · practice platform</p></footer>
+<button id="fab" onclick="togChat()">🤖</button>
+<div id="chat"><div class="chh"><span>🤖 Apex – Assistent</span><button onclick="togChat()" style="background:0;color:#fff;font-size:1.2rem">×</button></div>
+<div id="msgs"><div class="m bot">Hallo! Ich bin Apex. Frag mich etwas (z. B. „Wie heißt du?“, „du oder Sie?“, „Hilfe“) oder drück das Mikrofon!</div></div>
+<div class="cin"><input id="ci" placeholder="Schreib hier …" onkeypress="if(event.key=='Enter')sendChat()"><button class="mic" id="mic" onclick="togMic()">🎤</button><button onclick="sendChat()">➤</button></div></div>
+<div class="mo" id="pm"><div class="mod"><h2>🔐 Create a protected file</h2><p style="font-size:.85rem;color:var(--slate)">Students must enter these credentials to open the file.</p>
+<label>File title</label><input id="pt" value="Deutsch A1 Unit 1 - Test"><label>Username</label><input id="pu" value="student"><label>Password</label><input id="pp" type="password" value="1234">
+<div style="display:flex;gap:.5rem;margin-top:1.2rem;justify-content:flex-end"><button class="btn" style="background:#eef2f8;color:var(--navy)" onclick="pm.classList.remove('v')">Cancel</button><button class="btn" onclick="genP()">Generate</button></div></div></div>
+<div id="cap"><div class="cd"></div><div class="ce"></div></div><div id="wordTip"></div><div id="praise"></div>
+<button id="snd" onclick="togSnd()">🔔 Sound: ON</button>
+<script>
+const DR=`hallo=hello
+ich=I
+du=you (informal)
+sie=you (formal) / she
+er=he
+wer=who
+wie=how / what
+woher=where from
+was=what
+und=and
+aus=from
+nein=no
+ja=yes
+auch=also
+danke=thanks
+bitte=please
+sehr=very
+gut=good
+nicht=not
+so=so
+es=it
+geht=goes / is going
+heiße=am called
+heißt=is called
+heißen=are called
+komme=come
+kommst=come (du)
+kommt=comes
+kommen=come (Sie)
+bin=am
+bist=are (du)
+ist=is
+sind=are (Sie)
+das=this / that
+name=name
+vorname=first name
+familienname=surname
+mein=my
+frau=Mrs / woman
+herr=Mr
+guten=good
+gute=good
+tag=day
+morgen=morning
+abend=evening
+nacht=night
+auf=on / at
+wiedersehen=see again
+tschüs=bye
+land=country
+länder=countries
+deutschland=Germany
+österreich=Austria
+schweiz=Switzerland
+türkei=Turkey
+frankreich=France
+spanien=Spain
+italien=Italy
+russland=Russia
+iran=Iran
+brasilien=Brazil
+portugal=Portugal
+die=the
+der=the
+dem=the
+dir=to you (du)
+ihnen=to you (Sie)
+ihr=your
+wiederholen=repeat
+alphabet=alphabet
+buchstabieren=to spell
+ordnen=match / arrange
+ergänzen=complete
+kreuzen=tick
+hören=listen
+sprechen=speak
+nach=after
+satzmelodie=sentence melody
+aussagen=statements
+rückfragen=follow-up questions
+fragen=questions
+antworten=answers
+richtig=correct
+markieren=mark
+schreiben=write
+sätze=sentences
+namen=names
+welche=which
+oder=or
+wo=where
+mit=with
+bei=with / for
+regel=rule
+nein,=no`;
+const D={};DR.split('\n').forEach(l=>{const i=l.indexOf('=');if(i>0)D[l.slice(0,i).trim()]=l.slice(i+1).trim().toUpperCase()});
+const deac=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss');
+function look(r){let w=r.toLowerCase().trim();if(D[w])return D[w];for(const t of[w.slice(0,-1),w.slice(0,-2)])if(t.length>2&&D[t])return D[t];return''}
+/* ---------- DATA ---------- */
+const M=(id,q,o,c,x)=>({id,q,o,c,x:x||''}),T=(id,q,c,x)=>({id,q,c,x:x||''});
+const SDJ=['du','Sie'],G=['Guten Abend','Guten Morgen','Gute Nacht','Auf Wiedersehen','Tschüs','Hallo'];
+const WB1=['heiße','du','Hallo','heißt','ich','wer','wie'],LA=['↘','↗'];
+const CO=['Deutschland','Frankreich','Österreich','die Schweiz','die Türkei'];
+const Q4=['Wie heißt du?','Woher kommst du?','Und wer ist das?','Wie geht es Ihnen?'];
+const SC=(a,b)=>`<div class="cg">${a.map(c=>`<div class="card" data-say="${c[2]||c[1]}" data-en="${c[3]||''}" onclick="sp(this)"><div class="e">${c[0]}</div><b>${c[1]}</b>${c[3]?`<span class="en">${c[3]}</span>`:''}</div>`).join('')}</div>`;
+const AU=(l)=>l.map((x,i)=>`<button class="btn" data-say="${x[0]}" data-en="${x[1]||''}" onclick="sp(this)">▶ ${x[2]||'Audio '+'abcd'[i]}</button>`).join(' ');
+const EX=[
+{p:'b6',n:1,t:'Ordnen Sie zu.',c:'Strukturen',en:'Match the words to the gaps.',h:'<b>heiße | du | Hallo | heißt | ich | wer | wie</b><br>■ Hallo! Ich bin Wiebke. Und ___ bist ___? ▲ ___, ___ bin Stefan.<br>■ Ich heiße René. Und ___ ___ du? ▲ Ich ___ Alfred.',qs:[
+M('1a','Und ___ bist du?',WB1,'wer'),M('1b','Und wer bist ___?',WB1,'du'),M('1c','___, ich bin Stefan.',WB1,'Hallo'),M('1d','Hallo, ___ bin Stefan.',WB1,'ich'),M('1e','Ich heiße René. Und ___ heißt du?',WB1,'wie'),M('1f','Und wie ___ du?',WB1,'heißt'),M('1g','Ich ___ Alfred.',WB1,'heiße')]},
+{p:'b6',n:2,t:'Sortieren Sie.',c:'Kommunikation',en:'Put the conversation in order. Line 1 is given: "Hallo! Ich heiße Roberto, und wer bist du?"',h:'Which line comes next?',qs:(()=>{const S=['Ich heiße Melanie.','Und woher kommst du? Aus Deutschland?','Ja, ich komme aus Deutschland. Und woher kommst du, Roberto? Aus Portugal?','Nein, ich komme aus Brasilien.','Aus Brasilien? Wow!','Hallo! Ich heiße Roberto, und wer bist du?'];return[2,3,4,5,6].map(k=>M('2'+k,'Zeile '+k+'?',S,S[k-2]))})()},
+{p:'b6',n:3,t:'Ordnen Sie zu.',c:'Strukturen',en:'Match. Example: a Wie → heißt du?',h:'a Wie – <b>heißt du?</b> (Beispiel)',qs:(()=>{const E=['bin Pedro.','kommst du?','aus der Schweiz.','heißt du?','bist du?','Sandra.'];return[['b','Ich heiße','Sandra.'],['c','Woher','kommst du?'],['d','Ich komme','aus der Schweiz.'],['e','Wer','bist du?'],['f','Ich','bin Pedro.']].map(r=>M('3'+r[0],r[0]+' '+r[1]+' …',E,r[2]))})()},
+{p:'b6',n:4,t:'Ergänzen Sie.',c:'Strukturen',en:'Complete the dialogues.',h:'a ■ Hallo! Ich bin Simon. ___ heißt du? ▲ Ich ___ Steffi. ■ Und ___ kommst ___? Aus Österreich? ▲ Nein, ich ___ aus Deutschland.<br>b ■ Hallo! Ich bin Sofia, ___ wer ___ du? ▲ ___ heiße Philipp. ■ Und woher ___ du? ▲ Ich komme ___ der Schweiz.',qs:[
+T('4a','a: Hallo! Ich bin Simon. ___ heißt du?','Wie'),T('4b','a: Ich ___ Steffi.','heiße'),T('4c','a: Und ___ kommst du?','woher'),T('4d','a: Und woher kommst ___?','du'),T('4e','a: Nein, ich ___ aus Deutschland.','komme'),
+T('4f','b: Ich bin Sofia, ___ wer bist du?','und'),T('4g','b: … und wer ___ du?','bist'),T('4h','b: ___ heiße Philipp.','Ich'),T('4i','b: Und woher ___ du?','kommst'),T('4j','b: Ich komme ___ der Schweiz.','aus')]},
+{p:'b6',n:5,t:'Länder',c:'Wörter',en:'a) Which country fits? b) Partner task: find typical photos, write country names on cards; your partner matches them. (Example: C Stephansdom = Österreich)',h:SC([['🏛️','Brandenburger Tor','Brandenburger Tor'],['🗼','Eiffelturm','Eiffelturm'],['⛪','Stephansdom','Stephansdom'],['🏔️','Matterhorn','Matterhorn'],['🕌','Hagia Sophia','Hagia Sophia']]),qs:[
+M('5a','A Brandenburger Tor',CO,'Deutschland'),M('5b','B Eiffelturm',CO,'Frankreich'),M('5d','D Matterhorn',CO,'die Schweiz'),M('5e','E Hagia Sophia',CO,'die Türkei')]},
+{p:'b7',n:6,t:'du oder Sie?',c:'Kommunikation',en:'a) Match the pictures. Example: picture 1 = du. b) Complete and compare: du = you, Sie = you. Write how it works in your language.',h:SC([['☕👫','① Freunde im Café','Freunde im Café'],['🍽️','② Gast und Kellnerin','Gast und Kellnerin'],['👨‍👩‍👧','③ Familie am Tisch','Familie am Tisch'],['🏢','④ Anmeldung / Empfang','Anmeldung am Empfang']])+'<table class="tb"><tr><th>Deutsch</th><th>Englisch</th></tr><tr><td>du</td><td>you</td></tr><tr><td>Sie</td><td>you</td></tr></table><textarea data-k="n6" placeholder="Meine Sprache oder andere Sprachen …" oninput="note(this)"></textarea>',qs:[
+M('6b','Bild 2: Gast und Kellnerin',SDJ,'Sie'),M('6c','Bild 3: Familie am Tisch',SDJ,'du'),M('6d','Bild 4: Anmeldung',SDJ,'Sie')]},
+{p:'b7',n:7,t:'du oder Sie? Kreuzen Sie an.',c:'Kommunikation',en:'Tick du or Sie. Example: a Woher kommen Sie, Herr Svendson?',h:'a Woher kommen <b>Sie</b>, Herr Svendson? (Beispiel)',qs:[
+M('7b','b Hallo, ich bin Tine. Und wer bist …?',SDJ,'du'),M('7c','c Kolja, woher kommst …?',SDJ,'du'),M('7d','d Frau Klein, woher kommen …?',SDJ,'Sie'),M('7e','e Woher kommst …, Shema?',SDJ,'du')]},
+{p:'b7',n:8,t:'Ergänzen Sie.',c:'Strukturen',en:'Add the verb endings. Example: Woher kommst du?',h:'Endings: e · st · t · en',qs:[
+T('8a','a: Ich komm__ aus Spanien.','e'),T('8b','a: Ich komm__ aus dem Iran.','e'),T('8c','b: Ich heiß__ Maria.','e'),T('8d','b: Und wie heiß__ du?','t'),T('8e','b: Ich heiß__ Michael.','e'),T('8f','c: Frau Matard, woher komm__ Sie?','en'),T('8g','c: Nein, ich komm__ aus der Schweiz.','e')]},
+{p:'b7',n:9,t:'Schreiben Sie Sätze zu den Fotos.',c:'Strukturen',en:'Write sentences. Example: A Das ist Philipp Lahm. Er kommt aus Deutschland.',h:SC([['⚽','A Philipp Lahm, Deutschland',''],['🎼','B Wolfgang Amadeus Mozart, Österreich',''],['👑','C Prinz Felipe, Spanien',''],['🎾','D Martina Hingis, Schweiz','']]),qs:[
+T('9b','B: Mozart, Österreich','Das ist Wolfgang Amadeus Mozart. Er kommt aus Österreich.'),T('9c','C: Prinz Felipe, Spanien','Das ist Prinz Felipe. Er kommt aus Spanien.'),T('9d','D: Martina Hingis, Schweiz','Das ist Martina Hingis. Sie kommt aus der Schweiz.')]},
+{p:'b8',n:10,t:'Ergänzen Sie und markieren Sie die Endungen.',c:'Strukturen · Entdecken',en:'Complete the table and mark the endings.',h:'<table class="tb"><tr><th></th><th>heißen</th><th>kommen</th><th>sein</th></tr><tr><td>ich</td><td>heiß<u>e</u></td><td>komm<u>e</u></td><td>bin</td></tr><tr><td>du</td><td>heiß<u>t</u></td><td>komm<u>st</u></td><td>bist</td></tr><tr><td>Sie</td><td>heiß<u>en</u></td><td>komm<u>en</u></td><td>sind</td></tr><tr><td>er/sie</td><td>heiß<u>t</u></td><td>komm<u>t</u></td><td>ist</td></tr></table>',qs:[
+T('10a','du ___ (heißen)','heißt'),T('10b','Sie ___ (heißen)','heißen'),T('10c','er/sie ___ (heißen)','heißt'),T('10d','ich ___ (kommen)','komme'),T('10e','du ___ (kommen)','kommst'),T('10f','Sie ___ (kommen)','kommen'),T('10g','er/sie ___ (kommen)','kommt'),T('10h','du ___ (sein)','bist'),T('10i','er/sie ___ (sein)','ist')]},
+{p:'b8',n:11,t:'Was ist richtig? Markieren Sie.',c:'Strukturen',en:'Choose the correct form. Example: Wer ist das?',h:'a Wer <b>ist</b> das? (Beispiel)',qs:[
+M('11b','b Das ___ Frau Wachter.',['bin','sind','ist'],'ist'),M('11c','c Woher ___ Sie?',['komme','kommst','kommen'],'kommen'),M('11d','d Peter ___ aus Spanien.',['komme','kommst','kommt'],'kommt'),M('11e','e Woher ___ Frau Wallander?',['kommst','kommt','kommen'],'kommt')]},
+{p:'b8',n:12,t:"Wie geht's? Ordnen Sie zu.",c:'Kommunikation',en:'Match the smileys. Example: 🙂 = Auch gut.',h:'Nicht so gut. | Sehr gut, danke. | <s>Auch gut.</s> | Es geht. | Gut, danke.',qs:(()=>{const P=['Nicht so gut.','Sehr gut, danke.','Es geht.','Gut, danke.'];return[['12a','a 😊😊','Sehr gut, danke.'],['12c','c 😐','Es geht.'],['12d','d 😟','Nicht so gut.']].map(r=>M(r[0],r[1],P,r[2]))})()},
+{p:'b8',n:13,t:'Ergänzen Sie.',c:'Kommunikation',en:'Complete the dialogues. Example: Guten Tag Herr Stein! Wie geht es Ihnen?',h:'Und wie geht es dir? | Und Ihnen? | <s>Wie geht es Ihnen?</s> | Wie geht’s?',qs:(()=>{const P=['Und wie geht es dir?','Und Ihnen?',"Wie geht’s?"];return[M('13a','a: Gut, danke. ___ – Auch gut.',P,'Und Ihnen?'),M('13b','b: Hallo Svenja! ___',P,"Wie geht’s?"),M('13c','b: Sehr gut! ___ – Ach, nicht so gut.',P,'Und wie geht es dir?')]})()},
+{p:'b8',n:14,t:'Welche Namen hören Sie? Notieren Sie.',c:'Hören',en:'Which names do you hear? (Audio 1 02 was not supplied – the browser voice reads names from the unit.)',h:AU([['Svenja','',''],['Philipp'],['Kolja'],['Shema']]),qs:[T('14a','a','Svenja'),T('14b','b','Philipp'),T('14c','c','Kolja'),T('14d','d','Shema')]},
+{p:'b8',n:15,t:'Begrüßung und Abschied – Markieren Sie und ordnen Sie zu.',c:'Kommunikation',en:'Mark the greetings in the word snake, then match. Examples: b Guten Tag, e Hallo.',h:'<div class="snake" id="snk"></div><button class="btn" onclick="snk.classList.toggle(\'sol\')">💡 Solution</button>'+SC([['🌙','a Gute Nacht? '],['🤝','b Guten Tag (Beispiel)'],['🚪','c …'],['🤝','d …'],['🚴','e Hallo (Beispiel)'],['🕯️','f …']]),qs:[
+M('15a','a 🌙 (night, lamp)',G,'Gute Nacht'.replace('Gute Nacht','Gute Nacht')),M('15c','c 🚪 (at the door)',G,'Tschüs'),M('15d','d 🤝 (formal handshake)',G,'Auf Wiedersehen'),M('15f','f 🕯️ (restaurant)',G,'Guten Abend')]},
+{p:'h',n:1,t:'Wie heißt du?',c:'Hören',en:'a) Complete the questions with wie, woher or wer. b) Match the answers.',h:'1 ■ Wie heißt du? ▲ Mein Name ist Miguel Muñoz. (Beispiel)<br>2 ■ ___ kommst du? 3 ■ Und ___ ist das? 4 ■ Hallo, Frau Burgos. ___ geht es Ihnen?',qs:(()=>{const W=['wie','woher','wer'],A=['Ich heiße Miguel.','Aus Spanien.','Ich komme aus Spanien.','Das ist Frau Burgos.','Das ist Anna Burgos.','Gut, danke. Und Ihnen?','Danke, gut.'],R=[0,1,1,2,2,3,3];return[M('h1a','2 ■ ___ kommst du?',W,'woher'),M('h1b','3 ■ Und ___ ist das?',W,'wer'),M('h1c','4 ■ ___ geht es Ihnen?',W,'wie')].concat(A.map((a,i)=>M('h1x'+i,'Antwort: „'+a+'“',Q4,Q4[R[i]])))})()},
+{p:'h',n:2,t:'Hören Sie und kreuzen Sie an.',c:'Hören',en:'Listen and tick. TIPP: read the questions first, then listen. (Audio 1 03–05 not supplied: browser voice reads a matching script.)',h:AU([['Guten Tag, Frau Talipa. Woher kommen Sie? – Ich komme aus Russland.','Hello Ms Talipa. Where are you from? – I come from Russia.'],['Hallo Laura, wie geht es dir? – Es geht.','Hi Laura, how are you? – So-so.'],['Wie heißt du? – Ich heiße Aljoscha. A, L, J, O, S, C, H, A.','What is your name? – Aljoscha, spelled out.']]),qs:[
+M('h2a','a Woher kommt Frau Talipa?',['🇦🇹 aus Österreich','🇪🇸 aus Spanien','🇷🇺 aus Russland'],'🇷🇺 aus Russland'),M('h2b','b Wie geht es Laura?',['😊😊 Sehr gut.','🙂 Gut.','😐 Es geht.'],'😐 Es geht.'),M('h2c','c Welcher Name passt?',['Alioscha','Aliosha','Aljoscha'],'Aljoscha')]},
+{p:'a',n:1,t:'Hören Sie und sprechen Sie nach.',c:'Aussprache · Satzmelodie',en:'Listen and repeat. Click a line to hear it, then use 🎤 in the chat to speak.',h:SC([['↘','Wie heißt du?','Wie heißt du?'],['↘','Ich heiße Paco.','Ich heiße Paco.'],['↗','Und wer bist du?','Und wer bist du?'],['↘','Ich bin Nicole.','Ich bin Nicole.']]),qs:[]},
+{p:'a',n:2,t:'Ergänzen Sie die Regel: ↗ oder ↘.',c:'Aussprache · Regel',en:'Complete the rule: rising or falling.',h:'Wie ist die Satzmelodie …?',qs:[M('a2a','bei Aussagen (Ich heiße Paco.)',LA,'↘'),M('a2b','bei W-Fragen (Wie heißt du?)',LA,'↘'),M('a2c','bei Rückfragen (Und wer bist du?)',LA,'↗')]},
+{p:'a',n:3,t:'Hören Sie und ergänzen Sie ↘ oder ↗.',c:'Aussprache',en:'Listen and add the arrow, then speak with a partner.',h:AU([['Hallo. Hallo, Paco. Wie geht es dir? Danke, gut. Und dir?','Hello. Hello, Paco. How are you? Thanks, good. And you?','▶ Dialog']]),qs:[
+M('a3a','■ Hallo. __',LA,'↘'),M('a3b','▲ Hallo, Paco. __',LA,'↘'),M('a3c','Wie geht es dir? __',LA,'↘'),M('a3d','■ Danke, __ (Pause)',LA,'↘|↗','Both are possible after a comma.'),M('a3e','gut. __',LA,'↘'),M('a3f','Und dir? __',LA,'↗')]},
+{p:'t',n:1,t:'Was passt zusammen? Ordnen Sie zu.',c:'Wörter',en:'Example: Guten Tag. (4 points)',a:'W',h:'Abend | Morgen | Auf | Guten | Nacht | Gute | Wiedersehen',qs:(()=>{const W=['Abend','Morgen','Nacht','Wiedersehen'];return[M('t1a','🌙 Gute ___',W,'Nacht'),M('t1b','👋 Auf ___',W,'Wiedersehen'),M('t1c','🌆 Guten ___',W,'Abend'),M('t1d','🌅 Guten ___',W,'Morgen')]})()},
+{p:'t',n:2,t:'Was ist richtig? Kreuzen Sie an.',c:'Wörter',en:'Tick the correct word. (6 points)',a:'W',h:'■ Hallo, wer <b>bist</b> du? (Beispiel)',qs:[M('t2a','▲ Ich ___ Max.',['bin','komme'],'bin'),M('t2b','■ Und der ___? ▲ Wachter.',['Familienname','Vorname'],'Familienname'),M('t2c','■ ___ kommst du?',['Woher','Wie'],'Woher'),M('t2d','▲ ___ Österreich.',['Aus','Aus dem'],'Aus'),M('t2e','■ Und ___ geht es dir?',['was','wie'],'wie'),M('t2f','▲ ___',['Nein.','Sehr gut!'],'Sehr gut!')]},
+{p:'t',n:3,t:'Ergänzen Sie die Verben in der richtigen Form.',c:'Strukturen',en:'Write the correct verb form. (9 points)',a:'S',h:'Beispiel: Wie heißt du? (heißen)',qs:[T('t3a','a ▲ Ich ___ Marie. (heißen)','heiße'),T('t3b','■ Und woher ___ du? (kommen)','kommst'),T('t3c','b ▲ Und wie ___ Sie? (heißen)','heißen'),T('t3d','▲ Woher ___ Sie? (kommen)','kommen'),T('t3e','■ Ich ___ aus Deutschland. (kommen)','komme'),T('t3f','c ▲ Wer ___ du? (sein)','bist'),T('t3g','■ Ich ___ Paco. (sein)','bin'),T('t3h','d ▲ Wer ___ das? (sein)','ist'),T('t3i','■ Frau Delgado. Sie ___ aus Spanien. (kommen)','kommt')]},
+{p:'t',n:4,t:'Ergänzen Sie.',c:'Kommunikation',en:'Complete the dialogues. (7 points)',a:'K',h:'a ■ Hallo Susan, wie geht es dir? ▲ ___ 🙂 Und ___? (du) ■ ___ 🙂<br>b ■ Guten Morgen Herr Bux, ___? ▲ ___ 😟 Und ___? (Sie) ■ ___ 😊😊',qs:[T('t4a','a ▲ 🙂 (answer)','Gut, danke.|Gut|Danke, gut|Gut danke'),T('t4b','a Und ___? (du)','dir'),T('t4c','a ■ 🙂 (answer)','Auch gut.|Gut|Gut, danke|Danke, gut'),T('t4d','b ■ Guten Morgen Herr Bux, ___?','Wie geht es Ihnen?'),T('t4e','b ▲ 😟 (answer)','Nicht so gut.|Nicht gut'),T('t4f','b Und ___? (Sie)','Ihnen'),T('t4g','b ■ 😊😊 (answer)','Sehr gut.|Sehr gut, danke|Danke, sehr gut')]},
+{p:'t',n:5,t:'Ordnen Sie und schreiben Sie Gespräche.',c:'Kommunikation',en:'Match the reply to each opening line. Example: Ich bin Elisa, und du? – Ich heiße Johanna. (8 points, 2 per dialogue)',a:'K',pt:2,h:'',qs:(()=>{const R=['Wie bitte? Obolanski?','Aus der Türkei.','Nein, mein Name ist Koch.','Sehr gut. Und dir?'];return[['Hallo, ich heiße Oborowski.',0],['Ich komme aus Italien, und du?',1],['Sind Sie Frau Rode?',2],["Wie geht’s?",3]].map((r,i)=>M('t5'+i,'■ '+r[0]+' ▲ …',R,R[r[1]]))})()}];
+const SNAKE='ichhalloausneingutentagwoheraufwiedersehenichgutenachtesgehtfraudutschüswiegutenabendheißt';
+const SOLS=['hallo','gutentag','aufwiedersehen','gutenacht','tschüs','gutenabend'];
+const V=[['Begrüßung und Abschied',[['Hallo','hello','A: Servus / Grüß dich · CH: Hoi / Sali / Salü'],['Guten Morgen','good morning'],['Guten Tag','good day','A: Grüß Gott · CH: Grüezi'],['Guten Abend','good evening'],['Gute Nacht','good night'],['Auf Wiedersehen','goodbye','CH: Adieu'],['Tschüs','bye','A: Servus / Baba · CH: Adieu / Ade / Adie']]],['Name',[['Ich heiße … / Ich bin …','my name is … / I am …'],['Mein Name ist …','my name is …'],['Das ist …','this is …'],['Wer …?','who …?'],['Wie …?','how / what …?']]],['Personalien',[['die Frau, -en','woman / Mrs'],['der Herr, -en','man / Mr'],['der Name, -n','name'],['der Vorname, -n','first name'],['der Familienname, -n','surname']]],['Herkunft',[['Woher …?','where from …?'],['kommen aus …','to come from …'],['aus …','from …']]],['Länder',[['das Land, ¨-er','country'],['Deutschland','Germany'],['Österreich','Austria'],['die Schweiz','Switzerland']]],['Befinden',[["Wie geht’s?",'how are you?'],['sehr gut','very good'],['gut','good'],['es geht','so-so'],['nicht so gut','not so good']]],['Weitere wichtige Wörter',[['das Alphabet, -e','alphabet'],['buchstabieren','to spell'],['auch','also'],['danke','thank you'],['ja','yes'],['nein','no'],['sehr','very'],['und','and']]]];
+const FL=V.flatMap(g=>g[1]);
+const VQ=FL.filter((_,i)=>i%3==0).map((w,j)=>{const i=FL.indexOf(w),n=FL.length,o=[w[1],FL[(i+7)%n][1],FL[(i+13)%n][1]];return M('v'+j,'What does „'+w[0]+'“ mean?',o.slice(j%3).concat(o.slice(0,j%3)),w[1])});
+const ALL=EX.flatMap(e=>e.qs.map(q=>Object.assign(q,{a:e.a,p:q.p||e.pt||1}))).concat(VQ),QM={};ALL.forEach(q=>QM[q.id]=q);
+/* ---------- STATE ---------- */
+let tab='b',sub='b6',mode='practice',done=false,S={},N={},hover=true,snd=true,ac=null,rec=null,recing=false,KEY='apexDeU1';
+const TABS=[['b','🏋️ Basistraining'],['h','🎧 Training: Hören'],['a','🗣️ Aussprache'],['t','📝 Test'],['v','📚 Lernwortschatz']];
+const TT={b:['Basistraining','Exercises 1–15 (pages 6–8).'],h:['Training: Hören','Read the questions first, then listen.'],a:['Training: Aussprache','Satzmelodie: ↘ falling · ↗ rising.'],t:['Test','36 points · traffic-light result at the end.'],v:['Lernwortschatz','Click a word to hear it and see the meaning.']};
+const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const norm=s=>deac(String(s).toLowerCase()).replace(/[.,!?;:↘↗„“]/g,'').replace(/\s+/g,' ').trim();
+const page=()=>tab==='b'?sub:tab,cq=()=>tab==='v'?VQ:EX.filter(e=>e.p===page()).flatMap(e=>e.qs);
+/* ---------- UTIL ---------- */
+function ia(){if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}
+function beep(ok){if(!snd)return;ia();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.connect(g);g.connect(ac.destination);o.type=ok?'sine':'sawtooth';o.frequency.setValueAtTime(ok?880:250,t);o.frequency.exponentialRampToValueAtTime(ok?1320:150,t+.15);g.gain.setValueAtTime(.1,t);g.gain.exponentialRampToValueAtTime(.01,t+.3);o.start();o.stop(t+.3)}
+function togSnd(){snd=!snd;$('snd').textContent=snd?'🔔 Sound: ON':'🔕 Sound: OFF';if(snd)beep(1)}
+function togEN(){document.body.classList.toggle('show-en');$('enB').textContent='🇬🇧 English: '+(document.body.classList.contains('show-en')?'ON':'OFF')}
+function togHover(){hover=!hover;document.body.classList.toggle('no-hover',!hover);$('hvB').textContent='🔍 Translate: '+(hover?'ON':'OFF');$('hvB').classList.toggle('off',!hover);if(!hover)$('wordTip').classList.remove('show');render()}
+function praise(t,k){const p=$('praise');p.textContent=t;p.className='show '+k;clearTimeout(p._t);p._t=setTimeout(()=>p.className='',1500)}
+function say(t,en){const c=$('cap');c.querySelector('.cd').textContent=t||'';c.querySelector('.ce').textContent=en||'';c.style.display='block';clearTimeout(window._ct);window._ct=setTimeout(()=>c.style.display='none',6000);
+if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=parseFloat($('rate').value)||.85;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('de'));if(v)u.voice=v;speechSynthesis.speak(u)}
+const sp=el=>say(el.dataset.say,el.dataset.en);
+function save(){try{localStorage.setItem(KEY,JSON.stringify({S,N}))}catch(e){}}
+function note(el){N[el.dataset.k]=el.value;save()}
+/* ---------- hover translation ---------- */
+const TIP=$('wordTip');let pinned=false;
+function showTip(w,en,x,y){if(!en)return;TIP.innerHTML=esc(en)+'<small>'+esc(w)+'</small>';TIP.classList.add('show');mv(x,y)}
+function mv(x,y){let l=x+16,t=y+20;if(l+TIP.offsetWidth>innerWidth-8)l=x-TIP.offsetWidth-16;if(t+TIP.offsetHeight>innerHeight-8)t=y-TIP.offsetHeight-16;TIP.style.left=Math.max(8,l)+'px';TIP.style.top=Math.max(8,t)+'px'}
+document.addEventListener('mouseover',e=>{if(!hover||pinned)return;const t=e.target.closest&&e.target.closest('.tw');if(!t){TIP.classList.remove('show');return}showTip(t.textContent,t.dataset.en,e.clientX,e.clientY)});
+document.addEventListener('mousemove',e=>{if(TIP.classList.contains('show')&&!pinned)mv(e.clientX,e.clientY)});
+document.addEventListener('click',e=>{if(!hover)return;const t=e.target.closest&&e.target.closest('.tw');if(!t)return;const r=t.getBoundingClientRect();pinned=true;showTip(t.textContent,t.dataset.en,r.left+r.width/2,r.bottom);say(t.textContent,t.dataset.en);clearTimeout(window._tp);window._tp=setTimeout(()=>{pinned=false;TIP.classList.remove('show')},2600)},true);
+function wrap(root){if(!hover)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){const p=n.parentNode;if(!n.nodeValue.trim()||/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(p.nodeName)||p.closest('.en-sub,.tw,.en,.snake'))return 2;return 1}}),ns=[];while(w.nextNode())ns.push(w.currentNode);
+const RE=/[A-Za-zÀ-ÖØ-öø-ÿ]+/g;ns.forEach(n=>{const s=n.nodeValue,f=document.createDocumentFragment();let m,l=0,found=0;RE.lastIndex=0;while((m=RE.exec(s))){const en=look(m[0]);if(!en)continue;found=1;if(m.index>l)f.appendChild(document.createTextNode(s.slice(l,m.index)));const sp=document.createElement('span');sp.className='tw';sp.dataset.en=en;sp.textContent=m[0];f.appendChild(sp);l=m.index+m[0].length}
+if(found){if(l<s.length)f.appendChild(document.createTextNode(s.slice(l)));n.parentNode.replaceChild(f,n)}})}
+/* ---------- render ---------- */
+function setMode(m){mode=m;done=false;document.querySelectorAll('.mb').forEach(b=>b.classList.toggle('active',b.dataset.m===m));$('mh').textContent=m==='practice'?'Practice mode: sounds and instant correction.':'Test mode: no help. Correction after you submit.';render()}
+function switchTab(t){tab=t;done=false;$('res').style.display='none';render();scrollTo(0,0)}
+function render(){const a=$('area');let h='';
+if(tab==='b')h+=`<div class="sub">${[['b6','Seite 6 · 1–5'],['b7','Seite 7 · 6–9'],['b8','Seite 8 · 10–15']].map(s=>`<button class="st ${sub===s[0]?'active':''}" onclick="sub='${s[0]}';done=false;render()">${s[1]}</button>`).join('')}</div>`;
+document.querySelectorAll('.ct').forEach(b=>b.classList.toggle('active',b.dataset.t===tab));
+if(tab==='v')h+=rv();else EX.filter(e=>e.p===page()).forEach(e=>{h+=`<section class="ex"><h3><span class="num">${e.n}</span>${esc(e.t)}<span class="chip">${esc(e.c)}</span></h3><div class="ins">${e.h||''}<div class="en-sub">${esc(e.en)}</div></div>`;e.qs.forEach((q,i)=>h+=rq(q,i));h+='</section>'});
+a.innerHTML=h;const sn=$('snk');if(sn){sn.innerHTML=[...SNAKE].map((c,i)=>`<span data-i="${i}" onclick="this.classList.toggle('hl')">${c}</span>`).join('');SOLS.forEach(s=>{const i=SNAKE.indexOf(s);for(let k=i;k<i+s.length;k++)sn.children[k].classList.add('s')})}
+a.querySelectorAll('textarea').forEach(t=>t.value=N[t.dataset.k]||'');
+$('st').textContent=TT[tab][0];$('sht').textContent=TT[tab][1];wrap(a);prog()}
+function rv(){let h=`<div class="ins"><button class="btn" data-say="Lernen Sie Fragen und Antworten zusammen. Wie geht es dir? Danke, gut. Wie heißen Sie? Ich bin …" data-en="Learn questions and answers together." onclick="sp(this)">🔊 TIPP</button> Lernen Sie Fragen und Antworten zusammen: <i>Wie geht es dir? – Danke, gut. Wie heißen Sie? – Ich bin …</i></div>`;
+V.forEach(g=>{h+=`<h3 style="margin:1rem 0 .4rem;color:var(--navy)">${esc(g[0])}</h3><div class="cg">${g[1].map(w=>`<div class="card" data-say="${esc(w[0])}" data-en="${esc(w[1].toUpperCase())}" onclick="sp(this)"><b>${esc(w[0])}</b><span class="en">${esc(w[1])}</span>${w[2]?`<small>${esc(w[2])}</small>`:''}</div>`).join('')}</div>`});
+h+=`<h3>1 Wie heißen die Wörter in Ihrer Sprache? Übersetzen Sie.</h3><textarea data-k="v1" placeholder="Meine Übersetzungen …" oninput="note(this)"></textarea><h3 style="margin-top:.8rem">2 Welche Wörter möchten Sie noch lernen? Notieren Sie.</h3><textarea data-k="v2" placeholder="Meine Wörter …" oninput="note(this)"></textarea><h3 style="margin:1rem 0 .5rem">✍️ Quiz</h3>`;
+VQ.forEach((q,i)=>h+=rq(q,i));return h}
+function rq(q,i){const s=S[q.id]||{},fb=(mode==='practice'||done)&&s.answered,st=s.answered?(fb?(s.ok?'correct':'wrong'):'answered'):'';
+let h=`<article class="q ${fb?st:''}" id="c-${q.id}"><div class="qh" onclick="$('c-${q.id}').classList.toggle('open')"><span class="qn">${i+1}</span><span class="ql">${esc(q.q)}</span><button class="sp" data-say="${esc(q.q.replace(/[_■▲]+/g,' ').replace(/\s+/g,' '))}" onclick="event.stopPropagation();sp(this)">🔊</button><span class="qs ${fb?st:''}">${s.answered?(fb?(s.ok?'✔ richtig':'✘ falsch'):'answered'):'to do'}</span></div><div class="qb">`;
+if(q.o){h+='<ul class="ch">'+q.o.map((o,j)=>{const pk=s.u===o,al=q.c.split('|'),cl=fb?(al.includes(o)?'sc':(pk?'pw2':'')):(pk?'pc':'');return`<li><button class="${cl}" ${fb?'disabled':''} onclick="A('${q.id}',${j})"><b>${String.fromCharCode(65+j)}</b><span>${esc(o)}</span></button></li>`}).join('')+'</ul>'}
+else h+=`<div class="ig"><input id="i-${q.id}" placeholder="Deine Antwort …" value="${esc(s.u||'')}" ${fb?'disabled':''} onkeypress="if(event.key=='Enter')C('${q.id}')">${fb?'':`<button class="btn" onclick="C('${q.id}')">Check</button>`}</div>`;
+if(fb)h+=`<div class="fb ${s.ok?'correct':'wrong'}"><b>${s.ok?'✅ Bravo!':'❌ Try again next time'}</b>${q.x?esc(q.x)+'<br>':''}${s.ok?'':'Richtig: <b>'+esc(q.c.split('|')[0])+'</b>'}</div>`;
+return h+'</div></article>'}
+function A(id,j){const q=QM[id];fin(id,q.c.split('|').includes(q.o[j]),q.o[j])}
+function C(id){const el=$('i-'+id),q=QM[id];if(!el||!el.value.trim())return;fin(id,q.c.split('|').some(c=>norm(c)===norm(el.value)),el.value.trim())}
+function fin(id,ok,u){if((S[id]||{}).answered)return;S[id]={answered:true,ok,u};
+if(mode==='practice'){beep(ok);const m=ok?['Bravo!','Sehr gut!','Super!','Prima!']:['Nicht richtig.','Fast!','Versuch es nochmal.'];const t=m[Math.floor(Math.random()*m.length)];praise(t,ok?'good':'bad');say(t,ok?'Well done!':'Not correct.')}
+save();render();const c=$('c-'+id);if(c)c.classList.add('open')}
+function prog(){const q=cq(),d=q.filter(x=>(S[x.id]||{}).answered).length;$('pl').textContent=d+' / '+q.length+' done';$('pf').style.width=(q.length?d/q.length*100:0)+'%';$('hp').textContent=d+' / '+q.length}
+function submitTest(){done=true;const q=cq(),mx=q.reduce((a,x)=>a+x.p,0),got=q.reduce((a,x)=>a+((S[x.id]||{}).ok?x.p:0),0);$('fs').textContent=got+' / '+mx;$('res').style.display='block';
+let h='';if(tab==='t'){const L={W:['Wörter',5,7],S:['Strukturen',4,7],K:['Kommunikation',7,12]};for(const k in L){const qs=q.filter(x=>x.a===k),g=qs.reduce((a,x)=>a+((S[x.id]||{}).ok?x.p:0),0);h+=`<div>${g<=L[k][1]?'🔴':g<=L[k][2]?'🟡':'🟢'} ${L[k][0]}: ${g}/${qs.reduce((a,x)=>a+x.p,0)}</div>`}}$('amp').innerHTML=h;render()}
+function resetPage(){cq().forEach(q=>delete S[q.id]);done=false;$('res').style.display='none';save();render()}
+function resetAll(){if(!confirm('Delete all progress?'))return;S={};N={};done=false;$('res').style.display='none';save();render()}
+/* ---------- chat ---------- */
+const BOT=[[/tsch|wiedersehen|bye/,'Tschüs! Bis bald!','Bye! See you soon!'],[/hallo|guten|hi\b/,'Hallo! Wie geht es dir?','Hello! How are you?'],[/wie geht/,'Mir geht es sehr gut, danke! Und dir?','I am very well, thanks! And you?'],[/danke/,'Gern geschehen!','You are welcome!'],[/wie hei|name/,'Ich heiße Apex. Und wie heißt du?','My name is Apex. And what is your name?'],[/woher|komm/,'Ich komme aus Deutschland. Und woher kommst du?','I come from Germany. And where do you come from?'],[/du|sie/,'Mit Freunden und Familie sagt man „du“. Mit fremden Personen sagt man „Sie“ – zum Beispiel: Woher kommen Sie, Frau Klein?','Use “du” with friends and family; use “Sie” formally.'],[/verb|heißen|sein|konjug/,'ich heiße/komme/bin · du heißt/kommst/bist · Sie heißen/kommen/sind · er/sie heißt/kommt/ist','Verb forms of heißen, kommen, sein.'],[/melodie|aussprache/,'Aussagen und W-Fragen: Stimme nach unten ↘. Rückfragen: Stimme nach oben ↗.','Statements and W-questions fall; follow-up questions rise.'],[/hilfe|help/,'Ich helfe bei: Begrüßung, du/Sie, Verben, Länder, Satzmelodie.','I can help with greetings, du/Sie, verbs, countries, sentence melody.']];
+function togChat(){$('chat').classList.toggle('open')}
+function sendChat(){const i=$('ci'),t=i.value.trim();if(!t)return;const m=$('msgs');m.innerHTML+=`<div class="m user">${esc(t)}</div>`;i.value='';
+setTimeout(()=>{const l=t.toLowerCase(),r=(BOT.find(b=>b[0].test(l))||[0,'Das habe ich nicht verstanden. Schreib „Hilfe“!','I did not understand. Type “Hilfe”!']);m.innerHTML+=`<div class="m bot">${esc(r[1])}</div>`;m.scrollTop=m.scrollHeight;say(r[1],r[2])},500)}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(SR){rec=new SR();rec.lang='de-DE';rec.onresult=e=>{$('ci').value=e.results[0][0].transcript;sendChat()};rec.onend=rec.onerror=()=>{recing=false;$('mic').style.background=''}}
+function togMic(){if(!rec){alert('Speech recognition is not available. Use Chrome or Edge.');return}if(recing)rec.stop();else{rec.start();recing=true;$('mic').style.background='var(--green)'}}
+/* ---------- protected export ---------- */
+const pm=$('pm'),openP=()=>pm.classList.add('v');
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+async function genP(){const title=$('pt').value,user=$('pu').value.trim().toLowerCase(),pass=$('pp').value;if(!user||!pass){alert('Enter username and password.');return}
+try{const root=document.documentElement.cloneNode(true);['pm','cap','praise','snd','fab','chat','wordTip'].forEach(i=>{const e=root.querySelector('#'+i);if(e)e.remove()});root.querySelector('#area').innerHTML='';
+const html='<!DOCTYPE html>\n'+root.outerHTML.replace('<head>','<head><script>window.APEX_STUDENT=true;<\/script>'),en=new TextEncoder(),salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),
+km=await crypto.subtle.importKey('raw',en.encode(user+'\0'+pass),'PBKDF2',false,['deriveKey']),key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt']),
+ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,en.encode(html))),D={s:b64(salt),i:b64(iv),c:b64(ct)};
+const shell=`<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f0f4f8;font-family:"Segoe UI",sans-serif}.c{background:#fff;border-radius:16px;border-top:6px solid #facc15;padding:28px;width:min(92vw,400px)}input{width:100%;padding:11px;border:1.5px solid #d0d7e6;border-radius:9px;box-sizing:border-box;margin:4px 0 10px}button{width:100%;padding:12px;border:0;border-radius:10px;background:#1a4fd6;color:#fff;font-weight:800}#m{color:#dc2626;margin-top:8px}</style></head><body><form class="c" id="f"><div style="font-size:2rem">🔐</div><h1 style="font-size:1.2rem">${esc(title)}</h1><label>Username</label><input id="u" required><label>Password</label><input id="p" type="password" required><button>Open</button><div id="m"></div></form><script>(function(){var D=${JSON.stringify(D)};function d(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}document.getElementById("f").addEventListener("submit",async function(e){e.preventDefault();var m=document.getElementById("m");try{var e2=new TextEncoder(),k=await crypto.subtle.importKey("raw",e2.encode(document.getElementById("u").value.trim().toLowerCase()+"\\0"+document.getElementById("p").value),"PBKDF2",false,["deriveKey"]),K=await crypto.subtle.deriveKey({name:"PBKDF2",salt:d(D.s),iterations:200000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["decrypt"]),pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:d(D.i)},K,d(D.c));document.open();document.write(new TextDecoder().decode(pt));document.close()}catch(x){m.textContent="Wrong username or password."}})})()<\/script></body></html>`;
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([shell],{type:'text/html;charset=utf-8'}));a.download=title.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-protected.html';document.body.appendChild(a);a.click();setTimeout(()=>{a.remove()},500);pm.classList.remove('v')}catch(e){console.error(e);alert('Could not create the file.')}}
+/* ---------- init ---------- */
+document.addEventListener('DOMContentLoaded',()=>{if(window.APEX_STUDENT){KEY='apexDeU1s';$('prB').style.display='none'}
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){S=s.S||{};N=s.N||{}}}catch(e){}
+$('tabs').innerHTML=TABS.map(t=>`<button class="ct" data-t="${t[0]}" onclick="switchTab('${t[0]}')">${t[1]}</button>`).join('');
+$('rate').addEventListener('input',()=>$('rl').textContent=Number($('rate').value).toFixed(2)+'×');
+if(window.speechSynthesis){const u=()=>{const n=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('de')).length;$('vs').textContent=n?n+' German voice(s)':'No German voice found'};speechSynthesis.onvoiceschanged=u;setTimeout(u,400)}
+setMode('practice')});
+</script></body></html>

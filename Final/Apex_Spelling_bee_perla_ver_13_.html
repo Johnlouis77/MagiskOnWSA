@@ -1,0 +1,2028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>AI Spelling Bee – Unit 1 Vocabulary</title>
+    <style>
+        * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+        :root {
+            --primary: #4f46e5;
+            --success: #10b981;
+            --error: #ef4444;
+            --warn: #f59e0b;
+            --bg: #f3f4f6;
+            --card-bg: #ffffff;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: #1f2937;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+            box-sizing: border-box;
+            -webkit-text-size-adjust: 100%;
+        }
+        /* Author watermark (page background) */
+        body::before {
+            content: "Dr. John Louis";
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            display: flex; align-items: center; justify-content: center;
+            font-size: min(13vw, 150px); font-weight: 800; white-space: nowrap;
+            color: rgba(79, 70, 229, 0.06);
+            transform: rotate(-24deg);
+            pointer-events: none; z-index: 0;
+        }
+        .container {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 750px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        h1 { color: var(--primary); margin-top: 0; }
+
+        /* Navigation Tabs */
+        .tabs { display: flex; margin-bottom: 20px; border-bottom: 2px solid #e5e7eb; }
+        .tab-btn {
+            flex: 1; padding: 15px; background: none; border: none; font-size: 1.1rem; font-weight: bold;
+            color: #6b7280; cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.2s;
+        }
+        .tab-btn.active { color: var(--primary); border-bottom: 3px solid var(--primary); }
+
+        .screen { display: none; }
+        .screen.active { display: block; }
+
+        /* Inputs */
+        .input-group { margin: 15px 0; text-align: left; }
+        .input-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+        .input-group input[type=text], .input-group select {
+            width: 100%; padding: 10px; border: 2px solid #d1d5db; border-radius: 8px; font-size: 1rem; box-sizing: border-box; background: #fff;
+        }
+        .input-row { display: flex; gap: 10px; flex-wrap: wrap; }
+        .input-row > div { flex: 1; min-width: 150px; }
+        .check-row { display: flex; align-items: center; gap: 8px; font-weight: normal; }
+
+        .voice-selection { display: flex; gap: 10px; margin-top: 5px; }
+        .voice-btn {
+            flex: 1; padding: 12px; border: 2px solid #d1d5db; background: white; border-radius: 8px;
+            cursor: pointer; font-weight: bold; transition: all 0.2s;
+        }
+        .voice-btn.selected { border-color: var(--primary); background: #e0e7ff; color: var(--primary); }
+
+        .notice {
+            margin: 12px 0; padding: 10px 14px; border-radius: 8px; text-align: left; font-size: 0.95rem; line-height: 1.4;
+            background: #fffbeb; border: 1px solid #fcd34d; color: #92400e;
+        }
+        .small-note { font-size: 0.85rem; color: #6b7280; margin-top: 12px; line-height: 1.4; }
+
+        /* Game UI */
+        .top-bar {
+            display: flex; justify-content: space-between; align-items: center;
+            background: #e0e7ff; padding: 10px 15px; border-radius: 8px; margin-bottom: 10px; font-weight: bold; color: var(--primary);
+        }
+        .progress-bar { width: 100%; background-color: #e5e7eb; border-radius: 999px; height: 10px; margin-bottom: 20px; }
+        .progress-fill { background-color: var(--success); height: 10px; border-radius: 999px; width: 0%; transition: width 0.3s ease; }
+
+        .word-display { font-size: 3rem; font-weight: bold; letter-spacing: 5px; margin: 15px 0; min-height: 60px; color: #111827; overflow-wrap: anywhere; }
+        .word-display .syl.s0 { color: #4f46e5; }
+        .word-display .syl.s1 { color: #0891b2; }
+        .word-display .dot { color: #9ca3af; margin: 0 4px; }
+        .definition { font-style: italic; color: #4b5563; margin-bottom: 20px; min-height: 40px; font-size: 1.1rem; background: #f9fafb; padding: 10px; border-radius: 8px;}
+
+        .state-line { font-weight: bold; color: #4b5563; min-height: 24px; margin: 6px 0; }
+        .hint-line { color: #92400e; min-height: 20px; font-size: 0.95rem; margin: 4px 0; }
+
+        /* Live Letter Tracker */
+        .live-tracker {
+            background: #111827; color: #10b981; font-family: monospace; font-size: 1.8rem;
+            padding: 15px; border-radius: 8px; margin: 15px 0; min-height: 40px;
+            letter-spacing: 5px; display: flex; justify-content: center; align-items: center; flex-wrap: wrap;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5); overflow-wrap: break-word;
+        }
+        .live-tracker.idle { font-size: 1.1rem; letter-spacing: 1px; color: #6b7280; }
+        .live-tracker .lt { margin: 0 4px; }
+        .live-tracker .lt.interim { opacity: 0.55; color: #fbbf24; }
+
+        .mic-status-box {
+            margin: 15px 0; padding: 10px; border-radius: 12px;
+            background: #f3f4f6; border: 2px solid #e5e7eb;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .sound-meter-wrapper { flex: 1; height: 15px; background: #d1d5db; border-radius: 10px; overflow: hidden; }
+        .sound-meter { height: 100%; width: 0%; background: var(--success); transition: width 0.1s; }
+        .listening-dot { width: 12px; height: 12px; border-radius: 50%; background: #9ca3af; flex-shrink: 0;}
+        .listening-dot.active { background: var(--error); animation: pulse 1.5s infinite; }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        @media (prefers-reduced-motion: reduce) { .listening-dot.active { animation: none; } .progress-fill, .sound-meter { transition: none; } }
+
+        .controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 15px;}
+        button.action-btn {
+            background-color: var(--primary); color: white; border: none; padding: 12px 20px;
+            font-size: 1rem; border-radius: 8px; cursor: pointer; transition: all 0.2s; font-weight: bold;
+        }
+        button.action-btn:hover { opacity: 0.9; }
+        button.action-btn:focus-visible, .tab-btn:focus-visible, .voice-btn:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
+        button.action-btn:disabled { background-color: #9ca3af; cursor: not-allowed; }
+        button.hint-btn { background-color: var(--warn); }
+        button.quiz-btn { background-color: #8b5cf6; }
+        button.go-btn { background-color: var(--success); }
+        button.grey-btn { background-color: #6b7280; }
+        button.small-btn { padding: 8px 14px; font-size: 0.9rem; }
+
+        .answer-confirm { background: #eef2ff; border: 2px solid #c7d2fe; border-radius: 10px; padding: 10px 14px; margin: 10px 0; color: #3730a3; text-align: left; }
+        .typed-row { display: flex; gap: 8px; margin: 10px 0; }
+        .typed-row input { flex: 1; padding: 10px; border: 2px solid #d1d5db; border-radius: 8px; font-size: 1rem; }
+
+        .feedback { font-size: 1.3rem; font-weight: bold; margin-top: 15px; min-height: 30px; }
+        .success-text { color: var(--success); }
+        .error-text { color: var(--error); }
+
+        .picker { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; text-align: left; }
+        .picker label { font-weight: bold; white-space: nowrap; }
+        .picker select { flex: 1; padding: 9px; border: 2px solid #d1d5db; border-radius: 8px; font-size: 1rem; background: #fff; }
+        .test-setup { text-align: left; }
+        .test-setup h2 { color: var(--primary); margin: 0 0 6px; text-align: center; }
+        .group-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin: 10px 0; }
+        .group-grid label { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border: 2px solid #e5e7eb; border-radius: 8px; cursor: pointer; font-size: 0.95rem; }
+        .group-grid label:has(input:checked) { border-color: var(--primary); background: #eef2ff; }
+        button { -webkit-appearance: none; touch-action: manipulation; }
+        .top-bar { flex-wrap: wrap; gap: 5px; }
+        .word-display { word-break: break-word; }
+        .definition, .hint-line { overflow-wrap: anywhere; }
+        .group-picker { text-align: left; margin: 0 0 14px; border: 2px solid #e5e7eb; border-radius: 12px; padding: 8px 12px; background: #fafafa; }
+        .group-picker summary { cursor: pointer; font-weight: bold; color: var(--primary); padding: 4px 0; }
+        .tap-box { margin: 10px 0; }
+        .big-tap { width: 100%; padding: 18px; font-size: 1.25rem; }
+        .raw-heard { color: #6b7280; font-size: 0.85rem; min-height: 18px; margin: -6px 0 6px; overflow-wrap: anywhere; }
+        .group-cards { max-height: 340px; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin: 10px 0 4px; }
+        .group-card { text-align: left; background: #fff; border: 2px solid #d1d5db; border-radius: 12px; padding: 10px 12px; cursor: pointer; font: inherit; color: #1f2937; display: block; width: 100%; }
+        .group-card:hover { border-color: #a5b4fc; }
+        .group-card.active { border-color: var(--primary); background: #eef2ff; box-shadow: 0 0 0 2px #c7d2fe; }
+        .group-card .gc-title { display: block; font-weight: bold; color: var(--primary); margin-bottom: 4px; }
+        .group-card .gc-words { display: block; font-size: 0.88rem; line-height: 1.45; color: #374151; }
+        .group-card:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
+        @media (max-width: 600px) {
+            .container { padding: 18px; }
+            .word-display { font-size: 2.2rem; letter-spacing: 3px; }
+            .live-tracker { font-size: 1.3rem; letter-spacing: 2px; }
+            .tab-btn { font-size: 0.95rem; padding: 12px 6px; }
+            .controls { gap: 8px; }
+            button.action-btn { padding: 10px 14px; font-size: 0.9rem; }
+            .group-cards { grid-template-columns: 1fr; }
+        }
+        .error-panel { margin-top: 15px; padding: 16px; border-radius: 12px; background: #fef2f2; border: 2px solid #fecaca; color: #991b1b; text-align: left; line-height: 1.45; }
+        .error-panel .controls { margin: 12px 0 0; justify-content: flex-start; }
+
+        /* Modal */
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); justify-content: center; align-items: center; z-index: 1000;
+        }
+        .modal-content {
+            background: white; padding: 30px; border-radius: 16px; text-align: center; max-width: 400px; width: 90%;
+        }
+        .modal h2 { color: var(--error); font-size: 2rem; margin-top: 0;}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- SCREEN 1: REGISTRATION -->
+    <div id="screen-setup" class="screen active">
+        <h1>🏆 AI Spelling Bee – Unit 1</h1>
+        <p>84 vocabulary words · 12 groups of 7 · Practice &amp; Official Test</p>
+
+        <div class="input-group">
+            <label for="student-name">Speller's Name:</label>
+            <input type="text" id="student-name" placeholder="Enter first name..." autocomplete="off" autocapitalize="words">
+        </div>
+
+        <div class="input-group">
+            <label>Pronouncer's Voice:</label>
+            <div class="voice-selection">
+                <button class="voice-btn" id="btn-male" onclick="selectVoice('male')">👨 Male</button>
+                <button class="voice-btn" id="btn-female" onclick="selectVoice('female')">👩 Female</button>
+            </div>
+        </div>
+
+        <div class="input-row">
+            <div class="input-group">
+                <label for="voice-select">Voice (optional)</label>
+                <select id="voice-select" onchange="onVoiceChosen()"><option value="auto">Automatic (best available)</option></select>
+            </div>
+            <div class="input-group">
+                <label for="lang-select">Accent / recognition language</label>
+                <select id="lang-select">
+                    <option value="en-GB">English (UK)</option>
+                    <option value="en-US">English (US)</option>
+                </select>
+            </div>
+        </div>
+        <div class="input-row">
+            <div class="input-group">
+                <label for="silence-select">Pause before I auto-submit</label>
+                <select id="silence-select">
+                    <option value="2000">Short (2 s)</option>
+                    <option value="3000" selected>Normal (3 s)</option>
+                    <option value="4500">Long (4.5 s) – slow spellers / noisy rooms</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>&nbsp;</label>
+                <label class="check-row"><input type="checkbox" id="auto-submit" checked> Auto-submit when I stop speaking</label>
+                <label class="check-row" style="margin-top:6px;"><input type="checkbox" id="lenient" checked> Forgive one similar-sounding letter (B/D/P/T…) when I speak</label>
+            </div>
+        </div>
+
+        <div id="setup-message" class="notice" style="display:none;"></div>
+
+        <button class="action-btn" id="start-btn" onclick="startApp()" style="width: 100%; margin-top: 15px; padding: 15px; font-size: 1.2rem;">Start & Allow Mic</button>
+        <button class="action-btn grey-btn" id="kbd-btn" onclick="startApp({keyboard:true})" style="width: 100%; margin-top: 10px; display:none;">⌨ Continue with keyboard only</button>
+        <button class="action-btn hint-btn small-btn" onclick="testVoice()" style="margin-top: 10px;">🔊 Test the voice</button>
+        <button class="action-btn hint-btn small-btn" onclick="micCheck()" style="margin-top: 10px;">🎤 Test my microphone</button>
+        <div class="notice" id="mic-check" style="display:none;"></div>
+        <p class="small-note"><b>Microphone tip:</b> voice answers work in Chrome, Edge and Safari (Windows, Mac, Android, iPhone and iPad) with an internet connection. Press <b>Allow</b> once when the browser asks. If voice ever fails, the app switches to typing automatically, and you can also tap <b>⌨ Type instead</b> at any time.</p>
+    </div>
+
+    <!-- MAIN APP SCREEN -->
+    <div id="screen-main" class="screen">
+
+        <div class="tabs">
+            <button class="tab-btn active" id="tab-practice" onclick="switchTab('practice')">📚 Practice & Learn</button>
+            <button class="tab-btn" id="tab-test" onclick="switchTab('test')">🏆 Official Test</button>
+        </div>
+
+        <div class="top-bar">
+            <span id="speller-name-display">Speller</span>
+            <span id="score-display">Practice: Group 1</span>
+        </div>
+
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+
+        <details class="group-picker" id="group-picker" open>
+            <summary id="group-summary">📚 Word lists – tap a group to practise its 7 words</summary>
+            <div class="group-cards" id="group-cards"></div>
+        </details>
+
+        <div class="test-setup" id="test-setup" style="display:none;">
+            <h2>🏆 Set up your Official Test</h2>
+            <p style="text-align:center; margin-top:0;">Choose the groups you want to be tested on. One mistake means elimination.</p>
+            <div class="controls" style="margin-bottom:0;">
+                <button class="action-btn grey-btn small-btn" onclick="setAllTestGroups(true)">Select all</button>
+                <button class="action-btn grey-btn small-btn" onclick="setAllTestGroups(false)">Clear all</button>
+            </div>
+            <div class="group-grid" id="test-groups"></div>
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="test-count">Number of words</label>
+                    <select id="test-count">
+                        <option value="all">All words in the chosen groups</option>
+                        <option value="5">5 words</option>
+                        <option value="10">10 words</option>
+                        <option value="15">15 words</option>
+                        <option value="20">20 words</option>
+                        <option value="30">30 words</option>
+                        <option value="40">40 words</option>
+                        <option value="50">50 words</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>&nbsp;</label>
+                    <label class="check-row"><input type="checkbox" id="test-random" checked> Random order (different every time)</label>
+                </div>
+            </div>
+            <div class="hint-line" id="test-setup-hint" style="text-align:center;"></div>
+            <div class="controls"><button class="action-btn go-btn" onclick="startTest()">▶ Start the test</button></div>
+        </div>
+
+        <div id="game-ui">
+            <div class="status" id="word-status" style="font-weight: bold; color: #6b7280; margin-bottom: 10px;">Word 1 of 7 in this group</div>
+            <div class="word-display" id="word-display">---</div>
+            <div class="definition" id="definition">Listen to the word and spell it.</div>
+
+            <div class="state-line" id="state-line" aria-live="polite"></div>
+
+            <div class="tap-box" id="tap-box" style="display:none;">
+                <button class="action-btn go-btn big-tap" id="tap-btn" onclick="onTapSpeak()">🎤 Tap here, then spell the word</button>
+                <div class="small-note" id="tap-note">Phones and Safari only listen after a tap.</div>
+            </div>
+
+            <div id="voice-block">
+                <div class="mic-status-box">
+                    <div class="listening-dot" id="listening-dot"></div>
+                    <div class="sound-meter-wrapper"><div class="sound-meter" id="sound-meter"></div></div>
+                </div>
+                <div class="live-tracker idle" id="live-tracker">Waiting for letters...</div>
+                <div class="raw-heard" id="raw-heard"></div>
+            </div>
+
+            <div class="hint-line" id="hint-line" aria-live="polite"></div>
+            <div class="answer-confirm" id="answer-confirm" style="display:none;"></div>
+
+            <div class="typed-row" id="typed-row" style="display:none;">
+                <input type="text" id="typed-answer" placeholder="Type the spelling here..." autocomplete="off" autocapitalize="off" spellcheck="false">
+                <button class="action-btn go-btn" onclick="submitTyped()">Submit typed</button>
+            </div>
+
+            <div class="controls" id="main-controls">
+                <button class="action-btn go-btn" id="submit-btn" onclick="submitAnswer('manual')">✔ I'm finished</button>
+                <button class="action-btn grey-btn" id="clear-btn" onclick="clearAnswer()">↺ Clear & re-spell</button>
+                <button class="action-btn hint-btn" id="repeat-btn" onclick="repeatWord()">🗣️ Repeat Word</button>
+                <button class="action-btn hint-btn" id="syllable-btn" onclick="speakSyllables()">🔤 Say in syllables</button>
+                <button class="action-btn hint-btn" id="definition-btn" onclick="getDefinitionHint()">📖 Definition</button>
+                <button class="action-btn grey-btn" id="type-btn" onclick="toggleTyped()">⌨ Type instead</button>
+            </div>
+
+            <div class="controls" id="screen-controls">
+                <button class="action-btn quiz-btn" id="start-quiz-btn" onclick="startPracticeQuiz()">📝 Start Group Quiz</button>
+                <button class="action-btn go-btn" id="next-group-btn" onclick="nextGroup()">➡ Next group</button>
+                <button class="action-btn hint-btn" id="again-group-btn" onclick="practiceGroupAgain()">🔁 Practise this group again</button>
+                <button class="action-btn quiz-btn" id="restart-test-btn" onclick="resetTest()">🔁 Same test again (new order)</button>
+                <button class="action-btn hint-btn" id="change-test-btn" onclick="showTestSetup()">⚙ Change test setup</button>
+            </div>
+
+            <div class="controls">
+                <button class="action-btn grey-btn small-btn" id="pause-btn" onclick="togglePause()">⏸ Pause</button>
+                <button class="action-btn grey-btn small-btn" id="end-btn" onclick="endSession()">⏹ End session</button>
+            </div>
+
+            <div class="feedback" id="feedback"></div>
+        </div>
+
+        <div class="error-panel" id="error-panel" style="display:none;" role="alert">
+            <div id="error-text"></div>
+            <div class="controls">
+                <button class="action-btn go-btn" onclick="retryAfterError()">🔄 Try again</button>
+                <button class="action-btn grey-btn" id="error-type-btn" onclick="switchToTyping()">⌨ Use keyboard instead</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Elimination Modal -->
+<div class="modal" id="fail-modal">
+    <div class="modal-content">
+        <h2>❌ Elimination!</h2>
+        <p id="modal-text">You made a mistake. In the official competition, one mistake means elimination. You must <strong>Start from Scratch!</strong></p>
+        <button class="action-btn" onclick="resetTest()">Restart Official Test</button>
+        <button class="action-btn hint-btn" style="margin-top:10px;" onclick="showTestSetup()">⚙ Change test setup</button>
+    </div>
+</div>
+
+<script>
+/* =====================================================================
+   UNIT 1 VOCABULARY (84 words from the PDF), phone microphone fixes (tap-to-speak, no second audio stream,
+   exact device instructions, built-in microphone test), forgiving similar-sounding letters.
+   ROUND 2: 35 words in 5 groups of 7, clickable word-list buttons, syllables, and a start-up that asks for
+   the microphone once (stream + speech service), reacts to later permission changes and falls back to typing.
+   ---------------------------------------------------------------------
+   WHAT WAS WRONG IN VER 8 (root causes) AND HOW VER 9 FIXES THEM
+   ---------------------------------------------------------------------
+   1. The answer was read back from the on-screen tracker text and was built from
+      ONE onresult event (final OR interim), so earlier letters were overwritten.
+      -> The answer is now rebuilt from the complete results list on every event
+         (frozen segments from earlier recognizer instances + live segments).
+   2. Letters were only the raw words the browser returned ("see", "bee", "you").
+      -> A letter-name normaliser maps these to letters ("double u", "b-e-a" etc.).
+   3. "End of answer" was decided by the microphone volume alone with a fixed 2.5 s timer.
+      Noise kept it from ever firing, and a thinking pause fired it too early.
+      -> Silence = no change in recognised text AND no voice above an adaptive
+         noise floor; waits longer while the answer is incomplete; hard cap in noise;
+         plus a manual "I'm finished" button.
+   4. speechSynthesis.cancel() fires the old utterance's onend -> callbacks ran twice
+      (double advance, skipped words). Utterances were also garbage-collected in Chrome
+      so onend never fired (stuck forever).
+      -> Each utterance has an id, stale callbacks are ignored, a reference is kept,
+         and a watchdog timer always resolves.
+   5. recognition.onend restarted instantly with no back-off, onerror was not handled
+      (not-allowed => endless restart loop), and a restart created flicker/permission loops.
+      -> Dedicated recogniser manager: fresh instance per restart, back-off, error
+         classification, circuit breaker, visible recovery panel.
+   6. Practice groups never advanced (practiceChunkIndex was never incremented) and the
+      "quiz" was just the same practice again. Wrong answers in practice retried forever.
+      -> Real quiz (word hidden), summary, next-group flow, max attempts per word.
+   7. Several flags (isEvaluating, hasSpoken, timers) were shared across words, so a late
+      event from word N could affect word N+1.
+      -> Epoch token: every async step checks it; one submit lock; one advance function.
+   ===================================================================== */
+
+// ======================= 1. Data =======================
+const vocabulary = [
+    // Group 1
+    { word: "Synonym", def: "a word or phrase that has the same or similar meaning as another" },
+    { word: "Summary", def: "the main points of something" },
+    { word: "Plot", def: "the main events of a story, film, or play" },
+    { word: "Narrative", def: "when the narrator tells the story" },
+    { word: "Dialogue", def: "the words characters say to each other, enclosed by speech marks" },
+    { word: "Legend", def: "an old story from ancient times, or a famous person" },
+    { word: "Skim", def: "to read a text quickly to get the overall idea" },
+    // Group 2
+    { word: "Scan", def: "to look through a text quickly to find particular details" },
+    { word: "Fluent", def: "able to speak a language easily, well, and quickly" },
+    { word: "Hobby", def: "an activity you enjoy and do regularly in your spare time" },
+    { word: "Churning", def: "the feeling that your stomach is turning over, as if you are going to vomit" },
+    { word: "Tousled", def: "making someone's hair untidy by messing it up" },
+    { word: "Tracker", def: "a person in the army who finds animals or people by following the marks they leave on the ground" },
+    { word: "Spud", def: "a potato" },
+    // Group 3
+    { word: "Feature", def: "a typical quality or an important part of something" },
+    { word: "Quirky", def: "strange or unusual" },
+    { word: "Character", def: "a person, animal or fictional being in a story" },
+    { word: "Author", def: "a writer of a story, play or poem" },
+    { word: "Setting", def: "the place or places where a story takes place" },
+    { word: "Introduction", def: "the beginning of a story" },
+    { word: "Conclusion", def: "the ending of a story" },
+    // Group 4
+    { word: "Resolution", def: "the solving of a problem" },
+    { word: "Extract", def: "a text taken from a story" },
+    { word: "Tale", def: "a story" },
+    { word: "Genre", def: "the type of story" },
+    { word: "Figurative", def: "words used in a way that is not their normal meaning to create a special effect" },
+    { word: "Literal", def: "the original, basic meaning of a word" },
+    { word: "Pronoun", def: "a word that takes the place of a noun (like \"he\", \"she\", or \"it\")" },
+    // Group 5
+    { word: "Visualise", def: "to create a picture in your mind of someone or something" },
+    { word: "Irregular", def: "does not follow the usual rules" },
+    { word: "Root word", def: "a basic word that you can add to to change its meaning" },
+    { word: "Glare", def: "to look at someone in an angry way" },
+    { word: "Braid", def: "to plait or braid hair" },
+    { word: "Peonies", def: "garden plants with large red, pink, or white flowers" },
+    { word: "Embroidery", def: "patterns or pictures made by sewing stitches onto cloth" },
+    // Group 6
+    { word: "Taunt", def: "to annoy or upset someone by speaking or laughing unkindly" },
+    { word: "Intriguing", def: "very interesting" },
+    { word: "Hooked", def: "caught on a hook (literal), or caught someone's attention (figurative)" },
+    { word: "Predict", def: "to say what you think will happen in the future" },
+    { word: "Fantasy", def: "imaginative stories, often set in strange places with unusual characters" },
+    { word: "Thesaurus", def: "a book or online tool that gives you different words with similar meanings" },
+    { word: "Context", def: "the situation or information around a word that helps you understand what it means" },
+    // Group 7
+    { word: "Connective", def: "a word that connects other words, groups of words, or sentences" },
+    { word: "Preposition", def: "a word that shows the position, direction, time, or how a noun or pronoun relates to other words (like 'on', 'above', 'in')" },
+    { word: "Definite article", def: "the word 'the'" },
+    { word: "Indefinite article", def: "the words 'a' and 'an'" },
+    { word: "Calmness", def: "a peaceful and quiet feeling" },
+    { word: "Shrieking", def: "making a loud, sharp cry or scream" },
+    { word: "Descended", def: "moved down" },
+    // Group 8
+    { word: "Stinging", def: "causing a sharp, pricking pain" },
+    { word: "Gentry", def: "important people in a community" },
+    { word: "Scurried", def: "moved quickly with short steps" },
+    { word: "Disappearing", def: "no longer able to be seen" },
+    { word: "Tended", def: "took care of" },
+    { word: "Regularly", def: "happening often or at the same time" },
+    { word: "Rejoicing", def: "showing great joy" },
+    // Group 9
+    { word: "Unraveled", def: "came apart", alts: ["Unravelled"] },
+    { word: "Puzzled", def: "confused" },
+    { word: "Chuckled", def: "laughed quietly" },
+    { word: "Stammering", def: "speaking with difficulty, often repeating sounds" },
+    { word: "Chastised", def: "spoken to someone in an angry way because they did something wrong" },
+    { word: "Vain", def: "too proud of your appearance or achievements" },
+    { word: "Protruding", def: "sticking out" },
+    // Group 10
+    { word: "Unanimous", def: "everyone agreeing on something" },
+    { word: "Luminous", def: "shines in the dark" },
+    { word: "Jade", def: "a green stone used in making jewellery" },
+    { word: "Lingers", def: "takes a long time to leave or disappear" },
+    { word: "Interwoven", def: "two or more things combined or twisted together so they cannot be separated easily" },
+    { word: "Immortality", def: "the ability to live or last forever" },
+    { word: "Ajar", def: "slightly open" },
+    // Group 11
+    { word: "Mused", def: "thought idly or quietly" },
+    { word: "Fanciful", def: "something from someone's imagination that is probably not true or real" },
+    { word: "Captivated", def: "filled with wonder and delight" },
+    { word: "Punctuation", def: "marks used in writing (like commas, periods, question marks) to help us understand what we read" },
+    { word: "Deficiency", def: "not having enough of something important" },
+    { word: "Sorceress", def: "a woman who uses magic" },
+    { word: "Cunning", def: "clever at tricking people" },
+    // Group 12
+    { word: "Mysterious", def: "hard to understand, strange" },
+    { word: "Enchanting", def: "charming or delightful" },
+    { word: "Proclamation", def: "an important public announcement" },
+    { word: "Enthralling", def: "holding your attention completely" },
+    { word: "Absorbing", def: "very interesting or exciting" },
+    { word: "Gripping", def: "holding your attention very strongly" },
+    { word: "Suspense", def: "a feeling of excited waiting to see what will happen" },
+];
+
+const GROUP_NAMES = ['Words 1–7', 'Words 8–14', 'Words 15–21', 'Words 22–28', 'Words 29–35', 'Words 36–42', 'Words 43–49', 'Words 50–56', 'Words 57–63', 'Words 64–70', 'Words 70–76', 'Words 77–83'];
+
+// Syllable breaks (display) and a phonetic respelling (used only to make the voice say each syllable clearly).
+const SYL = {
+    'synonym': ['syn·o·nym', 'sin, uh, nim'],
+    'summary': ['sum·ma·ry', 'sum, uh, ree'],
+    'plot': ['plot', 'plot'],
+    'narrative': ['nar·ra·tive', 'nar, uh, tiv'],
+    'dialogue': ['di·a·logue', 'dy, uh, log'],
+    'legend': ['leg·end', 'lej, und'],
+    'skim': ['skim', 'skim'],
+    'scan': ['scan', 'skan'],
+    'fluent': ['flu·ent', 'floo, unt'],
+    'hobby': ['hob·by', 'hob, ee'],
+    'churning': ['churn·ing', 'churn, ing'],
+    'tousled': ['tou·sled', 'tow, zuld'],
+    'tracker': ['track·er', 'trak, er'],
+    'spud': ['spud', 'spud'],
+    'feature': ['fea·ture', 'fee, cher'],
+    'quirky': ['quirk·y', 'kwer, kee'],
+    'character': ['char·ac·ter', 'kar, ik, ter'],
+    'author': ['au·thor', 'aw, ther'],
+    'setting': ['set·ting', 'set, ing'],
+    'introduction': ['in·tro·duc·tion', 'in, truh, duk, shun'],
+    'conclusion': ['con·clu·sion', 'kun, kloo, zhun'],
+    'resolution': ['res·o·lu·tion', 'rez, uh, loo, shun'],
+    'extract': ['ex·tract', 'ek, strakt'],
+    'tale': ['tale', 'tayl'],
+    'genre': ['gen·re', 'zhon, ruh'],
+    'figurative': ['fig·u·ra·tive', 'fig, yer, uh, tiv'],
+    'literal': ['lit·er·al', 'lit, er, ul'],
+    'pronoun': ['pro·noun', 'proh, nown'],
+    'visualise': ['vis·u·al·ise', 'viz, yoo, ul, eyez'],
+    'irregular': ['ir·reg·u·lar', 'ih, reg, yoo, ler'],
+    'root word': ['root word', 'root, werd'],
+    'glare': ['glare', 'glair'],
+    'braid': ['braid', 'brayd'],
+    'peonies': ['pe·o·nies', 'pee, uh, neez'],
+    'embroidery': ['em·broi·der·y', 'em, broy, der, ee'],
+    'taunt': ['taunt', 'tawnt'],
+    'intriguing': ['in·trigu·ing', 'in, tree, ging'],
+    'hooked': ['hooked', 'hookt'],
+    'predict': ['pre·dict', 'prih, dikt'],
+    'fantasy': ['fan·ta·sy', 'fan, tuh, see'],
+    'thesaurus': ['the·sau·rus', 'thih, sor, us'],
+    'context': ['con·text', 'kon, tekst'],
+    'connective': ['con·nec·tive', 'kuh, nek, tiv'],
+    'preposition': ['prep·o·si·tion', 'prep, uh, zish, un'],
+    'definite article': ['def·i·nite ar·ti·cle', 'def, ih, nit, ar, tih, kul'],
+    'indefinite article': ['in·def·i·nite ar·ti·cle', 'in, def, ih, nit, ar, tih, kul'],
+    'calmness': ['calm·ness', 'kahm, nis'],
+    'shrieking': ['shriek·ing', 'shreek, ing'],
+    'descended': ['de·scend·ed', 'dih, send, id'],
+    'stinging': ['sting·ing', 'sting, ing'],
+    'gentry': ['gen·try', 'jen, tree'],
+    'scurried': ['scur·ried', 'skur, eed'],
+    'disappearing': ['dis·ap·pear·ing', 'dis, uh, peer, ing'],
+    'tended': ['tend·ed', 'tend, id'],
+    'regularly': ['reg·u·lar·ly', 'reg, yoo, ler, lee'],
+    'rejoicing': ['re·joic·ing', 'rih, joy, sing'],
+    'unraveled': ['un·rav·eled', 'un, rav, uld'],
+    'puzzled': ['puz·zled', 'puz, uld'],
+    'chuckled': ['chuck·led', 'chuk, uld'],
+    'stammering': ['stam·mer·ing', 'stam, er, ing'],
+    'chastised': ['chas·tised', 'chas, tyzd'],
+    'vain': ['vain', 'vayn'],
+    'protruding': ['pro·trud·ing', 'pruh, troo, ding'],
+    'unanimous': ['u·nan·i·mous', 'yoo, nan, ih, mus'],
+    'luminous': ['lu·mi·nous', 'loo, mih, nus'],
+    'jade': ['jade', 'jayd'],
+    'lingers': ['lin·gers', 'ling, gerz'],
+    'interwoven': ['in·ter·wo·ven', 'in, ter, woh, vun'],
+    'immortality': ['im·mor·tal·i·ty', 'im, or, tal, ih, tee'],
+    'ajar': ['a·jar', 'uh, jar'],
+    'mused': ['mused', 'myoozd'],
+    'fanciful': ['fan·ci·ful', 'fan, sih, ful'],
+    'captivated': ['cap·ti·vat·ed', 'kap, tih, vay, tid'],
+    'punctuation': ['punc·tu·a·tion', 'punk, choo, ay, shun'],
+    'deficiency': ['de·fi·cien·cy', 'dih, fish, un, see'],
+    'sorceress': ['sor·cer·ess', 'sor, ser, iss'],
+    'cunning': ['cun·ning', 'kun, ing'],
+    'mysterious': ['mys·te·ri·ous', 'mis, teer, ee, us'],
+    'enchanting': ['en·chant·ing', 'en, chahnt, ing'],
+    'proclamation': ['proc·la·ma·tion', 'prok, luh, may, shun'],
+    'enthralling': ['en·thrall·ing', 'en, thrawl, ing'],
+    'absorbing': ['ab·sorb·ing', 'ab, sorb, ing'],
+    'gripping': ['grip·ping', 'grip, ing'],
+    'suspense': ['sus·pense', 'sus, pens']
+};
+function sylOf(word) { const e = SYL[String(word).toLowerCase()]; return e ? e[0] : String(word).toLowerCase(); }
+function sylSpoken(word) { const e = SYL[String(word).toLowerCase()]; return e ? e[1] : String(word); }
+function sylParts(word) { return sylOf(word).split(/[·\s]+/).filter(Boolean); }
+
+const chunkSize = 7;
+const practiceChunks = [];
+for (let i = 0; i < vocabulary.length; i += chunkSize) {
+    practiceChunks.push(vocabulary.slice(i, i + chunkSize));
+}
+
+// ======================= 2. Global state =======================
+const $ = (id) => document.getElementById(id);
+const UA = navigator.userAgent || '';
+const IS_IOS = /iPhone|iPad|iPod/i.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const IS_MOBILE = /Android|iPhone|iPad|iPod/i.test(UA) || IS_IOS;
+const IS_SAFARI = /^((?!chrome|chromium|crios|fxios|edg|android).)*safari/i.test(UA);
+const IS_FILE = typeof location !== 'undefined' && location.protocol === 'file:';
+const IS_IOS_OTHER = IS_IOS && /CriOS|FxiOS|EdgiOS|OPiOS/i.test(UA);
+// Built-in browsers of other apps (WhatsApp, Drive, Facebook, WebViews...) cannot give a page the microphone.
+const IS_INAPP = /FBAN|FBAV|Instagram|Line\/|MicroMessenger|WhatsApp|Telegram|Snapchat|; wv\)|GSA\/|Messenger|TikTok|Twitter|LinkedIn/i.test(UA) || (IS_IOS && !IS_IOS_OTHER && !/Safari/i.test(UA));
+let priming = false;               // true only while the start button wakes up the speech service
+
+const settings = { gender: 'female', voiceURI: 'auto', lang: 'en-GB', silenceMs: 3000, autoSubmit: true, lenient: true, rate: 0.9 };
+let studentName = '';
+let inputMode = 'voice';            // 'voice' | 'type'
+
+let currentMode = 'practice';       // 'practice' | 'test'
+let practiceChunkIndex = 0;
+let practiceWordIndex = 0;
+let isQuizMode = false;
+let quizCorrect = 0;
+let quizMissed = [];
+let testIndex = 0;
+let testScore = 0;
+let testWords = [];                 // the words of the current test (chosen groups, optional shuffle and limit)
+let testActive = false;
+const testConfig = { groups: practiceChunks.map((_, i) => i), count: 'all', random: true };
+
+let attempts = 0;                   // failed attempts at the current practice/quiz word
+let respellLeft = 1;                // test mode: one "misheard" re-spell per word
+let pendingOutcome = null;
+let screenKind = 'word';            // 'word' | 'group-complete' | 'quiz-summary' | 'done' | 'test-setup'
+let startingApp = false;
+let advancing = false;
+let submitLock = false;
+
+// ======================= 3. State machine =======================
+const TRANSITIONS = {
+    SETUP:                 ['REQUESTING_MICROPHONE', 'READY'],
+    REQUESTING_MICROPHONE: ['READY', 'ERROR', 'SETUP'],
+    READY:                 ['LOADING_NEXT_WORD', 'PAUSED', 'ERROR', 'COMPLETED', 'SETUP'],
+    LOADING_NEXT_WORD:     ['PRONOUNCING', 'READY', 'COMPLETED', 'PAUSED', 'ERROR', 'SETUP', 'LOADING_NEXT_WORD'],
+    PRONOUNCING:           ['STARTING_RECOGNITION', 'LISTENING', 'PAUSED', 'ERROR', 'LOADING_NEXT_WORD', 'READY', 'COMPLETED', 'SETUP'],
+    STARTING_RECOGNITION:  ['LISTENING', 'PRONOUNCING', 'PAUSED', 'ERROR', 'LOADING_NEXT_WORD', 'READY', 'COMPLETED', 'SETUP'],
+    LISTENING:             ['ANSWER_READY', 'EVALUATING', 'PRONOUNCING', 'STARTING_RECOGNITION', 'PAUSED', 'ERROR', 'LOADING_NEXT_WORD', 'READY', 'COMPLETED', 'SETUP'],
+    ANSWER_READY:          ['LISTENING', 'EVALUATING', 'PRONOUNCING', 'STARTING_RECOGNITION', 'PAUSED', 'ERROR', 'LOADING_NEXT_WORD', 'READY', 'COMPLETED', 'SETUP'],
+    EVALUATING:            ['SHOWING_FEEDBACK', 'ERROR', 'SETUP'],
+    SHOWING_FEEDBACK:      ['LOADING_NEXT_WORD', 'READY', 'COMPLETED', 'PAUSED', 'ERROR', 'SETUP'],
+    PAUSED:                ['LOADING_NEXT_WORD', 'READY', 'COMPLETED', 'SETUP', 'ERROR'],
+    ERROR:                 ['LOADING_NEXT_WORD', 'STARTING_RECOGNITION', 'READY', 'COMPLETED', 'PAUSED', 'SETUP'],
+    COMPLETED:             ['LOADING_NEXT_WORD', 'READY', 'SETUP']
+};
+let state = 'SETUP';
+
+function go(next, why) {
+    if (state === next) return true;
+    if (!TRANSITIONS[state] || !TRANSITIONS[state].includes(next)) {
+        console.warn(`[state] blocked ${state} -> ${next} ${why || ''}`);
+        return false;
+    }
+    state = next;
+    renderState();
+    return true;
+}
+
+const ANSWERING = ['LISTENING', 'ANSWER_READY'];
+
+// ======================= 4. Epoch, cancellable timers =======================
+// Every asynchronous step captures the epoch and quits if it has changed.
+// A new epoch cancels all timers, speech and the open answer window.
+let epoch = 0;
+const timers = new Set();
+
+function sleep(ms) {
+    return new Promise((resolve) => {
+        const t = {};
+        t.res = resolve;
+        t.id = setTimeout(() => { timers.delete(t); resolve(true); }, ms);
+        timers.add(t);
+    });
+}
+function cancelTimers() {
+    timers.forEach((t) => { clearTimeout(t.id); t.res(false); });
+    timers.clear();
+}
+function newEpoch() {
+    epoch++;
+    cancelTimers();
+    cancelTap();
+    cancelSpeech();
+    closeWindow();
+    return epoch;
+}
+
+// ======================= 5. Pure spelling logic =======================
+const LETTER_WORDS = (function () {
+    const m = {};
+    'abcdefghijklmnopqrstuvwxyz'.split('').forEach((c) => { m[c] = c; });
+    const extra = {
+        a: ['ay', 'eh'], b: ['be', 'bee', 'bea'], c: ['see', 'sea', 'cee', 'si'], d: ['dee'], e: ['ee'],
+        f: ['ef', 'eff'], g: ['gee'], h: ['aitch', 'age'], i: ['eye', 'aye'], j: ['jay'], k: ['kay'],
+        l: ['el', 'ell'], m: ['em'], n: ['en'], o: ['oh', 'owe'], p: ['pea', 'pee'], q: ['queue', 'cue'],
+        r: ['are'], s: ['es', 'ess'], t: ['tea', 'tee'], u: ['you', 'yu'], v: ['vee'],
+        w: ['doubleu', 'doubleyou'], x: ['ex'], y: ['why', 'wye'], z: ['zee', 'zed']
+    };
+    Object.keys(extra).forEach((c) => extra[c].forEach((w) => { m[w] = c; }));
+    return m;
+})();
+
+// Turns what the recogniser returned ("B, E, double L, see") into plain letters ("bell c").
+function lettersFrom(text) {
+    const toks = String(text || '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(Boolean);
+    let out = '';
+    for (let i = 0; i < toks.length; i++) {
+        const t = toks[i];
+        if (t === 'double' || t === 'triple') {
+            const n = toks[i + 1];
+            if (n !== undefined) {
+                if (t === 'double' && (n === 'u' || n === 'you' || n === 'yu')) { out += 'w'; i++; continue; }
+                const l = LETTER_WORDS[n] || null;
+                if (l) { out += l.repeat(t === 'double' ? 2 : 3); i++; }
+            }
+            continue;
+        }
+        out += LETTER_WORDS[t] ? LETTER_WORDS[t] : t;
+    }
+    return out;
+}
+function segLetters(seg, alt) {
+    return seg.raw ? String(alt || '').toLowerCase().replace(/[^a-z]/g, '') : lettersFrom(alt);
+}
+function cleanWord(w) { return String(w || '').toLowerCase().replace(/[^a-z]/g, ''); }
+
+// The best-guess letters (first alternative of each segment).
+function bestLetters(segs) {
+    return segs.map((s) => segLetters(s, s.alts[0] || '')).join('');
+}
+// True if ANY combination of the recogniser's alternatives spells the target exactly.
+function matchSegments(segs, target) {
+    const cands = segs.map((s) => Array.from(new Set(s.alts.map((a) => segLetters(s, a)))));
+    const memo = new Map();
+    function rec(si, pos) {
+        if (si === cands.length) return pos === target.length;
+        const key = si * 1000 + pos;
+        if (memo.has(key)) return memo.get(key);
+        let ok = false;
+        for (const L of cands[si]) {
+            if (L.length === 0) { if (rec(si + 1, pos)) { ok = true; break; } continue; }
+            if (target.startsWith(L, pos) && rec(si + 1, pos + L.length)) { ok = true; break; }
+        }
+        memo.set(key, ok);
+        return ok;
+    }
+    return rec(0, 0);
+}
+const CONFUSABLE = ['bcdegptvz', 'mn', 'fs', 'ajk', 'iy'];      // letters the recogniser often mixes up
+function confusable(a, b) { return a !== b && CONFUSABLE.some((g) => g.indexOf(a) >= 0 && g.indexOf(b) >= 0); }
+function lenientMatch(heard, target) {
+    if (target.length < 4 || heard.length !== target.length) return false;
+    let bad = 0;
+    for (let i = 0; i < target.length; i++) {
+        if (heard[i] !== target[i]) { if (!confusable(heard[i], target[i])) return false; if (++bad > 1) return false; }
+    }
+    return bad === 1;
+}
+function targetsOf(item) { return [cleanWord(item.word)].concat((item.alts || []).map(cleanWord)); }
+// Exact match (any recogniser alternative, any accepted spelling) or, for voice only, one confusable letter.
+function evaluateAnswer(segs, item, source) {
+    const targets = targetsOf(item);
+    if (targets.some((t) => matchSegments(segs, t))) return { ok: true, lenient: false };
+    if (source !== 'typed' && settings.lenient) {
+        const heard = bestLetters(segs);
+        if (targets.some((t) => lenientMatch(heard, t))) return { ok: true, lenient: true };
+    }
+    return { ok: false, lenient: false };
+}
+function spellOut(word) {
+    const parts = sylParts(word);
+    if (parts.join('') !== word.toLowerCase().replace(/[^a-z]/g, '')) {
+        return word.toLowerCase().replace(/[^a-z]/g, '').split('').map((c) => c.toUpperCase()).join(', ');
+    }
+    // letters inside a syllable are separated by commas, syllables by full stops (a longer pause)
+    return parts.map((p) => p.split('').map((c) => c.toUpperCase()).join(', ')).join('. ');
+}
+// "F I C · T I O N" for on-screen feedback
+function spacedSyl(word) { return sylParts(word).map((p) => p.toUpperCase().split('').join(' ')).join('  ·  '); }
+// Coloured syllables in the big word display (masked = quiz mode, shows only the shape of the word).
+function setSylDisplay(word, masked) {
+    const el = $('word-display');
+    el.textContent = '';
+    let n = 0, len = 0;
+    (sylOf(word).match(/[^·\s]+|·|\s+/g) || []).forEach((tok) => {
+        const sp = document.createElement('span');
+        if (tok === '·') { sp.className = 'dot'; sp.textContent = '·'; len += 1; }
+        else if (/^\s+$/.test(tok)) { sp.textContent = '\u00a0\u00a0'; len += 2; }
+        else {
+            sp.className = 'syl s' + (n++ % 2);
+            sp.textContent = masked ? tok.split('').map(() => '_').join(' ') : tok.toUpperCase();
+            len += tok.length * (masked ? 2 : 1);
+        }
+        el.appendChild(sp);
+    });
+    el.style.fontSize = len > 14 ? (len > 20 ? '1.7rem' : '2.2rem') : '';
+}
+function setBigText(t) { const el = $('word-display'); el.style.fontSize = ''; el.textContent = t; }
+function wordPrompt(item, withSyllables) {
+    return `The word is... ${item.word}.` + (withSyllables ? ` In syllables: ${sylSpoken(item.word)}. ${item.word}.` : '');
+}
+function spaced(letters) { return letters.toUpperCase().split('').join(' '); }
+
+// ======================= 6. Text-to-speech =======================
+let ttsSeq = 0, ttsPending = null, ttsActive = false, chosenVoice = null;
+
+function englishVoices() {
+    try { return (window.speechSynthesis.getVoices() || []).filter((v) => /^en/i.test(v.lang)); } catch (e) { return []; }
+}
+function scoreVoice(v, gender, lang) {
+    const name = v.name || '', l = (v.lang || '').replace('_', '-');
+    let s = 0;
+    if (l.toLowerCase() === lang.toLowerCase()) s += 40; else if (/^en/i.test(l)) s += 10;
+    if (/natural|neural|online/i.test(name)) s += 35;
+    if (/premium|enhanced/i.test(name)) s += 20;
+    if (/google/i.test(name)) s += 12;
+    if (/espeak|compact|novelty/i.test(name)) s -= 40;
+    const fem = /aria|jenny|sonia|libby|maisie|zira|samantha|serena|karen|moira|tessa|susan|hazel|kate|fiona|female|michelle|ana|emma|amy|joanna|salli|kendra/i;
+    const mal = /guy|ryan|thomas|davis|christopher|eric|david|mark|daniel|james|george|alex|fred|male|oliver|arthur|brian|matthew|joey|justin|roger/i;
+    if (gender === 'female') { if (fem.test(name)) s += 25; if (mal.test(name) && !fem.test(name)) s -= 25; }
+    else { if (mal.test(name)) s += 25; if (fem.test(name) && !mal.test(name)) s -= 25; }
+    return s;
+}
+function pickVoice() {
+    const vs = englishVoices();
+    if (!vs.length) { chosenVoice = null; return; }
+    if (settings.voiceURI !== 'auto') {
+        const m = vs.find((v) => v.voiceURI === settings.voiceURI);
+        if (m) { chosenVoice = m; return; }
+    }
+    chosenVoice = vs.slice().sort((a, b) => scoreVoice(b, settings.gender, settings.lang) - scoreVoice(a, settings.gender, settings.lang))[0];
+}
+function populateVoiceList() {
+    const sel = $('voice-select');
+    const keep = sel.value;
+    sel.innerHTML = '<option value="auto">Automatic (best available)</option>';
+    englishVoices().forEach((v) => {
+        const o = document.createElement('option');
+        o.value = v.voiceURI; o.textContent = `${v.name} (${v.lang})`;
+        sel.appendChild(o);
+    });
+    if ([...sel.options].some((o) => o.value === keep)) sel.value = keep;
+}
+function waitForVoices(maxMs) {
+    return new Promise((resolve) => {
+        if (!('speechSynthesis' in window)) return resolve();
+        const t0 = performance.now();
+        (function poll() {
+            if (englishVoices().length || performance.now() - t0 > maxMs) return resolve();
+            setTimeout(poll, 100);
+        })();
+    });
+}
+// iOS/Safari only allow speech that is started from a tap: this "unlocks" it inside the Start button's click.
+function unlockSpeech() {
+    try {
+        if ('speechSynthesis' in window) {
+            const u = new SpeechSynthesisUtterance(' ');
+            u.volume = 0;
+            window.speechSynthesis.speak(u);
+        }
+    } catch (e) {}
+}
+function cancelSpeech() {
+    if (ttsPending) {
+        const p = ttsPending;
+        ttsPending = null; ttsActive = false;
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+        p.finish(false);
+    } else if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+}
+// Resolves true when finished (or the watchdog fired), false when superseded/cancelled.
+function say(text) {
+    return new Promise((resolve) => {
+        if (!('speechSynthesis' in window)) { resolve(true); return; }
+        cancelSpeech();
+        const id = ++ttsSeq;
+        ttsActive = true;
+        let done = false, wd = null;
+        const finish = (ok) => {
+            if (done) return;
+            done = true; clearTimeout(wd);
+            if (ttsPending && ttsPending.id === id) { ttsPending = null; ttsActive = false; }
+            resolve(ok);
+        };
+        ttsPending = { id, finish };
+        const u = new SpeechSynthesisUtterance(text);
+        if (chosenVoice) { u.voice = chosenVoice; u.lang = chosenVoice.lang; } else { u.lang = settings.lang; }
+        u.rate = settings.rate; u.pitch = 1;
+        let started = false;
+        u.onstart = () => { started = true; };
+        u.onend = () => finish(true);
+        u.onerror = (e) => finish(!(e && (e.error === 'canceled' || e.error === 'interrupted')));
+        window.__bee_utterance = u;               // keep a reference: Chrome may garbage-collect it and never fire onend
+        wd = setTimeout(() => { try { window.speechSynthesis.cancel(); } catch (e) {} finish(true); }, Math.max(6000, text.length * 150 + 4000));
+        setTimeout(() => {
+            if (done) return;
+            try { window.speechSynthesis.resume(); window.speechSynthesis.speak(u); } catch (e) { finish(true); }
+        }, 60);
+        // If the browser never starts speaking (silent iOS/Android voices), carry on instead of freezing.
+        setTimeout(() => {
+            if (!done && !started && !window.speechSynthesis.speaking) { try { window.speechSynthesis.cancel(); } catch (e) {} finish(true); }
+        }, 4500);
+    });
+}
+
+// ======================= 7. Microphone stream (separate from recognition) =======================
+const Mic = {
+    stream: null, ctx: null, analyser: null, src: null, data: null,
+    floor: 0.01, rms: 0, granted: false,
+    keepOpen: false,   // never hold a second microphone stream: on many phones and PCs it blocks the speech recogniser
+    alive() { return !!this.stream && this.stream.getAudioTracks().some((t) => t.readyState === 'live'); },
+    async ensure() {
+        if (!this.keepOpen && this.granted) return;
+        if (this.alive()) { this.resumeCtx(); return; }
+        this.release(false);
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            this.granted = true;          // very old browser: the speech service asks for the microphone by itself
+            return;
+        }
+        let s;
+        try {
+            // Requested constraints only: browsers may ignore them.
+            s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+        } catch (e) {
+            if (e && (e.name === 'OverconstrainedError' || e.name === 'TypeError')) s = await navigator.mediaDevices.getUserMedia({ audio: true });
+            else throw e;
+        }
+        this.granted = true;
+        if (!this.keepOpen) { s.getTracks().forEach((t) => t.stop()); return; }
+        this.stream = s;
+        s.getAudioTracks().forEach((t) => {
+            t.onended = () => onMicLost();
+            t.onmute = () => onMicMute(true);
+            t.onunmute = () => onMicMute(false);
+        });
+        this.buildMeter();
+    },
+    buildMeter() {
+        try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            this.ctx = new AC();
+            this.src = this.ctx.createMediaStreamSource(this.stream);
+            this.analyser = this.ctx.createAnalyser();
+            this.analyser.fftSize = 1024;
+            this.data = new Uint8Array(this.analyser.fftSize);
+            this.src.connect(this.analyser);
+        } catch (e) { this.analyser = null; }
+    },
+    resumeCtx() { if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {}); },
+    sample() {
+        if (!this.analyser) return 0;
+        this.analyser.getByteTimeDomainData(this.data);
+        let sum = 0;
+        for (let i = 0; i < this.data.length; i++) { const v = (this.data[i] - 128) / 128; sum += v * v; }
+        this.rms = Math.sqrt(sum / this.data.length);
+        return this.rms;
+    },
+    release(forget = true) {
+        if (this.stream) { this.stream.getTracks().forEach((t) => { t.onended = null; try { t.stop(); } catch (e) {} }); }
+        if (this.src) { try { this.src.disconnect(); } catch (e) {} }
+        if (this.ctx) { try { this.ctx.close(); } catch (e) {} }
+        this.stream = this.ctx = this.analyser = this.src = this.data = null;
+        if (forget) this.granted = false;
+    }
+};
+
+function micErrorKind(e) {
+    const n = e && e.name;
+    if (n === 'NotAllowedError' || n === 'SecurityError' || n === 'PermissionDeniedError') return 'mic-denied';
+    if (n === 'NotFoundError' || n === 'DevicesNotFoundError' || n === 'NotReadableError' || n === 'TrackStartError') return 'no-mic';
+    if (n === 'NotSupportedError') return 'no-mic-api';
+    return 'no-mic';
+}
+function onMicLost() {
+    if (inputMode === 'voice' && ['LOADING_NEXT_WORD', 'PRONOUNCING', 'STARTING_RECOGNITION', 'LISTENING', 'ANSWER_READY'].includes(state)) fail('mic-lost');
+}
+function onMicMute(muted) {
+    if (!ANSWERING.includes(state)) return;
+    setHint(muted ? '🎤 Your microphone is muted or was interrupted by the system. Unmute it, or use "Type instead".' : '');
+}
+
+// ======================= 8. Speech recognition manager =======================
+const Rec = {
+    Ctor: window.SpeechRecognition || window.webkitSpeechRecognition,
+    policy: (IS_MOBILE || IS_SAFARI) ? 'window' : 'warm',   // warm: keep one recogniser alive between words; window: only while listening
+    inst: null, wanted: false, restartTimer: null, backoff: 250, fastEnds: 0, netErrors: 0,
+    fatal: null, tapMode: IS_MOBILE || IS_SAFARI, tapNeeded: false, nextByTap: false, everStarted: false,
+    activity: 0, lastError: '', triedLocal: false, local: false,
+    report(kind) { if (priming) this.fatal = kind; else fail(kind); },   // during start-up the Start button handles the problem
+    supported() { return !!this.Ctor; },
+    started() { return !!(this.inst && this.inst.started); },
+    want(on) {
+        if (on) { this.wanted = true; this.ensureRunning(); }
+        else this.stop();
+    },
+    ensureRunning() {
+        if (!this.wanted || this.inst || !this.Ctor) return;
+        clearTimeout(this.restartTimer);
+        let r;
+        try { r = new this.Ctor(); } catch (e) { this.wanted = false; this.report('recognition-unavailable'); return; }
+        r.lang = settings.lang; r.continuous = true; r.interimResults = true; r.maxAlternatives = 5;
+        if (this.local && 'processLocally' in r) { try { r.processLocally = true; } catch (e) {} }   // on-device recognition (no internet)
+        r.byTap = this.nextByTap; this.nextByTap = false;
+        r.born = performance.now(); r.lastLen = 0; r.lastFinal = true; r.started = false; r.audioStarted = false; r.gotResult = false;
+        // Every handler ignores events from an instance that is no longer the current one.
+        r.onstart = () => { if (r === this.inst) { r.started = true; this.everStarted = true; } };
+        r.onspeechstart = () => { if (r === this.inst) { this.activity = 0.8; if (win && win.open) { win.speechEvents++; win.lastVoice = performance.now(); } } };
+        r.onsoundstart = () => { if (r === this.inst) this.activity = Math.max(this.activity, 0.4); };
+        r.onaudiostart = () => { if (r === this.inst) r.audioStarted = true; };
+        r.onresult = (ev) => { if (r === this.inst) this.onResult(r, ev); };
+        r.onerror = (ev) => { if (r === this.inst) this.onError(r, ev); };
+        r.onend = () => { if (r === this.inst) this.onEnd(r); };
+        this.inst = r;
+        try { r.start(); } catch (e) { this.inst = null; this.scheduleRestart(); }
+    },
+    scheduleRestart() {
+        clearTimeout(this.restartTimer);
+        this.restartTimer = setTimeout(() => this.ensureRunning(), this.backoff);
+    },
+    onResult(r, ev) {
+        r.started = true; r.gotResult = true;
+        r.lastLen = ev.results.length;
+        r.lastFinal = ev.results.length ? ev.results[ev.results.length - 1].isFinal : true;
+        this.netErrors = 0; this.fastEnds = 0; this.backoff = 250; this.activity = 1;
+        if (win && win.open) win.lastVoice = performance.now();
+        if (!win || !win.open) return;                  // results while not listening are ignored
+        if (win.liveInst === null) { win.liveInst = r; win.base = 0; }
+        if (win.liveInst !== r) return;
+        // Rebuild the WHOLE live answer from the results list every time (no overwriting).
+        const live = [];
+        for (let i = win.base; i < ev.results.length; i++) {
+            const res = ev.results[i], alts = [];
+            for (let j = 0; j < res.length; j++) alts.push(res[j].transcript);
+            live.push({ alts, final: res.isFinal });
+        }
+        win.live = live;
+        onAnswerChanged();
+    },
+    onError(r, ev) {
+        const err = ev && ev.error;
+        this.lastError = err || '';
+        if (err === 'no-speech' || err === 'aborted') return;      // normal: onend will restart
+        if (err === 'service-not-allowed') { this.wanted = false; this.report('service-off'); return; }
+        if (err === 'not-allowed') {
+            this.wanted = false;
+            // The permission is often fine: phones and Safari simply refuse to START listening unless a finger tap caused it.
+            if (!priming && !r.byTap && (Mic.granted || this.everStarted)) { this.needTap(); return; }
+            this.report('mic-denied');
+            return;
+        }
+        if (err === 'audio-capture') { this.wanted = false; this.report('no-mic'); return; }
+        if (err === 'network') {
+            if (!this.triedLocal && this.Ctor && 'processLocally' in this.Ctor.prototype) {   // try on-device recognition once
+                this.triedLocal = true; this.local = true; this.kick(); return;
+            }
+            this.netErrors++;
+            setHint('📶 The speech service could not be reached. Retrying…');
+            if (this.netErrors >= 3) { this.wanted = false; this.report('network'); }
+            return;
+        }
+        if (err === 'language-not-supported') {
+            if (settings.lang !== 'en-US') { settings.lang = 'en-US'; setHint('Switched speech recognition to US English.'); }
+            else { this.wanted = false; this.report('recognition-unavailable'); }
+        }
+    },
+    needTap() {                    // show the big "tap to speak" button instead of an error
+        this.tapMode = true; this.tapNeeded = true;
+        if (win && win.open && ANSWERING.includes(state)) showTapBox(true, true);   // resume in the middle of a word
+    },
+    onEnd(r) {
+        freezeWindowFrom(r);
+        this.inst = null;
+        if (!this.wanted) return;
+        const life = performance.now() - r.born;
+        if (life < 2500 && !r.audioStarted && !r.gotResult) { this.fastEnds++; this.backoff = Math.min(this.backoff * 2, 4000); }
+        else { this.fastEnds = 0; this.backoff = 250; }
+        if (this.fastEnds >= 6) { this.wanted = false; this.report('recognition-unstable'); return; }
+        this.scheduleRestart();
+    },
+    kick() {                       // restart the recogniser without losing the captured letters
+        const r = this.inst;
+        if (r) { freezeWindowFrom(r); this.inst = null; try { r.abort(); } catch (e) {} }
+        this.ensureRunning();
+    },
+    stop() {
+        this.wanted = false;
+        clearTimeout(this.restartTimer);
+        const r = this.inst;
+        this.inst = null;
+        if (r) { try { r.abort(); } catch (e) {} }
+    }
+};
+
+// ======================= 9. The answer window =======================
+// One "window" = the period in which letters for ONE word are collected.
+let win = null;
+
+function openWindow() {
+    const item = currentItem();
+    win = {
+        open: true, item,
+        frozen: [], live: [],
+        liveInst: Rec.inst || null, base: Rec.inst ? Rec.inst.lastLen : 0,   // ignore anything captured before this moment
+        openedAt: performance.now(), lastTextAt: performance.now(), lastVoice: 0, speechEvents: 0,
+        textKey: '', letters: '', matches: false, hinted: 0, kicked: false
+    };
+    renderTracker();
+}
+function freezeWindowFrom(r) {
+    if (win && win.open && win.liveInst === r) {
+        win.frozen = win.frozen.concat(win.live);
+        win.live = []; win.liveInst = null; win.base = 0;
+    }
+}
+function closeWindow() {
+    if (win) win.open = false;
+    win = null;
+    const c = $('answer-confirm'); if (c) c.style.display = 'none';
+    if (Rec.policy === 'window') Rec.want(false);
+}
+function windowSegments() { return win ? win.frozen.concat(win.live) : []; }
+
+function onAnswerChanged() {
+    if (!win || !win.open) return;
+    const segs = windowSegments();
+    const letters = bestLetters(segs);
+    const key = letters + '|' + segs.length;
+    const changed = key !== win.textKey;
+    if (changed) { win.textKey = key; win.lastTextAt = performance.now(); }
+    win.letters = letters;
+    const ev = letters.length > 0 ? evaluateAnswer(segs, win.item, 'voice') : { ok: false, lenient: false };
+    win.matches = ev.ok; win.lenientOnly = ev.lenient;
+    $('raw-heard').textContent = segs.length ? 'Heard: “' + segs.map((x) => x.alts[0] || '').join(' ').replace(/\s+/g, ' ').trim() + '”' : '';
+    if (changed && state === 'ANSWER_READY') { $('answer-confirm').style.display = 'none'; go('LISTENING'); }
+    setHint('');
+    renderTracker();
+    renderControls();
+}
+
+function renderTracker() {
+    const el = $('live-tracker');
+    if (!win || !win.open || win.letters.length === 0) {
+        el.className = 'live-tracker idle';
+        el.textContent = inputMode === 'type' ? 'Type your answer below...' : 'Waiting for letters...';
+        return;
+    }
+    el.className = 'live-tracker';
+    el.innerHTML = '';
+    const add = (ch, fin) => { const s = document.createElement('span'); s.className = 'lt' + (fin ? '' : ' interim'); s.textContent = ch.toUpperCase(); el.appendChild(s); };
+    if (win.matches && !win.lenientOnly) {
+        cleanWord(win.item.word).split('').forEach((c) => add(c, true));
+    } else {
+        windowSegments().forEach((s) => segLetters(s, s.alts[0] || '').split('').forEach((c) => add(c, s.final)));
+    }
+}
+
+// Runs every 100 ms: activity meter, hints and end-of-answer detection.
+function tick() {
+    Rec.activity = Math.max(0, Rec.activity - 0.07);
+    $('sound-meter').style.width = Math.round(Rec.activity * 100) + '%';
+    if (!win || !win.open || !ANSWERING.includes(state) || inputMode === 'type') return;
+
+    const now = performance.now();
+    const target = cleanWord(win.item.word);
+    const L = win.letters.length;
+
+    // --- nothing recognised yet: explain and offer recovery ---
+    if (L === 0) {
+        const waited = now - win.openedAt;
+        if (win.speechEvents > 0 && waited > 9000 && !win.kicked) {
+            win.kicked = true;
+            setHint('I can hear you but no letters came through yet. Restarting speech recognition…');
+            Rec.kick();
+        } else if (waited > 12000 && win.hinted < 1) {
+            win.hinted = 1;
+            setHint('Still waiting… speak one letter at a time, press "Repeat Word", or use "Type instead".');
+        } else if (waited > 25000 && win.hinted < 2) {
+            win.hinted = 2;
+            $('typed-row').style.display = 'flex';
+            setHint('Having trouble with the microphone? You can type your answer instead.');
+        }
+        return;
+    }
+
+    // --- end-of-answer detection ---
+    if (!settings.autoSubmit || state !== 'LISTENING') return;
+    const sinceText = now - win.lastTextAt;
+    const sinceVoice = win.lastVoice ? now - win.lastVoice : Infinity;
+    let hold = settings.silenceMs;
+    if (win.matches) hold = 1100;                                   // exactly right: no need to wait long
+    else if (L < Math.max(2, target.length - 2)) hold = settings.silenceMs * 1.6;   // clearly unfinished: be patient
+    const voiceQuiet = sinceVoice >= Math.min(hold * 0.6, 1500);
+    if (sinceText >= hold && (voiceQuiet || sinceText >= hold + 2000)) onSilence();
+}
+
+function onSilence() {
+    if (!win || state !== 'LISTENING') return;
+    if (currentMode === 'test' && !win.matches && respellLeft > 0) {
+        // Protect the student from a speech-recognition mistake in the elimination round.
+        go('ANSWER_READY');
+        const c = $('answer-confirm');
+        c.innerHTML = `I heard: <b>${spaced(win.letters)}</b><br>In the Official Test one mistake means elimination. Press <b>I'm finished</b> if this is what you said, or <b>Clear &amp; re-spell</b> (you have 1 chance per word).`;
+        c.style.display = 'block';
+        renderControls();
+        return;
+    }
+    submitAnswer('auto');
+}
+
+// ======================= 10. Single submit function =======================
+function submitAnswer(source, typedText) {
+    if (submitLock) return;                                  // duplicate call
+    if (!ANSWERING.includes(state)) return;                  // wrong state (late event / timer / double click)
+    let segs;
+    if (source === 'typed') {
+        segs = [{ alts: [String(typedText || '')], final: true, raw: true }];
+    } else {
+        if (!win || !win.open) return;
+        segs = windowSegments();
+    }
+    const heard = bestLetters(segs);
+    if (!heard) { setHint('I have not heard any letters yet. Say the letters one by one, or type the answer.'); return; }
+
+    submitLock = true;
+    try {
+        const tk = epoch;
+        const item = currentItem();
+        const res = evaluateAnswer(segs, item, source);
+        const ok = res.ok;
+        closeWindow();
+        go('EVALUATING');
+        const outcome = decide(ok, res.lenient);
+        pendingOutcome = outcome;
+        go('SHOWING_FEEDBACK');
+        runFeedback(tk, outcome, item, heard);
+    } finally {
+        submitLock = false;
+    }
+}
+function submitTyped() {
+    const v = $('typed-answer').value;
+    if (!cleanWord(v)) { setHint('Type your spelling first.'); return; }
+    submitAnswer('typed', v);
+    $('typed-answer').value = '';
+}
+
+function decide(ok, lenient) {
+    if (ok) return { kind: 'correct', lenient: !!lenient };
+    if (currentMode === 'test') return { kind: 'eliminated' };
+    const max = isQuizMode ? 2 : 3;
+    const n = attempts + 1;
+    return n >= max ? { kind: 'giveup', attempts: n } : { kind: 'retry', attempts: n };
+}
+
+async function runFeedback(tk, o, item, heard) {
+    const fb = $('feedback');
+    const spell = spellOut(item.word);
+    const set = (txt, cls) => { fb.textContent = txt; fb.className = 'feedback ' + (cls || ''); };
+    if (o.kind === 'correct') {
+        set('✅ Correct!' + (o.lenient ? ' (I heard a similar-sounding letter and accepted it.)' : ''), 'success-text');
+        if (currentMode === 'test' || isQuizMode) setSylDisplay(item.word, false);
+        await say(`Correct! ${item.word} is spelled ${spell}.`);
+    } else if (o.kind === 'eliminated') {
+        set(`❌ Incorrect. The AI heard: "${spaced(heard)}"`, 'error-text');
+        $('modal-text').innerHTML = `You spelled "${spaced(heard)}", but the word was <strong>${item.word}</strong> (${sylOf(item.word)}).<br><br>One mistake means elimination. You must <strong>Start from Scratch!</strong>`;
+        $('fail-modal').style.display = 'flex';
+        testActive = false;                                  // returning to the test tab later offers a fresh setup
+        await say(`I am sorry, ${studentName}. That is incorrect. The word was spelled ${spell}. You have been eliminated.`);
+        return;                                              // waits for the Restart button
+    } else if (o.kind === 'retry') {
+        set(`❌ Not quite. The AI heard: "${spaced(heard)}"`, 'error-text');
+        if (isQuizMode) setSylDisplay(item.word, false);
+        await say(`Not quite. The word is ${item.word}. Let's try that one again.`);
+    } else {
+        set(`The correct spelling is: ${spacedSyl(item.word)}`, 'error-text');
+        setSylDisplay(item.word, false);
+        await say(`The correct spelling is ${spell}. Let's move on.`);
+    }
+    if (tk !== epoch) return;
+    if (!(await sleep(800)) || tk !== epoch) return;
+    advance();
+}
+
+// ======================= 11. Single advance function =======================
+function advance() {
+    if (advancing || state !== 'SHOWING_FEEDBACK') return;
+    advancing = true;
+    try {
+        const o = pendingOutcome; pendingOutcome = null;
+        if (o) {
+            if (o.kind === 'eliminated') return;
+            if (o.kind === 'correct') {
+                attempts = 0;
+                if (currentMode === 'test') { testScore++; testIndex++; }
+                else { if (isQuizMode) quizCorrect++; practiceWordIndex++; }
+            } else if (o.kind === 'retry') {
+                attempts = o.attempts;
+            } else if (o.kind === 'giveup') {
+                attempts = 0;
+                if (isQuizMode) quizMissed.push(sylOf(currentItem().word));
+                practiceWordIndex++;
+            }
+        }
+        proceed();
+    } finally {
+        advancing = false;
+    }
+}
+
+// Decides what comes next from the indices.
+function proceed() {
+    if (currentMode === 'test') {
+        if (testIndex >= testWords.length) return winGame();
+        return runCurrent();
+    }
+    if (practiceChunkIndex >= practiceChunks.length) return showPracticeComplete();
+    const chunk = practiceChunks[practiceChunkIndex];
+    if (practiceWordIndex >= chunk.length) return isQuizMode ? showQuizSummary() : showGroupComplete();
+    return runCurrent();
+}
+
+function currentItem() {
+    if (currentMode === 'test') return testWords[testIndex] || null;
+    const chunk = practiceChunks[practiceChunkIndex];
+    return chunk ? (chunk[practiceWordIndex] || null) : null;
+}
+
+// ======================= 12. Activity flow =======================
+function renderItem(item) {
+    screenKind = 'word';
+    $('feedback').textContent = ''; $('feedback').className = 'feedback';
+    setHint('');
+    $('typed-row').style.display = inputMode === 'type' ? 'flex' : 'none';
+    const total = currentMode === 'test' ? testWords.length : vocabulary.length;
+    if (currentMode === 'test') {
+        $('word-status').textContent = `Word ${testIndex + 1} of ${total}`;
+        setBigText('---');
+        $('definition').textContent = 'Listen carefully...';
+        $('score-display').textContent = `Test Progress: ${testScore} / ${total}`;
+        $('progress-fill').style.width = (testIndex / total) * 100 + '%';
+    } else {
+        const chunk = practiceChunks[practiceChunkIndex];
+        $('score-display').textContent = `${isQuizMode ? 'Quiz' : 'Practice'}: Group ${practiceChunkIndex + 1} of ${practiceChunks.length}`;
+        $('word-status').textContent = isQuizMode
+            ? `Quiz: word ${practiceWordIndex + 1} of ${chunk.length}`
+            : `Word ${practiceWordIndex + 1} of ${chunk.length} in this group`;
+        setSylDisplay(item.word, isQuizMode);
+        $('definition').textContent = `Definition: ${item.def}`;
+        $('progress-fill').style.width = (((practiceChunkIndex * chunkSize) + practiceWordIndex) / total) * 100 + '%';
+    }
+    renderTracker();
+    renderControls();
+}
+
+async function runCurrent(intro) {
+    const tk = newEpoch();
+    const item = currentItem();
+    if (!item) { proceed(); return; }
+    $('error-panel').style.display = 'none';
+    go('LOADING_NEXT_WORD');
+    respellLeft = 1;
+    renderItem(item);
+    if (!(await sleep(450)) || tk !== epoch) return;
+    if (intro) {
+        go('PRONOUNCING');
+        await say(intro);
+        if (tk !== epoch) return;
+        if (!(await sleep(400)) || tk !== epoch) return;
+    }
+    const prompt = currentMode === 'test'
+        ? `Word number ${testIndex + 1}. The word is... ${item.word}`
+        : wordPrompt(item, !isQuizMode);
+    await startAnswerCycle(tk, prompt);
+}
+
+async function startAnswerCycle(tk, text) {
+    if (!go('PRONOUNCING')) return;
+    await say(text);
+    if (tk !== epoch) return;
+    if (!(await sleep(600)) || tk !== epoch) return;          // let the room echo fade before listening
+    await openAnswerWindow(tk);
+}
+
+let tapResolve = null;
+function showTapBox(on, resume) {
+    $('tap-box').style.display = on ? 'block' : 'none';
+    if (on) {
+        $('tap-btn').textContent = resume ? '🎤 Tap to continue listening' : '🎤 Tap here, then spell the word';
+        $('tap-note').textContent = 'Phones and Safari only start listening after a tap.';
+    }
+}
+function waitForTap() {
+    go('STARTING_RECOGNITION');
+    showTapBox(true, false);
+    return new Promise((resolve) => { tapResolve = resolve; });
+}
+function cancelTap() {
+    showTapBox(false);
+    Rec.tapNeeded = false;
+    if (tapResolve) { const r = tapResolve; tapResolve = null; r(false); }
+}
+// Runs inside the tap itself, so the browser accepts the request to listen.
+function onTapSpeak() {
+    Rec.tapNeeded = false; Rec.nextByTap = true;
+    Rec.want(true);
+    showTapBox(false);
+    if (tapResolve) { const r = tapResolve; tapResolve = null; r(true); }
+}
+
+async function openAnswerWindow(tk) {
+    if (inputMode === 'type') {
+        openWindow();
+        go('LISTENING');
+        setTimeout(() => { try { $('typed-answer').focus(); } catch (e) {} }, 0);
+        return;
+    }
+    if (!go('STARTING_RECOGNITION')) return;
+    try { await Mic.ensure(); }
+    catch (e) { if (tk === epoch) fail(micErrorKind(e)); return; }
+    if (tk !== epoch) return;
+    if (Rec.tapMode && !Rec.started()) { if (!(await waitForTap()) || tk !== epoch) return; }
+    else Rec.want(true);
+    let t0 = performance.now();
+    while (!Rec.started()) {                                  // wait until the recogniser really runs
+        if (Rec.tapNeeded) { if (!(await waitForTap()) || tk !== epoch) return; t0 = performance.now(); continue; }
+        if (!(await sleep(100)) || tk !== epoch) return;
+        const waited = performance.now() - t0;
+        if (waited > 3500) setHint('Waiting for the browser… if a permission box appears, press Allow.');
+        if (waited > 15000) { fail('recognition-not-starting'); return; }
+    }
+    setHint('');
+    t0 = performance.now();
+    while (Rec.inst && !Rec.inst.lastFinal && performance.now() - t0 < 2000) {   // let leftover (echo) results finalise
+        if (!(await sleep(100)) || tk !== epoch) return;
+    }
+    if (tk !== epoch) return;
+    openWindow();
+    go('LISTENING');
+    micFails = 0;                                             // the microphone works: reset the failure counter
+}
+
+async function repeatWord() {
+    if (!['LISTENING', 'ANSWER_READY', 'STARTING_RECOGNITION'].includes(state)) return;
+    const item = currentItem(); if (!item) return;
+    const tk = newEpoch();
+    await startAnswerCycle(tk, wordPrompt(item, currentMode === 'practice' && !isQuizMode));
+}
+async function speakSyllables() {
+    if (!['LISTENING', 'ANSWER_READY', 'STARTING_RECOGNITION'].includes(state)) return;
+    const item = currentItem(); if (!item) return;
+    const tk = newEpoch();
+    await startAnswerCycle(tk, `${item.word}. In syllables: ${sylSpoken(item.word)}.`);
+}
+async function getDefinitionHint() {
+    if (!['LISTENING', 'ANSWER_READY', 'STARTING_RECOGNITION'].includes(state)) return;
+    const item = currentItem(); if (!item) return;
+    const tk = newEpoch();
+    await startAnswerCycle(tk, `The definition is: ${item.def}`);
+}
+async function clearAnswer() {
+    if (!ANSWERING.includes(state)) return;
+    if (currentMode === 'test' && state === 'ANSWER_READY') respellLeft = Math.max(0, respellLeft - 1);
+    setHint('');
+    const tk = newEpoch();
+    await openAnswerWindow(tk);
+}
+
+function showGroupComplete() {
+    const tk = newEpoch();
+    screenKind = 'group-complete';
+    go('READY');
+    $('word-status').textContent = 'Group Complete!';
+    setBigText('QUIZ TIME');
+    $('definition').textContent = 'Click the button below to start the quiz for this group.';
+    $('feedback').textContent = ''; $('progress-fill').style.width = ((practiceChunkIndex + 1) * chunkSize / vocabulary.length * 100) + '%';
+    renderTracker(); renderControls();
+    say(`Great job finishing this group of ${practiceChunks[practiceChunkIndex].length} words, ${studentName}. Click the Start Group Quiz button when you are ready.`).then(() => {});
+}
+function startPracticeQuiz() {
+    if (screenKind !== 'group-complete' || state !== 'READY') return;
+    isQuizMode = true; practiceWordIndex = 0; attempts = 0; quizCorrect = 0; quizMissed = [];
+    runCurrent(`Quiz time! Let's see if you remember the words in this group.`);
+}
+function showQuizSummary() {
+    const tk = newEpoch();
+    screenKind = 'quiz-summary';
+    go('READY');
+    const n = practiceChunks[practiceChunkIndex].length;
+    $('word-status').textContent = 'Quiz Complete!';
+    setBigText(`${quizCorrect} / ${n}`);
+    $('definition').textContent = quizMissed.length ? `Words to practise again: ${quizMissed.join(', ')}` : 'Perfect! You spelled every word correctly.';
+    $('feedback').textContent = ''; $('feedback').className = 'feedback';
+    renderControls();
+    say(quizMissed.length
+        ? `You spelled ${quizCorrect} out of ${n} words correctly, ${studentName}. You can practise this group again or move to the next group.`
+        : `Perfect, ${studentName}! You spelled all ${n} words correctly.`);
+}
+function nextGroup() {
+    if (screenKind !== 'quiz-summary' || state !== 'READY') return;
+    practiceChunkIndex++; practiceWordIndex = 0; isQuizMode = false; attempts = 0;
+    proceed();
+}
+function practiceGroupAgain() {
+    if (screenKind !== 'quiz-summary' || state !== 'READY') return;
+    practiceWordIndex = 0; isQuizMode = false; attempts = 0;
+    proceed();
+}
+function showPracticeComplete() {
+    const tk = newEpoch();
+    screenKind = 'done';
+    go('COMPLETED');
+    $('word-status').textContent = '🎉 Practice Complete!';
+    setBigText('DONE');
+    $('definition').textContent = 'You have mastered all groups. Go to the Official Test tab to compete!';
+    $('progress-fill').style.width = '100%';
+    renderTracker(); renderControls();
+    say(`Amazing job, ${studentName}! You have finished all practice groups.`);
+}
+function winGame() {
+    const tk = newEpoch();
+    screenKind = 'done';
+    go('COMPLETED');
+    $('word-status').textContent = '🏆 YOU WIN!';
+    $('definition').textContent = `You have mastered all ${testWords.length} words!`;
+    setBigText('CHAMPION');
+    $('progress-fill').style.width = '100%';
+    $('score-display').textContent = `Test Progress: ${testScore} / ${testWords.length}`;
+    renderTracker(); renderControls();
+    say(`Congratulations, ${studentName}! You have won the spelling bee!`);
+}
+function buildTestWords() {
+    let pool = [];
+    testConfig.groups.slice().sort((a, b) => a - b).forEach((g) => { pool = pool.concat(practiceChunks[g] || []); });
+    if (testConfig.random) {
+        for (let i = pool.length - 1; i > 0; i--) {            // Fisher-Yates shuffle
+            const j = Math.floor(Math.random() * (i + 1));
+            [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+    }
+    if (testConfig.count !== 'all') pool = pool.slice(0, parseInt(testConfig.count, 10));
+    return pool;
+}
+function testIntro() {
+    const g = testConfig.groups.length;
+    return `Welcome to the Official Test. You will hear ${testWords.length} words from ${g} ${g === 1 ? 'group' : 'groups'}. If you make a single mistake, you will be eliminated. Listen carefully.`;
+}
+function showTestSetup() {
+    if (state === 'SETUP' || state === 'REQUESTING_MICROPHONE') return;
+    newEpoch();
+    currentMode = 'test'; isQuizMode = false; pendingOutcome = null;
+    $('fail-modal').style.display = 'none';
+    $('error-panel').style.display = 'none';
+    $('tab-practice').classList.remove('active'); $('tab-test').classList.add('active');
+    screenKind = 'test-setup';
+    go('READY');
+    const box = $('test-groups');
+    box.innerHTML = '';
+    practiceChunks.forEach((chunk, i) => {
+        const lab = document.createElement('label');
+        const cb = document.createElement('input');
+        cb.type = 'checkbox'; cb.value = String(i); cb.checked = testConfig.groups.includes(i);
+        const txt = document.createElement('span');
+        const bt = document.createElement('b'); bt.textContent = groupLabel(i);
+        const sm = document.createElement('small'); sm.textContent = groupWords(i);
+        txt.appendChild(bt); txt.appendChild(document.createElement('br')); txt.appendChild(sm);
+        lab.appendChild(cb);
+        lab.appendChild(txt);
+        box.appendChild(lab);
+    });
+    $('test-count').value = String(testConfig.count);
+    $('test-random').checked = testConfig.random;
+    $('test-setup-hint').textContent = '';
+    $('score-display').textContent = 'Official Test';
+    $('progress-fill').style.width = '0%';
+    renderControls();
+}
+function setAllTestGroups(on) {
+    $('test-groups').querySelectorAll('input').forEach((c) => { c.checked = on; });
+}
+function startTest() {
+    if (screenKind !== 'test-setup') return;
+    const groups = [];
+    $('test-groups').querySelectorAll('input').forEach((c) => { if (c.checked) groups.push(parseInt(c.value, 10)); });
+    if (!groups.length) { $('test-setup-hint').textContent = 'Please choose at least one group.'; return; }
+    testConfig.groups = groups;
+    testConfig.count = $('test-count').value;
+    testConfig.random = $('test-random').checked;
+    testWords = buildTestWords();
+    testIndex = 0; testScore = 0; testActive = true; pendingOutcome = null; attempts = 0;
+    runCurrent(testIntro());
+}
+function resetTest() {
+    if (!['SHOWING_FEEDBACK', 'COMPLETED', 'READY', 'ERROR'].includes(state)) return;
+    if (screenKind === 'test-setup') return;
+    testWords = buildTestWords();                              // same setup, fresh random order
+    testIndex = 0; testScore = 0; testActive = true; pendingOutcome = null; attempts = 0;
+    currentMode = 'test';
+    $('fail-modal').style.display = 'none';
+    runCurrent(`Let's try again from the beginning.`);
+}
+
+// ---- practice: choose any group
+function groupLabel(i) {
+    return `Group ${i + 1} · ${GROUP_NAMES[i] || ''}`;
+}
+function groupWords(i) { return practiceChunks[i].map((x) => x.word).join(' · '); }
+function populateGroupPicker() {
+    const box = $('group-cards');
+    box.innerHTML = '';
+    practiceChunks.forEach((chunk, i) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'group-card';
+        b.onclick = () => pickGroup(i);
+        const t = document.createElement('span'); t.className = 'gc-title'; t.textContent = groupLabel(i);
+        const w = document.createElement('span'); w.className = 'gc-words'; w.textContent = groupWords(i);
+        b.appendChild(t); b.appendChild(w);
+        box.appendChild(b);
+    });
+}
+function pickGroup(i) {
+    if (currentMode !== 'practice' || state === 'SETUP' || state === 'REQUESTING_MICROPHONE') return;
+    if (!practiceChunks[i]) return;
+    practiceChunkIndex = i; practiceWordIndex = 0; isQuizMode = false;
+    attempts = 0; quizCorrect = 0; quizMissed = []; pendingOutcome = null;
+    $('group-picker').open = false;                            // fold the lists away; tap the title to open them again
+    proceed();
+}
+
+function switchTab(mode) {
+    if (state === 'SETUP' || state === 'REQUESTING_MICROPHONE') return;
+    currentMode = mode;
+    isQuizMode = false; attempts = 0; pendingOutcome = null;
+    $('fail-modal').style.display = 'none';
+    $('error-panel').style.display = 'none';
+    $('tab-practice').classList.toggle('active', mode === 'practice');
+    $('tab-test').classList.toggle('active', mode === 'test');
+    if (mode === 'test') {
+        if (!testActive) showTestSetup(); else proceed();
+    } else {
+        proceed();
+    }
+}
+
+// ======================= 13. Pause, end, typing, errors =======================
+function togglePause() {
+    if (state === 'PAUSED') { runCurrent(); return; }
+    if (!['PRONOUNCING', 'STARTING_RECOGNITION', 'LISTENING', 'ANSWER_READY'].includes(state)) return;
+    newEpoch();
+    Rec.want(false);
+    go('PAUSED');
+    $('feedback').textContent = '';
+}
+function resetProgress() {
+    currentMode = 'practice'; practiceChunkIndex = 0; practiceWordIndex = 0; isQuizMode = false;
+    quizCorrect = 0; quizMissed = []; testIndex = 0; testScore = 0; testWords = []; testActive = false; attempts = 0; pendingOutcome = null;
+    screenKind = 'word';
+}
+function endSession() {
+    if (state === 'SETUP') return;
+    if (!confirm('End this session and release the microphone?')) return;
+    newEpoch();
+    Rec.want(false);
+    Mic.release();
+    resetProgress();
+    $('fail-modal').style.display = 'none';
+    $('error-panel').style.display = 'none';
+    go('SETUP');
+    $('screen-main').classList.remove('active');
+    $('screen-setup').classList.add('active');
+    $('tab-practice').classList.add('active'); $('tab-test').classList.remove('active');
+    $('start-btn').disabled = false; $('start-btn').textContent = 'Start & Allow Mic'; startingApp = false;
+    $('kbd-btn').style.display = 'none';
+    showSetupMessage('');
+}
+function toggleTyped() {
+    if (inputMode === 'type') { switchToVoice(); return; }
+    const row = $('typed-row');
+    row.style.display = row.style.display === 'none' ? 'flex' : 'none';
+    if (row.style.display !== 'none') $('typed-answer').focus();
+}
+function switchToTyping() {
+    inputMode = 'type';
+    Rec.want(false);
+    $('error-panel').style.display = 'none';
+    $('typed-row').style.display = 'flex';
+    runCurrent();
+}
+function switchToVoice() {
+    if (!Rec.supported()) { setHint('This browser does not support voice recognition.'); return; }
+    inputMode = 'voice';
+    $('typed-row').style.display = 'none';
+    runCurrent();
+}
+
+const ERROR_TEXT = {
+    'mic-denied': '🔒 The browser says the microphone is not allowed for this page.',
+    'service-off': '🔇 The device’s speech-recognition service is switched off or not available.',
+    'no-mic': '🎤 No working microphone was found, or another app is using it. Plug it in or close the other app, then press <b>Try again</b>.',
+    'no-mic-api': '🎤 This browser cannot open the microphone here (microphone access needs https:// or localhost). You can continue with the keyboard.',
+    'mic-lost': '🎤 The microphone was disconnected or stopped. Reconnect it and press <b>Try again</b>.',
+    'recognition-unstable': '⚠ The speech-recognition service keeps stopping. Check your internet connection or close other apps that use the microphone, then press <b>Try again</b>.',
+    'recognition-not-starting': '⚠ Speech recognition did not start. Press <b>Try again</b>, or continue with the keyboard.',
+    'recognition-unavailable': '⚠ Speech recognition is not available in this browser or language. Use Chrome or Edge, or continue with the keyboard.',
+    'network': '📶 The browser’s speech service needs an internet connection and could not be reached. Check your connection and press <b>Try again</b>, or use the keyboard.'
+};
+let lastErrorKind = '';
+let micFails = 0;
+const MIC_KINDS = ['mic-denied', 'no-mic', 'no-mic-api', 'mic-lost', 'recognition-unstable', 'recognition-not-starting', 'recognition-unavailable', 'network'];
+function fail(kind) {
+    if (state === 'SETUP' || state === 'COMPLETED') return;
+    newEpoch();
+    Rec.want(false);
+    lastErrorKind = kind;
+    if (inputMode === 'voice' && MIC_KINDS.includes(kind)) {
+        micFails++;
+        if (micFails >= 3) { autoKeyboard(); return; }        // never leave the student stuck: keep going by typing
+    }
+    go('ERROR', kind);
+    $('error-text').innerHTML = errorHtml(kind);
+    $('error-panel').style.display = 'block';
+    renderControls();
+}
+function autoKeyboard() {
+    micFails = 0;
+    inputMode = 'type';
+    Rec.want(false);
+    $('error-panel').style.display = 'none';
+    $('typed-row').style.display = 'flex';
+    runCurrent();
+    setTimeout(() => setHint('Voice input kept failing, so typing is switched on. Tap "🎤 Try voice" to use the microphone again.'), 700);
+}
+async function retryAfterError() {
+    $('error-panel').style.display = 'none';
+    Rec.fastEnds = 0; Rec.netErrors = 0; Rec.backoff = 250;
+    if (['mic-lost', 'no-mic'].includes(lastErrorKind)) Mic.release();
+    if (inputMode === 'voice') {
+        try { await Mic.ensure(); }
+        catch (e) { fail(micErrorKind(e)); return; }
+    }
+    runCurrent();
+}
+
+// ======================= 14. Rendering helpers =======================
+function setHint(t) { const h = $('hint-line'); if (h) h.textContent = t || ''; }
+
+const STATE_LABELS = {
+    SETUP: '', REQUESTING_MICROPHONE: '🎤 Waiting for microphone permission…', READY: '',
+    LOADING_NEXT_WORD: 'Loading…', PRONOUNCING: '🔊 Listen to the pronouncer…',
+    STARTING_RECOGNITION: '⏳ Getting the microphone ready…',
+    LISTENING: '🎧 Listening — spell the word letter by letter',
+    ANSWER_READY: '✋ Check your letters, then press “I’m finished”',
+    EVALUATING: '⏳ Checking your spelling…', SHOWING_FEEDBACK: '', PAUSED: '⏸ Paused — press Resume to continue',
+    ERROR: '⚠ There is a problem — see the options below', COMPLETED: ''
+};
+function renderState() {
+    let label = STATE_LABELS[state] || '';
+    if (state === 'LISTENING' && inputMode === 'type') label = '⌨ Type your answer and press Submit';
+    const sl = $('state-line'); if (sl) sl.textContent = label;
+    const dot = $('listening-dot');
+    if (dot) dot.classList.toggle('active', ANSWERING.includes(state) && inputMode === 'voice');
+    renderControls();
+}
+function renderControls() {
+    const answering = ANSWERING.includes(state);
+    const word = screenKind === 'word';
+    const show = (id, on) => { const e = $(id); if (e) e.style.display = on ? '' : 'none'; };
+    show('game-ui', screenKind !== 'test-setup');
+    show('test-setup', screenKind === 'test-setup');
+    show('group-picker', currentMode === 'practice');
+    $('group-summary').textContent = (currentMode === 'practice' && practiceChunkIndex < practiceChunks.length) ? `📚 ${groupLabel(practiceChunkIndex)} – tap to choose another word list` : '📚 Word lists – tap a group to practise its 7 words';
+    Array.prototype.forEach.call($('group-cards').children, (b, i) => b.classList.toggle('active', currentMode === 'practice' && i === practiceChunkIndex));
+    show('change-test-btn', screenKind === 'done' && currentMode === 'test');
+    show('main-controls', word);
+    show('voice-block', inputMode === 'voice' || word === false);
+    show('definition-btn', currentMode === 'test');
+    show('start-quiz-btn', screenKind === 'group-complete');
+    show('next-group-btn', screenKind === 'quiz-summary');
+    show('again-group-btn', screenKind === 'quiz-summary');
+    show('restart-test-btn', screenKind === 'done' && currentMode === 'test');
+    const hasLetters = !!(win && win.open && win.letters.length > 0);
+    $('submit-btn').disabled = !(answering && hasLetters);
+    $('clear-btn').disabled = !answering;
+    $('repeat-btn').disabled = !(answering || state === 'STARTING_RECOGNITION');
+    $('definition-btn').disabled = !(answering || state === 'STARTING_RECOGNITION');
+    $('syllable-btn').disabled = !(answering || state === 'STARTING_RECOGNITION');
+    const tb = $('type-btn');
+    tb.textContent = inputMode === 'type' ? '🎤 Try voice' : '⌨ Type instead';
+    tb.disabled = inputMode === 'type' && !Rec.supported();
+    const pb = $('pause-btn');
+    pb.textContent = state === 'PAUSED' ? '▶ Resume' : '⏸ Pause';
+    pb.disabled = !(state === 'PAUSED' || ['PRONOUNCING', 'STARTING_RECOGNITION', 'LISTENING', 'ANSWER_READY'].includes(state));
+    show('error-type-btn', inputMode === 'voice');
+}
+
+// ======================= 15. Setup & start =======================
+function selectVoice(gender) {
+    settings.gender = gender;
+    $('btn-male').classList.toggle('selected', gender === 'male');
+    $('btn-female').classList.toggle('selected', gender === 'female');
+    if ($('voice-select').value === 'auto') pickVoice();
+}
+function onVoiceChosen() {
+    settings.voiceURI = $('voice-select').value;
+    pickVoice();
+}
+function readSettings() {
+    settings.lang = $('lang-select').value;
+    settings.silenceMs = parseInt($('silence-select').value, 10) || 3000;
+    settings.autoSubmit = $('auto-submit').checked;
+    settings.lenient = $('lenient').checked;
+    settings.voiceURI = $('voice-select').value;
+    pickVoice();
+}
+async function testVoice() {
+    readSettings();
+    await waitForVoices(1500);
+    populateVoiceList(); pickVoice();
+    say('Hello! I will be your pronouncer for the spelling bee.');
+}
+function showSetupMessage(html) {
+    const m = $('setup-message');
+    m.innerHTML = html || '';
+    m.style.display = html ? 'block' : 'none';
+}
+
+let micPerm = null;
+async function queryMicPermission() {
+    try {
+        if (!navigator.permissions || !navigator.permissions.query) return null;
+        micPerm = await navigator.permissions.query({ name: 'microphone' });
+        return micPerm.state;
+    } catch (e) { return null; }       // Safari / Firefox do not support this query
+}
+function watchMicPermission() {
+    queryMicPermission().then(() => {
+        if (!micPerm) return;
+        micPerm.onchange = () => {
+            // The student allowed the microphone in the browser settings: carry on automatically.
+            if (micPerm.state === 'granted' && state === 'ERROR' && ['mic-denied', 'no-mic'].includes(lastErrorKind)) retryAfterError();
+        };
+    });
+}
+async function primeRecognition() {
+    priming = true; Rec.fatal = null;
+    try {
+        await new Promise((r) => setTimeout(r, 350));           // let the microphone be released before the speech service takes it
+        Rec.want(true);
+        const t0 = Date.now();
+        while (!Rec.started() && !Rec.fatal && Date.now() - t0 < 25000) await new Promise((r) => setTimeout(r, 100));
+        const bad = Rec.fatal || (Rec.started() ? null : 'recognition-not-starting');
+        if (bad || Rec.policy === 'window') Rec.stop();      // phones/Safari: start again only while listening
+        return bad;
+    } finally { priming = false; }
+}
+// Friendly message + the exact steps for this device + a technical line you can send me if it still fails.
+function errorHtml(kind) {
+    let h = ERROR_TEXT[kind] || 'Something went wrong with the microphone.';
+    if (['mic-denied', 'service-off', 'no-mic', 'recognition-unavailable', 'recognition-not-starting'].includes(kind)) {
+        let steps;
+        if (IS_INAPP) steps = '<b>You are inside another app’s browser</b> (WhatsApp, Drive, Facebook, a WebView…). These cannot use the microphone. Open the page in <b>Chrome</b> (Android) or <b>Safari</b> (iPhone/iPad) instead.';
+        else if (IS_IOS) steps = '<b>iPhone/iPad:</b> use <b>Safari</b>. Then: Settings → Privacy &amp; Security → Microphone → <b>Safari ON</b>; Settings → Privacy &amp; Security → <b>Speech Recognition ON</b>; Settings → General → Keyboard → <b>Enable Dictation ON</b>. In Safari tap <b>aA → Website Settings → Microphone → Allow</b>, then reload the page.';
+        else if (/Android/i.test(UA)) steps = '<b>Android:</b> use <b>Chrome</b>. Settings → Apps → Chrome → Permissions → <b>Microphone: Allow</b>. In Chrome: ⋮ → Settings → Site settings → <b>Microphone → Allow</b> (and remove this site from “Blocked”). Make sure the <b>Google app</b> and “Speech Recognition &amp; Synthesis by Google” are enabled and updated, then reload the page.';
+        else steps = '<b>Computer:</b> use Chrome, Edge or Safari. Click the lock / camera icon in the address bar, set <b>Microphone to Allow</b>, then reload. Check Windows Settings → Privacy → Microphone is on for browsers.';
+        if (IS_FILE) steps += '<br><b>This page is opened as a local file</b>; phones and some browsers block the microphone for local files. Put the file on an <b>https://</b> website (GitHub Pages, Netlify, your school site) and open that link.';
+        h += '<br><br>' + steps + '<br><br>You can also tap <b>Use keyboard instead</b> — typing always works.';
+    }
+    return h + '<br><small style="color:#6b7280;">Technical detail: ' + esc(Rec.lastError || kind) + ' · https/secure page: ' + (window.isSecureContext !== false) + ' · local file: ' + IS_FILE + ' · in-app browser: ' + IS_INAPP + '</small>';
+}
+function esc(t) { return String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+// "Test my microphone" on the start screen: shows exactly what the browser hears, or the exact error.
+let checkRec = null;
+function micCheck() {
+    const box = $('mic-check');
+    box.style.display = 'block';
+    if (checkRec) { try { checkRec.abort(); } catch (e) {} checkRec = null; }
+    if (!Rec.supported()) { box.innerHTML = 'This browser has no speech recognition' + (IS_IOS_OTHER ? ' – on iPhone/iPad use Safari.' : ' – use Chrome, Edge or Safari, or type your answers.'); return; }
+    Rec.stop();
+    let r;
+    try { r = new Rec.Ctor(); } catch (e) { box.textContent = 'Speech recognition could not be created: ' + e; return; }
+    checkRec = r; let failed = false;
+    r.lang = $('lang-select').value; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
+    box.innerHTML = '🎤 Press <b>Allow</b> if the browser asks, then say a few letters, for example “B, E, E”…';
+    r.onstart = () => { box.innerHTML = '🎧 Listening… say some letters now.'; };
+    r.onresult = (ev) => {
+        let t = ''; for (let i = 0; i < ev.results.length; i++) t += ev.results[i][0].transcript + ' ';
+        box.innerHTML = '👂 I heard: <b>' + esc(t.trim()) + '</b><br>As letters: <b>' + esc(spaced(lettersFrom(t))) + '</b>';
+    };
+    r.onerror = (ev) => {
+        failed = true; Rec.lastError = ev.error;
+        if (ev.error === 'no-speech') { box.innerHTML = 'I did not hear anything. Speak closer to the microphone and try again.'; return; }
+        const kind = ev.error === 'not-allowed' ? 'mic-denied' : ev.error === 'service-not-allowed' ? 'service-off' : ev.error === 'audio-capture' ? 'no-mic' : ev.error === 'network' ? 'network' : 'recognition-unavailable';
+        box.innerHTML = '⚠ ' + errorHtml(kind);
+    };
+    r.onend = () => { if (!failed) box.innerHTML += '<br><small>Tap “Test my microphone” again to repeat.</small>'; };
+    try { r.start(); } catch (e) { box.textContent = 'Could not start: ' + e; }
+}
+
+function fatalSetup(kind) {
+    Rec.stop();
+    showSetupMessage(errorHtml(kind));
+    $('kbd-btn').style.display = 'block';
+    $('start-btn').disabled = false; $('start-btn').textContent = 'Try again';
+    startingApp = false;
+    go('SETUP');
+}
+
+async function startApp(opts) {
+    opts = opts || {};
+    if (startingApp) return;
+    unlockSpeech();                                          // must run synchronously inside the tap
+    const nameInput = $('student-name').value.trim();
+    if (!nameInput) { showSetupMessage('Please enter your name first.'); $('student-name').focus(); return; }
+    studentName = nameInput;
+    readSettings();
+    startingApp = true;
+    $('start-btn').disabled = true;
+    showSetupMessage('');
+    inputMode = opts.keyboard ? 'type' : 'voice';
+    go('REQUESTING_MICROPHONE');
+
+    if (inputMode === 'voice') {
+        if (!Rec.supported()) {
+            inputMode = 'type';
+            showSetupMessage('This browser does not support voice recognition, so answers will be typed. For voice answers use Chrome or Edge.');
+        } else {
+            const perm = await queryMicPermission();
+            if (perm === 'denied') { fatalSetup('mic-denied'); return; }
+            try {
+                // Permission is requested ONCE here and the stream is reused for the whole session.
+                await Mic.ensure();
+            } catch (e) { fatalSetup(micErrorKind(e)); return; }
+            // Wake up the speech-recognition service now, while the student is looking at the permission prompt,
+            // so the browser asks once here and not in the middle of a word.
+            const bad = await primeRecognition();
+            if (bad) { fatalSetup(bad); return; }
+        }
+    }
+
+    await waitForVoices(2000);
+    populateVoiceList();
+    pickVoice();
+
+    $('speller-name-display').textContent = `Speller: ${studentName}`;
+    $('screen-setup').classList.remove('active');
+    $('screen-main').classList.add('active');
+    go('READY');
+    renderState();
+    if (inputMode === 'voice' && Rec.policy === 'warm') Rec.want(true);   // triggers the speech-service permission now, once
+
+    const tk = newEpoch();
+    await say(`Welcome, ${studentName}. Let's start with Practice mode.`);
+    if (tk !== epoch) return;
+    switchTab('practice');
+}
+
+// ======================= 16. Boot & lifecycle =======================
+window.onload = function () {
+    selectVoice('female');
+    populateGroupPicker();
+    if ('speechSynthesis' in window) {
+        const refresh = () => { populateVoiceList(); pickVoice(); };
+        if (typeof speechSynthesis.addEventListener === 'function') speechSynthesis.addEventListener('voiceschanged', refresh);
+        else speechSynthesis.onvoiceschanged = refresh;
+        refresh();
+    }
+    const notes = [];
+    if (!Rec.supported()) {
+        notes.push('Voice recognition is not available in this browser (Firefox, for example). You can still play by typing your answers; Chrome, Edge and Safari support voice.');
+        $('start-btn').textContent = 'Start (typing mode)';
+    }
+    if (IS_INAPP) notes.push('You seem to be inside another app’s built-in browser (WhatsApp, Telegram, Drive, Facebook…). Those cannot use the microphone. Open this page in Chrome (Android) or Safari (iPhone/iPad).');
+    if (IS_IOS_OTHER) notes.push('On iPhone/iPad, voice answers work only in Safari. Open this page in Safari, or type your answers.');
+    if (IS_FILE) notes.push('You opened this page as a local file. Chrome and Edge may then ask for the microphone again each time speech restarts – that is a browser rule for local files. For a one-time “Allow”, put the file on any https:// website (your school site, GitHub Pages, Netlify…) or open it through http://localhost. Typing always works.');
+    else if (window.isSecureContext === false) notes.push('This page is not on a secure (https://) address, so browsers block the microphone. Typing will be used.');
+    if (notes.length) showSetupMessage(notes.join('<br><br>'));
+    watchMicPermission();
+    setInterval(tick, 100);
+    $('typed-answer').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); submitTyped(); } });
+    $('student-name').addEventListener('keydown', (e) => { if (e.key === 'Enter') startApp(); });
+    renderState();
+};
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+        Mic.resumeCtx();
+        if (Rec.wanted && !Rec.inst) Rec.ensureRunning();
+    }
+});
+if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) {
+    navigator.mediaDevices.addEventListener('devicechange', () => {
+        if (Mic.keepOpen && Mic.stream && !Mic.alive()) onMicLost();
+    });
+}
+window.addEventListener('pagehide', () => { try { Rec.stop(); Mic.release(); window.speechSynthesis.cancel(); } catch (e) {} });
+</script>
+</body>
+</html>

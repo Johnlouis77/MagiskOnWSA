@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Primary 4 English · Apex Educational Platform</title>
+<style>
+:root{
+  --navy:#0f172a; --slate:#475569; --pale:#f0f4f8; --line:#d0d7e6;
+  --gold:#facc15; --green:#10b981; --red:#dc2626; --blue:#1a4fd6;
+  --blue-soft:#e8eefc; --green-soft:#e6f6ee; --red-soft:#fdecea; --violet:#8b5cf6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--pale);color:#1e293b;font-family:"Segoe UI",Roboto,system-ui,sans-serif;line-height:1.55;font-size:16px;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:1;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='260'><text x='180' y='135' text-anchor='middle' transform='rotate(-28 180 130)' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%230f172a' fill-opacity='0.055'>Dr. John Louis</text></svg>")}
+button{cursor:pointer;font:inherit}
+
+.apex-header{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;padding:18px 30px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:4px solid var(--gold);position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:12px}
+.logo-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:#ffffff18;font-size:1.5rem}
+.brand h1{font-size:1.5rem}.brand h1 span{color:var(--gold)}
+.brand .sub{display:block;font-size:.8rem;opacity:.85;font-weight:400}
+.user-area{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.status-badge,.btn-header{padding:8px 18px;border-radius:30px;background:#ffffff1c;color:#fff;border:1px solid #ffffff33;font-size:.85rem;font-weight:600;transition:.18s}
+.btn-header:hover{background:#ffffff2e}
+.dashboard-btn{background:var(--violet);border-color:var(--violet)}
+.dashboard-btn:hover{background:#7c3aed}
+.danger-btn{background:#dc2626;border-color:#dc2626}
+.danger-btn:hover{background:#b91c1c}
+.access-tools{display:flex;align-items:center;gap:5px}.access-tools button{border:1px solid #ffffff55;background:#ffffff12;color:#fff;border-radius:7px;padding:.35rem .55rem;font-weight:700}
+
+.hub-bar{background:#fff;padding:1rem 2rem .8rem;border-bottom:1px solid var(--line);text-align:center;position:relative;z-index:1}
+.hub-bar h2{font-size:1.8rem;color:var(--navy);font-weight:800}.hub-bar h2 span{color:var(--blue)}
+.hub-bar p{color:var(--slate);font-size:.88rem;margin-top:.25rem}
+
+.concept-tabs{display:flex;flex-wrap:wrap;gap:.5rem;padding:.8rem 2rem;background:#fff;border-bottom:1px solid var(--line);justify-content:center;position:relative;z-index:1}
+.concept-tab{border:1.5px solid var(--line);border-radius:40px;padding:.5rem 1.1rem;background:#fff;color:var(--slate);font-weight:700;font-size:.85rem;transition:.18s}
+.concept-tab:hover{border-color:var(--blue);color:var(--blue)}
+.concept-tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+
+main{max-width:1000px;margin:1.3rem auto 0;padding:0 1rem;flex:1;width:100%;position:relative;z-index:1}
+.section-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;margin-bottom:.8rem}
+.section-head h2{font-size:1.15rem;color:var(--navy)}
+.section-head .hint{font-size:.76rem;color:var(--slate)}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:1rem;padding:1.2rem;box-shadow:0 2px 8px rgba(0,0,0,0.02)}
+.card h3{color:var(--navy);margin-bottom:.5rem;font-size:1.1rem}
+.card p{color:var(--slate);font-size:.95rem;margin-bottom:1rem}
+
+.speak-btn{background:var(--blue-soft);color:var(--blue);border:1px solid var(--blue);border-radius:8px;padding:0.3rem 0.6rem;font-size:0.8rem;font-weight:700;display:inline-flex;align-items:center;gap:5px;transition:0.2s; margin-bottom: 10px;}
+.speak-btn:hover{background:var(--blue);color:#fff}
+
+/* Flashcard Styles */
+.flashcard-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-top:15px}
+.flashcard{background:#fff;border:2px solid var(--line);border-radius:12px;padding:15px;text-align:center;cursor:pointer;transition:transform 0.2s;position:relative}
+.flashcard:hover{transform:translateY(-3px);border-color:var(--blue)}
+.flashcard .front{font-size:1.2rem;font-weight:bold;color:var(--navy)}
+.flashcard .back{display:none;font-size:0.9rem;color:var(--slate);margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.flashcard.flipped .back{display:block}
+
+/* Story Writing styles */
+.story-prompt{background:#f8fafc;border-left:4px solid var(--gold);padding:15px;margin-bottom:15px;border-radius:0 8px 8px 0}
+.story-prompt p{font-style:italic;font-weight:600;color:var(--navy)}
+.story-input{width:100%;height:100px;border:2px solid var(--line);border-radius:8px;padding:10px;font-family:inherit;font-size:0.95rem;resize:vertical;margin-top:10px}
+.story-input:focus{border-color:var(--blue);outline:none}
+
+/* Reading Comprehension Styles */
+.reading-passage{background:#fff;border:1px solid var(--line);padding:20px;border-radius:12px;margin-bottom:20px}
+.reading-passage h4{color:var(--blue);margin-bottom:10px;font-size:1.1rem}
+.reading-passage .text{font-size:0.95rem;line-height:1.6;color:#334155;margin-bottom:15px}
+.q-list{list-style:none}
+.q-list li{margin-bottom:12px;padding:10px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0}
+.q-list .q-text{font-weight:600;font-size:0.9rem;margin-bottom:8px;display:block}
+.q-options label{display:block;margin-bottom:5px;font-size:0.85rem;cursor:pointer;padding:5px;border-radius:5px;transition:0.2s}
+.q-options label:hover{background:#e2e8f0}
+.q-options input{margin-right:8px}
+
+.apex-footer{margin-top:3rem;padding:2.5rem 1.25rem 2rem;background:var(--navy);color:#ffffffcc;text-align:center;border-top:4px solid var(--gold);position:relative;z-index:1}
+.prepared-by{font-size:.92rem;color:#e2e8f0;margin-bottom:5px}
+.dr-name{display:block;color:var(--gold);font-family:Georgia,serif;font-size:2rem;font-style:italic;font-weight:700;margin:5px 0 10px}
+.roles{font-size:.85rem;color:#c4b5fd;max-width:620px;margin:0 auto}
+.apex-footer .copy{margin-top:20px;font-size:.76rem;color:#94a3b8}
+
+@media(max-width:640px){
+  .apex-header{padding:14px}.brand h1{font-size:1.2rem}
+  .hub-bar h2{font-size:1.4rem}.concept-tabs{padding:.7rem .8rem}
+}
+</style>
+</head>
+<body>
+
+<header class="apex-header">
+  <div class="brand">
+    <span class="logo-icon">📘</span>
+    <div>
+      <h1>Apex <span>Educational</span> Platform</h1>
+      <span class="sub">📘 Primary 4 English · Interactive Mastery</span>
+    </div>
+  </div>
+  <div class="user-area">
+    <div class="access-tools" aria-label="Text size"><button type="button" onclick="changeTextSize(-1)">A−</button><button type="button" onclick="changeTextSize(1)">A+</button></div>
+    <button class="btn-header dashboard-btn" onclick="alert('Teacher Dashboard: Track student progress here.')">👩‍🏫 Teacher Dashboard</button>
+  </div>
+</header>
+
+<div class="hub-bar">
+  <h2>Primary 4 <span>English Practice Hub</span></h2>
+  <p>Select a topic below · Listen to the text · Complete the tasks</p>
+</div>
+
+<nav class="concept-tabs" id="concept-tabs">
+  <button class="concept-tab active" data-topic="reading">📰 Reading Comprehension</button>
+  <button class="concept-tab" data-topic="writing">✍️ Story Writing</button>
+  <button class="concept-tab" data-topic="vocab">📚 Vocabulary Flashcards</button>
+  <button class="concept-tab" data-topic="grammar">🔠 Grammar Practice</button>
+</nav>
+
+<main id="main-content">
+  <!-- Content will be injected here by JavaScript -->
+</main>
+
+<footer class="apex-footer">
+  <div class="prepared-by">Prepared and designed by</div>
+  <div class="dr-name">Dr. John Lewis</div>
+  <div class="roles">Curriculum designer, Cambridge International Certified Examiner, and educational consultant</div>
+  <div class="copy">&copy; 2026 Apex Educational Platform · Primary 4 English · All Rights Reserved</div>
+</footer>
+
+<script>
+// ==========================================
+// 1. VOICE ENGINE (British Female Accent)
+// ==========================================
+let voiceProfile = 'gb-female';
+let speechRate = 0.85;
+
+function setVoice() {
+    const voices = window.speechSynthesis.getVoices();
+    // Try to find a UK Female voice (e.g., Google UK English Female, Microsoft Hazel)
+    let voice = voices.find(v => v.lang === 'en-GB' && v.name.includes('Female')) || 
+                voices.find(v => v.lang === 'en-GB') || 
+                voices.find(v => v.lang === 'en-US');
+    return voice;
+}
+
+function speakText(text) {
+    if (!window.speechSynthesis) {
+        alert("Speech synthesis is not supported in your browser.");
+        return;
+    }
+    window.speechSynthesis.cancel(); // Stop any current speech
+    
+    const utterance = new SpeechSynthesisUtterance(text);
+    const voice = setVoice();
+    if (voice) utterance.voice = voice;
+    utterance.rate = speechRate;
+    utterance.pitch = 1.1; // Slightly higher pitch for female tone if default is male
+    utterance.lang = 'en-GB';
+    
+    window.speechSynthesis.speak(utterance);
+}
+
+function changeTextSize(delta) {
+    let currentSize = parseFloat(getComputedStyle(document.body).fontSize);
+    let newSize = currentSize + (delta * 1.5);
+    if (newSize > 12 && newSize < 24) {
+        document.body.style.fontSize = newSize + 'px';
+    }
+}
+
+// ==========================================
+// 2. CONTENT DATA
+// ==========================================
+const contentData = {
+    reading: `
+        <div class="section-head"><h2>📰 Reading Comprehension</h2><span class="hint">Read carefully and answer the questions.</span></div>
+        
+        <div class="reading-passage">
+            <h4>The Story Club</h4>
+            <button class="speak-btn" onclick="speakText('Every Thursday after school, a group of children meets in the library for the Story Club. The club is run by Mrs Adams, who has worked as a librarian for twenty years. At the start of each meeting, the children talk about the plot of the book they are reading. They also discuss the characters and the setting, and they say which parts they liked best. Last month, they read a fantasy book about a sorceress who lived in a tower. Mrs Adams says the club helps children to become more confident readers. This month\\'s book is a mystery set on a ship. Everyone has voted for it and is excited to find out what happens at the end.')">🔊 Read Aloud</button>
+            <div class="text">Every Thursday after school, a group of children meets in the library for the Story Club. The club is run by Mrs Adams, who has worked as a librarian for twenty years. At the start of each meeting, the children talk about the plot of the book they are reading. They also discuss the characters and the setting, and they say which parts they liked best. Last month, they read a fantasy book about a sorceress who lived in a tower. Mrs Adams says the club helps children to become more confident readers. "When you hear other people's ideas, you see the story in a new way," she explains. This month's book is a mystery set on a ship. Everyone has voted for it and is excited to find out what happens at the end.</div>
+            <ul class="q-list">
+                <li>
+                    <span class="q-text">1. What do the children do at the start of each meeting?</span>
+                    <div class="q-options">
+                        <label><input type="radio" name="q1" value="A"> A) They talk about the plot.</label>
+                        <label><input type="radio" name="q1" value="B"> B) They write a story.</label>
+                        <label><input type="radio" name="q1" value="C"> C) They go to the shop.</label>
+                    </div>
+                </li>
+                <li>
+                    <span class="q-text">2. What was last month's book about?</span>
+                    <div class="q-options">
+                        <label><input type="radio" name="q2" value="A"> A) a ship</label>
+                        <label><input type="radio" name="q2" value="B"> B) a dog</label>
+                        <label><input type="radio" name="q2" value="C"> C) a sorceress</label>
+                    </div>
+                </li>
+                <li>
+                    <span class="q-text">3. What does Mrs Adams say the club helps children to do?</span>
+                    <div class="q-options">
+                        <label><input type="radio" name="q3" value="A"> A) draw pictures</label>
+                        <label><input type="radio" name="q3" value="B"> B) become more confident readers</label>
+                        <label><input type="radio" name="q3" value="C"> C) learn maths</label>
+                    </div>
+                </li>
+                <li>
+                    <span class="q-text">4. How do the children feel about this month's book?</span>
+                    <div class="q-options">
+                        <label><input type="radio" name="q4" value="A"> A) excited</label>
+                        <label><input type="radio" name="q4" value="B"> B) bored</label>
+                        <label><input type="radio" name="q4" value="C"> C) angry</label>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="reading-passage">
+            <h4>Camping by the Lake</h4>
+            <button class="speak-btn" onclick="speakText('Last summer, my family went camping by a lake. We put up our tent under a big tree. My little brother was very excited, so he ran into the water before breakfast. Dad tried to catch fish for our lunch, but he caught nothing! That evening, we sat round the fire and Mum told us a story about a giant fish that lived in the lake. Nobody believed her, but we all enjoyed listening. I remember this was a holiday I would never forget.')">🔊 Read Aloud</button>
+            <div class="text">Last summer, my family went camping by a lake. We put up our tent under a big tree. My little brother was very excited, so he ran into the water before breakfast. Dad tried to catch fish for our lunch, but he caught nothing! That evening, we sat round the fire and Mum told us a story about a giant fish that lived in the lake. Nobody believed her, but we all enjoyed listening. I remember this was a holiday I would never forget.</div>
+            <ul class="q-list">
+                <li>
+                    <span class="q-text">1. Where did the family put up their tent?</span>
+                    <div class="q-options">
+                        <label><input type="radio" name="q5" value="A"> A) near the water</label>
+                        <label><input type="radio" name="q5" value="B"> B) under a big tree</label>
+                        <label><input type="radio" name="q5" value="C"> C) on a mountain</label>
+                    </div>
+                </li>
+                <li>
+                    <span class="q-text">2. What did the little brother do before breakfast?</span>
+                    <div class="q-options">
+                        <label><input type="radio" name="q6" value="A"> A) caught a fish</label>
+                        <label><input type="radio" name="q6" value="B"> B) ran into the water</label>
+                        <label><input type="radio" name="q6" value="C"> C) cooked food</label>
+                    </div>
+                </li>
+                <li>
+                    <span class="q-text">3. What did Mum tell a story about?</span>
+                    <div class="q-options">
+                        <label><input type="radio" name="q7" value="A"> A) a giant fish</label>
+                        <label><input type="radio" name="q7" value="B"> B) a big tree</label>
+                        <label><input type="radio" name="q7" value="C"> C) a camping trip</label>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="reading-passage">
+            <h4>New Passage: The Lost Puppy</h4>
+            <button class="speak-btn" onclick="speakText('On a rainy Tuesday afternoon, Mia found a small brown puppy shivering outside the bakery. It had no collar and looked very hungry. Mia gently picked it up and wrapped it in her scarf. She knocked on every door on the street, but nobody knew who the puppy belonged to. Finally, she took it to the local animal shelter. The kind lady at the desk scanned the puppy for a microchip. It beeped! The puppy\\'s name was Buster, and his owner lived just two streets away. When Buster\\'s owner arrived, she cried tears of joy. She thanked Mia for being so kind and careful.')">🔊 Read Aloud</button>
+            <div class="text">On a rainy Tuesday afternoon, Mia found a small brown puppy shivering outside the bakery. It had no collar and looked very hungry. Mia gently picked it up and wrapped it in her scarf. She knocked on every door on the street, but nobody knew who the puppy belonged to. Finally, she took it to the local animal shelter. The kind lady at the desk scanned the puppy for a microchip. It beeped! The puppy's name was Buster, and his owner lived just two streets away. When Buster's owner arrived, she cried tears of joy. She thanked Mia for being so kind and careful.</div>
+            <ul class="q-list">
+                <li>
+                    <span class="q-text">1. Where did Mia find the puppy?</span>
+                    <div class="q-options">
+                        <label><input type="radio" name="q8" value="A"> A) In her garden</label>
+                        <label><input type="radio" name="q8" value="B"> B) Outside the bakery</label>
+                        <label><input type="radio" name="q8" value="C"> C) At the animal shelter</label>
+                    </div>
+                </li>
+                <li>
+                    <span class="q-text">2. How did the shelter lady find the owner?</span>
+                    <div class="q-options">
+                        <label><input type="radio" name="q9" value="A"> A) By calling the police</label>
+                        <label><input type="radio" name="q9" value="B"> B) By scanning a microchip</label>
+                        <label><input type="radio" name="q9" value="C"> C) By putting up posters</label>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="reading-passage">
+            <h4>New Passage: The Magic Paintbrush</h4>
+            <button class="speak-btn" onclick="speakText('Leo was exploring his grandfather\\'s attic when he found an old, dusty paintbrush. As soon as he touched it, the brush glowed with a soft golden light. Leo decided to test it. He painted a juicy red apple on a blank canvas, and suddenly, a real apple appeared on the table! He was amazed. However, he remembered his grandfather\\'s warning: "Only paint things that are useful, not greedy." Leo painted a warm blanket for his cold dog, and a fresh loaf of bread for his family\\'s dinner. He didn\\'t paint a mountain of gold, because he knew that sharing and kindness were the real magic.')">🔊 Read Aloud</button>
+            <div class="text">Leo was exploring his grandfather's attic when he found an old, dusty paintbrush. As soon as he touched it, the brush glowed with a soft golden light. Leo decided to test it. He painted a juicy red apple on a blank canvas, and suddenly, a real apple appeared on the table! He was amazed. However, he remembered his grandfather's warning: "Only paint things that are useful, not greedy." Leo painted a warm blanket for his cold dog, and a fresh loaf of bread for his family's dinner. He didn't paint a mountain of gold, because he knew that sharing and kindness were the real magic.</div>
+            <ul class="q-list">
+                <li>
+                    <span class="q-text">1. What did Leo find in the attic?</span>
+                    <div class="q-options">
+                        <label><input type="radio" name="q10" value="A"> A) A golden apple</label>
+                        <label><input type="radio" name="q10" value="B"> B) An old paintbrush</label>
+                        <label><input type="radio" name="q10" value="C"> C) A blanket</label>
+                    </div>
+                </li>
+                <li>
+                    <span class="q-text">2. Why didn't Leo paint a mountain of gold?</span>
+                    <div class="q-options">
+                        <label><input type="radio" name="q11" value="A"> A) He didn't know how to</label>
+                        <label><input type="radio" name="q11" value="B"> B) He wanted to be greedy</label>
+                        <label><input type="radio" name="q11" value="C"> C) He remembered the warning about being useful</label>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    `,
+    
+    writing: `
+        <div class="section-head"><h2>✍️ Story Writing</h2><span class="hint">Use the prompt to write a short story.</span></div>
+        
+        <div class="card">
+            <h3>Prompt 1: The Surprising Box</h3>
+            <button class="speak-btn" onclick="speakText('When I opened the old box, I could not believe what I found.')">🔊 Hear Prompt</button>
+            <div class="story-prompt">
+                <p>"When I opened the old box, I could not believe what I found."</p>
+            </div>
+            <textarea class="story-input" placeholder="Write your story here (about 35 words)..."></textarea>
+        </div>
+
+        <div class="card">
+            <h3>Prompt 2: The Lost Dog</h3>
+            <button class="speak-btn" onclick="speakText('One sunny day, Mia and her dog Max went to the park to play. Suddenly, Max ran off to chase a squirrel, and Mia could not find him.')">🔊 Hear Prompt</button>
+            <div class="story-prompt">
+                <p>"One sunny day, Mia and her dog Max went to the park to play. Suddenly, Max ran off to chase a squirrel, and Mia couldn't find him."</p>
+            </div>
+            <textarea class="story-input" placeholder="Write an ending that solves the problem and shows how Mia feels..."></textarea>
+        </div>
+
+        <div class="card">
+            <h3>Prompt 3: The Mysterious Door</h3>
+            <button class="speak-btn" onclick="speakText('Sarah was playing in the garden when she noticed a tiny wooden door at the bottom of an old oak tree.')">🔊 Hear Prompt</button>
+            <div class="story-prompt">
+                <p>"Sarah was playing in the garden when she noticed a tiny wooden door at the bottom of an old oak tree."</p>
+            </div>
+            <textarea class="story-input" placeholder="What happens next? Write 3-5 sentences."></textarea>
+        </div>
+
+        <div class="card">
+            <h3>Prompt 4: The Magic Pencil</h3>
+            <button class="speak-btn" onclick="speakText('Tom found a shiny blue pencil on his desk. When he drew a picture of a cat, the cat jumped right off the page!')">🔊 Hear Prompt</button>
+            <div class="story-prompt">
+                <p>"Tom found a shiny blue pencil on his desk. When he drew a picture of a cat, the cat jumped right off the page!"</p>
+            </div>
+            <textarea class="story-input" placeholder="Write a story about what Tom does with his magic pencil..."></textarea>
+        </div>
+
+        <div class="card">
+            <h3>Prompt 5: The Space Adventure</h3>
+            <button class="speak-btn" onclick="speakText('Captain Leo was ready for his first mission to Mars. As the rockets fired, he looked out the window and saw something strange floating past.')">🔊 Hear Prompt</button>
+            <div class="story-prompt">
+                <p>"Captain Leo was ready for his first mission to Mars. As the rockets fired, he looked out the window and saw something strange floating past."</p>
+            </div>
+            <textarea class="story-input" placeholder="What does Leo see in space? What happens on Mars?"></textarea>
+        </div>
+    `,
+    
+    vocab: `
+        <div class="section-head"><h2>📚 Vocabulary Flashcards</h2><span class="hint">Tap a card to flip it and see the meaning.</span></div>
+        
+        <div class="card">
+            <h3>Unit 2 Words</h3>
+            <p>Click on a card to flip it. Click the speaker icon to hear the pronunciation.</p>
+            <div class="flashcard-container" id="flashcards">
+                <!-- Flashcards injected via JS -->
+            </div>
+        </div>
+    `,
+    
+    grammar: `
+        <div class="section-head"><h2>🔠 Grammar Practice</h2><span class="hint">Read the sentences and choose the correct word.</span></div>
+        
+        <div class="card">
+            <h3>Present Simple</h3>
+            <button class="speak-btn" onclick="speakText('She goes to school every day.')">🔊 Hear Example</button>
+            <ul class="q-list">
+                <li>
+                    <span class="q-text">She ______ to school every day.</span>
+                    <div class="q-options">
+                        <label><input type="radio" name="g1" value="A"> A) go</label>
+                        <label><input type="radio" name="g1" value="B"> B) goes</label>
+                        <label><input type="radio" name="g1" value="C"> C) going</label>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>Past Simple</h3>
+            <button class="speak-btn" onclick="speakText('Yesterday, I watched a movie with my family.')">🔊 Hear Example</button>
+            <ul class="q-list">
+                <li>
+                    <span class="q-text">Yesterday, I ______ a movie with my family.</span>
+                    <div class="q-options">
+                        <label><input type="radio" name="g2" value="A"> A) watch</label>
+                        <label><input type="radio" name="g2" value="B"> B) watched</label>
+                        <label><input type="radio" name="g2" value="C"> C) watching</label>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    `
+};
+
+// ==========================================
+// 3. FLASHCARD DATA & LOGIC
+// ==========================================
+const vocabData = [
+    { word: "Habitat", meaning: "The natural home of an animal or plant." },
+    { word: "Predator", meaning: "An animal that hunts other animals for food." },
+    { word: "Endangered", meaning: "At risk of disappearing forever." },
+    { word: "Adapt", meaning: "To change to survive in a new environment." },
+    { word: "Extinct", meaning: "When a species has completely disappeared." },
+    { word: "Environment", meaning: "The air, land, and water where we live." }
+];
+
+function renderFlashcards() {
+    const container = document.getElementById('flashcards');
+    if (!container) return;
+    
+    container.innerHTML = vocabData.map((v, index) => `
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="front">
+                ${v.word}
+                <button class="speak-btn" style="display:block; margin: 10px auto 0;" onclick="event.stopPropagation(); speakText('${v.word}')">🔊</button>
+            </div>
+            <div class="back">
+                ${v.meaning}
+            </div>
+        </div>
+    `).join('');
+}
+
+// ==========================================
+// 4. APP LOGIC & ROUTING
+// ==========================================
+function loadTopic(topic) {
+    // Update active tab UI
+    document.querySelectorAll('.concept-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.topic === topic);
+    });
+    
+    // Inject HTML content
+    const main = document.getElementById('main-content');
+    main.innerHTML = contentData[topic];
+    
+    // Trigger specific logic for the topic
+    if (topic === 'vocab') {
+        renderFlashcards();
+    }
+}
+
+// Initialize
+document.addEventListener('DOMContentLoaded', () => {
+    // Add event listeners to tabs
+    document.querySelectorAll('.concept-tab').forEach(btn => {
+        btn.addEventListener('click', () => loadTopic(btn.dataset.topic));
+    });
+    
+    // Load default tab
+    loadTopic('reading');
+    
+    // Load voices
+    window.speechSynthesis.onvoiceschanged = () => {
+        console.log("Voices loaded.");
+    };
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Primary 4 English · Apex Educational Platform</title>
+<style>
+:root{
+  --navy:#0f172a; --slate:#475569; --pale:#f0f4f8; --line:#d0d7e6;
+  --gold:#facc15; --green:#10b981; --red:#dc2626; --blue:#1a4fd6;
+  --blue-soft:#e8eefc; --green-soft:#e6f6ee; --red-soft:#fdecea; --violet:#8b5cf6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--pale);color:#1e293b;font-family:"Segoe UI",Roboto,system-ui,sans-serif;line-height:1.55;font-size:16px;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:1;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='260'><text x='180' y='135' text-anchor='middle' transform='rotate(-28 180 130)' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%230f172a' fill-opacity='0.055'>Dr. John Louis</text></svg>")}
+button{cursor:pointer;font:inherit}
+
+.apex-header{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;padding:18px 30px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:4px solid var(--gold);position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:12px}
+.logo-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:#ffffff18;font-size:1.5rem}
+.brand h1{font-size:1.5rem}.brand h1 span{color:var(--gold)}
+.brand .sub{display:block;font-size:.8rem;opacity:.85;font-weight:400}
+.user-area{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.status-badge,.btn-header{padding:8px 18px;border-radius:30px;background:#ffffff1c;color:#fff;border:1px solid #ffffff33;font-size:.85rem;font-weight:600;transition:.18s}
+.btn-header:hover{background:#ffffff2e}
+.dashboard-btn{background:var(--violet);border-color:var(--violet)}
+.dashboard-btn:hover{background:#7c3aed}
+.access-tools{display:flex;align-items:center;gap:5px}.access-tools button{border:1px solid #ffffff55;background:#ffffff12;color:#fff;border-radius:7px;padding:.35rem .55rem;font-weight:700}
+
+.hub-bar{background:#fff;padding:1rem 2rem .8rem;border-bottom:1px solid var(--line);text-align:center;position:relative;z-index:1}
+.hub-bar h2{font-size:1.8rem;color:var(--navy);font-weight:800}.hub-bar h2 span{color:var(--blue)}
+.hub-bar p{color:var(--slate);font-size:.88rem;margin-top:.25rem}
+
+.concept-tabs{display:flex;flex-wrap:wrap;gap:.5rem;padding:.8rem 2rem;background:#fff;border-bottom:1px solid var(--line);justify-content:center;position:relative;z-index:1}
+.concept-tab{border:1.5px solid var(--line);border-radius:40px;padding:.5rem 1.1rem;background:#fff;color:var(--slate);font-weight:700;font-size:.85rem;transition:.18s}
+.concept-tab:hover{border-color:var(--blue);color:var(--blue)}
+.concept-tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+
+main{max-width:1000px;margin:1.3rem auto 0;padding:0 1rem;flex:1;width:100%;position:relative;z-index:1}
+.section-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;margin-bottom:1.5rem}
+.section-head h2{font-size:1.3rem;color:var(--navy)}
+.section-head .hint{font-size:.85rem;color:var(--slate);font-style:italic}
+
+/* UI Blocks */
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:1.5rem;padding:1.5rem;box-shadow:0 4px 12px rgba(0,0,0,0.03)}
+.card h3{color:var(--navy);margin-bottom:.8rem;font-size:1.15rem;border-bottom:2px solid var(--blue-soft);padding-bottom:5px;display:inline-block}
+.card p{color:var(--slate);font-size:.95rem;margin-bottom:1rem}
+
+.speak-btn{background:var(--blue-soft);color:var(--blue);border:1px solid var(--blue);border-radius:8px;padding:0.4rem 0.8rem;font-size:0.8rem;font-weight:700;display:inline-flex;align-items:center;gap:5px;transition:0.2s; margin-bottom: 10px;}
+.speak-btn:hover{background:var(--blue);color:#fff}
+
+/* Reading Layout Alignment */
+.reading-passage{background:#f8fafc;border:1px solid var(--line);border-radius:10px;margin-bottom:2rem;overflow:hidden}
+.passage-header{background:var(--blue-soft);padding:12px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.passage-header h4{color:var(--blue);margin:0;font-size:1.1rem}
+.passage-text{padding:20px;font-size:1rem;line-height:1.7;color:#1e293b;border-bottom:2px dashed var(--line);background:#fff}
+.passage-questions{padding:20px;background:#fff}
+.q-block{margin-bottom:15px;padding:15px;background:#f1f5f9;border-radius:8px;border-left:4px solid var(--gold)}
+.q-text{font-weight:700;font-size:0.95rem;margin-bottom:10px;display:block}
+.q-options label{display:block;margin-bottom:8px;font-size:0.9rem;cursor:pointer;padding:8px;border-radius:6px;transition:0.2s;border:1px solid transparent}
+.q-options label:hover{background:#e2e8f0;border-color:#cbd5e1}
+.q-options input{margin-right:10px;transform:scale(1.2)}
+.feedback-msg{margin-top:10px;font-weight:bold;font-size:0.9rem;display:none;}
+.feedback-msg.correct{color:var(--green);display:block}
+.feedback-msg.wrong{color:var(--red);display:block}
+
+/* Writing Layout */
+.prompt-box{background:#f8fafc;border-left:5px solid var(--blue);padding:15px;margin-bottom:15px;border-radius:0 8px 8px 0}
+.prompt-box p{font-style:italic;font-weight:600;color:var(--navy);margin:0}
+.writing-guide{background:#fffbeb;border:1px solid #fcd34d;padding:15px;border-radius:8px;margin-bottom:15px;font-size:0.9rem;color:#92400e}
+.writing-guide strong{color:#b45309;display:block;margin-bottom:5px}
+.sample-answer{background:#ecfdf5;border:1px solid #6ee7b7;padding:15px;border-radius:8px;margin-bottom:15px;font-size:0.9rem;color:#065f46}
+.sample-answer strong{color:#047857;display:block;margin-bottom:5px}
+.story-input{width:100%;height:120px;border:2px solid var(--line);border-radius:8px;padding:12px;font-family:inherit;font-size:0.95rem;resize:vertical;margin-bottom:10px}
+.story-input:focus{border-color:var(--blue);outline:none}
+.btn-check{background:var(--blue);color:#fff;border:none;padding:10px 20px;border-radius:8px;font-weight:bold;transition:0.2s}
+.btn-check:hover{background:#143fa8}
+.ai-feedback{background:#f0f9ff;border:1px solid #bae6fd;padding:15px;border-radius:8px;margin-top:15px;display:none;font-size:0.9rem;color:#0369a1}
+.ai-feedback.show{display:block}
+
+/* Vocabulary Styles */
+.flashcard-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:15px}
+.flashcard{background:#fff;border:2px solid var(--line);border-radius:12px;padding:20px;text-align:center;cursor:pointer;transition:transform 0.2s, box-shadow 0.2s;position:relative;min-height:140px;display:flex;flex-direction:column;justify-content:center}
+.flashcard:hover{transform:translateY(-3px);border-color:var(--blue);box-shadow:0 6px 15px rgba(26,79,214,0.1)}
+.flashcard .front{font-size:1.2rem;font-weight:bold;color:var(--navy)}
+.flashcard .back{display:none;font-size:0.9rem;color:var(--slate);margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.flashcard.flipped .front{display:none}
+.flashcard.flipped .back{display:block}
+.expressions-list{display:flex;flex-direction:column;gap:10px}
+.exp-item{background:#f8fafc;border-left:4px solid var(--violet);padding:12px 15px;border-radius:0 8px 8px 0;display:flex;justify-content:space-between;align-items:center}
+.exp-text{font-size:0.95rem}
+.exp-text strong{color:var(--violet)}
+
+/* Grammar Styles */
+.grammar-block{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:20px;padding:20px}
+.grammar-example{background:#e8eefc;padding:10px 15px;border-radius:8px;margin-bottom:15px;font-family:monospace;font-size:1rem;color:var(--navy);border-left:4px solid var(--blue)}
+.grammar-q{margin-bottom:15px;padding-bottom:15px;border-bottom:1px solid #e2e8f0}
+.grammar-q:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.g-options{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.g-opt-btn{background:#fff;border:2px solid var(--line);padding:8px 16px;border-radius:20px;font-size:0.9rem;font-weight:600;color:var(--slate);transition:0.2s}
+.g-opt-btn:hover{background:var(--blue-soft);border-color:var(--blue)}
+.g-opt-btn.correct{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.g-opt-btn.wrong{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+
+.apex-footer{margin-top:3rem;padding:2.5rem 1.25rem 2rem;background:var(--navy);color:#ffffffcc;text-align:center;border-top:4px solid var(--gold);position:relative;z-index:1}
+.prepared-by{font-size:.92rem;color:#e2e8f0;margin-bottom:5px}
+.dr-name{display:block;color:var(--gold);font-family:Georgia,serif;font-size:2rem;font-style:italic;font-weight:700;margin:5px 0 10px}
+.roles{font-size:.85rem;color:#c4b5fd;max-width:620px;margin:0 auto}
+.apex-footer .copy{margin-top:20px;font-size:.76rem;color:#94a3b8}
+
+@media(max-width:640px){
+  .apex-header{padding:14px}.brand h1{font-size:1.2rem}
+  .hub-bar h2{font-size:1.4rem}.concept-tabs{padding:.7rem .8rem}
+  .passage-header{flex-direction:column;align-items:flex-start;gap:10px}
+}
+</style>
+</head>
+<body>
+
+<header class="apex-header">
+  <div class="brand">
+    <span class="logo-icon">📘</span>
+    <div>
+      <h1>Apex <span>Educational</span> Platform</h1>
+      <span class="sub">📘 Primary 4 English · Interactive Mastery</span>
+    </div>
+  </div>
+  <div class="user-area">
+    <div class="access-tools" aria-label="Text size"><button type="button" onclick="changeTextSize(-1)">A−</button><button type="button" onclick="changeTextSize(1)">A+</button></div>
+    <button class="btn-header dashboard-btn" onclick="alert('Teacher Dashboard: Track student progress here.')">👩‍🏫 Teacher Dashboard</button>
+  </div>
+</header>
+
+<div class="hub-bar">
+  <h2>Primary 4 <span>English Practice Hub</span></h2>
+  <p>Select a topic below · Listen to the text · Complete the tasks</p>
+</div>
+
+<nav class="concept-tabs" id="concept-tabs">
+  <button class="concept-tab active" data-topic="reading">📰 Reading Comprehension</button>
+  <button class="concept-tab" data-topic="writing">✍️ Story Writing</button>
+  <button class="concept-tab" data-topic="vocab">📚 Vocabulary & Expressions</button>
+  <button class="concept-tab" data-topic="grammar">🔠 Grammar Practice</button>
+</nav>
+
+<main id="main-content">
+  <!-- Content injected via JS -->
+</main>
+
+<footer class="apex-footer">
+  <div class="prepared-by">Prepared and designed by</div>
+  <div class="dr-name">Dr. John Lewis</div>
+  <div class="roles">Curriculum designer, Cambridge International Certified Examiner, and educational consultant</div>
+  <div class="copy">&copy; 2026 Apex Educational Platform · Primary 4 English · All Rights Reserved</div>
+</footer>
+
+<script>
+// ==========================================
+// 1. AUDIO & VOICE ENGINE
+// ==========================================
+let audioCtx;
+function initAudio() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+}
+function playTone(freq, type, duration) {
+    initAudio();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+}
+function playCorrectSound() {
+    initAudio();
+    playTone(523.25, 'sine', 0.1); // C5
+    setTimeout(() => playTone(659.25, 'sine', 0.1), 100); // E5
+    setTimeout(() => playTone(783.99, 'sine', 0.2), 200); // G5
+}
+function playWrongSound() {
+    initAudio();
+    playTone(200, 'sawtooth', 0.15);
+    setTimeout(() => playTone(180, 'sawtooth', 0.2), 150);
+}
+
+function speakText(text) {
+    if (!window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    const voices = window.speechSynthesis.getVoices();
+    // Try to find UK Female voice
+    let voice = voices.find(v => v.lang === 'en-GB' && v.name.includes('Female')) || 
+                voices.find(v => v.lang === 'en-GB') || 
+                voices.find(v => v.lang.includes('en'));
+    if (voice) utterance.voice = voice;
+    utterance.rate = 0.9;
+    utterance.pitch = 1.1;
+    utterance.lang = 'en-GB';
+    window.speechSynthesis.speak(utterance);
+}
+
+function changeTextSize(delta) {
+    let currentSize = parseFloat(getComputedStyle(document.body).fontSize);
+    let newSize = currentSize + (delta * 1.5);
+    if (newSize > 12 && newSize < 24) document.body.style.fontSize = newSize + 'px';
+}
+
+// ==========================================
+// 2. CONTENT DATA
+// ==========================================
+const contentData = {
+    reading: `
+        <div class="section-head"><h2>📰 Reading Comprehension</h2><span class="hint">Read the passage, then answer the questions below it.</span></div>
+        
+        <!-- PASSAGE 1 -->
+        <div class="reading-passage">
+            <div class="passage-header">
+                <h4>Passage 1: The Story Club</h4>
+                <button class="speak-btn" onclick="speakText('Every Thursday after school, a group of children meets in the library for the Story Club. The club is run by Mrs Adams, who has worked as a librarian for twenty years. At the start of each meeting, the children talk about the plot of the book they are reading. They also discuss the characters and the setting, and they say which parts they liked best. Last month, they read a fantasy book about a sorceress who lived in a tower. Mrs Adams says the club helps children to become more confident readers. This month, the book is a mystery set on a ship. Everyone has voted for it and is excited to find out what happens at the end.')">🔊 Read Aloud</button>
+            </div>
+            <div class="passage-text">Every Thursday after school, a group of children meets in the library for the Story Club. The club is run by Mrs Adams, who has worked as a librarian for twenty years. At the start of each meeting, the children talk about the plot of the book they are reading. They also discuss the characters and the setting, and they say which parts they liked best. Last month, they read a fantasy book about a sorceress who lived in a tower. Mrs Adams says the club helps children to become more confident readers. "When you hear other people's ideas, you see the story in a new way," she explains. This month's book is a mystery set on a ship. Everyone has voted for it and is excited to find out what happens at the end.</div>
+            <div class="passage-questions">
+                <div class="q-block">
+                    <span class="q-text">1. What do the children do at the start of each meeting?</span>
+                    <div class="q-options">
+                        <label><input type="radio" name="r1" value="A" onclick="checkMCQ(this, 'A')"> A) They talk about the plot.</label>
+                        <label><input type="radio" name="r1" value="B" onclick="checkMCQ(this, 'A')"> B) They write a story.</label>
+                        <label><input type="radio" name="r1" value="C" onclick="checkMCQ(this, 'A')"> C) They go to the shop.</label>
+                    </div>
+                    <div class="feedback-msg" id="fb-r1"></div>
+                </div>
+                <div class="q-block">
+                    <span class="q-text">2. What was last month's book about?</span>
+                    <div class="q-options">
+                        <label><input type="radio" name="r2" value="A" onclick="checkMCQ(this, 'C')"> A) a ship</label>
+                        <label><input type="radio" name="r2" value="B" onclick="checkMCQ(this, 'C')"> B) a dog</label>
+                        <label><input type="radio" name="r2" value="C" onclick="checkMCQ(this, 'C')"> C) a sorceress</label>
+                    </div>
+                    <div class="feedback-msg" id="fb-r2"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PASSAGE 2 -->
+        <div class="reading-passage">
+            <div class="passage-header">
+                <h4>Passage 2: Camping by the Lake</h4>
+                <button class="speak-btn" onclick="speakText('Last summer, my family went camping by a lake. We put up our tent under a big tree. My little brother was very excited, so he ran into the water before breakfast. Dad tried to catch fish for our lunch, but he caught nothing! That evening, we sat round the fire and Mum told us a story about a giant fish that lived in the lake. Nobody believed her, but we all enjoyed listening. I remember this was a holiday I would never forget.')">🔊 Read Aloud</button>
+            </div>
+            <div class="passage-text">Last summer, my family went camping by a lake. We put up our tent under a big tree. My little brother was very excited, so he ran into the water before breakfast. Dad tried to catch fish for our lunch, but he caught nothing! That evening, we sat round the fire and Mum told us a story about a giant fish that lived in the lake. Nobody believed her, but we all enjoyed listening. I remember this was a holiday I would never forget.</div>
+            <div class="passage-questions">
+                <div class="q-block">
+                    <span class="q-text">1. Where did the family put up their tent?</span>
+                    <div class="q-options">
+                        <label><input type="radio" name="r3" value="A" onclick="checkMCQ(this, 'B')"> A) near the water</label>
+                        <label><input type="radio" name="r3" value="B" onclick="checkMCQ(this, 'B')"> B) under a big tree</label>
+                        <label><input type="radio" name="r3" value="C" onclick="checkMCQ(this, 'B')"> C) on a mountain</label>
+                    </div>
+                    <div class="feedback-msg" id="fb-r3"></div>
+                </div>
+                <div class="q-block">
+                    <span class="q-text">2. What did Mum tell a story about?</span>
+                    <div class="q-options">
+                        <label><input type="radio" name="r4" value="A" onclick="checkMCQ(this, 'A')"> A) a giant fish</label>
+                        <label><input type="radio" name="r4" value="B" onclick="checkMCQ(this, 'A')"> B) a big tree</label>
+                        <label><input type="radio" name="r4" value="C" onclick="checkMCQ(this, 'A')"> C) a camping trip</label>
+                    </div>
+                    <div class="feedback-msg" id="fb-r4"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PASSAGE 3 -->
+        <div class="reading-passage">
+            <div class="passage-header">
+                <h4>Passage 3: The Lost Puppy</h4>
+                <button class="speak-btn" onclick="speakText('On a rainy Tuesday afternoon, Mia found a small brown puppy shivering outside the bakery. It had no collar and looked very hungry. Mia gently picked it up and wrapped it in her scarf. She knocked on every door on the street, but nobody knew who the puppy belonged to. Finally, she took it to the local animal shelter. The kind lady at the desk scanned the puppy for a microchip. It beeped! The puppy was called Buster, and his owner lived just two streets away. When Buster\\'s owner arrived, she cried tears of joy. She thanked Mia for being so kind and careful.')">🔊 Read Aloud</button>
+            </div>
+            <div class="passage-text">On a rainy Tuesday afternoon, Mia found a small brown puppy shivering outside the bakery. It had no collar and looked very hungry. Mia gently picked it up and wrapped it in her scarf. She knocked on every door on the street, but nobody knew who the puppy belonged to. Finally, she took it to the local animal shelter. The kind lady at the desk scanned the puppy for a microchip. It beeped! The puppy's name was Buster, and his owner lived just two streets away. When Buster's owner arrived, she cried tears of joy. She thanked Mia for being so kind and careful.</div>
+            <div class="passage-questions">
+                <div class="q-block">
+                    <span class="q-text">1. Where did Mia find the puppy?</span>
+                    <div class="q-options">
+                        <label><input type="radio" name="r5" value="A" onclick="checkMCQ(this, 'B')"> A) In her garden</label>
+                        <label><input type="radio" name="r5" value="B" onclick="checkMCQ(this, 'B')"> B) Outside the bakery</label>
+                        <label><input type="radio" name="r5" value="C" onclick="checkMCQ(this, 'B')"> C) At the animal shelter</label>
+                    </div>
+                    <div class="feedback-msg" id="fb-r5"></div>
+                </div>
+                <div class="q-block">
+                    <span class="q-text">2. How did the shelter lady find the owner?</span>
+                    <div class="q-options">
+                        <label><input type="radio" name="r6" value="A" onclick="checkMCQ(this, 'B')"> A) By calling the police</label>
+                        <label><input type="radio" name="r6" value="B" onclick="checkMCQ(this, 'B')"> B) By scanning a microchip</label>
+                        <label><input type="radio" name="r6" value="C" onclick="checkMCQ(this, 'B')"> C) By putting up posters</label>
+                    </div>
+                    <div class="feedback-msg" id="fb-r6"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PASSAGE 4 -->
+        <div class="reading-passage">
+            <div class="passage-header">
+                <h4>Passage 4: The Magic Paintbrush</h4>
+                <button class="speak-btn" onclick="speakText('Leo was exploring his grandfather\\'s attic when he found an old, dusty paintbrush. As soon as he touched it, the brush glowed with a soft golden light. Leo decided to test it. He painted a juicy red apple on a blank canvas, and suddenly, a real apple appeared on the table! He was amazed. However, he remembered his grandfather\\'s warning: Only paint things that are useful, not greedy. Leo painted a warm blanket for his cold dog, and a fresh loaf of bread for his family\\'s dinner. He didn\\'t paint a mountain of gold, because he knew that sharing and kindness were the real magic.')">🔊 Read Aloud</button>
+            </div>
+            <div class="passage-text">Leo was exploring his grandfather's attic when he found an old, dusty paintbrush. As soon as he touched it, the brush glowed with a soft golden light. Leo decided to test it. He painted a juicy red apple on a blank canvas, and suddenly, a real apple appeared on the table! He was amazed. However, he remembered his grandfather's warning: "Only paint things that are useful, not greedy." Leo painted a warm blanket for his cold dog, and a fresh loaf of bread for his family's dinner. He didn't paint a mountain of gold, because he knew that sharing and kindness were the real magic.</div>
+            <div class="passage-questions">
+                <div class="q-block">
+                    <span class="q-text">1. What did Leo find in the attic?</span>
+                    <div class="q-options">
+                        <label><input type="radio" name="r7" value="A" onclick="checkMCQ(this, 'B')"> A) A golden apple</label>
+                        <label><input type="radio" name="r7" value="B" onclick="checkMCQ(this, 'B')"> B) An old paintbrush</label>
+                        <label><input type="radio" name="r7" value="C" onclick="checkMCQ(this, 'B')"> C) A blanket</label>
+                    </div>
+                    <div class="feedback-msg" id="fb-r7"></div>
+                </div>
+                <div class="q-block">
+                    <span class="q-text">2. Why didn't Leo paint a mountain of gold?</span>
+                    <div class="q-options">
+                        <label><input type="radio" name="r8" value="A" onclick="checkMCQ(this, 'C')"> A) He didn't know how to</label>
+                        <label><input type="radio" name="r8" value="B" onclick="checkMCQ(this, 'C')"> B) He wanted to be greedy</label>
+                        <label><input type="radio" name="r8" value="C" onclick="checkMCQ(this, 'C')"> C) He remembered the warning about being useful</label>
+                    </div>
+                    <div class="feedback-msg" id="fb-r8"></div>
+                </div>
+            </div>
+        </div>
+    `,
+    
+    writing: `
+        <div class="section-head"><h2>✍️ Story Writing</h2><span class="hint">Read the prompt, check the guide, write your story, then click 'Get Feedback'.</span></div>
+        
+        <!-- PROMPT 1 -->
+        <div class="card">
+            <h3>Prompt 1: The Surprising Box</h3>
+            <div class="prompt-box">
+                <p>"When I opened the old box, I could not believe what I found."</p>
+            </div>
+            <button class="speak-btn" onclick="speakText('When I opened the old box, I could not believe what I found.')">🔊 Hear Prompt</button>
+            
+            <div class="writing-guide">
+                <strong>📝 How to write it:</strong> 
+                1. Start with the prompt sentence. 
+                2. Use adjectives to describe the box (dusty, wooden, magical). 
+                3. Reveal what is inside (a golden key, a tiny dragon, a map). 
+                4. End with how you feel (shocked, excited, scared).
+            </div>
+            <div class="sample-answer">
+                <strong>🌟 Sample Answer:</strong> When I opened the old box, I could not believe what I found. Inside, there was a glowing, golden key resting on a velvet cushion. It felt warm in my hand. I ran to the garden and tried it on the secret door. It fit perfectly! I pushed the door open and discovered a beautiful, hidden garden full of talking flowers.
+            </div>
+
+            <textarea class="story-input" id="story1" placeholder="Write your story here..."></textarea>
+            <button class="btn-check" onclick="checkWriting('story1', 'fb-story1')">Get AI Feedback</button>
+            <div class="ai-feedback" id="fb-story1"></div>
+        </div>
+
+        <!-- PROMPT 2 -->
+        <div class="card">
+            <h3>Prompt 2: The Lost Dog</h3>
+            <div class="prompt-box">
+                <p>"One sunny day, Mia and her dog Max went to the park to play. Suddenly, Max ran off to chase a squirrel, and Mia couldn't find him."</p>
+            </div>
+            <button class="speak-btn" onclick="speakText('One sunny day, Mia and her dog Max went to the park to play. Suddenly, Max ran off to chase a squirrel, and Mia could not find him.')">🔊 Hear Prompt</button>
+            
+            <div class="writing-guide">
+                <strong>📝 How to write it:</strong> 
+                1. Show Mia's feelings (worried, panicked). 
+                2. Describe the search (calling his name, looking under bushes). 
+                3. Solve the problem (a kind person found him, or he followed a sound). 
+                4. Use an ending phrase like "At last..." or "Finally...".
+            </div>
+            <div class="sample-answer">
+                <strong>🌟 Sample Answer:</strong> Mia felt very worried and started to cry. She shouted Max's name loudly, but there was no answer. She searched under the tall trees and near the pond. At last, she heard a familiar bark coming from behind the ice cream van. Max was happily eating a dropped ice cream! Mia hugged him tightly and laughed with relief.
+            </div>
+
+            <textarea class="story-input" id="story2" placeholder="Write your ending here..."></textarea>
+            <button class="btn-check" onclick="checkWriting('story2', 'fb-story2')">Get AI Feedback</button>
+            <div class="ai-feedback" id="fb-story2"></div>
+        </div>
+
+        <!-- PROMPT 3 -->
+        <div class="card">
+            <h3>Prompt 3: The Mysterious Door</h3>
+            <div class="prompt-box">
+                <p>"Sarah was playing in the garden when she noticed a tiny wooden door at the bottom of an old oak tree."</p>
+            </div>
+            <button class="speak-btn" onclick="speakText('Sarah was playing in the garden when she noticed a tiny wooden door at the bottom of an old oak tree.')">🔊 Hear Prompt</button>
+            
+            <div class="writing-guide">
+                <strong>📝 How to write it:</strong> 
+                1. Describe the door (tiny, carved, covered in moss). 
+                2. What does she do? (knocks, opens it). 
+                3. What is inside? (a fairy house, a tunnel, a glowing gem). 
+                4. Add a surprising ending.
+            </div>
+            <div class="sample-answer">
+                <strong>🌟 Sample Answer:</strong> The door was tiny, with beautiful carvings of leaves on it. Sarah knelt down and gently pushed it open. To her surprise, a small, glowing fairy flew out. "Thank you for opening the door!" the fairy said. "We have been trapped inside for a hundred years!" Sarah smiled as the fairy sprinkled magic dust all over the garden.
+            </div>
+
+            <textarea class="story-input" id="story3" placeholder="Write your story here..."></textarea>
+            <button class="btn-check" onclick="checkWriting('story3', 'fb-story3')">Get AI Feedback</button>
+            <div class="ai-feedback" id="fb-story3"></div>
+        </div>
+    `,
+    
+    vocab: `
+        <div class="section-head"><h2>📚 Vocabulary & Story Expressions</h2><span class="hint">Learn these powerful phrases to improve your writing.</span></div>
+        
+        <div class="card">
+            <h3>📖 Story Expressions & Useful Phrases</h3>
+            <p>Click the speaker icon to hear the pronunciation.</p>
+            <div class="expressions-list">
+                <div class="exp-item">
+                    <span class="exp-text"><strong>Suddenly,</strong> ... (Used to show a quick action)</span>
+                    <button class="speak-btn" onclick="speakText('Suddenly')">🔊</button>
+                </div>
+                <div class="exp-item">
+                    <span class="exp-text"><strong>Out of nowhere,</strong> ... (Something appears unexpectedly)</span>
+                    <button class="speak-btn" onclick="speakText('Out of nowhere')">🔊</button>
+                </div>
+                <div class="exp-item">
+                    <span class="exp-text"><strong>To her surprise,</strong> ... (Showing a character's feeling)</span>
+                    <button class="speak-btn" onclick="speakText('To her surprise')">🔊</button>
+                </div>
+                <div class="exp-item">
+                    <span class="exp-text"><strong>At last,</strong> ... (Used for a happy ending)</span>
+                    <button class="speak-btn" onclick="speakText('At last')">🔊</button>
+                </div>
+                <div class="exp-item">
+                    <span class="exp-text"><strong>In the blink of an eye,</strong> ... (Very fast)</span>
+                    <button class="speak-btn" onclick="speakText('In the blink of an eye')">🔊</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>🎴 Vocabulary Flashcards</h3>
+            <p>Click on a card to flip it and see the meaning.</p>
+            <div class="flashcard-container">
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <div class="front">Shivering<br><button class="speak-btn" style="margin-top:10px;" onclick="event.stopPropagation(); speakText('Shivering')">🔊</button></div>
+                    <div class="back">Shaking slightly because you are cold or scared.</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <div class="front">Gently<br><button class="speak-btn" style="margin-top:10px;" onclick="event.stopPropagation(); speakText('Gently')">🔊</button></div>
+                    <div class="back">Doing something in a soft, careful way.</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <div class="front">Microchip<br><button class="speak-btn" style="margin-top:10px;" onclick="event.stopPropagation(); speakText('Microchip')">🔊</button></div>
+                    <div class="back">A tiny electronic device put inside a pet to identify it.</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <div class="front">Amazed<br><button class="speak-btn" style="margin-top:10px;" onclick="event.stopPropagation(); speakText('Amazed')">🔊</button></div>
+                    <div class="back">Feeling very surprised and full of wonder.</div>
+                </div>
+            </div>
+        </div>
+    `,
+    
+    grammar: `
+        <div class="section-head"><h2>🔠 Grammar Practice</h2><span class="hint">Choose the correct word for each sentence.</span></div>
+        
+        <div class="card">
+            <h3>Present Simple</h3>
+            <div class="grammar-example">Example: She <strong>goes</strong> to school every day. (He/She/It adds -s or -es)</div>
+            <div class="grammar-q">
+                <span class="q-text">1. They ______ football every Saturday.</span>
+                <div class="g-options">
+                    <button class="g-opt-btn" onclick="checkGrammar(this, 'play')">plays</button>
+                    <button class="g-opt-btn" onclick="checkGrammar(this, 'play')">play</button>
+                    <button class="g-opt-btn" onclick="checkGrammar(this, 'play')">playing</button>
+                </div>
+            </div>
+            <div class="grammar-q">
+                <span class="q-text">2. My brother ______ not like spinach.</span>
+                <div class="g-options">
+                    <button class="g-opt-btn" onclick="checkGrammar(this, 'does')">do</button>
+                    <button class="g-opt-btn" onclick="checkGrammar(this, 'does')">does</button>
+                    <button class="g-opt-btn" onclick="checkGrammar(this, 'does')">is</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Past Simple</h3>
+            <div class="grammar-example">Example: Yesterday, I <strong>watched</strong> a movie. (Regular verbs add -ed)</div>
+            <div class="grammar-q">
+                <span class="q-text">3. They ______ to the zoo last week.</span>
+                <div class="g-options">
+                    <button class="g-opt-btn" onclick="checkGrammar(this, 'went')">go</button>
+                    <button class="g-opt-btn" onclick="checkGrammar(this, 'went')">goes</button>
+                    <button class="g-opt-btn" onclick="checkGrammar(this, 'went')">went</button>
+                </div>
+            </div>
+            <div class="grammar-q">
+                <span class="q-text">4. She ______ her homework last night.</span>
+                <div class="g-options">
+                    <button class="g-opt-btn" onclick="checkGrammar(this, 'finished')">finish</button>
+                    <button class="g-opt-btn" onclick="checkGrammar(this, 'finished')">finished</button>
+                    <button class="g-opt-btn" onclick="checkGrammar(this, 'finished')">finishing</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Past Continuous</h3>
+            <div class="grammar-example">Example: He <strong>was sleeping</strong> when the phone rang. (was/were + verb-ing)</div>
+            <div class="grammar-q">
+                <span class="q-text">5. They ______ football when it started to rain.</span>
+                <div class="g-options">
+                    <button class="g-opt-btn" onclick="checkGrammar(this, 'were playing')">played</button>
+                    <button class="g-opt-btn" onclick="checkGrammar(this, 'were playing')">were playing</button>
+                    <button class="g-opt-btn" onclick="checkGrammar(this, 'were playing')">play</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Adjectives & Adverbs</h3>
+            <div class="grammar-example">Example: Peter is a <strong>clever</strong> boy. He shouts <strong>angrily</strong>.</div>
+            <div class="grammar-q">
+                <span class="q-text">6. Grandpa didn't sleep ______ last night.</span>
+                <div class="g-options">
+                    <button class="g-opt-btn" onclick="checkGrammar(this, 'well')">good</button>
+                    <button class="g-opt-btn" onclick="checkGrammar(this, 'well')">well</button>
+                    <button class="g-opt-btn" onclick="checkGrammar(this, 'well')">better</button>
+                </div>
+            </div>
+        </div>
+    `
+};
+
+// ==========================================
+// 3. INTERACTIVE LOGIC
+// ==========================================
+
+function checkMCQ(element, correctAnswer) {
+    const parent = element.closest('.q-block');
+    const feedback = parent.querySelector('.feedback-msg');
+    const selected = element.value;
+    
+    // Reset all inputs in this block
+    parent.querySelectorAll('input').forEach(inp => inp.disabled = false);
+    
+    if (selected === correctAnswer) {
+        element.parentElement.style.background = 'var(--green-soft)';
+        feedback.textContent = '✅ Correct! Well done.';
+        feedback.className = 'feedback-msg correct';
+        playCorrectSound();
+        speakText('Correct');
+        // Disable other options in this block
+        parent.querySelectorAll('input').forEach(inp => { if(inp !== element) inp.disabled = true; });
+    } else {
+        element.parentElement.style.background = 'var(--red-soft)';
+        feedback.textContent = '❌ Not quite. Try again!';
+        feedback.className = 'feedback-msg wrong';
+        playWrongSound();
+        speakText('Try again');
+    }
+}
+
+function checkGrammar(btn, correctAns) {
+    const text = btn.textContent.trim();
+    const parent = btn.closest('.grammar-q');
+    
+    if (text === correctAns) {
+        btn.classList.add('correct');
+        playCorrectSound();
+        speakText('Correct');
+        parent.querySelectorAll('.g-opt-btn').forEach(b => b.disabled = true);
+    } else {
+        btn.classList.add('wrong');
+        playWrongSound();
+        speakText('Try again');
+        setTimeout(() => btn.classList.remove('wrong'), 1000);
+    }
+}
+
+function checkWriting(inputId, feedbackId) {
+    const text = document.getElementById(inputId).value.trim();
+    const fbDiv = document.getElementById(feedbackId);
+    
+    if (text.length < 20) {
+        fbDiv.innerHTML = "⚠️ <strong>AI Feedback:</strong> Your story is too short. Try to write at least 3 full sentences using descriptive words.";
+        fbDiv.classList.add('show');
+        playWrongSound();
+        return;
+    }
+
+    let feedback = "🤖 <strong>AI Feedback:</strong> ";
+    let score = 0;
+    
+    // Simple keyword heuristics to simulate AI
+    const lower = text.toLowerCase();
+    if (lower.includes('suddenly') || lower.includes('at last') || lower.includes('finally')) score++;
+    if (lower.includes('happy') || lower.includes('scared') || lower.includes('surprised') || lower.includes('worried')) score++;
+    if (text.split(' ').length > 30) score++;
+    
+    if (score >= 2) {
+        feedback += "Excellent work! You used great descriptive language and expressions. Your story is engaging and well-structured.";
+        playCorrectSound();
+        speakText('Excellent work!');
+    } else {
+        feedback += "Good start! To improve, try adding more adjectives (e.g., 'golden key', 'dusty box') and feeling words. Also, use story expressions like 'Suddenly' or 'At last'.";
+        playCorrectSound(); // Still encouraging
+        speakText('Good start! Try adding more details.');
+    }
+    
+    fbDiv.innerHTML = feedback;
+    fbDiv.classList.add('show');
+}
+
+// ==========================================
+// 4. ROUTING
+// ==========================================
+function loadTopic(topic) {
+    document.querySelectorAll('.concept-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.topic === topic);
+    });
+    document.getElementById('main-content').innerHTML = contentData[topic];
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.concept-tab').forEach(btn => {
+        btn.addEventListener('click', () => loadTopic(btn.dataset.topic));
+    });
+    loadTopic('reading');
+});
+</script>
+</body>
+</html>

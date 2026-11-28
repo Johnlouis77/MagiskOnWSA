@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Primary 4 English · Apex Educational Platform</title>
+<style>
+:root{
+  --navy:#0f172a; --slate:#475569; --pale:#f0f4f8; --line:#d0d7e6;
+  --gold:#facc15; --green:#10b981; --red:#dc2626; --blue:#1a4fd6;
+  --blue-soft:#e8eefc; --green-soft:#e6f6ee; --red-soft:#fdecea; --violet:#8b5cf6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--pale);color:#1e293b;font-family:"Segoe UI",Roboto,system-ui,sans-serif;line-height:1.55;font-size:16px;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:1;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='260'><text x='180' y='135' text-anchor='middle' transform='rotate(-28 180 130)' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%230f172a' fill-opacity='0.055'>Dr. John Louis</text></svg>")}
+button{cursor:pointer;font:inherit}
+
+.apex-header{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;padding:18px 30px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:4px solid var(--gold);position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:12px}
+.logo-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:#ffffff18;font-size:1.5rem}
+.brand h1{font-size:1.5rem}.brand h1 span{color:var(--gold)}
+.brand .sub{display:block;font-size:.8rem;opacity:.85;font-weight:400}
+.user-area{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.status-badge,.btn-header{padding:8px 18px;border-radius:30px;background:#ffffff1c;color:#fff;border:1px solid #ffffff33;font-size:.85rem;font-weight:600;transition:.18s}
+.btn-header:hover{background:#ffffff2e}
+.dashboard-btn{background:var(--violet);border-color:var(--violet)}
+.dashboard-btn:hover{background:#7c3aed}
+.danger-btn{background:#dc2626;border-color:#dc2626}
+.danger-btn:hover{background:#b91c1c}
+.access-tools{display:flex;align-items:center;gap:5px}.access-tools button{border:1px solid #ffffff55;background:#ffffff12;color:#fff;border-radius:7px;padding:.35rem .55rem;font-weight:700}
+
+.hub-bar{background:#fff;padding:1rem 2rem .8rem;border-bottom:1px solid var(--line);text-align:center;position:relative;z-index:1}
+.hub-bar h2{font-size:1.8rem;color:var(--navy);font-weight:800}.hub-bar h2 span{color:var(--blue)}
+.hub-bar p{color:var(--slate);font-size:.88rem;margin-top:.25rem}
+.mode-switch-wrap{margin-top:.8rem;display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.mode-switch{display:inline-flex;background:#eef2f8;border-radius:999px;padding:4px;border:1.5px solid var(--line)}
+.mode-btn{border:none;background:transparent;font-size:.88rem;font-weight:700;padding:.5rem 1.3rem;border-radius:999px;color:var(--slate);transition:.2s}
+.mode-btn.active{background:#fff;color:var(--blue);box-shadow:0 2px 6px rgba(26,79,214,.18)}
+.mode-btn.active[data-mode="test"]{background:#ea580c;color:#fff}
+.mode-hint{font-size:.76rem;color:var(--slate);font-style:italic}
+
+.voice-panel{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin:.75rem auto 0;max-width:900px;color:#334155;font-size:.83rem;position:relative;z-index:1}
+.voice-panel select{max-width:100%;padding:.48rem .65rem;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#0f172a;font:inherit}
+.voice-note{font-size:.72rem;color:#64748b;flex-basis:100%}
+.voice-help{flex-basis:100%;max-width:750px;text-align:left;background:#f8fafc;border:1px solid #dbe2ec;border-radius:8px;padding:.45rem .65rem}
+.voice-help summary{cursor:pointer;font-weight:700;color:#1e3a8a}.voice-help p{font-size:.76rem;color:#475569;margin:.4rem 0}
+.voice-status{color:#475569;font-size:.76rem}
+.speed-row{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap;margin-top:.4rem}
+.speed-row button,#speedDock button{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:.25rem .7rem;font-size:.78rem;font-weight:700;color:#1e3a8a}
+.speed-row button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+#speedDock{position:fixed;left:12px;bottom:64px;z-index:50;background:#0f172a;color:#fff;border-radius:999px;padding:.35rem .6rem;display:none;gap:.35rem;align-items:center;font-size:.8rem;box-shadow:0 4px 16px #0005}
+#speedDock.show{display:flex}
+#speedDock b{min-width:3rem;text-align:center}
+
+.concept-tabs{display:flex;flex-wrap:wrap;gap:.5rem;padding:.8rem 2rem;background:#fff;border-bottom:1px solid var(--line);justify-content:center;position:relative;z-index:1}
+.concept-tab{border:1.5px solid var(--line);border-radius:40px;padding:.5rem 1.1rem;background:#fff;color:var(--slate);font-weight:700;font-size:.85rem;transition:.18s}
+.concept-tab:hover{border-color:var(--blue);color:var(--blue)}
+.concept-tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+
+main{max-width:1000px;margin:1.3rem auto 0;padding:0 1rem;flex:1;width:100%;position:relative;z-index:1}
+.section-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;margin-bottom:.8rem}
+.section-head h2{font-size:1.15rem;color:var(--navy)}
+.section-head .hint{font-size:.76rem;color:var(--slate)}
+.progress-wrap{display:flex;align-items:center;gap:.7rem;font-size:.76rem;color:var(--slate);margin-bottom:1rem}
+.progress-bar{flex:1;height:8px;background:#e2e8f2;border-radius:999px;overflow:hidden}
+.progress-bar>div{height:100%;width:0%;background:linear-gradient(90deg,var(--blue),#3b82f6);border-radius:999px;transition:.3s}
+
+.q-card{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.8rem;overflow:hidden;transition:box-shadow .2s;position:relative}
+.q-card:hover{box-shadow:0 3px 14px rgba(26,79,214,.07)}
+.q-card.correct{border-left:5px solid var(--green)}
+.q-card.wrong{border-left:5px solid var(--red)}
+.q-card.answered-neutral{border-left:5px solid var(--blue)}
+.q-card.unanswered{border-left:5px solid var(--line)}
+.q-header{display:flex;align-items:center;gap:.7rem;padding:.8rem 1rem;cursor:pointer;user-select:none}
+.q-num{flex-shrink:0;width:30px;height:30px;border-radius:8px;background:var(--blue-soft);color:var(--blue);font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+.q-card.correct .q-num{background:var(--green-soft);color:var(--green)}
+.q-card.wrong .q-num{background:var(--red-soft);color:var(--red)}
+.q-label{flex:1;font-size:.86rem;font-weight:600;color:var(--navy)}
+.q-status{font-size:.72rem;font-weight:700;padding:.2rem .5rem;border-radius:999px}
+.q-status.correct{background:var(--green-soft);color:var(--green)}
+.q-status.wrong{background:var(--red-soft);color:var(--red)}
+.q-status.answered-neutral{background:var(--blue-soft);color:var(--blue)}
+.q-status.unanswered{background:#f0f3f9;color:var(--slate)}
+.q-chev{flex-shrink:0;color:var(--slate);font-size:.75rem;transition:transform .2s}
+.q-card.open .q-chev{transform:rotate(180deg)}
+.q-body{display:none;padding:0 1rem 1rem;border-top:1px solid var(--line)}
+.q-card.open .q-body{display:block}
+.prompt{font-size:.9rem;font-weight:600;margin:.7rem 0 .5rem;color:var(--navy)}
+
+.choices{list-style:none;margin:.4rem 0}
+.choices li{margin:.3rem 0}
+.choices button{display:flex;width:100%;text-align:left;gap:.5rem;font-size:.85rem;padding:.55rem .8rem;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:#1e293b;transition:.15s;align-items:flex-start}
+.choices button:hover:not(:disabled){border-color:var(--blue);background:var(--blue-soft)}
+.choices button:disabled{cursor:default}
+.choices button .letter{font-weight:800;color:var(--blue);flex-shrink:0;width:1.2rem}
+.choices button.picked-correct{border-color:var(--green);background:var(--green-soft)}
+.choices button.picked-correct .letter{color:var(--green)}
+.choices button.picked-wrong{border-color:var(--red);background:var(--red-soft)}
+.choices button.picked-wrong .letter{color:var(--red)}
+.choices button.show-correct{border-color:var(--green);background:#f0faf5}
+.choices button.show-correct .letter{color:var(--green)}
+
+.input-group{display:flex;gap:10px;align-items:center;margin-top:10px}
+.input-group input{flex:1;padding:10px 14px;border:2px solid var(--line);border-radius:8px;font-size:1rem;outline:none}
+.input-group input:focus{border-color:var(--blue)}
+.btn-submit{background:var(--blue);color:#fff;border:none;padding:10px 20px;border-radius:8px;font-weight:700}
+.btn-submit:hover{background:#143fa8}
+
+.feedback{margin-top:.7rem;padding:.7rem .9rem;border-radius:8px;font-size:.84rem}
+.feedback.correct{background:var(--green-soft);border:1px solid #b7e4cd}
+.feedback.wrong{background:var(--red-soft);border:1px solid #f5c6c0}
+.feedback .title{font-weight:800;margin-bottom:.3rem;display:block}
+.feedback.correct .title{color:var(--green)}
+.feedback.wrong .title{color:var(--red)}
+.feedback p{margin:.3rem 0}
+.feedback .answer-line{font-weight:700;margin-top:.4rem}
+
+.try-msg{margin:.5rem 0;padding:.5rem .8rem;border-radius:8px;background:#fff7ed;border:1px solid #fdba74;color:#9a3412;font-size:.88rem;font-weight:600}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.shake{animation:shk .3s}
+.hint-box2{margin:.5rem 0;padding:.6rem .8rem;border-radius:8px;background:#ecfeff;border:1px solid #67e8f9;color:#155e75;font-size:.9rem}
+.hint-box2 .hb-top{display:flex;justify-content:space-between;gap:.5rem;align-items:center;margin-bottom:.25rem;font-weight:800}
+.hint-box2 button{border:1px solid #67e8f9;background:#fff;border-radius:6px;font-size:.75rem;padding:.15rem .5rem}
+
+.results-panel{margin-top:20px;border-top:2px solid var(--line);padding-top:20px;display:none}
+.results-panel.show{display:block}
+.results-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:12px 0}
+.result-card{background:#fff;border-radius:12px;padding:12px;text-align:center;border-left:4px solid #94a3b8}
+.result-card .label{font-size:.7rem;text-transform:uppercase;letter-spacing:.5px;color:var(--slate);font-weight:700}
+.result-card .score{font-size:1.15rem;font-weight:700;color:var(--navy)}
+.result-card .sub{font-size:.7rem;color:var(--slate);margin-top:4px}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:1000;padding:1rem}
+.modal-overlay.visible{display:flex}
+.modal{background:#fff;border-radius:14px;max-width:560px;width:100%;max-height:88vh;overflow-y:auto;padding:1.6rem}
+.modal h2{font-size:1.2rem;margin-bottom:.4rem;color:var(--blue)}
+.modal .modal-sub{font-size:.83rem;color:var(--slate);margin-bottom:1.2rem}
+.score-breakdown{display:flex;justify-content:space-around;margin:20px 0}
+.score-item{display:flex;flex-direction:column;align-items:center}
+.score-item .number{font-size:2rem;font-weight:800}
+.score-item .label{color:var(--slate);font-size:.76rem;text-transform:uppercase;font-weight:700}
+.modal-actions{display:flex;gap:.5rem;margin-top:1.2rem;justify-content:flex-end}
+.btn-primary{background:var(--blue);color:#fff;border:none;padding:10px 20px;border-radius:8px;font-weight:700}
+.btn-primary:hover{background:#143fa8}
+.btn-secondary{background:#eef2f8;color:var(--navy);border:none;padding:10px 20px;border-radius:8px;font-weight:700}
+.btn-secondary:hover{background:#dde5f0}
+
+/* Draft pad */
+.draft-panel{margin:.5rem 0;border:2px solid #facc15;border-radius:12px;background:#fffdf0;padding:.5rem}
+.draft-bar{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-bottom:.4rem}
+.draft-bar button{border:1px solid #d6c36a;background:#fff;border-radius:7px;padding:.25rem .55rem;font-size:.78rem;font-weight:700;color:#713f12}
+.draft-bar button.on{background:#facc15;border-color:#ca8a04}
+.draft-bar .sw{width:24px;height:24px;border-radius:50%;padding:0;border:2px solid #fff;box-shadow:0 0 0 1.5px #94a3b8}
+.draft-bar .sw.on{box-shadow:0 0 0 3px #0f172a}
+.draft-cv{display:block;width:100%;height:180px;border-radius:8px;border:1px dashed #d6c36a;touch-action:none;cursor:crosshair;background-color:#fff}
+.draft-cv.big{height:380px}
+.draft-cv.grid{background-image:linear-gradient(#e2e8f0 1px,transparent 1px),linear-gradient(90deg,#e2e8f0 1px,transparent 1px);background-size:28px 28px}
+.draft-note{font-size:.72rem;color:#92400e;margin-top:.25rem}
+
+/* Subtitle overlay */
+.speech-caption{
+  position:fixed;bottom:90px;left:50%;transform:translateX(-50%);
+  background:rgba(15,23,42,0.92);color:#fff;
+  padding:10px 20px;border-radius:30px;
+  font-size:1.1rem;font-weight:600;text-align:center;
+  box-shadow:0 4px 20px rgba(0,0,0,0.4);
+  max-width:85%;width:max-content;z-index:2000;
+  display:none;
+}
+.speech-caption.show{display:block;}
+.speech-caption::before{
+  content:"🤖";margin-right:10px;font-size:1.3rem;vertical-align:middle;
+}
+
+#tutorLauncher{position:fixed;right:18px;bottom:18px;z-index:900;border:0;border-radius:999px;padding:.55rem .8rem;background:#1e40af;color:#fff;box-shadow:0 5px 18px #0f172a44;display:flex;align-items:center;gap:.55rem;font-weight:800}
+.avatar-face{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#dbeafe,#a5f3fc);border:3px solid #fff;font-size:1.7rem;box-shadow:0 2px 8px #0f172a44}
+#tutorPanel{position:fixed;right:18px;bottom:86px;width:min(390px,calc(100vw - 24px));height:min(590px,calc(100vh - 115px));z-index:901;background:#fff;border:1px solid #cbd5e1;border-radius:15px;box-shadow:0 12px 45px #0f172a44;display:none;flex-direction:column;overflow:hidden}
+#tutorPanel.open{display:flex}
+.tutor-head{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:.7rem .85rem;display:flex;align-items:center;justify-content:space-between}
+.tutor-head-title{display:flex;gap:.55rem;align-items:center;font-weight:800}
+.tutor-head .avatar-face{width:38px;height:38px;font-size:1.35rem}
+.tutor-close{background:#ffffff22;color:#fff;border:1px solid #ffffff55;border-radius:7px;padding:.3rem .55rem}
+.tutor-note{font-size:.72rem;color:#64748b;padding:.4rem .7rem;border-bottom:1px solid #e2e8f0}
+.tutor-chat{padding:.7rem;overflow:auto;flex:1;background:#f8fafc}
+.chat-bubble{padding:.55rem .7rem;margin:.35rem 0;border-radius:10px;max-width:94%;font-size:.86rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-bubble.tutor{background:#e8eefc;color:#172554;border-top-left-radius:3px}
+.chat-bubble.student{background:#d1fae5;color:#064e3b;margin-left:auto;border-top-right-radius:3px}
+.tutor-suggestions{display:flex;gap:.35rem;flex-wrap:wrap;padding:.35rem .55rem}
+.tutor-suggestions button{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:.28rem .5rem;font-size:.73rem;color:#1e3a8a}
+.tutor-form{display:flex;gap:.4rem;padding:.6rem;border-top:1px solid #e2e8f0}
+.tutor-form input{flex:1;min-width:0;padding:.58rem;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+.tutor-form button{border:0;background:#1e40af;color:#fff;border-radius:8px;padding:.5rem .75rem;font-weight:800}
+
+.apex-footer{margin-top:3rem;padding:2.5rem 1.25rem 2rem;background:var(--navy);color:#ffffffcc;text-align:center;border-top:4px solid var(--gold);position:relative;z-index:1}
+.prepared-by{font-size:.92rem;color:#e2e8f0;margin-bottom:5px}
+.dr-name{display:block;color:var(--gold);font-family:Georgia,serif;font-size:2rem;font-style:italic;font-weight:700;margin:5px 0 10px}
+.roles{font-size:.85rem;color:#c4b5fd;max-width:620px;margin:0 auto}
+.apex-footer .copy{margin-top:20px;font-size:.76rem;color:#94a3b8}
+
+@media(max-width:640px){
+  .apex-header{padding:14px}.brand h1{font-size:1.2rem}
+  .hub-bar h2{font-size:1.4rem}.concept-tabs{padding:.7rem .8rem}
+  .q-header{padding:.7rem .85rem}.q-body{padding:0 .85rem .9rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<header class="apex-header">
+  <div class="brand">
+    <span class="logo-icon">📘</span>
+    <div>
+      <h1>Apex <span>Educational</span> Platform</h1>
+      <span class="sub">📘 Primary 4 English · Interactive Mastery</span>
+    </div>
+  </div>
+  <div class="user-area">
+    <span class="status-badge">📊 <span id="headerProgress">0 / 0</span></span>
+    <div class="access-tools" aria-label="Text size"><button type="button" onclick="changeTextSize(-1)">A−</button><button type="button" onclick="changeTextSize(1)">A+</button></div>
+    <button class="btn-header" onclick="openMastery()">🏅 My Progress</button>
+    <button class="btn-header dashboard-btn" onclick="openTeacherModal()">👩‍🏫 Teacher Dashboard</button>
+    <button class="btn-header danger-btn" onclick="resetAll()">↺ Reset</button>
+  </div>
+</header>
+
+<div class="hub-bar">
+  <h2>Primary 4 <span>English Practice Hub</span></h2>
+  <p>Select a topic below · Practice exercises and test mode available</p>
+  <div class="mode-switch-wrap">
+    <div class="mode-switch">
+      <button class="mode-btn active" data-mode="practice" onclick="setMode('practice')">📚 Practice Mode</button>
+      <button class="mode-btn" data-mode="test" onclick="setMode('test')">📝 Test Mode</button>
+    </div>
+    <div class="mode-hint" id="modeHint">Practice Mode: instant feedback after every answer.</div>
+    <div class="voice-panel">
+      <label for="voiceProfile">🔊 Read-aloud voice</label>
+      <select id="voiceProfile" aria-label="Choose read-aloud voice">
+        <option value="gb-female">British English · Female</option><option value="gb-male">British English · Male</option>
+        <option value="gb-teen-female">British English · Teen girl style</option><option value="gb-teen-male">British English · Teen boy style</option>
+        <option value="us-female">American English · Female</option><option value="us-male">American English · Male</option>
+        <option value="us-teen-female">American English · Teen girl style</option><option value="us-teen-male">American English · Teen boy style</option>
+      </select>
+      <button class="btn-header" style="padding:4px 12px; font-size:0.75rem;" type="button" onclick="speakSample()">▶ Try voice</button>
+      <button class="btn-header" style="padding:4px 12px; font-size:0.75rem;" type="button" onclick="refreshVoiceStatus()">↻ Refresh</button>
+      <span class="voice-status" id="voiceStatus" aria-live="polite">Checking speech support…</span>
+      <details class="voice-help"><summary>Voice silent? Troubleshoot</summary><p>This app uses voices installed on the device. Open in a full browser, turn up volume, and check device speech settings.</p></details>
+      <label for="speechRate">Speech speed</label><input id="speechRate" type="range" min="0.50" max="1.20" step="0.05" value="0.85" aria-label="Speech speed"><output id="speechRateLabel">0.85×</output>
+    </div>
+  </div>
+</div>
+
+<nav class="concept-tabs" id="concept-tabs">
+  <button class="concept-tab" data-topic="all">📚 All Topics</button>
+  <button class="concept-tab active" data-topic="parts-of-speech">🔠 Parts of Speech</button>
+  <button class="concept-tab" data-topic="present-simple">🕒 Present Simple</button>
+  <button class="concept-tab" data-topic="past-simple">⏳ Past Simple</button>
+  <button class="concept-tab" data-topic="past-continuous">🌊 Past Continuous</button>
+  <button class="concept-tab" data-topic="adjectives-adverbs">🎨 Adjectives & Adverbs</button>
+  <button class="concept-tab" data-topic="vocabulary">📖 Vocabulary</button>
+</nav>
+
+<main>
+  <div class="section-head">
+    <h2 id="section-title">Parts of Speech</h2>
+    <span class="hint" id="sectionHint">Answer the questions below</span>
+  </div>
+  <div class="progress-wrap">
+    <span id="progress-label">0 / 0</span>
+    <div class="progress-bar"><div id="progress-fill"></div></div>
+  </div>
+
+  <div class="study-actions" style="display:flex; gap:10px; margin-bottom:15px;">
+    <button class="btn-secondary" style="padding:8px 16px; border-radius:8px;" onclick="reviewMissed()">🔁 Practise missed</button>
+    <button class="btn-secondary" style="padding:8px 16px; border-radius:8px;" onclick="showAllAfterReview()">Show all</button>
+  </div>
+  
+  <div id="questions-container"></div>
+
+  <div class="results-panel" id="resultsPanel">
+    <div style="background:var(--navy);color:#fff;border-radius:14px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:12px 0">
+      <span>Overall Score</span>
+      <span style="font-size:2rem;font-weight:700" id="final-score">0/0</span>
+    </div>
+    <div class="results-grid" id="resultsGrid"></div>
+  </div>
+
+  <div style="display:flex;gap:10px;margin-top:20px;justify-content:center">
+    <button class="btn-primary" onclick="submitTest()">📤 Submit Test</button>
+    <button class="btn-secondary" onclick="resetCurrentTopic()">🔄 Reset Answers</button>
+  </div>
+</main>
+
+<footer class="apex-footer">
+  <div class="prepared-by">Prepared and designed by</div>
+  <div class="dr-name">Dr. John Lewis</div>
+  <div class="roles">Curriculum designer, Cambridge International Certified Examiner, and educational consultant</div>
+  <div class="copy">&copy; 2026 Apex Educational Platform · Primary 4 English · All Rights Reserved</div>
+</footer>
+
+<div class="modal-overlay" id="dashboardModal">
+  <div class="modal">
+    <h2>📈 Teacher Dashboard</h2>
+    <p class="modal-sub">Overview of student performance across all concepts.</p>
+    <div class="score-breakdown">
+      <div class="score-item"><span class="number" id="dash-total" style="color:var(--blue)">0</span><span class="label">Points</span></div>
+      <div class="score-item"><span class="number" id="dash-correct" style="color:var(--green)">0</span><span class="label">Correct</span></div>
+      <div class="score-item"><span class="number" id="dash-incorrect" style="color:var(--red)">0</span><span class="label">Incorrect</span></div>
+    </div>
+    <div id="weakness-container" class="weakness-list" style="display:none; background:#fdecea; padding:15px; border-radius:8px;">
+      <h4 style="color:var(--red); margin-bottom:5px;">Areas for Improvement:</h4>
+      <ul id="weakness-list" style="padding-left:20px;"></ul>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal('dashboardModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="masteryModal"><div class="modal"><h2>🏅 My topic progress</h2><p class="modal-sub">Progress is calculated on this device and is not uploaded.</p><div class="mastery-list" id="masteryList" style="display:grid; gap:10px;"></div><div class="modal-actions"><button class="btn-secondary" onclick="closeModal('masteryModal')">Close</button></div></div></div>
+
+<button id="tutorLauncher" type="button" aria-label="Open learning helper" onclick="toggleTutor(true)"><span class="avatar-face" aria-hidden="true">🤖</span><span>Ask Apex</span></button>
+<section id="tutorPanel" aria-label="Apex learning helper" aria-hidden="true">
+  <div class="tutor-head"><div class="tutor-head-title"><span class="avatar-face" aria-hidden="true">🤖</span><span>Apex Learning Helper<br><small style="font-weight:400;opacity:.85">Your English guide</small></span></div><button class="tutor-close" onclick="toggleTutor(false)" aria-label="Close helper">✕</button></div>
+  <div class="tutor-note">A local study helper. Your messages stay in this page; it is not a live AI service.</div>
+  <div class="tutor-chat" id="tutorChat" aria-live="polite"></div>
+  <div class="tutor-suggestions"><button onclick="quickTutor('Explain this lesson')">Explain lesson</button><button onclick="quickTutor('Give me a hint')">Give me a hint</button></div>
+  <form class="tutor-form" onsubmit="sendTutorMessage(event)"><input id="tutorInput" placeholder="Ask an English question…" aria-label="Ask the learning helper"><button type="submit">Ask</button></form>
+</section>
+
+<div id="speechCaption" class="speech-caption" aria-live="polite"></div>
+<div id="speedDock"><span>🔊</span><button type="button" id="dkSlow">🐢 Slower</button><b id="dockRate"></b><button type="button" id="dkFast">🐇 Faster</button><button type="button" id="dkAgain">↻ Again</button></div>
+
+<script>
+// ==========================================
+// 1. DATA LAYER (Year 4 English Concepts)
+// ==========================================
+var conceptData = {
+  'parts-of-speech': {
+    title: 'Parts of Speech',
+    description: 'Nouns, verbs, adjectives, adverbs, prepositions, and conjunctions.',
+    questions: [
+      { id: 'pos1', q: 'Which word is a noun in this sentence: "The quick brown fox jumps over the lazy dog."', type: 'mc', options: ['quick', 'jumps', 'fox', 'over'], correct: 'fox', hint: 'A noun is a person, place, or thing.', explanation: 'A noun names a person, place, or thing. "Fox" and "dog" are nouns.' },
+      { id: 'pos2', q: 'Identify the adjective in this sentence: "She wore a beautiful red dress."', type: 'mc', options: ['She', 'wore', 'beautiful', 'dress'], correct: 'beautiful', hint: 'An adjective describes a noun. Which word tells you what kind of dress it was?', explanation: 'Adjectives describe nouns. "Beautiful" and "red" describe the dress.' },
+      { id: 'pos3', q: 'Which word is an adverb in this sentence: "He ran quickly to the shop."', type: 'mc', options: ['He', 'ran', 'quickly', 'shop'], correct: 'quickly', hint: 'Adverbs often end in -ly and tell you how an action was done.', explanation: 'An adverb tells us how the verb (ran) was performed. "Quickly" is the adverb.' },
+      { id: 'pos4', q: 'Which word is a conjunction?', type: 'mc', options: ['under', 'and', 'happy', 'run'], correct: 'and', hint: 'Conjunctions (FANBOYS) connect words or clauses together.', explanation: 'Conjunctions connect words or sentences. Examples: and, but, or, so.' },
+      { id: 'pos5', q: 'What part of speech is the word "under" in "The cat is under the table"?', type: 'mc', options: ['Noun', 'Verb', 'Preposition', 'Adverb'], correct: 'Preposition', hint: 'It shows the position of the cat.', explanation: 'Prepositions show position or direction. "Under" tells us where the cat is.' },
+      { id: 'pos6', q: 'Find the verb in this sentence: "The children played in the park."', type: 'mc', options: ['The', 'children', 'played', 'park'], correct: 'played', hint: 'A verb is an action word.', explanation: 'A verb is an action or state of being. "Played" is the action.' },
+      { id: 'pos7', q: 'Which word is a pronoun in this sentence: "They went to the beach."', type: 'mc', options: ['They', 'went', 'to', 'beach'], correct: 'They', hint: 'A pronoun replaces a noun (like names).', explanation: 'Pronouns replace nouns. "They" replaces the names of the people.' },
+      { id: 'pos8', q: 'Which word is an article in this sentence: "She ate an apple."', type: 'mc', options: ['She', 'ate', 'an', 'apple'], correct: 'an', hint: 'Articles are a, an, or the.', explanation: 'The words "a", "an", and "the" are articles.' }
+    ]
+  },
+  'present-simple': {
+    title: 'Present Simple',
+    description: 'Habits, routines, and facts. Add -s/-es for he/she/it.',
+    questions: [
+      { id: 'ps1', q: 'She ______ to school every day.', type: 'mc', options: ['go', 'goes', 'going', 'went'], correct: 'goes', hint: 'For he, she, or it, we usually add -s or -es to the verb.', explanation: 'We add -es to verbs ending in -o. So, "go" becomes "goes" for she.' },
+      { id: 'ps2', q: 'They ______ football every Saturday.', type: 'mc', options: ['plays', 'play', 'playing', 'played'], correct: 'play', hint: 'For I, you, we, or they, we use the base form of the verb.', explanation: 'For plural subjects (they), the verb does not need an -s.' },
+      { id: 'ps3', q: '______ your friends like computer games?', type: 'mc', options: ['Does', 'Do', 'Is', 'Are'], correct: 'Do', hint: 'Because "friends" is plural, we use "Do" instead of "Does".', explanation: '"Friends" is plural, so we use "Do". "Does" is only for he/she/it.' },
+      { id: 'ps4', q: 'My brother ______ not like spinach.', type: 'mc', options: ['do', 'does', 'is', 'are'], correct: 'does', hint: 'Brother is singular (he), so use "does".', explanation: '"Brother" is singular, so we use "does" for the negative sentence.' },
+      { id: 'ps5', q: 'Which sentence is correct?', type: 'mc', options: ['He play football.', 'He plays football.', 'He playing football.', 'He is play football.'], correct: 'He plays football.', hint: 'Remember the -s rule for he/she/it.', explanation: 'For the subject "He", we must add -s to the verb: "He plays".' },
+      { id: 'ps6', q: 'The cat ______ milk.', type: 'mc', options: ['drink', 'drinks', 'drinking', 'drank'], correct: 'drinks', hint: 'The cat is a singular subject (it).', explanation: 'The cat is singular, so the verb gets an -s: "drinks".' },
+      { id: 'ps7', q: 'We ______ to the park on Sundays.', type: 'mc', options: ['goes', 'go', 'going', 'went'], correct: 'go', hint: 'We is a plural subject.', explanation: 'For "we", we use the base form of the verb: "go".' },
+      { id: 'ps8', q: 'Choose the correct negative: I ______ like cold weather.', type: 'mc', options: ["doesn't", "don't", "am not", "not"], correct: "don't", hint: 'For "I", the negative helper is "do not".', explanation: 'For I, you, we, they, we use "do not" or "don\'t".' }
+    ]
+  },
+  'past-simple': {
+    title: 'Past Simple',
+    description: 'Actions completed in the past. Regular verbs add -ed.',
+    questions: [
+      { id: 'pas1', q: 'Yesterday, I ______ a movie with my family.', type: 'mc', options: ['watch', 'watched', 'watching', 'watches'], correct: 'watched', hint: 'Regular verbs add -ed for the past tense.', explanation: 'Since it happened yesterday (past), we add -ed: "watched".' },
+      { id: 'pas2', q: 'They ______ to the zoo last week.', type: 'mc', options: ['go', 'goes', 'went', 'going'], correct: 'went', hint: 'The past tense of "go" is irregular.', explanation: '"Go" is an irregular verb. Its past tense is "went".' },
+      { id: 'pas3', q: 'We ______ visit the museum yesterday.', type: 'mc', options: ["didn't visited", "don't visit", "didn't visit", "not visited"], correct: "didn't visit", hint: 'After "didn\'t", use the base verb (no -ed).', explanation: 'When we use "didn\'t", the verb goes back to its base form: "visit".' },
+      { id: 'pas4', q: 'She ______ her homework last night.', type: 'mc', options: ['finish', 'finishes', 'finished', 'finishing'], correct: 'finished', hint: 'It happened last night, so it needs -ed.', explanation: 'Regular past tense verb: finish → finished.' },
+      { id: 'pas5', q: 'He ______ a butterfly in the garden.', type: 'mc', options: ['see', 'sees', 'saw', 'seen'], correct: 'saw', hint: 'The past tense of "see" is irregular.', explanation: 'The irregular past tense of "see" is "saw".' },
+      { id: 'pas6', q: 'I ______ two apples for lunch earlier.', type: 'mc', options: ['eat', 'ate', 'eaten', 'eating'], correct: 'ate', hint: 'The past tense of "eat" is irregular.', explanation: 'The irregular past tense of "eat" is "ate".' },
+      { id: 'pas7', q: 'Find the mistake: "They plays football last Saturday."', type: 'mc', options: ['They', 'plays', 'football', 'last'], correct: 'plays', hint: 'Last Saturday means past tense, so the verb is wrong.', explanation: 'It should be "They played football last Saturday" because it happened in the past.' },
+      { id: 'pas8', q: 'Which sentence is in the past tense?', type: 'mc', options: ['I play football.', 'I am playing football.', 'I played football.', 'I will play football.'], correct: 'I played football.', hint: 'Look for the -ed ending or an irregular past verb.', explanation: '"Played" is the past tense form of "play".' }
+    ]
+  },
+  'past-continuous': {
+    title: 'Past Continuous',
+    description: 'Actions that were happening in the past (was/were + -ing).',
+    questions: [
+      { id: 'pc1', q: 'He ______ when the phone rang.', type: 'mc', options: ['sleep', 'slept', 'was sleeping', 'sleeps'], correct: 'was sleeping', hint: 'Use was/were + verb-ing for actions interrupted in the past.', explanation: 'The background action was in progress when the phone rang, so we use the past continuous: "was sleeping".' },
+      { id: 'pc2', q: 'They ______ football when it started to rain.', type: 'mc', options: ['played', 'were playing', 'play', 'are playing'], correct: 'were playing', hint: 'For they/we/you, the past continuous uses "were".', explanation: 'The action was ongoing in the past, so we use "were playing".' },
+      { id: 'pc3', q: 'While I ______ dishes, I heard a noise.', type: 'mc', options: ['wash', 'washed', 'was washing', 'am washing'], correct: 'was washing', hint: 'The action was happening in the background.', explanation: 'The continuous background action is "was washing".' },
+      { id: 'pc4', q: 'She ______ TV when her mum called.', type: 'mc', options: ['watch', 'watched', 'was watching', 'watches'], correct: 'was watching', hint: 'She is singular, so use "was".', explanation: 'The action in progress was "was watching".' },
+      { id: 'pc5', q: 'Which is the past continuous sentence?', type: 'mc', options: ['I was walking home.', 'I walk home.', 'I walked home.', 'I am walking home.'], correct: 'I was walking home.', hint: 'Look for was/were + verb-ing.', explanation: '"Was walking" is the past continuous structure.' },
+      { id: 'pc6', q: 'We ______ to music when the lights went out.', type: 'mc', options: ['listen', 'listened', 'were listening', 'are listening'], correct: 'were listening', hint: 'We is plural, so use "were".', explanation: 'The background action is "were listening".' },
+      { id: 'pc7', q: 'What is the past continuous form of "to eat" for "he"?', type: 'mc', options: ['he eats', 'he ate', 'he was eating', 'he is eating'], correct: 'he was eating', hint: 'was/were + verb-ing.', explanation: 'He was eating is the past continuous.' },
+      { id: 'pc8', q: 'The children ______ in the garden all morning.', type: 'mc', options: ['play', 'played', 'were playing', 'are playing'], correct: 'were playing', hint: 'The action continued over a period of time.', explanation: 'They continued playing over time, so we use "were playing".' }
+    ]
+  },
+  'adjectives-adverbs': {
+    title: 'Adjectives & Adverbs',
+    description: 'Adjectives describe nouns. Adverbs describe verbs.',
+    questions: [
+      { id: 'aa1', q: 'Peter is a very ______ boy.', type: 'mc', options: ['cleverly', 'clever', 'cleverness', 'cleverer'], correct: 'clever', hint: 'We need an adjective to describe the noun "boy".', explanation: 'Adjectives describe nouns. "Clever" is an adjective.' },
+      { id: 'aa2', q: 'He shouts ______.', type: 'mc', options: ['angry', 'anger', 'angrily', 'angrier'], correct: 'angrily', hint: 'We need an adverb to describe the verb "shouts".', explanation: 'Adverbs describe verbs. "Angrily" tells us how he shouts.' },
+      { id: 'aa3', q: 'Susan is really ______ at Maths.', type: 'mc', options: ['perfectly', 'perfect', 'perfection', 'perfecting'], correct: 'perfect', hint: 'We need an adjective to describe Susan.', explanation: 'We use the adjective "perfect" after the verb "is".' },
+      { id: 'aa4', q: 'Grandpa didn\'t sleep ______ last night.', type: 'mc', options: ['good', 'well', 'better', 'best'], correct: 'well', hint: '"Good" is an adjective, but "well" is the adverb form.', explanation: 'To describe how he slept (verb), we use the adverb "well".' },
+      { id: 'aa5', q: 'She has got a ______ cold.', type: 'mc', options: ['badly', 'bad', 'worse', 'worst'], correct: 'bad', hint: 'We need an adjective to describe the noun "cold".', explanation: '"Bad" is an adjective describing the cold.' },
+      { id: 'aa6', q: 'The children dance ______.', type: 'mc', options: ['happy', 'happily', 'happiness', 'happier'], correct: 'happily', hint: 'The adverb describes how they dance.', explanation: 'Adverbs often end in -ly. "Happily" describes how they dance.' },
+      { id: 'aa7', q: 'Come here ______!', type: 'mc', options: ['quick', 'quickly', 'quicker', 'quickest'], correct: 'quickly', hint: 'We need an adverb to describe the action "come".', explanation: 'We use the adverb "quickly" to describe how to come.' },
+      { id: 'aa8', q: 'Mary sings so ______.', type: 'mc', options: ['beautiful', 'beautifully', 'beauty', 'beautify'], correct: 'beautifully', hint: 'The adverb describes how she sings.', explanation: 'The adverb "beautifully" describes the verb "sings".' }
+    ]
+  },
+  'vocabulary': {
+    title: 'Vocabulary & Word Study',
+    description: 'Synonyms and vocabulary based on the endangered animals text.',
+    questions: [
+      { id: 'v1', q: 'What does the word "endangered" mean?', type: 'mc', options: ['Very common', 'At risk of extinction', 'A type of habitat', 'A baby animal'], correct: 'At risk of extinction', hint: 'Think about animals like pandas and tigers in the reading text.', explanation: 'Endangered means a species is in danger of becoming extinct.' },
+      { id: 'v2', q: 'Match the word "adapt" to its meaning.', type: 'mc', options: ['To live in a place', 'To change to survive', 'Animals that hunt others', 'Surroundings of the Earth'], correct: 'To change to survive', hint: 'Think about how animals change to fit their environment.', explanation: 'Adapt means to change in order to survive in a new environment.' },
+      { id: 'v3', q: 'What is a "predator"?', type: 'mc', options: ['An animal that eats plants', 'An animal that hunts others', 'A type of weather', 'A safe place to live'], correct: 'An animal that hunts others', hint: 'Lions and owls are examples from the text.', explanation: 'A predator is an animal that naturally preys on others (hunts for food).' },
+      { id: 'v4', q: 'Match the word "atmosphere" to its meaning.', type: 'mc', options: ['Surroundings of the Earth', 'Animals that hunt others', 'Change to survive', 'To live in a place'], correct: 'Surroundings of the Earth', hint: 'It surrounds the Earth and protects us.', explanation: 'The atmosphere is the layer of air surrounding the Earth.' },
+      { id: 'v5', q: 'What is a "habitat"?', type: 'mc', options: ['The place where an animal lives', 'A type of food', 'An endangered species', 'The weather in a place'], correct: 'The place where an animal lives', hint: 'A polar bear\'s habitat is cold and icy.', explanation: 'A habitat is the natural home or environment of an animal.' },
+      { id: 'v6', q: 'Choose the synonym for "inhibit".', type: 'mc', options: ['Allow', 'Restrict', 'Create', 'Destroy'], correct: 'Restrict', hint: 'In the text, buildings inhibit animal movement.', explanation: 'Inhibit means to hinder or restrict.' },
+      { id: 'v7', q: 'What does "extinct" mean?', type: 'mc', options: ['There are many left', 'There are no more left', 'They are moving', 'They are adapting'], correct: 'There are no more left', hint: 'Think about the dinosaurs.', explanation: 'Extinct means a species no longer exists.' },
+      { id: 'v8', q: 'Which word is a conjunction (FANBOYS)?', type: 'mc', options: ['quickly', 'under', 'but', 'happy'], correct: 'but', hint: 'Remember the FANBOYS acronym.', explanation: 'FANBOYS stands for For, And, Nor, But, Or, Yet, So.' }
+    ]
+  }
+};
+
+var conceptLessons = {
+  'parts-of-speech': 'A noun is a person, place, or thing (dog, school). A verb is an action word (run, jump). An adjective describes a noun (happy dog). An adverb describes a verb (runs quickly). A preposition shows position (under, over). A conjunction joins words (and, but). An article is a, an, or the.',
+  'present-simple': 'We use the present simple for habits, routines, and facts. For I, you, we, they, we use the base verb (I play). For he, she, it, we add -s or -es (He plays). For negative sentences, we use do not (don\'t) or does not (doesn\'t) + base verb.',
+  'past-simple': 'We use the past simple for actions completed in the past. Regular verbs add -ed (played, watched). Irregular verbs change completely (go → went, see → saw, eat → ate). For negative sentences, we use did not (didn\'t) + base verb.',
+  'past-continuous': 'We use the past continuous to describe an action that was happening in the past, often when another action interrupted it. The structure is was/were + verb-ing (I was sleeping when the phone rang).',
+  'adjectives-adverbs': 'Adjectives describe nouns (a clever boy). Adverbs describe verbs, adjectives, or other adverbs (he shouts angrily). Many adverbs end in -ly. Use "well" as the adverb for "good".',
+  'vocabulary': 'Vocabulary helps us understand what we read. "Endangered" means at risk of extinction. "Adapt" means to change to survive. "Predators" are animals that hunt others. A "habitat" is the place where an animal lives.'
+};
+
+// ==========================================
+// 2. APPLICATION STATE & UTILS
+// ==========================================
+var currentTopic = 'parts-of-speech';
+var mode = 'practice';
+var testSubmitted = false;
+var globalScore = 0;
+var questionStates = {};
+var topicPerformance = {};
+var textScale = 0;
+var practiceMissedMode = false;
+var studyFilterIds = null;
+var hintStage = {};
+var draftOpen = {};
+var drafts = {};
+var undoStack = {};
+var dOpt = {color:'#1d4ed8', size:3, grid:false, big:false, erase:false};
+var currentTutorQuestion = null;
+var lastSpoken = '';
+
+Object.keys(conceptData).forEach(function(t) {
+  topicPerformance[t] = { correct: 0, total: 0 };
+});
+
+// Load saved state
+try {
+  var saved = JSON.parse(localStorage.getItem('apexP4EnglishProgress') || 'null');
+  if (saved && saved.states) questionStates = saved.states;
+  if (saved && saved.score) globalScore = saved.score;
+} catch(e) {}
+
+function persistProgress() {
+  try { localStorage.setItem('apexP4EnglishProgress', JSON.stringify({states: questionStates, score: globalScore})); } catch(e) {}
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, function(c) {
+    if (c === '&') return '&amp;'; if (c === '<') return '&lt;'; if (c === '>') return '&gt;';
+    if (c === '"') return '&quot;'; return '&#39;';
+  });
+}
+
+function findQuestion(qId) {
+  var topics = Object.keys(conceptData);
+  for (var i = 0; i < topics.length; i++) {
+    var qs = conceptData[topics[i]].questions;
+    for (var j = 0; j < qs.length; j++) {
+      if (qs[j].id === qId) return qs[j];
+    }
+  }
+  return null;
+}
+
+function findTopic(qId) {
+  var topics = Object.keys(conceptData);
+  for (var i = 0; i < topics.length; i++) {
+    var qs = conceptData[topics[i]].questions;
+    for (var j = 0; j < qs.length; j++) {
+      if (qs[j].id === qId) return topics[i];
+    }
+  }
+  return null;
+}
+
+function allQuestionEntries() {
+  var out = [];
+  Object.keys(conceptData).forEach(function(t) {
+    conceptData[t].questions.forEach(function(q) { out.push({topic: t, q: q}); });
+  });
+  return out;
+}
+
+function changeTextSize(delta) {
+  textScale = Math.max(-2, Math.min(4, textScale + delta));
+  document.documentElement.style.fontSize = (16 + textScale * 1.5) + 'px';
+}
+
+// ==========================================
+// 3. VOICE & SPEECH ENGINE (With Subtitle)
+// ==========================================
+function chosenSpeechVoice(profile) {
+  var voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+  var bits = profile.split('-'), region = bits[0], gender = bits[bits.length - 1];
+  var wanted = region === 'gb' ? /^en-(GB|UK)/i : /^en-(US|CA)/i;
+  var regional = voices.filter(function(v) { return wanted.test(v.lang); });
+  if (!regional.length) regional = voices.filter(function(v) { return /^en/i.test(v.lang); });
+  var femaleHints = /female|samantha|victoria|serena|karen|moira|susan|zira|aria|jenny|libby|sonia/i;
+  var maleHints = /male|daniel|arthur|oliver|george|alex|david|mark|guy|ryan|james/i;
+  var matcher = gender === 'female' ? femaleHints : maleHints;
+  return regional.find(function(v) { return matcher.test(v.name); }) || regional[0] || null;
+}
+
+function speakQuestion(text) {
+  var caption = document.getElementById('speechCaption');
+  if (caption) {
+    caption.textContent = text;
+    caption.classList.add('show');
+    clearTimeout(window._captionTimer);
+    window._captionTimer = setTimeout(function() { caption.classList.remove('show'); }, 5000);
+  }
+  lastSpoken = String(text || '');
+  var synth = window.speechSynthesis;
+  var st = document.getElementById('voiceStatus');
+  if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
+    if (st) st.textContent = 'Read-aloud is unavailable in this browser.';
+    return;
+  }
+  var profile = (document.getElementById('voiceProfile') || {}).value || 'gb-female';
+  var teen = profile.indexOf('teen-') >= 0;
+  var gender = profile.endsWith('female') ? 'female' : 'male';
+  var region = profile.indexOf('gb-') === 0 ? 'gb' : 'us';
+  var voice = chosenSpeechVoice(profile);
+  synth.cancel();
+  var u = new SpeechSynthesisUtterance(lastSpoken);
+  u.lang = region === 'gb' ? 'en-GB' : 'en-US';
+  var speed = Number((document.getElementById('speechRate') || {}).value || 0.85);
+  u.rate = Math.max(0.5, Math.min(1.2, speed * (teen ? 1.08 : 1)));
+  var out = document.getElementById('speechRateLabel');
+  if (out) out.textContent = speed.toFixed(2) + '×';
+  u.pitch = teen ? (gender === 'female' ? 1.22 : 0.91) : (gender === 'female' ? 1.08 : 0.91);
+  if (voice) u.voice = voice;
+  u.onstart = function() { if (st) st.textContent = 'Speaking · ' + (voice ? voice.name : 'System'); };
+  u.onend = function() { if (st) st.textContent = 'Ready'; };
+  u.onerror = function() { if (st) st.textContent = 'Voice playback failed.'; };
+  synth.resume();
+  synth.speak(u);
+}
+
+function speakSample() {
+  speakQuestion('Hello! I am your Apex voice. Let us learn English together.');
+}
+
+function refreshVoiceStatus() {
+  var s = window.speechSynthesis, e = document.getElementById('voiceStatus');
+  if (!e) return;
+  if (!s || typeof SpeechSynthesisUtterance === 'undefined') { e.textContent = 'Read-aloud not available.'; return; }
+  var voices = s.getVoices() || [];
+  var count = voices.filter(function(v) { return /^en/i.test(v.lang || ''); }).length;
+  e.textContent = count ? count + ' English voices available' : 'Waiting for voices…';
+}
+
+function setSpeechRate(v, again) {
+  v = Math.max(0.4, Math.min(1.6, Math.round(v * 100) / 100));
+  var s = document.getElementById('speechRate');
+  if (s) s.value = v;
+  var lbl = document.getElementById('speechRateLabel');
+  if (lbl) lbl.textContent = v.toFixed(2) + '×';
+  var d = document.getElementById('dockRate');
+  if (d) d.textContent = v.toFixed(2) + '×';
+  if (again && lastSpoken) speakQuestion(lastSpoken);
+}
+
+// ==========================================
+// 4. RENDER & UI LOGIC
+// ==========================================
+function setMode(m) {
+  mode = m;
+  testSubmitted = false;
+  document.querySelectorAll('.mode-btn').forEach(function(b) { b.classList.toggle('active', b.dataset.mode === m); });
+  document.getElementById('modeHint').textContent = (m === 'practice') ? 'Practice Mode: instant feedback after every answer.' : 'Test Mode: no hints. Answers are graded only when the test is submitted.';
+  renderQuestions();
+  document.getElementById('resultsPanel').classList.remove('show');
+}
+
+function switchTopic(topic) {
+  practiceMissedMode = false; studyFilterIds = null;
+  var rs = document.getElementById('reviewStatus'); if(rs) rs.textContent = '';
+  currentTopic = topic;
+  testSubmitted = false;
+  document.querySelectorAll('.concept-tab').forEach(function(b) { b.classList.toggle('active', b.dataset.topic === topic); });
+  document.getElementById('section-title').textContent = conceptData[topic].title;
+  document.getElementById('sectionHint').textContent = conceptData[topic].description;
+  renderQuestions();
+  document.getElementById('resultsPanel').classList.remove('show');
+}
+
+function toggleCard(qId) {
+  var card = document.getElementById('card-' + qId);
+  if (card) card.classList.toggle('open');
+}
+
+function toggleExplanation(qId) {
+  var el = document.getElementById('explain-' + qId);
+  if (el) el.classList.toggle('show');
+}
+
+function toggleQuestionSelection(id, checked) { /* placeholder if needed for export */ }
+
+function renderQuestions() {
+  var c = document.getElementById('questions-container');
+  if (!c) return;
+  
+  var entries = [];
+  if (currentTopic === 'all') {
+    entries = allQuestionEntries();
+  } else {
+    entries = conceptData[currentTopic].questions.map(function(q) { return {topic: currentTopic, q: q}; });
+  }
+
+  if (practiceMissedMode && studyFilterIds) {
+    entries = entries.filter(function(e) { return studyFilterIds.has(e.q.id); });
+  }
+
+  var search = (document.getElementById('questionSearch') || {}).value || '';
+  search = search.toLowerCase().trim();
+  if (search) {
+    entries = entries.filter(function(e) {
+      return ((e.q.q || e.q.text || '') + ' ' + conceptData[e.topic].title).toLowerCase().includes(search);
+    });
+  }
+
+  var html = '';
+  var lastTopic = '';
+  
+  if (currentTopic !== 'all') {
+    html += '<section class="concept-lesson" style="background:#fff; border-left:5px solid #facc15; border-radius:10px; padding:1rem; margin-bottom:1rem; color:#334155;"><h3 style="color:#0f172a; margin-bottom:0.5rem;">Quick lesson: ' + conceptData[currentTopic].title + '</h3><p>' + conceptLessons[currentTopic] + '</p>' + (typeof lessonExtras==='function'?lessonExtras(currentTopic):'') + '</section>';
+  }
+
+  entries.forEach(function(e, idx) {
+    var q = e.q, t = e.topic;
+    if (currentTopic === 'all' && t !== lastTopic) {
+      html += '<h3 class="topic-heading" style="color:#0f172a; background:#e8eefc; padding:.6rem .8rem; border-radius:9px; margin:1.2rem 0 .6rem; border-left:4px solid #1a4fd6;">' + conceptData[t].title + '</h3><section class="concept-lesson" style="background:#fff; border-left:5px solid #facc15; border-radius:10px; padding:1rem; margin-bottom:1rem; color:#334155;"><h3>Quick lesson</h3><p>' + conceptLessons[t] + '</p>' + (typeof lessonExtras==='function'?lessonExtras(t):'') + '</section>';
+      lastTopic = t;
+    }
+    
+    var st = questionStates[q.id] || { answered: false };
+    var feedback = (mode === 'practice' || testSubmitted) && st.answered;
+    
+    html += '<article class="q-card ' + (feedback ? (st.correct ? 'correct' : 'wrong') : (st.answered ? 'answered-neutral' : 'unanswered')) + '" id="card-' + q.id + '">';
+    html += '<div class="q-header" onclick="toggleCard(\'' + q.id + '\')">';
+    html += '<span class="q-num">' + (idx + 1) + '</span>';
+    html += '<span class="q-label" title="Click to hear this question" onclick="event.stopPropagation();speakQuestion(this.textContent)">' + escapeHtml(q.q || q.text || 'Solve the problem') + '</span>';
+    html += '<button class="speak-btn" style="border:1px solid #cbd5e1; background:#f8fafc; color:#1e40af; border-radius:8px; padding:0.4rem 0.65rem; font-weight:700; font-size:0.8rem; margin:0.25rem 0.35rem;" aria-label="Read question aloud" title="Read this question aloud" data-say="' + escapeHtml(q.q || q.text || 'Solve the problem') + '" onclick="event.stopPropagation();speakQuestion(this.dataset.say)">🔊 Read</button>';
+    html += '<span class="q-status">' + (st.answered ? (feedback ? (st.correct ? 'Correct' : 'Try again') : 'Answered') : 'Ready') + '</span>';
+    html += '<span class="q-chev">▼</span></div>';
+    
+    html += '<div class="q-body">';
+    
+    if (q.type === 'mc') {
+      html += '<ul class="choices">';
+      q.options.forEach(function(o, i) {
+        var picked = st.userAnswer === o;
+        var cls = feedback ? (o === q.correct ? 'show-correct' : (picked ? 'picked-wrong' : '')) : (picked ? 'picked-correct' : '');
+        html += '<li><button class="' + cls + '" ' + (feedback ? 'disabled' : '') + ' data-answer="' + escapeHtml(o) + '" onclick="checkAnswer(\'' + q.id + '\',this.dataset.answer)"><span class="letter">' + String.fromCharCode(65 + i) + '</span><span>' + escapeHtml(o) + '</span></button></li>';
+      });
+      html += '</ul>';
+    } else {
+      html += '<div class="prompt">' + escapeHtml(q.q) + '</div><div class="input-group"><input id="input-' + q.id + '" type="text" placeholder="Type your answer" value="' + (st.userAnswer || '') + '" ' + (feedback ? 'disabled' : '') + '>';
+      if (!feedback) html += '<button class="btn-submit" onclick="checkInputAnswer(\'' + q.id + '\')">Check</button>';
+      html += '</div>';
+    }
+
+    var explanationText = q.explanation || 'Think about what the question asks, then use the grammar rules.';
+    html += '<button class="explain-btn" style="border: 1px solid #cbd5e1; background: #f8fafc; color: #1e40af; border-radius: 8px; padding: 0.4rem 0.65rem; font-weight: 700; font-size: 0.8rem; margin: 0.5rem 0;" onclick="toggleExplanation(\'' + q.id + '\')">💡 Show explanation & audio</button>';
+    html += '<div id="explain-' + q.id + '" class="simple-explanation" style="display:none; background: #fffbea; border: 1px solid #facc15; border-radius: 9px; padding: 0.7rem 0.85rem; margin: 0.5rem 0; font-size: 0.86rem; color: #334155;"><div class="audio-controls"><button type="button" data-audio="' + escapeHtml(explanationText) + '" onclick="speakQuestion(this.dataset.audio)">▶ Play explanation</button></div><strong>Let’s understand it:</strong> ' + escapeHtml(explanationText) + '</div>';
+
+    if (feedback) {
+      var ans = q.correct;
+      html += '<div class="feedback ' + (st.correct ? 'correct' : 'wrong') + '"><span class="title">' + (st.correct ? '✅ Well done!' : '❌ Keep practising') + '</span><p>' + escapeHtml(q.explanation || '') + '</p><p class="answer-line">Answer: <b>' + escapeHtml(ans) + '</b></p>' + (st.userAnswer && !st.correct ? '<p>You chose: <b>' + escapeHtml(st.userAnswer) + '</b>. Compare it with the rule below.</p>' : '') + '<p class="why">📘 Remember: ' + (window.RULE_TXT ? RULE_TXT[t] : '') + '</p></div>';
+    }
+    
+    html += '<button type="button" class="btn-next" onclick="nextQ(\'' + q.id + '\')">Next question ➜</button></div></article>';
+  });
+
+  c.innerHTML = html || '<p class="q-card" style="padding:1rem">No matching questions. Try another search.</p>';
+  
+  // Update Progress
+  var total = currentTopic === 'all' ? allQuestionEntries().length : conceptData[currentTopic].questions.length;
+  var done = currentTopic === 'all' ? Object.keys(questionStates).filter(function(k){return questionStates[k].answered}).length : conceptData[currentTopic].questions.filter(function(q){return questionStates[q.id] && questionStates[q.id].answered}).length;
+  document.getElementById('section-title').textContent = currentTopic === 'all' ? 'All Topics' : conceptData[currentTopic].title;
+  document.getElementById('sectionHint').textContent = currentTopic === 'all' ? 'Practice every topic in one question bank.' : conceptData[currentTopic].description;
+  document.getElementById('progress-label').textContent = done + ' / ' + total + ' completed';
+  document.getElementById('progress-fill').style.width = (total ? done / total * 100 : 0) + '%';
+  document.getElementById('headerProgress').textContent = done + ' / ' + total;
+  
+  addCardStudyTools();
+}
+
+// ==========================================
+// 5. HINTS, TRY-AGAIN, AND RECORDING ANSWERS
+// ==========================================
+var TOPIC_HINT = {
+  'parts-of-speech': 'Think about what job the word does in the sentence.',
+  'present-simple': 'Look at the subject. Is it he/she/it or I/you/we/they?',
+  'past-simple': 'Look for words like "yesterday" or "last week" that show the past.',
+  'past-continuous': 'Look for interrupted actions or background actions in the past.',
+  'adjectives-adverbs': 'Is the word describing a noun or a verb?',
+  'vocabulary': 'Think about the context of the reading text.'
+};
+
+function hintHTML(id, lvl) {
+  var q = findQuestion(id), t = findTopic(id), base = TOPIC_HINT[t] || 'Read the question again slowly.';
+  if (lvl === 1) return esc(base);
+  if (lvl === 2) {
+    if (q.hint) return esc(q.hint);
+    return 'Look at the key words in the sentence. Which part of speech or tense rule applies?';
+  }
+  return (typeof lastHint==='function' ? lastHint(id) : 'Last hint: work one small step at a time.');
+}
+
+function hintFor(id) {
+  hintStage[id] = Math.min(3, (hintStage[id] || 0) + 1);
+  renderHint(id);
+  refreshTools(id);
+}
+
+function renderHint(id) {
+  var card = document.getElementById('card-' + id);
+  if (!card) return;
+  var body = card.querySelector('.q-body'), lvl = hintStage[id];
+  var old = body.querySelector('.hint-box2');
+  if (old) old.remove();
+  if (!lvl) return;
+  var b = document.createElement('div');
+  b.className = 'hint-box2';
+  b.innerHTML = '<div class="hb-top"><span>💡 Hint ' + lvl + ' of 3</span><button type="button" onclick="speakQuestion(\'' + escapeHtml(hintHTML(id,lvl)) + '\')">🔊 Read</button></div><div class="hb-text">' + hintHTML(id, lvl) + '</div>';
+  body.insertBefore(b, body.querySelector('.study-tools2'));
+}
+
+function norm(v) { return String(v).replace(/,/g,'').replace(/\s/g,'').toLowerCase(); }
+
+function checkAnswer(id, ans) {
+  var q = findQuestion(id);
+  if (q) attempt(id, String(ans).trim() === String(q.correct).trim(), ans);
+}
+
+function checkInputAnswer(id) {
+  var el = document.getElementById('input-' + id);
+  if (!el) return;
+  var q = findQuestion(id);
+  if (!q) return;
+  if (!el.value.trim()) { el.focus(); return; }
+  attempt(id, norm(el.value) === norm(q.correct), el.value.trim());
+}
+
+function attempt(id, ok, ans) {
+  var st = questionStates[id] || {};
+  if (st.answered) return;
+  
+  if (mode === 'test' || ok) {
+    var tries = (st.tries || []).slice();
+    var used = (tries.length > 0 || hintStage[id] > 0);
+    recordAnswer(id, ok, ans);
+    var ns = questionStates[id];
+    if (ns) {
+      ns.tries = tries;
+      if (ok && mode === 'practice' && used) globalScore = Math.max(0, globalScore - 5);
+    }
+    persistProgress();
+    renderQuestions();
+    return;
+  }
+  
+  st.tries = (st.tries || []).concat([String(ans)]);
+  questionStates[id] = st;
+  persistProgress();
+  markTry(id, ans, true);
+}
+
+function markTry(id, ans, anim) {
+  var card = document.getElementById('card-' + id);
+  if (!card) return;
+  var st = questionStates[id] || {}, body = card.querySelector('.q-body');
+  
+  Array.prototype.forEach.call(body.querySelectorAll('.choices button'), function(b) {
+    if ((st.tries || []).indexOf(b.dataset.answer) > -1) {
+      b.classList.add('picked-wrong'); b.disabled = true;
+    }
+  });
+  
+  var m = body.querySelector('.try-msg');
+  if (!m) {
+    m = document.createElement('div');
+    m.className = 'try-msg';
+    var a = body.querySelector('.choices') || body.querySelector('.input-group');
+    a.after(m);
+  }
+  m.textContent = 'Not quite yet. Try again, or tap 💡 Hint for a clue. Nothing is lost!';
+  var s = card.querySelector('.q-status');
+  if (s) s.textContent = 'Try again';
+  if (anim) { card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); }
+  var inp = body.querySelector('.input-group input');
+  if (inp && anim) { inp.focus(); inp.select(); }
+  refreshTools(id);
+}
+
+function revealAnswer(id) {
+  if (mode === 'test' && !testSubmitted) return;
+  var st = questionStates[id] || {};
+  if (st.answered) return;
+  questionStates[id] = { answered: true, correct: false, revealed: true, userAnswer: '', tries: st.tries || [] };
+  persistProgress();
+  renderQuestions();
+  var c = document.getElementById('card-' + id);
+  if (c) c.classList.add('open');
+}
+
+function recordAnswer(id, ok, ans) {
+  var prior = questionStates[id];
+  if (prior && prior.answered) return;
+  questionStates[id] = { answered: true, correct: ok, userAnswer: ans };
+  if (ok) globalScore += 10;
+  persistProgress();
+}
+
+// ==========================================
+// 6. STUDY TOOLS (Draft Pad, Ask Tutor)
+// ==========================================
+function refreshTools(id) {
+  var card = document.getElementById('card-' + id);
+  if (!card) return;
+  var tools = card.querySelector('.study-tools2');
+  if (!tools) return;
+  var st = questionStates[id] || {}, practice = mode === 'practice' && !st.answered, lvl = hintStage[id] || 0, tried = (st.tries || []).length > 0 || lvl > 0;
+  
+  tools.innerHTML = '<button type="button" class="pencil" style="border: 1px solid #facc15; background: #fff7d6; color: #854d0e; border-radius: 8px; padding: 0.4rem 0.7rem; font-size: 0.82rem; font-weight: 700;" data-a="draft">✏️ ' + (draftOpen[id] ? 'Hide draft pad' : 'Draft pad') + '</button>' +
+    (practice ? '<button type="button" data-a="hint" style="border: 1px solid #cbd5e1; background: #fff; border-radius: 8px; padding: 0.4rem 0.7rem; color: #1e3a8a; font-size: 0.82rem; font-weight: 700;">💡 ' + (lvl < 1 ? 'Hint' : (lvl < 3 ? 'Next hint' : 'Repeat hint')) + '</button>' +
+    '<button type="button" class="reveal" data-a="reveal" ' + (tried ? '' : 'disabled') + ' style="border: 1px solid #818cf8; background: #eef2ff; color: #3730a3; border-radius: 8px; padding: 0.4rem 0.7rem; font-size: 0.82rem; font-weight: 700;">👁 Show answer</button>' : '') +
+    '<button type="button" data-a="ask" style="border: 1px solid #cbd5e1; background: #fff; border-radius: 8px; padding: 0.4rem 0.7rem; color: #1e3a8a; font-size: 0.82rem; font-weight: 700;">🤖 Ask tutor</button>';
+    
+  tools.onclick = function(e) {
+    var b = e.target.closest('button');
+    if (!b || b.disabled) return;
+    var a = b.dataset.a;
+    if (a === 'draft') toggleDraft(id);
+    if (a === 'hint') hintFor(id);
+    if (a === 'reveal') revealAnswer(id);
+    if (a === 'ask') openTutorForQuestion(id);
+  };
+}
+
+function addCardStudyTools() {
+  document.querySelectorAll('.q-card').forEach(function(card) {
+    var id = card.id.replace('card-', ''), body = card.querySelector('.q-body'), q = findQuestion(id);
+    if (!body || !q || body.querySelector('.study-tools2')) return;
+    
+    var tools = document.createElement('div');
+    tools.className = 'study-tools2';
+    tools.style.cssText = 'display:flex; gap:.4rem; flex-wrap:wrap; margin:.6rem 0; align-items:center;';
+    var first = body.querySelector('.prompt, .choices, .input-group');
+    if (first) first.before(tools); else body.prepend(tools);
+    
+    refreshTools(id);
+    buildDraft(id);
+    renderHint(id);
+    if (!questionStates[id]?.answered && (questionStates[id]?.tries || []).length) markTry(id, null, false);
+  });
+}
+
+function toggleDraft(id) { draftOpen[id] = !draftOpen[id]; buildDraft(id); refreshTools(id); }
+
+function buildDraft(id) {
+  var card = document.getElementById('card-' + id);
+  if (!card) return;
+  var body = card.querySelector('.q-body'), old = body.querySelector('.draft-panel');
+  if (old) old.remove();
+  if (!draftOpen[id]) return;
+  
+  var p = document.createElement('div');
+  p.className = 'draft-panel';
+  var cols = ['#1d4ed8','#dc2626','#16a34a','#111827'].map(function(c) {
+    return '<button type="button" class="sw' + (dOpt.color === c && !dOpt.erase ? ' on' : '') + '" data-color="' + c + '" style="background:' + c + '; width:24px; height:24px; border-radius:50%; padding:0; border:2px solid #fff; box-shadow:0 0 0 1.5px #94a3b8;" aria-label="Pen colour"></button>';
+  }).join('');
+  
+  p.innerHTML = '<div class="draft-bar" style="display:flex; flex-wrap:wrap; gap:.35rem; align-items:center; margin-bottom:.4rem;"><strong>✏️ Draft pad</strong>' + cols +
+    '<button type="button" data-a="thin" class="' + (dOpt.size < 4 && !dOpt.erase ? 'on' : '') + '">Thin</button><button type="button" data-a="thick" class="' + (dOpt.size >= 4 && !dOpt.erase ? 'on' : '') + '">Thick</button>' +
+    '<button type="button" data-a="erase" class="' + (dOpt.erase ? 'on' : '') + '">🧽 Rub out</button><button type="button" data-a="undo">↩ Undo</button>' +
+    '<button type="button" data-a="grid" class="' + (dOpt.grid ? 'on' : '') + '">▦ Squares</button><button type="button" data-a="big" class="' + (dOpt.big ? 'on' : '') + '">⤢ Bigger</button>' +
+    '<button type="button" data-a="clear">🗑 Clear</button><button type="button" data-a="close">✕</button></div>' +
+    '<canvas class="draft-cv' + (dOpt.grid ? ' grid' : '') + (dOpt.big ? ' big' : '') + '"></canvas>' +
+    '<div class="draft-note">Write your thoughts or plan your sentences here. Your draft is not marked.</div>';
+    
+  var tools = body.querySelector('.study-tools2');
+  tools.after(p);
+  setupCanvas(id, p);
+  
+  p.querySelector('.draft-bar').onclick = function(e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.color) { dOpt.color = b.dataset.color; dOpt.erase = false; }
+    var a = b.dataset.a;
+    if (a === 'thin') { dOpt.size = 3; dOpt.erase = false; }
+    if (a === 'thick') { dOpt.size = 6; dOpt.erase = false; }
+    if (a === 'erase') dOpt.erase = !dOpt.erase;
+    if (a === 'grid') dOpt.grid = !dOpt.grid;
+    if (a === 'big') dOpt.big = !dOpt.big;
+    if (a === 'clear') { drafts[id] = ''; undoStack[id] = []; }
+    if (a === 'undo') { var s = undoStack[id] || []; s.pop(); drafts[id] = s.length ? s[s.length - 1] : ''; }
+    if (a === 'close') { draftOpen[id] = false; buildDraft(id); refreshTools(id); return; }
+    buildDraft(id);
+  };
+}
+
+function setupCanvas(id, p) {
+  var cv = p.querySelector('canvas'), dpr = Math.max(1, window.devicePixelRatio || 1), w = cv.clientWidth || 600, h = cv.clientHeight || 180;
+  cv.width = w * dpr; cv.height = h * dpr;
+  var x = cv.getContext('2d');
+  x.scale(dpr, dpr); x.lineCap = 'round'; x.lineJoin = 'round';
+  
+  if (drafts[id]) {
+    var im = new Image();
+    im.onload = function() { x.drawImage(im, 0, 0, w, h); };
+    im.src = drafts[id];
+  }
+  
+  var draw = false, lx = 0, ly = 0;
+  function pos(e) { var r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+  cv.onpointerdown = function(e) {
+    e.preventDefault(); draw = true; cv.setPointerCapture(e.pointerId);
+    var q = pos(e); lx = q[0]; ly = q[1];
+    x.globalCompositeOperation = dOpt.erase ? 'destination-out' : 'source-over';
+    x.strokeStyle = dOpt.color; x.lineWidth = dOpt.erase ? 22 : dOpt.size;
+    x.beginPath(); x.moveTo(lx, ly); x.lineTo(lx + 0.01, ly + 0.01); x.stroke();
+  };
+  cv.onpointermove = function(e) {
+    if (!draw) return; e.preventDefault();
+    var q = pos(e); x.beginPath(); x.moveTo(lx, ly); x.lineTo(q[0], q[1]); x.stroke();
+    lx = q[0]; ly = q[1];
+  };
+  function end() {
+    if (!draw) return; draw = false;
+    drafts[id] = cv.toDataURL();
+    (undoStack[id] = undoStack[id] || []).push(drafts[id]);
+    if (undoStack[id].length > 15) undoStack[id].shift();
+  }
+  cv.onpointerup = end; cv.onpointercancel = end;
+}
+
+// ==========================================
+// 7. GLOBAL ACTIONS
+// ==========================================
+function submitTest() {
+  testSubmitted = true;
+  var entries = currentTopic === 'all' ? allQuestionEntries() : conceptData[currentTopic].questions.map(function(q) { return {q: q}; });
+  var right = 0;
+  entries.forEach(function(e) { var st = questionStates[e.q.id]; if (st && st.correct) right++; });
+  document.getElementById('final-score').textContent = right + '/' + entries.length;
+  document.getElementById('resultsPanel').classList.add('show');
+  document.getElementById('resultsGrid').innerHTML = '<div class="result-card"><div class="label">Questions completed</div><div class="score">' + entries.filter(function(e) { return questionStates[e.q.id] && questionStates[e.q.id].answered; }).length + '/' + entries.length + '</div><div class="sub">Correct: ' + right + '</div></div>';
+  renderQuestions();
+}
+
+function resetCurrentTopic() {
+  var entries = currentTopic === 'all' ? allQuestionEntries() : conceptData[currentTopic].questions.map(function(q) { return {q: q}; });
+  entries.forEach(function(e) { delete questionStates[e.q.id]; });
+  testSubmitted = false;
+  document.getElementById('resultsPanel').classList.remove('show');
+  persistProgress();
+  renderQuestions();
+}
+
+function resetAll() {
+  if (!confirm('Reset all answers and progress across all topics?')) return;
+  questionStates = {};
+  globalScore = 0;
+  testSubmitted = false;
+  document.getElementById('resultsPanel').classList.remove('show');
+  persistProgress();
+  renderQuestions();
+}
+
+function openTeacherModal() {
+  var all = allQuestionEntries(), answered = all.filter(function(e) { return questionStates[e.q.id] && questionStates[e.q.id].answered; }), right = answered.filter(function(e) { return questionStates[e.q.id].correct; });
+  document.getElementById('dash-total').textContent = globalScore;
+  document.getElementById('dash-correct').textContent = right.length;
+  document.getElementById('dash-incorrect').textContent = answered.length - right.length;
+  var by = {};
+  all.forEach(function(e) {
+    (by[e.topic] || (by[e.topic] = {t: 0, c: 0})).t++;
+    var s = questionStates[e.q.id]; if (s && s.correct) by[e.topic].c++;
+  });
+  var weak = Object.keys(by).filter(function(k) { return by[k].c / by[k].t < 0.6 && by[k].c + answered.length > 0; });
+  var wc = document.getElementById('weakness-container');
+  wc.style.display = weak.length ? 'block' : 'none';
+  document.getElementById('weakness-list').innerHTML = weak.map(function(k) { return '<li>' + conceptData[k].title + '</li>'; }).join('');
+  document.getElementById('dashboardModal').classList.add('visible');
+}
+
+function openMastery() {
+  var html = '';
+  Object.keys(conceptData).forEach(function(t) {
+    var qs = conceptData[t].questions, done = 0, right = 0;
+    qs.forEach(function(q) { var st = questionStates[q.id]; if (st && st.answered) { done++; if (st.correct) right++; } });
+    var rate = done ? Math.round(right / done * 100) : 0;
+    html += '<div class="mastery-row" style="display:grid; grid-template-columns:minmax(110px,1fr) 2fr auto; gap:.5rem; align-items:center; font-size:.8rem;">' +
+      '<strong>' + escapeHtml(conceptData[t].title) + '</strong>' +
+      '<div><div style="height:9px; border-radius:99px; background:#e2e8f0; overflow:hidden;"><span style="display:block; height:100%; width:' + rate + '%; background:linear-gradient(90deg,#1a4fd6,#10b981);"></span></div><small>' + done + '/' + qs.length + ' answered · ' + right + ' correct</small></div>' +
+      '<span style="font-weight:800; color:#0f172a;">' + rate + '%</span></div>';
+  });
+  document.getElementById('masteryList').innerHTML = html;
+  document.getElementById('masteryModal').classList.add('visible');
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove('visible'); }
+
+function reviewMissed() {
+  var ids = allQuestionEntries().filter(function(e) { var st = questionStates[e.q.id]; return st && st.answered && !st.correct; }).map(function(e) { return e.q.id; });
+  if (!ids.length) { document.getElementById('reviewStatus').textContent = 'No missed questions yet. Keep practising!'; return; }
+  ids.forEach(function(id) { delete questionStates[id]; });
+  persistProgress();
+  practiceMissedMode = true;
+  studyFilterIds = new Set(ids);
+  mode = 'practice';
+  document.querySelectorAll('.mode-btn').forEach(function(b) { b.classList.toggle('active', b.dataset.mode === 'practice'); });
+  document.getElementById('modeHint').textContent = 'Review mode: retry questions you answered incorrectly.';
+  document.querySelectorAll('.concept-tab').forEach(function(b) { b.classList.toggle('active', b.dataset.topic === 'all'); });
+  currentTopic = 'all';
+  document.getElementById('resultsPanel').classList.remove('show');
+  document.getElementById('reviewStatus').textContent = ids.length + ' questions to revisit';
+  renderQuestions();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function showAllAfterReview() {
+  practiceMissedMode = false;
+  studyFilterIds = null;
+  document.getElementById('reviewStatus').textContent = '';
+  switchTopic('all');
+}
+
+// ==========================================
+// 8. TUTOR BOT LOGIC
+// ==========================================
+function toggleTutor(open) {
+  var p = document.getElementById('tutorPanel');
+  p.classList.toggle('open', open === undefined ? !p.classList.contains('open') : open);
+  p.setAttribute('aria-hidden', p.classList.contains('open') ? 'false' : 'true');
+  if (p.classList.contains('open')) document.getElementById('tutorInput').focus();
+}
+
+function addChatBubble(text, who) {
+  var chat = document.getElementById('tutorChat'), d = document.createElement('div');
+  d.className = 'chat-bubble ' + who;
+  d.textContent = text;
+  chat.appendChild(d);
+  chat.scrollTop = chat.scrollHeight;
+  return d;
+}
+
+function openTutorForQuestion(id) {
+  currentTutorQuestion = id;
+  toggleTutor(true);
+  var q = findQuestion(id);
+  addChatBubble('Let’s look at this one: ' + (q.q || q.text), 'student');
+  var reply = q.explanation || 'Let us use the grammar rules we learned.';
+  addChatBubble(reply, 'tutor');
+  speakQuestion(reply);
+}
+
+function quickTutor(text) {
+  document.getElementById('tutorInput').value = text;
+  sendTutorMessage(new Event('submit', {cancelable: true}));
+}
+
+function tutorReply(raw) {
+  var txt = raw.toLowerCase(), topic = currentTopic === 'all' ? 'parts-of-speech' : currentTopic;
+  if (/how (do|can) i use|how to use|start|help/.test(txt)) return 'Choose a topic tab, read its Quick lesson, then open a question. Use Give me a hint before Show worked steps. Your progress is saved in this browser.';
+  if (/hint|stuck/.test(txt)) {
+    if (currentTutorQuestion) { hintFor(currentTutorQuestion); return 'I added a hint beside the question. Try that first, then ask me again or open the explanation.'; }
+    return 'Open a question and press “Hint” for a clue that matches it. For ' + conceptData[topic].title + ', remember: ' + conceptLessons[topic];
+  }
+  if (/progress|score|mastery|weak/.test(txt)) { openMastery(); return 'I opened your topic progress. It shows what you have answered and how many you got right.'; }
+  if (/explain|lesson|teach/.test(txt)) {
+    if (currentTutorQuestion) { var cq = findQuestion(currentTutorQuestion); return cq.explanation || conceptLessons[topic]; }
+    return conceptLessons[topic];
+  }
+  var term = Object.keys(conceptData).find(function(k) { return conceptData[k].title.toLowerCase().split(' ').some(function(w) { return w.length > 4 && txt.includes(w); }); });
+  if (term) return conceptLessons[term];
+  if (currentTutorQuestion) { var q = findQuestion(currentTutorQuestion); if (q) return 'For this question, start by identifying what it asks. ' + (q.explanation || 'Use the example in the topic lesson.'); }
+  return 'I can help with Parts of Speech, Present Simple, Past Simple, Past Continuous, Adjectives & Adverbs, and Vocabulary. Ask about one of those topics, or tap a hint on a question.';
+}
+
+function sendTutorMessage(ev) {
+  if (ev && ev.preventDefault) ev.preventDefault();
+  var input = document.getElementById('tutorInput'), text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  addChatBubble(text, 'student');
+  var reply = tutorReply(text);
+  addChatBubble(reply, 'tutor');
+  speakQuestion(reply);
+}
+
+// ==========================================
+// 9. INITIALISATION
+// ==========================================
+document.addEventListener('DOMContentLoaded', function() {
+  refreshVoiceStatus();
+  
+  var sr = document.getElementById('speechRate'), srl = document.getElementById('speechRateLabel');
+  if (sr && srl) {
+    sr.addEventListener('input', function() { srl.textContent = Number(sr.value).toFixed(2) + '×'; });
+    srl.textContent = Number(sr.value).toFixed(2) + '×';
+  }
+  
+  var srRow = document.querySelector('.voice-panel');
+  if (srRow && !srRow.querySelector('.speed-row')) {
+    var r = document.createElement('div');
+    r.className = 'speed-row';
+    r.style.cssText = 'display:flex; gap:.35rem; align-items:center; flex-wrap:wrap; margin-top:.4rem;';
+    r.innerHTML = '<strong style="font-size:.78rem">Voice speed:</strong><button type="button" data-r="0.65" style="border:1px solid #cbd5e1; background:#fff; border-radius:999px; padding:.25rem .7rem; font-size:.78rem; font-weight:700; color:#1e3a8a;">🐢 Slow</button><button type="button" data-r="0.85" style="border:1px solid #cbd5e1; background:#fff; border-radius:999px; padding:.25rem .7rem; font-size:.78rem; font-weight:700; color:#1e3a8a;">🚶 Normal</button><button type="button" data-r="1.1" style="border:1px solid #cbd5e1; background:#fff; border-radius:999px; padding:.25rem .7rem; font-size:.78rem; font-weight:700; color:#1e3a8a;">🐇 Fast</button>';
+    r.onclick = function(e) {
+      var b = e.target.closest('button[data-r]');
+      if (b) {
+        setSpeechRate(Number(b.dataset.r), true);
+        Array.prototype.forEach.call(r.querySelectorAll('button'), function(btn) { btn.style.background = '#fff'; btn.style.color = '#1e3a8a'; });
+        b.style.background = '#1a4fd6'; b.style.color = '#fff';
+      }
+    };
+    srRow.appendChild(r);
+  }
+  
+  if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = refreshVoiceStatus;
+  
+  document.querySelectorAll('.concept-tab').forEach(function(b) {
+    b.addEventListener('click', function() { switchTopic(b.dataset.topic); });
+  });
+  
+  addChatBubble('Hi! I’m your Apex English helper. I can show you how to use the page, explain a lesson, or give a hint.', 'tutor');
+  
+  document.querySelectorAll('.modal-overlay').forEach(function(x) {
+    x.addEventListener('click', function(e) { if (e.target === x) x.classList.remove('visible'); });
+  });
+
+  switchTopic('parts-of-speech');
+});
+</script>
+<script>
+/* ===== v3 additions ===== */
+var RULE_TXT={'parts-of-speech':'Noun = person, place or thing. Verb = action. Adjective describes a noun. Adverb describes a verb.','present-simple':'I/you/we/they + base verb. He/she/it + verb + s/es. Negative: do not / does not + base verb.','past-simple':'Regular verbs add -ed. Irregular verbs change (go → went). Negative: did not + base verb.','past-continuous':'was/were + verb-ing for a long action; the short interrupting action is past simple.','adjectives-adverbs':'Adjectives describe nouns. Adverbs describe verbs (many end in -ly). Good (adjective) → well (adverb).','vocabulary':'Use the sentence for clues. Synonyms = same meaning. Antonyms = opposite. Prefix un- = not.'};
+var PH={'parts-of-speech':'parts of speech','present-simple':'present simple tense','past-simple':'past simple tense','past-continuous':'past continuous tense','adjectives-adverbs':'adjectives and adverbs','vocabulary':'vocabulary synonyms antonyms prefixes'};
+var VIS={
+'parts-of-speech':{s:'The <i class=aj>big</i> <i class=n>dog</i> <i class=v>runs</i> <i class=ad>quickly</i> <i class=p>under</i> the <i class=n>table</i>.',b:[['🐶 Noun','a person, place or thing: dog, school','#2563eb'],['🏃 Verb','an action: run, jump','#16a34a'],['🎨 Adjective','describes a noun: red, happy','#ea580c'],['⚡ Adverb','describes a verb: quickly','#9333ea'],['📍 Preposition','shows position: under, on','#0891b2'],['🔗 Conjunction','joins ideas: and, but','#db2777']]},
+'present-simple':{s:'<i class=n>She</i> <i class=v>plays</i> football <i class=ad>every day</i>.',b:[['I / you / we / they','+ base verb → I play','#2563eb'],['he / she / it','+ verb + s/es → She plays','#16a34a'],['❌ Negative','do not / does not + base verb','#dc2626'],['❓ Question','Do / Does + subject + base verb?','#9333ea']]},
+'past-simple':{s:'⬅️ past ─── <i class=v>I played</i> <i class=ad>yesterday</i> ─── now',b:[['✅ Regular','verb + ed → played','#16a34a'],['⭐ Irregular','go → went, see → saw, eat → ate','#ea580c'],['❌ Negative','did not + base verb','#dc2626'],['❓ Question','Did + subject + base verb?','#9333ea']]},
+'past-continuous':{s:'<i class=v>I was sleeping</i> 〰️〰️〰️ ⚡ <i class=ad>the phone rang</i>',b:[['➕ Formula','I/he/she/it + was + verb-ing<br>you/we/they + were + verb-ing','#2563eb'],['🌊 Long action','was sleeping (background)','#16a34a'],['⚡ Short action','rang (interrupts) → past simple','#ea580c']]},
+'adjectives-adverbs':{s:'a <i class=aj>quick</i> <i class=n>fox</i> — it runs <i class=ad>quickly</i>',b:[['🎨 Adjective','describes a noun: a quick fox','#ea580c'],['⚡ Adverb','describes a verb: runs quickly','#9333ea'],['➕ Add -ly','slow → slowly, careful → carefully','#2563eb'],['⚠️ Special','good → well, fast → fast, hard → hard','#dc2626']]},
+'vocabulary':{s:'un + happy = <i class=aj>unhappy</i> (prefix un- = not)',b:[['🏡 Habitat','where an animal lives','#16a34a'],['🦁 Predator','an animal that hunts others','#dc2626'],['🔄 Adapt','to change to survive','#2563eb'],['⚠️ Endangered','at risk of disappearing','#ea580c'],['🟰 Synonym','same meaning: big = huge','#0891b2'],['↔️ Antonym','opposite: hot ↔ cold','#9333ea']]}};
+var SITES=[['BBC Bitesize','bbc.co.uk/bitesize'],['Oak National Academy','thenational.academy'],['British Council LearnEnglish Kids','learnenglishkids.britishcouncil.org'],['Khan Academy','khanacademy.org'],['Education.com','education.com'],['Turtle Diary','turtlediary.com'],['Grammar Monster','grammar-monster.com'],['Twinkl','twinkl.com']];
+function g(q){return 'https://www.google.com/search?q='+encodeURIComponent(q);}
+function lessonExtras(t){var v=VIS[t];if(!v)return '';var p=PH[t];
+ var h='<div class="les-tools"><button type="button" onclick="speakLesson(\''+t+'\')">🔊 Listen to the lesson</button><button type="button" onclick="togglePause()">⏯ Pause / Resume</button><button type="button" onclick="stopLesson()">⏹ Stop</button></div>';
+ h+='<div class="vstrip">'+v.s+'</div><div class="vis">'+v.b.map(function(b){return '<div class="vb" style="border-color:'+b[2]+'"><b style="color:'+b[2]+'">'+b[0]+'</b><span>'+b[1]+'</span></div>';}).join('')+'</div><div class="rem">📘 '+RULE_TXT[t]+'</div>';
+ var yt=['Year 4 '+p+' lesson','"'+p+'" for kids song','Oak National Academy '+p+' Year 4'];
+ h+='<div class="links"><b>▶ Watch (YouTube, Year 4):</b> '+yt.map(function(q,i){return '<a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+encodeURIComponent(q)+'">Video search '+(i+1)+'</a>';}).join(' ')+'<br><b>🌐 Extra practice:</b> '+SITES.map(function(x){return '<a target="_blank" rel="noopener" href="'+g('site:'+x[1]+' '+p+' year 4')+'">'+x[0]+'</a>';}).join(' ')+'</div>';
+ return h;}
+function speakLesson(t){var v=VIS[t],tx=conceptData[t].title+'. '+conceptLessons[t]+' '+v.b.map(function(b){return b[0]+': '+b[1];}).join('. ')+'. '+RULE_TXT[t];
+ tx=tx.replace(/<br>/g,'. ').replace(/→/g,' becomes ').replace(/[^\x00-\x7F]/g,'');stopLesson();speakQuestion(tx);}
+function stopLesson(){if(window.speechSynthesis)speechSynthesis.cancel();}
+function togglePause(){var s=window.speechSynthesis;if(!s)return;s.paused?s.resume():s.pause();}
+function lastHint(id){var t=findTopic(id);return 'Last hint: I crossed out two wrong choices. '+RULE_TXT[t]+' Still stuck? Tap “Show answer”.';}
+function crossOut(id){var c=document.getElementById('card-'+id),q=findQuestion(id);if(!c||!q||q.options.length<3)return;var n=0;[].forEach.call(c.querySelectorAll('.choices button'),function(b){if(n<2&&b.dataset.answer!==q.correct&&!b.disabled){b.disabled=true;b.style.textDecoration='line-through';b.style.opacity='.35';n++;}});}
+var _hf=hintFor;hintFor=function(id){_hf(id);if(hintStage[id]>=3)crossOut(id);};
+function addQ(t,pre,txt){txt.trim().split('\n').forEach(function(l,i){var a=l.split('|'),q={id:'n'+pre+(i+1),type:'mc'};q.q=a[0];if(a.length===4){q.options=['True','False'];q.correct=a[1]==='T'?'True':'False';q.hint=a[2];q.explanation=a[3];}else{q.options=a.slice(1,5);q.correct=q.options[+a[5]];q.hint=a[6];q.explanation=a[7];}conceptData[t].questions.push(q);});}
+addQ('parts-of-speech','pos',`Which word is a verb: "The children sing loudly."|children|sing|loudly|The|1|A verb is an action. What are they doing?|"Sing" is the action, so it is the verb.
+Which word is a preposition: "The book is on the desk."|book|is|on|desk|2|It shows where the book is.|"On" shows the position of the book.
+Which word is a pronoun?|table|she|green|jump|1|It takes the place of a noun like Mia.|"She" replaces a girl's name, so it is a pronoun.
+Which word is a conjunction: "I like tea but she likes juice."|like|tea|but|juice|2|It joins two ideas.|"But" joins the two parts of the sentence.
+True or False: "Happy" is a noun.|F|Does it name a thing, or describe one?|"Happy" describes a person or thing, so it is an adjective.
+True or False: "London" is a noun.|T|It names a place.|Names of places are nouns (proper nouns start with a capital letter).
+True or False: "Quickly" tells us how an action is done.|T|Adverbs answer "how?".|Yes, "quickly" is an adverb that tells how.
+True or False: A verb is a naming word.|F|Naming word or action word?|A noun is a naming word. A verb is an action (doing) word.`);
+addQ('present-simple','ps',`She ____ to school every day.|go|goes|going|gone|1|The subject is "she" (he/she/it). Add -s or -es.|With he/she/it we add -s or -es: goes.
+He ____ like fish.|do not|does not|is not|am not|1|Use does not with he/she/it.|With he, she, it we use does not + base verb.
+Which sentence is correct?|Tom play football.|Tom plays football.|Tom playing football.|Tom plaies football.|1|Tom = he. What must the verb add?|Tom is "he", so the verb adds -s: plays.
+____ you like pizza?|Do|Does|Is|Are|0|I/you/we/they use Do in questions.|"You" takes Do: Do you like pizza?
+True or False: We say "The sun rise in the east."|F|The sun = it.|"Sun" is "it", so we write "rises".
+True or False: We use the present simple for daily habits.|T|Think of routines like brushing teeth.|Yes! Habits and routines use the present simple.
+True or False: "They plays tennis on Sundays" is correct.|F|They takes the base verb.|With "they" we use the base verb: play.
+True or False: "Water boils at 100 degrees" uses the present simple for a fact.|T|Facts that are always true.|Facts use the present simple.`);
+addQ('past-simple','pa',`Yesterday I ____ a movie.|watch|watched|watching|watches|1|"Yesterday" means finished in the past.|Add -ed to regular verbs: watched.
+What is the past of "go"?|goed|went|gone|goes|1|It is irregular, so it changes completely.|Go → went.
+She ____ not eat breakfast this morning.|do|does|did|done|2|Negative past uses did not + base verb.|Use did not + base verb: She did not eat.
+____ you see the match?|Do|Did|Are|Does|1|The match already happened.|Did + subject + base verb makes a past question.
+True or False: The past of "eat" is "eated".|F|Eat is irregular.|The past of eat is ate.
+True or False: "She didn't went home" is correct.|F|After did/didn't use the base verb.|Say: She didn't go home.
+True or False: Regular verbs add -ed in the past simple.|T|Play → played.|Yes, regular verbs usually add -ed.
+True or False: "Last week" is a clue for the past simple.|T|Time words help.|Yes, last week, yesterday and ago show the past.`);
+addQ('past-continuous','pc',`I ____ TV when the phone rang.|watch|was watching|watched|am watching|1|A long action in the past: was/were + -ing.|Use was + verb-ing: was watching.
+They ____ football at five o'clock yesterday.|was playing|were playing|are playing|played|1|"They" takes were.|They + were + playing.
+Which is the interrupting action: "She was cooking when the bell rang."|was cooking|cooking|rang|She|2|The short action interrupts the long one.|"Rang" is the short action (past simple).
+What was he doing? He ____ a book.|was reading|were reading|reads|read|0|He takes was.|He + was + reading.
+True or False: "We was playing" is correct.|F|We takes were.|Say: We were playing.
+True or False: The past continuous uses was/were + verb-ing.|T|Remember the formula.|Yes: was/were + verb-ing.
+True or False: "I was sleeping when you called" has a long action and a short action.|T|Which is longer: sleeping or called?|Sleeping is the long action; called is the short one.
+True or False: "She were singing" is correct.|F|She takes was.|Say: She was singing.`);
+addQ('adjectives-adverbs','aa',`She sings ____.|beautiful|beautifully|beauty|beautify|1|Sings is a verb, so use an adverb.|Adverbs describe verbs: beautifully.
+Choose the adjective: "The tall man waved."|tall|man|waved|The|0|It describes the man.|"Tall" describes the noun man.
+He is a ____ player.|well|good|goodly|best|1|"Player" is a noun.|Use the adjective good before a noun.
+Which is the adverb: "The snail moved slowly."|snail|moved|slowly|The|2|How did it move?|"Slowly" tells how it moved.
+True or False: "Fast" can be both an adjective and an adverb.|T|A fast car / He runs fast.|Yes! Fast is used for both.
+True or False: Adjectives describe verbs.|F|Which word type describes verbs?|Adverbs describe verbs; adjectives describe nouns.
+True or False: "He runs quick" is correct.|F|Runs is a verb.|Say: He runs quickly.
+True or False: "Careful" becomes "carefully" as an adverb.|T|Add -ly.|Yes, careful + ly = carefully.`);
+addQ('vocabulary','vo',`What does "habitat" mean?|where an animal lives|what an animal eats|a baby animal|a loud noise|0|Think of an animal's home.|A habitat is the natural home of an animal.
+What does "predator" mean?|an animal that is hunted|an animal that hunts others|a plant|a pet|1|Predator means hunter.|A predator hunts other animals.
+"Adapt" means ____.|to change to survive|to sleep|to run away|to break|0|Animals change to fit where they live.|Adapt means to change to suit new conditions.
+Which word means the opposite of "huge"?|enormous|tiny|giant|large|1|Huge means very big.|Tiny is the opposite of huge.
+True or False: "Endangered" animals may disappear forever.|T|Think extinction.|Yes, endangered means at risk of extinction.
+True or False: "Happy" and "glad" are synonyms.|T|Same meaning?|Yes, synonyms have similar meanings.
+True or False: A "predator" is hunted by other animals.|F|Who does the hunting?|A predator does the hunting; the hunted animal is the prey.
+True or False: "Unhappy" is the opposite of "happy".|T|Look at the prefix un-.|The prefix un- often makes the opposite.`);
+/* spread correct answers over A, B, C, D */
+(function(){var k=0;Object.keys(conceptData).forEach(function(t){conceptData[t].questions.forEach(function(q){if(q.type!=='mc'||q.options.length<3)return;var n=q.options.length,c=q.correct,r=q.options.filter(function(o){return o!==c});r.splice(k++%n,0,c);q.options=r;});});})();
+/* cards stay open; smooth move to next question */
+var openSet={},lastT=null;
+toggleCard=function(id){var c=document.getElementById('card-'+id);if(!c)return;c.classList.toggle('open');openSet[id]=c.classList.contains('open');};
+var _rq=renderQuestions;
+renderQuestions=function(){var y=window.scrollY;_rq();var cs=document.querySelectorAll('#questions-container .q-card');
+ cs.forEach(function(c){var id=c.id.slice(5),s=questionStates[id]||{};if(openSet[id]||(s.revealed&&openSet[id]!==false))c.classList.add('open');});
+ if(lastT!==currentTopic){lastT=currentTopic;var f=document.querySelector('#questions-container .q-card.unanswered')||cs[0];if(f){f.classList.add('open');openSet[f.id.slice(5)]=true;}window.scrollTo(0,0);}else window.scrollTo(0,y);};
+function nextQ(id){var cs=[].slice.call(document.querySelectorAll('#questions-container .q-card')),i=cs.findIndex(function(c){return c.id==='card-'+id}),n=cs.slice(i+1).filter(function(c){return c.classList.contains('unanswered')})[0]||cs[i+1];
+ if(!n){window.scrollTo({top:0,behavior:'smooth'});return;}n.classList.add('open');openSet[n.id.slice(5)]=true;n.scrollIntoView({behavior:'smooth',block:'start'});}
+renderQuestions();
+</script>
+<style>
+.q-card{scroll-margin-top:100px}
+.btn-next{display:block;margin:.8rem 0 .2rem auto;border:0;background:#1a4fd6;color:#fff;border-radius:9px;padding:.5rem 1rem;font-weight:700;cursor:pointer}
+.les-tools{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}.les-tools button{border:1px solid #1a4fd6;background:#eef3ff;color:#1e3a8a;border-radius:8px;padding:.4rem .7rem;font-weight:700;cursor:pointer}
+.vstrip{background:#f8fafc;border-radius:10px;padding:.7rem;text-align:center;font-size:1.15rem;margin:.5rem 0}
+.vstrip i{font-style:normal;border-radius:6px;padding:1px 6px;font-weight:700}.n{background:#dbeafe}.v{background:#dcfce7}.aj{background:#ffedd5}.ad{background:#f3e8ff}.p{background:#cffafe}
+.vis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.5rem}.vb{border:2px solid;border-radius:10px;padding:.5rem .6rem;background:#fff;display:flex;flex-direction:column;gap:2px;font-size:.88rem}
+.rem,.why{background:#fffbea;border:1px solid #facc15;border-radius:8px;padding:.5rem .7rem;margin:.5rem 0;font-size:.88rem}
+.links{font-size:.85rem;line-height:2}.links a{display:inline-block;margin:0 .25rem;padding:0 .5rem;border:1px solid #cbd5e1;border-radius:999px;color:#1e40af;text-decoration:none;background:#fff}
+</style>
+</body>
+</html>

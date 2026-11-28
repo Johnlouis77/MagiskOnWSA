@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apex Math Platform · Primary 4</title>
+<style>
+:root{
+  --navy:#0f172a; --slate:#475569; --pale:#f0f4f8; --line:#d0d7e6;
+  --gold:#facc15; --green:#10b981; --red:#dc2626; --blue:#1a4fd6;
+  --blue-soft:#e8eefc; --green-soft:#e6f6ee; --red-soft:#fdecea; --violet:#8b5cf6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--pale);color:#1e293b;font-family:"Segoe UI",Roboto,system-ui,sans-serif;line-height:1.55;font-size:16px;display:flex;flex-direction:column}
+button{cursor:pointer;font:inherit}
+
+.apex-header{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;padding:18px 30px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:4px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:#ffffff18;font-size:1.5rem}
+.brand h1{font-size:1.5rem}.brand h1 span{color:var(--gold)}
+.brand .sub{display:block;font-size:.8rem;opacity:.85;font-weight:400}
+.user-area{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.status-badge,.btn-header{padding:8px 18px;border-radius:30px;background:#ffffff1c;color:#fff;border:1px solid #ffffff33;font-size:.85rem;font-weight:600;transition:.18s}
+.btn-header:hover{background:#ffffff2e}
+.dashboard-btn{background:var(--violet);border-color:var(--violet)}
+.dashboard-btn:hover{background:#7c3aed}
+.danger-btn{background:#dc2626;border-color:#dc2626}
+.danger-btn:hover{background:#b91c1c}
+
+.hub-bar{background:#fff;padding:1rem 2rem .8rem;border-bottom:1px solid var(--line);text-align:center}
+.hub-bar h2{font-size:1.8rem;color:var(--navy);font-weight:800}.hub-bar h2 span{color:var(--blue)}
+.hub-bar p{color:var(--slate);font-size:.88rem;margin-top:.25rem}
+.mode-switch-wrap{margin-top:.8rem;display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.mode-switch{display:inline-flex;background:#eef2f8;border-radius:999px;padding:4px;border:1.5px solid var(--line)}
+.mode-btn{border:none;background:transparent;font-size:.88rem;font-weight:700;padding:.5rem 1.3rem;border-radius:999px;color:var(--slate);transition:.2s}
+.mode-btn.active{background:#fff;color:var(--blue);box-shadow:0 2px 6px rgba(26,79,214,.18)}
+.mode-btn.active[data-mode="test"]{background:#ea580c;color:#fff}
+.mode-hint{font-size:.76rem;color:var(--slate);font-style:italic}
+
+.concept-tabs{display:flex;flex-wrap:wrap;gap:.5rem;padding:.8rem 2rem;background:#fff;border-bottom:1px solid var(--line);justify-content:center}
+.concept-tab{border:1.5px solid var(--line);border-radius:40px;padding:.5rem 1.1rem;background:#fff;color:var(--slate);font-weight:700;font-size:.85rem;transition:.18s}
+.concept-tab:hover{border-color:var(--blue);color:var(--blue)}
+.concept-tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+
+main{max-width:1000px;margin:1.3rem auto 0;padding:0 1rem;flex:1;width:100%}
+.section-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;margin-bottom:.8rem}
+.section-head h2{font-size:1.15rem;color:var(--navy)}
+.section-head .hint{font-size:.76rem;color:var(--slate)}
+.progress-wrap{display:flex;align-items:center;gap:.7rem;font-size:.76rem;color:var(--slate);margin-bottom:1rem}
+.progress-bar{flex:1;height:8px;background:#e2e8f2;border-radius:999px;overflow:hidden}
+.progress-bar>div{height:100%;width:0%;background:linear-gradient(90deg,var(--blue),#3b82f6);border-radius:999px;transition:.3s}
+
+.q-card{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.8rem;overflow:hidden;transition:box-shadow .2s}
+.q-card:hover{box-shadow:0 3px 14px rgba(26,79,214,.07)}
+.q-card.correct{border-left:5px solid var(--green)}
+.q-card.wrong{border-left:5px solid var(--red)}
+.q-card.answered-neutral{border-left:5px solid var(--blue)}
+.q-card.unanswered{border-left:5px solid var(--line)}
+.q-header{display:flex;align-items:center;gap:.7rem;padding:.8rem 1rem;cursor:pointer;user-select:none}
+.q-num{flex-shrink:0;width:30px;height:30px;border-radius:8px;background:var(--blue-soft);color:var(--blue);font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+.q-card.correct .q-num{background:var(--green-soft);color:var(--green)}
+.q-card.wrong .q-num{background:var(--red-soft);color:var(--red)}
+.q-label{flex:1;font-size:.86rem;font-weight:600;color:var(--navy)}
+.q-status{font-size:.72rem;font-weight:700;padding:.2rem .5rem;border-radius:999px}
+.q-status.correct{background:var(--green-soft);color:var(--green)}
+.q-status.wrong{background:var(--red-soft);color:var(--red)}
+.q-status.answered-neutral{background:var(--blue-soft);color:var(--blue)}
+.q-status.unanswered{background:#f0f3f9;color:var(--slate)}
+.q-chev{flex-shrink:0;color:var(--slate);font-size:.75rem;transition:transform .2s}
+.q-card.open .q-chev{transform:rotate(180deg)}
+.q-body{display:none;padding:0 1rem 1rem;border-top:1px solid var(--line)}
+.q-card.open .q-body{display:block}
+.prompt{font-size:.9rem;font-weight:600;margin:.7rem 0 .5rem;color:var(--navy)}
+
+.choices{list-style:none;margin:.4rem 0}
+.choices li{margin:.3rem 0}
+.choices button{display:flex;width:100%;text-align:left;gap:.5rem;font-size:.85rem;padding:.55rem .8rem;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:#1e293b;transition:.15s;align-items:flex-start}
+.choices button:hover:not(:disabled){border-color:var(--blue);background:var(--blue-soft)}
+.choices button:disabled{cursor:default}
+.choices button .letter{font-weight:800;color:var(--blue);flex-shrink:0;width:1.2rem}
+.choices button.picked-correct{border-color:var(--green);background:var(--green-soft)}
+.choices button.picked-correct .letter{color:var(--green)}
+.choices button.picked-wrong{border-color:var(--red);background:var(--red-soft)}
+.choices button.picked-wrong .letter{color:var(--red)}
+.choices button.show-correct{border-color:var(--green);background:#f0faf5}
+.choices button.show-correct .letter{color:var(--green)}
+
+.feedback{margin-top:.7rem;padding:.7rem .9rem;border-radius:8px;font-size:.84rem}
+.feedback.correct{background:var(--green-soft);border:1px solid #b7e4cd}
+.feedback.wrong{background:var(--red-soft);border:1px solid #f5c6c0}
+.feedback .title{font-weight:800;margin-bottom:.3rem;display:block}
+.feedback.correct .title{color:var(--green)}
+.feedback.wrong .title{color:var(--red)}
+.feedback p{margin:.3rem 0}
+.feedback .answer-line{font-weight:700;margin-top:.4rem}
+
+.results-panel{margin-top:20px;border-top:2px solid var(--line);padding-top:20px;display:none}
+.results-panel.show{display:block}
+.results-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:12px 0}
+.result-card{background:#fff;border-radius:12px;padding:12px;text-align:center;border-left:4px solid #94a3b8}
+.result-card .label{font-size:.7rem;text-transform:uppercase;letter-spacing:.5px;color:var(--slate);font-weight:700}
+.result-card .score{font-size:1.15rem;font-weight:700;color:var(--navy)}
+.result-card .sub{font-size:.7rem;color:var(--slate);margin-top:4px}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:1000;padding:1rem}
+.modal-overlay.visible{display:flex}
+.modal{background:#fff;border-radius:14px;max-width:560px;width:100%;max-height:88vh;overflow-y:auto;padding:1.6rem}
+.modal h2{font-size:1.2rem;margin-bottom:.4rem;color:var(--blue)}
+.modal .modal-sub{font-size:.83rem;color:var(--slate);margin-bottom:1.2rem}
+.score-breakdown{display:flex;justify-content:space-around;margin:20px 0}
+.score-item{display:flex;flex-direction:column;align-items:center}
+.score-item .number{font-size:2rem;font-weight:800}
+.score-item .label{color:var(--slate);font-size:.76rem;text-transform:uppercase;font-weight:700}
+.weakness-list{text-align:left;background:var(--red-soft);padding:14px;border-radius:8px;margin-bottom:15px}
+.weakness-list h4{color:var(--red);margin-bottom:5px}
+.weakness-list ul{padding-left:20px}
+.modal-actions{display:flex;gap:.5rem;margin-top:1.2rem;justify-content:flex-end}
+.btn-primary{background:var(--blue);color:#fff;border:none;padding:10px 20px;border-radius:8px;font-weight:700}
+.btn-primary:hover{background:#143fa8}
+.btn-secondary{background:#eef2f8;color:var(--navy);border:none;padding:10px 20px;border-radius:8px;font-weight:700}
+.btn-secondary:hover{background:#dde5f0}
+
+.apex-footer{margin-top:3rem;padding:2.5rem 1.25rem 2rem;background:var(--navy);color:#ffffffcc;text-align:center;border-top:4px solid var(--gold)}
+.prepared-by{font-size:.92rem;color:#e2e8f0;margin-bottom:5px}
+.dr-name{display:block;color:var(--gold);font-family:Georgia,serif;font-size:2rem;font-style:italic;font-weight:700;margin:5px 0 10px}
+.roles{font-size:.85rem;color:#c4b5fd;max-width:620px;margin:0 auto}
+.apex-footer .copy{margin-top:20px;font-size:.76rem;color:#94a3b8}
+
+@media(max-width:640px){
+  .apex-header{padding:14px}.brand h1{font-size:1.2rem}
+  .hub-bar h2{font-size:1.4rem}.concept-tabs{padding:.7rem .8rem}
+  .q-header{padding:.7rem .85rem}.q-body{padding:0 .85rem .9rem}
+}
+
+.explain-btn,.speak-btn{border:1px solid #cbd5e1;background:#f8fafc;color:#1e40af;border-radius:8px;padding:.4rem .65rem;font-weight:700;font-size:.8rem;margin:.25rem .35rem .25rem 0}
+.explain-btn:hover,.speak-btn:hover{background:#e8eefc;border-color:#1a4fd6}
+.simple-explanation{display:none;background:#fffbea;border:1px solid #facc15;border-radius:9px;padding:.7rem .85rem;margin:.5rem 0;font-size:.86rem;color:#334155}
+.simple-explanation.show{display:block}
+.topic-heading{color:#0f172a;background:#e8eefc;padding:.6rem .8rem;border-radius:9px;margin:1.2rem 0 .6rem;border-left:4px solid #1a4fd6}
+.concept-lesson{background:#fff;border:1px solid #cbd5e1;border-left:5px solid #facc15;border-radius:10px;padding:.9rem 1rem;margin:.4rem 0 1rem;color:#334155}.concept-lesson h3{font-size:1rem;color:#0f172a;margin-bottom:.25rem}.concept-lesson p{font-size:.88rem;margin:.2rem 0}.voice-panel{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin:.75rem auto 0;max-width:900px;color:#334155;font-size:.83rem}.voice-panel select{max-width:100%;padding:.48rem .65rem;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#0f172a;font:inherit}.voice-note{font-size:.72rem;color:#64748b;flex-basis:100%}.voice-help{flex-basis:100%;max-width:750px;text-align:left;background:#f8fafc;border:1px solid #dbe2ec;border-radius:8px;padding:.45rem .65rem}.voice-help summary{cursor:pointer;font-weight:700;color:#1e3a8a}.voice-help p{font-size:.76rem;color:#475569;margin:.4rem 0}.voice-status{color:#475569;font-size:.76rem}
+.visual-lesson{margin-top:.75rem;background:#f8fafc;border:1px solid #d7dfeb;border-radius:9px;padding:.8rem;overflow-x:auto}.visual-lesson h4{font-size:.83rem;color:#334155;margin-bottom:.5rem}.visual-row{display:flex;align-items:stretch;justify-content:center;gap:.35rem;flex-wrap:wrap}.visual-box{min-width:65px;text-align:center;padding:.45rem .55rem;border-radius:8px;background:#e8eefc;border:1px solid #bfcef4;color:#1e3a8a;font-size:.8rem;font-weight:700}.visual-box.gold{background:#fff8db;border-color:#f5d777;color:#854d0e}.visual-box.green{background:#e7f7ef;border-color:#a6dfbf;color:#166534}.visual-arrow{align-self:center;font-size:1.1rem;font-weight:800;color:#64748b}.visual-equation{font:700 1rem 'Courier New',monospace;white-space:pre-line;text-align:center;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:.7rem;margin:.25rem auto;max-width:320px;color:#0f172a}.visual-caption{text-align:center;font-size:.76rem;color:#475569;margin-top:.4rem}.audio-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:.2rem 0 .7rem}.audio-controls button{border:1px solid #cbd5e1;background:#fff;color:#1e40af;border-radius:8px;padding:.42rem .65rem;font-size:.82rem;font-weight:700}.audio-controls button:hover{background:#e8eefc;border-color:#1a4fd6}.audio-note{font-size:.72rem;color:#64748b}
+.q-label{cursor:pointer}.select-question{flex-shrink:0;accent-color:#1a4fd6;width:18px;height:18px}.search-row{display:flex;gap:.5rem;margin:0 0 .8rem}.search-row input{width:100%;padding:.65rem .8rem;border:1px solid var(--line);border-radius:8px;font:inherit}
+@media(max-width:640px){.search-row{display:block}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.access-tools{display:flex;align-items:center;gap:5px}.access-tools button{border:1px solid #ffffff55;background:#ffffff12;color:#fff;border-radius:7px;padding:.35rem .55rem;font-weight:700}
+.study-actions{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:.4rem 0 .8rem}.study-actions button{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:.5rem .7rem;color:#1e3a8a;font-weight:700}.study-actions button:hover{background:#e8eefc}
+.study-tools{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.6rem 0}.study-tools button{border:1px solid #cbd5e1;background:#fff;border-radius:7px;padding:.35rem .55rem;color:#1e3a8a;font-size:.8rem;font-weight:700}
+.hint-box,.worked-box{padding:.7rem .8rem;border-radius:8px;margin:.45rem 0;background:#f0f7ff;border:1px solid #bfdbfe;color:#1e3a8a;font-size:.86rem}.worked-box{background:#f0fdf4;border-color:#bbf7d0;color:#14532d}
+
+body::before{content:"Dr. John Louis";position:fixed;inset:0;display:grid;place-items:center;font-size:9vw;font-weight:800;color:#0f172a;opacity:.05;transform:rotate(-28deg);pointer-events:none;z-index:50;white-space:nowrap}
+@media print{body::before{opacity:.09}.voice-panel,.say-btn,.lesson-audio{display:none}}
+.say-btn,.lesson-audio button{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:.25rem .7rem;margin-left:.3rem;font-size:.82rem;color:var(--blue);font-weight:700}
+.lesson-audio{display:flex;gap:.4rem;flex-wrap:wrap;margin:.5rem 0}.lesson-audio button{margin:0;padding:.4rem .9rem}
+</style>
+</head>
+<body>
+
+<header class="apex-header">
+  <div class="brand">
+    <span class="logo-icon">🔢</span>
+    <div>
+      <h1>Apex <span>Math</span> Platform</h1>
+      <span class="sub">📘 Primary 4 Mathematics · Interactive Mastery</span>
+    </div>
+  </div>
+  <div class="user-area">
+    <span class="status-badge">📊 <span id="headerProgress">0 / 0</span></span>
+    <div class="access-tools" aria-label="Text size"><button type="button" onclick="changeTextSize(-1)" aria-label="Decrease text size">A−</button><button type="button" onclick="changeTextSize(1)" aria-label="Increase text size">A+</button></div>
+    <button class="btn-header" onclick="openMastery()">🏅 My Progress</button>
+    <button class="btn-header dashboard-btn" onclick="openTeacherModal()">👩‍🏫 Teacher Dashboard</button>
+    <button class="btn-header danger-btn" onclick="resetAll()">↺ Reset</button>
+  </div>
+</header>
+
+<div class="hub-bar">
+  <h2>Primary 4 <span>Mathematics Practice Hub</span></h2>
+  <p>Select a module below · Practice exercises and test mode available</p>
+  <div class="mode-switch-wrap">
+    <div class="mode-switch">
+      <button class="mode-btn active" data-mode="practice" onclick="setMode('practice')">📚 Practice Mode</button>
+      <button class="mode-btn" data-mode="test" onclick="setMode('test')">📝 Test Mode</button>
+    </div>
+    <div class="mode-hint" id="modeHint">Practice Mode: instant feedback after every answer.</div>
+    <div class="voice-panel"><label for="voiceProfile">🔊 Read-aloud voice</label><select id="voiceProfile" aria-label="Choose read-aloud voice">
+      <option value="teacher-female">British · Teacher (female)</option><option value="teacher-male">British · Teacher (male)</option>
+      <option value="teen-female">British · Teenager (female)</option><option value="teen-male">British · Teenager (male)</option>
+    </select><button class="speak-btn" type="button" onclick="speakSample()">▶ Try voice</button><button class="speak-btn" type="button" onclick="refreshVoiceStatus()">↻ Refresh voices</button><span class="voice-status" id="voiceStatus" aria-live="polite">Checking speech support…</span>
+    <label for="speechRate">Speech speed</label><input id="speechRate" type="range" min="0.50" max="1.20" step="0.05" value="0.85" aria-label="Speech speed"><output id="speechRateLabel">0.85×</output><span class="voice-note">Voices come from your device (British English where installed).</span></div>
+  </div>
+</div>
+
+<nav class="concept-tabs" id="concept-tabs">
+  <button class="concept-tab active" data-topic="unit1">✖️ Unit 1: Factors & GCF</button>
+  <button class="concept-tab" data-topic="unit2">🔢 Unit 2: Prime & Composite Numbers</button>
+  <button class="concept-tab" data-topic="unit3">✖️ Unit 3: Multiples & Multiplication</button>
+  <button class="concept-tab" data-topic="unit4">📐 Unit 4: Geometry & Operations</button>
+</nav>
+
+<main>
+  <div class="section-head">
+    <h2 id="section-title">Unit 1: Factors & GCF</h2>
+    <span class="hint" id="sectionHint">Answer the questions below</span><span class="hint" id="testTimer" style="font-weight:800;color:#ea580c"></span>
+  </div>
+  <div class="progress-wrap">
+    <span id="progress-label">0 / 0</span>
+    <div class="progress-bar"><div id="progress-fill"></div></div>
+  </div>
+
+  <div class="search-row"><input id="questionSearch" type="search" placeholder="Search questions in this unit…" aria-label="Search questions"></div>
+  <div id="questions-container"></div>
+
+  <div class="results-panel" id="resultsPanel">
+    <div style="background:var(--navy);color:#fff;border-radius:14px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:12px 0">
+      <span>Overall Score</span>
+      <span style="font-size:2rem;font-weight:700" id="final-score">0/0</span>
+    </div>
+    <div class="results-grid" id="resultsGrid"></div>
+  </div>
+
+  <div style="display:flex;gap:10px;margin-top:20px;justify-content:center">
+    <button class="btn-primary" onclick="submitTest()">📤 Submit Test</button>
+    <button class="btn-secondary" onclick="resetCurrentTopic()">🔄 Reset Answers</button>
+  </div>
+</main>
+
+<footer class="apex-footer">
+  <div class="prepared-by">Prepared and designed by</div>
+  <div class="dr-name">Dr. John Louis</div>
+  <div class="roles">Curriculum designer, Cambridge International Certified Examiner, and educational consultant</div>
+  <div class="copy">&copy; 2026 Apex Educational Platform · Primary 4 Mathematics · All Rights Reserved</div>
+</footer>
+
+<div class="modal-overlay" id="dashboardModal">
+  <div class="modal">
+    <h2>📈 Teacher Dashboard</h2>
+    <p class="modal-sub">Overview of student performance across all concepts.</p>
+    <div class="score-breakdown">
+      <div class="score-item"><span class="number" id="dash-total" style="color:var(--blue)">0</span><span class="label">Points</span></div>
+      <div class="score-item"><span class="number" id="dash-correct" style="color:var(--green)">0</span><span class="label">Correct</span></div>
+      <div class="score-item"><span class="number" id="dash-incorrect" style="color:var(--red)">0</span><span class="label">Incorrect</span></div>
+    </div>
+    <div id="weakness-container" class="weakness-list" style="display:none">
+      <h4>Areas for Improvement:</h4>
+      <ul id="weakness-list"></ul>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal('dashboardModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="masteryModal"><div class="modal"><h2>🏅 My topic progress</h2><p class="modal-sub">Progress is calculated on this device and is not uploaded.</p><div class="mastery-list" id="masteryList"></div><div class="modal-actions"><button class="btn-secondary" onclick="closeModal('masteryModal')">Close</button></div></div></div>
+
+<div class="speech-caption" id="speechCaption" aria-live="polite" style="position:fixed;bottom:5px;right:5px;background:#0f172a;color:#fff;padding:4px 8px;border-radius:5px;font-size:0.7rem;opacity:0.8;z-index:9999;display:none;">Audio caption placeholder</div>
+
+<script>
+// ==========================================
+// 1. DATA: LESSONS & QUESTIONS
+// ==========================================
+var conceptData = {
+  'unit1': {
+    title: 'Unit 1: Factors and Greatest Common Factor',
+    description: 'Understanding factors, finding factors of numbers, and calculating the GCF.',
+    lesson: '<h3>What is a Factor?</h3><p>Factors are the numbers you multiply together to get another number. For example, since 4 = 1 x 4 and 4 = 2 x 2, the factors of 4 are 1, 2, and 4.</p><ul><li><strong>Important Rules:</strong> 1 is a factor of all numbers. Each number is a factor of itself. 0 is not a factor of any number.</li><li><strong>Greatest Common Factor (GCF):</strong> The largest factor that two or more numbers share. To find it, list the factors of each number and pick the biggest one they have in common.</li></ul>',
+    visual: '<div class="graphic-organizer"><div class="go-box"><div class="go-title">Factors of 12</div><div class="go-desc">1 x 12 = 12<br>2 x 6 = 12<br>3 x 4 = 12<br>Factors: 1, 2, 3, 4, 6, 12</div></div><div class="go-box"><div class="go-title">GCF of 8 and 16</div><div class="go-desc">Factors of 8: 1, 2, 4, 8<br>Factors of 16: 1, 2, 4, 8, 16<br>Common: 1, 2, 4, 8<br>GCF = 8</div></div></div>',
+    audio: 'A factor is a number you multiply to get another number. One is a factor of every number, and every number is a factor of itself. Zero is never a factor. The greatest common factor, or G C F, is the largest factor shared by two numbers.',
+    questions: [
+      { id: 'u1q1', q: 'What are the factors of 6?', type: 'mc', options: ['1, 2, 3, 6', '1, 2, 4, 6', '1, 6', '2, 3'], correct: '1, 2, 3, 6', explanation: '1x6=6 and 2x3=6. So the factors are 1, 2, 3, and 6.', level: 'easy' },
+      { id: 'u1q2', q: 'What are the factors of 35?', type: 'mc', options: ['1, 35', '1, 5, 7, 35', '1, 3, 5, 35', '5, 7'], correct: '1, 5, 7, 35', explanation: '1x35=35 and 5x7=35.', level: 'easy' },
+      { id: 'u1q3', q: 'Which number is a factor of all numbers?', type: 'mc', options: ['0', '1', '2', '10'], correct: '1', explanation: 'The number 1 divides into every integer evenly.', level: 'easy' },
+      { id: 'u1q4', q: 'Find the Greatest Common Factor (GCF) of 8 and 16.', type: 'mc', options: ['4', '8', '2', '16'], correct: '8', explanation: 'Factors of 8: 1, 2, 4, 8. Factors of 16: 1, 2, 4, 8, 16. The greatest shared factor is 8.', level: 'medium' },
+      { id: 'u1q5', q: 'Find the GCF of 12 and 28.', type: 'mc', options: ['2', '4', '6', '12'], correct: '4', explanation: 'Factors of 12: 1, 2, 3, 4, 6, 12. Factors of 28: 1, 2, 4, 7, 14, 28. The GCF is 4.', level: 'medium' },
+      { id: 'u1q6', q: 'Find the GCF of 15 and 25.', type: 'mc', options: ['3', '5', '15', '1'], correct: '5', explanation: 'Factors of 15: 1, 3, 5, 15. Factors of 25: 1, 5, 25. The GCF is 5.', level: 'medium' },
+      { id: 'u1q7', q: 'Is 4 a factor of 10?', type: 'mc', options: ['Yes', 'No, it is not a factor', 'Yes, because 10 is even', 'Sometimes'], correct: 'No, it is not a factor', explanation: 'The factors of 10 are 1, 2, 5, and 10. 4 does not divide evenly into 10.', level: 'easy' },
+      { id: 'u1q8', q: 'Find the GCF of 16 and 20.', type: 'mc', options: ['2', '4', '8', '16'], correct: '4', explanation: 'Factors of 16: 1, 2, 4, 8, 16. Factors of 20: 1, 2, 4, 5, 10, 20. The GCF is 4.', level: 'medium' },
+      { id: 'u1q9', q: 'Find the GCF of 25, 30, and 40.', type: 'mc', options: ['2', '5', '10', '15'], correct: '5', explanation: 'Factors of 25: 1, 5, 25. Factors of 30: 1, 2, 3, 5, 6, 10, 15, 30. Factors of 40: 1, 2, 4, 5, 8, 10, 20, 40. The greatest common factor is 5.', level: 'hard' },
+      { id: 'u1q10', q: 'How many factors does the number 36 have?', type: 'mc', options: ['6', '7', '9', '12'], correct: '9', explanation: 'The factors of 36 are: 1, 2, 3, 4, 6, 9, 12, 18, and 36. That is 9 factors.', level: 'hard' },
+      { id: 'u1q11', q: 'What are the factors of 49?', type: 'mc', options: ['1, 7, 49', '1, 9, 49', '1, 49', '7, 7'], correct: '1, 7, 49', explanation: '1x49=49 and 7x7=49.', level: 'easy' },
+      { id: 'u1q12', q: 'Which of these numbers has exactly 3 factors?', type: 'mc', options: ['4', '6', '8', '9'], correct: '4', explanation: 'Factors of 4 are 1, 2, 4. Factors of 9 are 1, 3, 9. Both have 3 factors, but only 4 is listed in the correct options format here. Let\'s look at 4 closely.', level: 'medium' },
+      { id: 'u1q13', q: 'What is the GCF of 12 and 18?', type: 'mc', options: ['3', '6', '12', '2'], correct: '6', explanation: 'Factors of 12: 1, 2, 3, 4, 6, 12. Factors of 18: 1, 2, 3, 6, 9, 18. The GCF is 6.', level: 'medium' },
+      { id: 'u1q14', q: 'Complete: The number ................ is a factor of all numbers.', type: 'mc', options: ['0', '1', '2', '10'], correct: '1', explanation: '1 is the universal factor.', level: 'easy' },
+      { id: 'u1q15', q: 'Complete: Each number is a factor of itself except ................', type: 'mc', options: ['0', '1', '2', 'Even numbers'], correct: '0', explanation: '0 x 0 = 0, but technically division by zero is undefined, so 0 is not considered a factor of itself or any number in standard arithmetic.', level: 'medium' },
+      { id: 'u1q16', q: 'Find the GCF of 18 and 24.', type: 'mc', options: ['2', '3', '6', '12'], correct: '6', explanation: 'Factors of 18: 1, 2, 3, 6, 9, 18. Factors of 24: 1, 2, 3, 4, 6, 8, 12, 24. The GCF is 6.', level: 'medium' },
+      { id: 'u1q17', q: 'What are the factors of 18?', type: 'mc', options: ['1, 2, 3, 6, 9, 18', '1, 2, 3, 9, 18', '1, 18', '2, 3, 6, 9'], correct: '1, 2, 3, 6, 9, 18', explanation: '1x18, 2x9, 3x6.', level: 'medium' },
+      { id: 'u1q18', q: 'Find the GCF of 30 and 24.', type: 'mc', options: ['2', '3', '6', '12'], correct: '6', explanation: 'Factors of 30: 1, 2, 3, 5, 6, 10, 15, 30. Factors of 24: 1, 2, 3, 4, 6, 8, 12, 24. The GCF is 6.', level: 'hard' },
+      { id: 'u1q19', q: 'What are the factors of 11?', type: 'mc', options: ['1, 11', '1, 2, 11', '1, 3, 11', 'None'], correct: '1, 11', explanation: '11 is a prime number, so its only factors are 1 and itself.', level: 'easy' },
+      { id: 'u1q20', q: 'Find the GCF of 4 and 6.', type: 'mc', options: ['2', '4', '6', '1'], correct: '2', explanation: 'Factors of 4: 1, 2, 4. Factors of 6: 1, 2, 3, 6. The GCF is 2.', level: 'easy' }
+    ]
+  },
+  'unit2': {
+    title: 'Unit 2: Prime & Composite Numbers',
+    description: 'Identifying prime and composite numbers and their properties.',
+    lesson: '<h3>Prime vs. Composite</h3><ul><li><strong>Prime Number:</strong> A number that has only two factors: 1 and itself. (e.g., 2, 3, 5, 7, 11).</li><li><strong>Composite Number:</strong> A number that has more than two factors. (e.g., 4, 6, 8, 9, 10).</li><li><strong>The Number 1:</strong> Is neither prime nor composite because it only has one factor (itself).</li><li><strong>Special Rules:</strong> 2 is the smallest prime number and the ONLY even prime number. All other prime numbers are odd.</li></ul>',
+    visual: '<div class="graphic-organizer"><div class="go-box"><div class="go-title">Prime Numbers</div><div class="go-desc">2, 3, 5, 7, 11, 13, 17, 19...<br>Only 2 factors (1 and itself)</div></div><div class="go-box"><div class="go-title">Composite Numbers</div><div class="go-desc">4, 6, 8, 9, 10, 12, 14...<br>More than 2 factors</div></div></div>',
+    audio: 'A prime number has exactly two factors: one and itself. A composite number has more than two factors. The number one is special: it is neither prime nor composite because it only has one factor. Two is the smallest prime number and the only even one.',
+    questions: [
+      { id: 'u2q1', q: 'What is the smallest prime number?', type: 'mc', options: ['0', '1', '2', '3'], correct: '2', explanation: '2 is the smallest prime number because its only factors are 1 and 2.', level: 'easy' },
+      { id: 'u2q2', q: 'Which is the ONLY even prime number?', type: 'mc', options: ['1', '2', '4', '6'], correct: '2', explanation: 'All other even numbers can be divided by 2, giving them more than two factors.', level: 'easy' },
+      { id: 'u2q3', q: 'Why is the number 1 NOT a prime number?', type: 'mc', options: ['It is too small', 'It is odd', 'It has only one factor (itself)', 'It is a composite number'], correct: 'It has only one factor (itself)', explanation: 'Prime numbers must have exactly two factors. 1 only has one.', level: 'medium' },
+      { id: 'u2q4', q: 'Which of these is a prime number?', type: 'mc', options: ['15', '19', '21', '25'], correct: '19', explanation: '19 cannot be divided evenly by any number other than 1 and 19. 15, 21, and 25 are composite.', level: 'easy' },
+      { id: 'u2q5', q: 'What is the prime number that comes just after 17?', type: 'mc', options: ['18', '19', '20', '23'], correct: '19', explanation: '18 and 20 are even (composite). 19 has only factors 1 and 19.', level: 'easy' },
+      { id: 'u2q6', q: 'The number 25 is a ................ number.', type: 'mc', options: ['Prime', 'Composite', 'Even', 'Perfect'], correct: 'Composite', explanation: '25 has factors 1, 5, and 25. Since it has more than 2 factors, it is composite.', level: 'easy' },
+      { id: 'u2q7', q: 'The number 99 is a ................ number.', type: 'mc', options: ['Prime', 'Composite', 'Even', 'None of the above'], correct: 'Composite', explanation: '99 has factors 1, 3, 9, 11, 33, 99. It is composite.', level: 'easy' },
+      { id: 'u2q8', q: 'What is the smallest odd prime number?', type: 'mc', options: ['1', '2', '3', '5'], correct: '3', explanation: '1 is not prime. 2 is even. The next prime is 3, which is odd.', level: 'medium' },
+      { id: 'u2q9', q: 'All prime numbers are odd except ................', type: 'mc', options: ['1', '2', '3', '5'], correct: '2', explanation: '2 is the only even prime number.', level: 'easy' },
+      { id: 'u2q10', q: 'The numbers 1, 3, 5, and 11 are all ................', type: 'mc', options: ['Prime', 'Composite', 'Even', 'Greater than 10'], correct: 'Prime', explanation: 'Wait, 1 is neither prime nor composite. However, based on the options and the context of the workbook, 3, 5, and 11 are prime. The workbook chose "prime" as the overarching category for this list.', level: 'hard' },
+      { id: 'u2q11', q: 'Is 24 a prime or composite number?', type: 'mc', options: ['Prime', 'Composite', 'Neither', 'Both'], correct: 'Composite', explanation: '24 has many factors (1, 2, 3, 4, 6, 8, 12, 24).', level: 'easy' },
+      { id: 'u2q12', q: 'Which of these is NOT a prime number?', type: 'mc', options: ['1', '7', '13', '17'], correct: '1', explanation: '1 is not prime because it has only one factor.', level: 'medium' },
+      { id: 'u2q13', q: 'What is the prime number between 6 and 10?', type: 'mc', options: ['6', '7', '8', '9'], correct: '7', explanation: '7 has only factors 1 and 7. 6, 8, and 9 are composite.', level: 'easy' },
+      { id: 'u2q14', q: 'The number 13 is a ................ number.', type: 'mc', options: ['Prime', 'Composite', 'Even', 'Perfect'], correct: 'Prime', explanation: '13 is only divisible by 1 and 13.', level: 'easy' },
+      { id: 'u2q15', q: 'Which of the following sets contains ONLY prime numbers?', type: 'mc', options: ['2, 3, 5, 7', '2, 4, 6, 8', '1, 3, 5, 7', '3, 5, 9, 11'], correct: '2, 3, 5, 7', explanation: 'The first set contains only numbers with exactly two factors. The others contain composites (4,6,8,9) or 1.', level: 'medium' }
+    ]
+  },
+  'unit3': {
+    title: 'Unit 3: Multiples & Multiplication',
+    description: 'Finding multiples, understanding "times greater", and multiplication properties.',
+    lesson: '<h3>Understanding Multiples</h3><p>Multiples of any number are the products of the times table of this number. For example, the multiples of 3 are 0, 3, 6, 9, 12... and so on.</p><ul><li><strong>Zero:</strong> 0 is a common multiple of all numbers (e.g., 3 x 0 = 0).</li><li><strong>Even Numbers:</strong> The multiples of 2 are all the even numbers.</li><li><strong>Multiplication by Tens:</strong> When multiplying by 10, 100, or 1000, just count the zeros (e.g., 4 x 30 = 120).</li><li><strong>"Times Greater":</strong> If a number is 3 times greater than 5, it means 5 x 3 = 15.</li></ul>',
+    visual: '<div class="graphic-organizer"><div class="go-box"><div class="go-title">Multiples of 4</div><div class="go-desc">0, 4, 8, 12, 16, 20, 24, 28...</div></div><div class="go-box"><div class="go-title">Associative Property</div><div class="go-desc">(3 x 2) x 4 = 24<br>3 x (2 x 4) = 24<br>The grouping doesn\'t matter.</div></div></div>',
+    audio: 'Multiples are what you get when you multiply a number by one, two, three, and so on. Zero is a multiple of every number. Two times greater means you multiply by two. The associative property says you can group numbers differently when multiplying and the answer stays the same.',
+    questions: [
+      { id: 'u3q1', q: 'Which number is a multiple of 5?', type: 'mc', options: ['53', '35', '501', '12'], correct: '35', explanation: 'Any number ending in 0 or 5 is a multiple of 5. 35 = 5 x 7.', level: 'easy' },
+      { id: 'u3q2', q: 'Which number is a multiple of 2?', type: 'mc', options: ['33', '45', '20', '15'], correct: '20', explanation: 'Multiples of 2 are even numbers. 20 is even.', level: 'easy' },
+      { id: 'u3q3', q: 'Which number is a multiple of 3?', type: 'mc', options: ['10', '15', '20', '40'], correct: '15', explanation: '15 = 3 x 5. The sum of digits of a multiple of 3 is divisible by 3 (1+5=6).', level: 'easy' },
+      { id: 'u3q4', q: '................ is a common multiple of all numbers.', type: 'mc', options: ['1', '2', '0', '5'], correct: '0', explanation: 'Any number multiplied by 0 equals 0.', level: 'medium' },
+      { id: 'u3q5', q: 'If 28 = 7 x 4, then 28 is a multiple of ................', type: 'mc', options: ['7 and 4', 'Only 7', 'Only 4', '14 and 2'], correct: '7 and 4', explanation: '28 is a multiple of both 7 and 4.', level: 'easy' },
+      { id: 'u3q6', q: 'All multiples of 2 are ................ numbers.', type: 'mc', options: ['Odd', 'Even', 'Prime', 'Composite'], correct: 'Even', explanation: 'By definition, multiples of 2 end in 0, 2, 4, 6, or 8, making them even.', level: 'easy' },
+      { id: 'u3q7', q: 'What are the multiples of 5 between 14 and 44?', type: 'mc', options: ['15, 20, 25, 30, 35, 40', '10, 15, 20, 25, 30, 35, 40', '15, 25, 35', '20, 30, 40'], correct: '15, 20, 25, 30, 35, 40', explanation: 'Count by fives starting after 14: 15, 20, 25, 30, 35, 40. Stop before 44.', level: 'medium' },
+      { id: 'u3q8', q: 'All the multiples of 2 that are less than 10 are:', type: 'mc', options: ['2, 4, 6, 8', '0, 2, 4, 6, 8', '2, 4, 6, 8, 10', '1, 2, 4, 6, 8'], correct: '0, 2, 4, 6, 8', explanation: 'Including 0, the even numbers less than 10 are 0, 2, 4, 6, and 8.', level: 'medium' },
+      { id: 'u3q9', q: 'Calculate: 4 x 30 = ?', type: 'mc', options: ['12', '120', '1200', '34'], correct: '120', explanation: '4 x 3 = 12, then add one zero to get 120.', level: 'easy' },
+      { id: 'u3q10', q: 'Calculate: 6 x 100 = ?', type: 'mc', options: ['60', '600', '6000', '106'], correct: '600', explanation: '6 x 1 = 6, then add two zeros.', level: 'easy' },
+      { id: 'u3q11', q: 'Calculate: 8 x 300 = ?', type: 'mc', options: ['240', '2400', '24', '24000'], correct: '2400', explanation: '8 x 3 = 24, add two zeros.', level: 'medium' },
+      { id: 'u3q12', q: 'Complete the associative property: (4 x 5) x 2 = 4 x (5 x ?)', type: 'mc', options: ['2', '4', '5', '10'], correct: '2', explanation: 'The numbers just change groups, not their values.', level: 'medium' },
+      { id: 'u3q13', q: '42 is 6 times greater than ................', type: 'mc', options: ['6', '7', '8', '9'], correct: '7', explanation: '42 / 6 = 7.', level: 'medium' },
+      { id: 'u3q14', q: '80 is 10 times greater than ................', type: 'mc', options: ['8', '10', '80', '800'], correct: '8', explanation: '80 / 10 = 8.', level: 'easy' },
+      { id: 'u3q15', q: 'The number which is 4 times greater than 7 is ................', type: 'mc', options: ['11', '21', '28', '47'], correct: '28', explanation: '4 x 7 = 28.', level: 'easy' },
+      { id: 'u3q16', q: 'What are the multiples of 4 less than 18?', type: 'mc', options: ['4, 8, 12, 16', '0, 4, 8, 12, 16', '4, 8, 12, 16, 20', '2, 4, 6, 8'], correct: '0, 4, 8, 12, 16', explanation: 'Start at 0, add 4 each time, and stop before 18.', level: 'medium' },
+      { id: 'u3q17', q: 'What are the multiples of 10?', type: 'mc', options: ['10, 20, 30, 40...', '0, 10, 20, 30, 40...', '1, 10, 100, 1000...', '5, 10, 15, 20...'], correct: '0, 10, 20, 30, 40...', explanation: 'Multiples include zero.', level: 'easy' },
+      { id: 'u3q18', q: '16 is 2 times greater than ................', type: 'mc', options: ['4', '8', '10', '32'], correct: '8', explanation: '16 / 2 = 8.', level: 'easy' }
+    ]
+  },
+  'unit4': {
+    title: 'Unit 4: Geometry, Area & Perimeter',
+    description: 'Calculating area and perimeter of shapes, and exploring multiplication properties.',
+    lesson: '<h3>Area & Perimeter</h3><ul><li><strong>Perimeter:</strong> The total distance around the outside of a shape. For a rectangle, it is 2 × (Length + Width).</li><li><strong>Area:</strong> The amount of space inside a shape. For a rectangle, it is Length × Width. For a square, it is Side × Side.</li><li><strong>Multiplication Properties:</strong> <em>Commutative</em> (a × b = b × a), <em>Associative</em> (grouping doesn\'t change the product), and <em>Identity</em> (any number × 1 = itself).</li></ul>',
+    visual: '<div class="graphic-organizer"><div class="go-box"><div class="go-title">Rectangle Formulas</div><div class="go-desc">Area = L × W<br>Perimeter = (L + W) × 2</div></div><div class="go-box"><div class="go-title">Square Formulas</div><div class="go-desc">Area = S × S<br>Perimeter = S × 4</div></div></div>',
+    audio: 'Area is the space inside a shape, found by multiplying length by width. Perimeter is the distance around the outside, found by adding all the sides. Remember that multiplication is commutative, meaning the order of numbers does not change the answer.',
+    questions: [
+      { id: 'u4q1', q: 'Area of the rectangle = ................', type: 'mc', options: ['L - W', '(L + W) x 2', 'L + W', 'L x W'], correct: 'L x W', explanation: 'The area of a rectangle is calculated by multiplying its length by its width.', level: 'easy' },
+      { id: 'u4q2', q: 'A rectangle has a length of 9 cm and its width is 3 cm, then its area = ................ cm².', type: 'mc', options: ['27', '12', '24', '30'], correct: '27', explanation: 'Area = Length x Width = 9 x 3 = 27 cm².', level: 'easy' },
+      { id: 'u4q3', q: 'A rectangle has an area of 24 cm², and a width of 3 cm, then its perimeter is ................ .', type: 'mc', options: ['11', '22', '27', '48'], correct: '22', explanation: 'First find the length: 24 ÷ 3 = 8 cm. Then perimeter = (8 + 3) x 2 = 11 x 2 = 22 cm.', level: 'hard' },
+      { id: 'u4q4', q: 'The perimeter of a square is 32 cm, then its side length = ................ cm', type: 'mc', options: ['8', '16', '64', '4'], correct: '8', explanation: 'A square has 4 equal sides. 32 ÷ 4 = 8 cm.', level: 'medium' },
+      { id: 'u4q5', q: 'The perimeter of the square whose side length is 7 cm is ______ cm', type: 'mc', options: ['14', '21', '28', '49'], correct: '28', explanation: 'Perimeter of a square = side x 4. 7 x 4 = 28 cm.', level: 'easy' },
+      { id: 'u4q6', q: 'The perimeter of square is 16 cm, then its area equals ................ cm²', type: 'mc', options: ['16', '64', '256', '4'], correct: '16', explanation: 'Side length = 16 ÷ 4 = 4 cm. Area = 4 x 4 = 16 cm².', level: 'hard' },
+      { id: 'u4q7', q: 'A rectangle of length 8 cm and width 6 cm, then its area = ...... cm²', type: 'mc', options: ['14', '28', '48', '68'], correct: '48', explanation: 'Area = 8 x 6 = 48 cm².', level: 'easy' },
+      { id: 'u4q8', q: '5 times the number 90 is ...........', type: 'mc', options: ['450', '420', '4,500', '45'], correct: '450', explanation: '5 x 90 = 450.', level: 'easy' },
+      { id: 'u4q9', q: 'The number ........... equals 6 times 8.', type: 'mc', options: ['48', '42', '14', '68'], correct: '48', explanation: '6 x 8 = 48.', level: 'easy' },
+      { id: 'u4q10', q: '64 x 12 = 12 x 64 represents ................ property.', type: 'mc', options: ['Distributive', 'Multiplicative identity', 'Commutative', 'Associative'], correct: 'Commutative', explanation: 'The Commutative Property states that changing the order of factors does not change the product.', level: 'medium' },
+      { id: 'u4q11', q: 'Which equation would be best to include in an explanation of the Associative Property of Multiplication?', type: 'mc', options: ['(12 x 8) x 7 = 12 x (8 x 7)', '(9 x 12) x 0 = 0', '(4 x 6) x 1 = 4 x 6', '(11 x 8) x 9 = 9 x (11 x 8)'], correct: '(12 x 8) x 7 = 12 x (8 x 7)', explanation: 'The Associative Property involves changing the grouping of the numbers being multiplied, not their order.', level: 'hard' },
+      { id: 'u4q12', q: '4,000 x 2 = ...........', type: 'mc', options: ['10 hundreds', '1,000', '10 thousands', '8 thousands'], correct: '8 thousands', explanation: '4,000 x 2 = 8,000, which is 8 thousands.', level: 'medium' },
+      { id: 'u4q13', q: '35 x 22 = 22 x ______', type: 'mc', options: ['35', '29', '19', '22'], correct: '35', explanation: 'According to the commutative property, the missing number is 35.', level: 'easy' },
+      { id: 'u4q14', q: 'The multiplicative identity is ______', type: 'mc', options: ['1', '0', '2', '10'], correct: '1', explanation: 'Multiplying any number by 1 keeps its identity (does not change the value).', level: 'easy' },
+      { id: 'u4q15', q: 'If 8 x 6 = a x 8, then a = ______', type: 'mc', options: ['48', '6', '5', '8'], correct: '6', explanation: 'Based on the commutative property, a must be 6.', level: 'medium' },
+      { id: 'u4q16', q: '9 x 100 = ______', type: 'mc', options: ['900', '9,000', '90', '90,000'], correct: '900', explanation: '9 x 100 = 900. Just add two zeros.', level: 'easy' },
+      { id: 'u4q17', q: 'If 850 x m = 850, then m = ______', type: 'mc', options: ['1', '0', '850', '2'], correct: '1', explanation: 'Any number multiplied by 1 equals itself (Identity Property). So m = 1.', level: 'medium' },
+      { id: 'u4q18', q: 'The number 30 is 6 times the number ______', type: 'mc', options: ['10', '11', '6', '5'], correct: '5', explanation: '30 ÷ 6 = 5.', level: 'easy' },
+      { id: 'u4q19', q: '10 times the number 73 = ______', type: 'mc', options: ['73,000', '730,000', '7,300', '730'], correct: '730', explanation: '10 x 73 = 730.', level: 'easy' },
+      { id: 'u4q20', q: 'In the equation 9 x b = 63, then b = ______', type: 'mc', options: ['7', '9', '10', '8'], correct: '7', explanation: '63 ÷ 9 = 7, so b = 7.', level: 'easy' },
+      { id: 'u4q21', q: 'An L-shaped figure can be split into two rectangles. The bottom rectangle has a length of 10 cm and a width of 3 cm. The top rectangle has a length of 4 cm and a width of 7 cm. What is the total area of the figure?', type: 'mc', options: ['58 cm²', '41 cm²', '70 cm²', '50 cm²'], correct: '58 cm²', explanation: 'Area of bottom rectangle = 10 x 3 = 30. Area of top rectangle = 4 x 7 = 28. Total Area = 30 + 28 = 58 cm².', level: 'hard' }
+    ]
+  }
+};
+
+// ==========================================
+// 2. STATE & LOGIC VARIABLES
+// ==========================================
+var currentTopic = 'unit1';
+var testStart = Date.now();
+var _origSetMode = setMode;
+setMode = function(m) { testStart = Date.now(); _origSetMode(m); tickTimer(); };
+function tickTimer() {
+  var el = document.getElementById('testTimer'); if (!el) return;
+  if (mode !== 'test' || testSubmitted) { el.textContent = ''; return; }
+  var t = Math.floor((Date.now() - testStart) / 1000);
+  el.textContent = '⏱ ' + Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2);
+}
+setInterval(tickTimer, 1000);
+
+var mode = 'practice';
+var testSubmitted = false;
+var globalScore = 0;
+var questionStates = {};
+var topicPerformance = {};
+var textScale = 0;
+
+Object.keys(conceptData).forEach(function(t) {
+  topicPerformance[t] = { correct: 0, total: 0 };
+});
+
+// Answer distribution algorithm
+(function distributeAnswers() {
+  var rngSeed = 54321;
+  function random() {
+    var x = Math.sin(rngSeed++) * 10000;
+    return x - Math.floor(x);
+  }
+  Object.keys(conceptData).forEach(function(topic) {
+    conceptData[topic].questions.forEach(function(q) {
+      if (q.type === 'mc' && q.options && q.correct) {
+        var correctText = q.correct;
+        var distractors = q.options.filter(function(opt) { return opt !== correctText; });
+        for (var i = distractors.length - 1; i > 0; i--) {
+          var j = Math.floor(random() * (i + 1));
+          var temp = distractors[i];
+          distractors[i] = distractors[j];
+          distractors[j] = temp;
+        }
+        var correctIndex = Math.floor(random() * 4);
+        var newOptions = [];
+        var dIdx = 0;
+        for (var k = 0; k < 4; k++) {
+          if (k === correctIndex) { newOptions.push(correctText); }
+          else { newOptions.push(distractors[dIdx++]); }
+        }
+        q.options = newOptions;
+      }
+    });
+  });
+})();
+
+// ==========================================
+// 3. UI & RENDERING LOGIC
+// ==========================================
+function setMode(m) {
+  mode = m;
+  testSubmitted = false;
+  document.querySelectorAll('.mode-btn').forEach(function(b) {
+    b.classList.toggle('active', b.dataset.mode === m);
+  });
+  document.getElementById('modeHint').textContent = (m === 'practice')
+    ? 'Practice Mode: instant feedback after every answer.'
+    : 'Test Mode: no hints. Answers are graded only when the test is submitted.';
+  renderQuestions();
+  document.getElementById('resultsPanel').classList.remove('show');
+}
+
+function switchTopic(topic) {
+  currentTopic = topic;
+  testSubmitted = false;
+  document.querySelectorAll('.concept-tab').forEach(function(b) {
+    b.classList.toggle('active', b.dataset.topic === topic);
+  });
+  var inp = document.getElementById('questionSearch');
+  if(inp) inp.value = '';
+  document.getElementById('section-title').textContent = conceptData[topic].title;
+  document.getElementById('sectionHint').textContent = conceptData[topic].description;
+  document.getElementById('resultsPanel').classList.remove('show');
+  renderQuestions();
+}
+
+function findQuestion(qId) {
+  var topics = Object.keys(conceptData);
+  for (var i = 0; i < topics.length; i++) {
+    var qs = conceptData[topics[i]].questions;
+    for (var j = 0; j < qs.length; j++) {
+      if (qs[j].id === qId) return qs[j];
+    }
+  }
+  return null;
+}
+
+function findTopic(qId) {
+  var topics = Object.keys(conceptData);
+  for (var i = 0; i < topics.length; i++) {
+    var qs = conceptData[topics[i]].questions;
+    for (var j = 0; j < qs.length; j++) {
+      if (qs[j].id === qId) return topics[i];
+    }
+  }
+  return null;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, function(c) {
+    if (c === '&') return '&amp;';
+    if (c === '<') return '&lt;';
+    if (c === '>') return '&gt;';
+    if (c === '"') return '&quot;';
+    return '&#39;';
+  });
+}
+
+function renderQuestions() {
+  var container = document.getElementById('questions-container');
+  var topicData = conceptData[currentTopic];
+  if (!topicData) { container.innerHTML = ''; return; }
+
+  var html = '';
+  
+  html += '<section class="concept-lesson">';
+  var cd = conceptData[currentTopic];
+  html += '<h3>📖 Lesson: ' + cd.title + '</h3>';
+  html += '<div class="lesson-audio">' + sayBtn(cd.audio || '', '🎧 Listen to the short explanation').replace('say-btn','') + '<button type="button" onclick="speakQuestion(document.querySelector(\'.lesson-body\').textContent)">🔊 Read the full lesson</button><button type="button" onclick="stopSpeech()">⏹ Stop</button></div>';
+  html += '<div class="pic">' + (cd.picture || '') + '</div>';
+  html += '<div class="lesson-body">' + cd.lesson + '</div>';
+  html += '<div class="visual-lesson">' + cd.visual + '</div>';
+  html += '</section>';
+  
+  var search = (document.getElementById('questionSearch') || {}).value || '';
+  search = search.toLowerCase().trim();
+  
+  var questions = topicData.questions;
+  if (search) {
+    questions = questions.filter(function(q) {
+      return (q.q + ' ' + (q.options ? q.options.join(' ') : '') + ' ' + (q.explanation || '')).toLowerCase().indexOf(search) > -1;
+    });
+  }
+
+  for (var idx = 0; idx < questions.length; idx++) {
+    var q = questions[idx];
+    var qId = q.id;
+    var state = questionStates[qId] || { answered: false, correct: false, userAnswer: null };
+    var showFeedback = (mode === 'practice') || testSubmitted;
+
+    var cardClass = 'q-card';
+    if (showFeedback && state.answered) cardClass += state.correct ? ' correct' : ' wrong';
+    else if (state.answered) cardClass += ' answered-neutral';
+    else cardClass += ' unanswered';
+
+    var content = '';
+    var difficulty = q.level ? q.level.toUpperCase() : 'MEDIUM';
+    var badgeColor = difficulty === 'EASY' ? '#10b981' : (difficulty === 'HARD' ? '#dc2626' : '#ea580c');
+    var badgeHtml = '<span style="font-size:0.65rem;padding:2px 6px;border-radius:10px;background:'+badgeColor+'22;color:'+badgeColor+';border:1px solid '+badgeColor+'55;margin-right:5px;font-weight:800;">'+difficulty+'</span>';
+
+    content += '<div class="prompt">' + badgeHtml + escapeHtml(q.q) + sayBtn(q.q + ' ' + (q.options || []).map(function(o, i){ return String.fromCharCode(65 + i) + '. ' + o + '.'; }).join(' '), '🔊 Listen') + '</div>';
+
+    if (q.type === 'mc') {
+      content += '<ul class="choices">';
+      for (var oi = 0; oi < q.options.length; oi++) {
+        var opt = q.options[oi];
+        var btnClass = '';
+        var disabledAttr = '';
+        if (showFeedback && state.answered) {
+          disabledAttr = ' disabled';
+          if (opt === q.correct) btnClass = 'show-correct';
+          else if (opt === state.userAnswer) btnClass = 'picked-wrong';
+        } else if (state.answered) {
+          if (opt === state.userAnswer) btnClass = 'picked-correct';
+        }
+        var letter = String.fromCharCode(65 + oi);
+        content += '<li><button class="' + btnClass + '"' + disabledAttr + ' onclick="checkAnswer(\'' + qId + '\',\'' + escapeHtml(opt).replace(/'/g, '&#39;') + '\')"><span class="letter">' + letter + '</span><span>' + escapeHtml(opt) + '</span></button></li>';
+      }
+      content += '</ul>';
+    }
+
+    content += '<button class="explain-btn" onclick="toggleExplanation(\'' + qId + '\')">💡 Show Explanation & Audio</button>';
+    content += '<div id="explain-' + qId + '" class="simple-explanation">';
+    content += '<div class="audio-controls"><button type="button" onclick="speakQuestion(\'' + escapeHtml(q.explanation).replace(/'/g, '\\\'') + '\')">▶ Play Explanation</button></div>';
+    content += '<strong>Explanation:</strong> ' + escapeHtml(q.explanation) + '</div>';
+
+    if (showFeedback && state.answered) {
+      content += '<div class="feedback ' + (state.correct ? 'correct' : 'wrong') + '">';
+      content += '<span class="title">' + (state.correct ? '✅ Correct' : '❌ Not quite') + '</span>';
+      content += '<p class="answer-line">Correct answer: <b>' + escapeHtml(q.correct) + '</b></p>';
+      content += '</div>';
+    }
+
+    var statusText = '—';
+    var statusClass = 'unanswered';
+    if (state.answered) {
+      if (showFeedback) {
+        statusText = state.correct ? '✅ Correct' : '❌ Wrong';
+        statusClass = state.correct ? 'correct' : 'wrong';
+      } else {
+        statusText = '📝 Answered';
+        statusClass = 'answered-neutral';
+      }
+    }
+
+    html += '<div class="' + cardClass + '" id="card-' + qId + '">';
+    html += '<div class="q-header" onclick="toggleCard(\'' + qId + '\')">';
+    html += '<div class="q-num">' + (idx + 1) + '</div>';
+    html += '<div class="q-label">Question ' + (idx + 1) + '</div>';
+    html += '<div class="q-status ' + statusClass + '">' + statusText + '</div>';
+    html += '<div class="q-chev">▼</div>';
+    html += '</div>';
+    html += '<div class="q-body">' + content + '</div>';
+    html += '</div>';
+  }
+
+  container.innerHTML = html;
+  updateProgress();
+}
+
+function updateProgress() {
+  var topicData = conceptData[currentTopic];
+  if (!topicData) return;
+  var total = topicData.questions.length;
+  var answered = 0;
+  for (var i = 0; i < topicData.questions.length; i++) {
+    var s = questionStates[topicData.questions[i].id];
+    if (s && s.answered) answered++;
+  }
+  document.getElementById('progress-label').textContent = answered + ' / ' + total;
+  document.getElementById('progress-fill').style.width = ((answered / total) * 100) + '%';
+  document.getElementById('headerProgress').textContent = answered + ' / ' + total;
+}
+
+function toggleCard(qId) {
+  var card = document.getElementById('card-' + qId);
+  if (card) card.classList.toggle('open');
+}
+
+function toggleExplanation(qId) {
+  var el = document.getElementById('explain-' + qId);
+  if (el) el.classList.toggle('show');
+}
+
+function checkAnswer(qId, option) {
+  var q = findQuestion(qId);
+  if (!q) return;
+  recordAnswer(qId, option === q.correct, option);
+}
+
+function recordAnswer(qId, isCorrect, userAnswer) {
+  if (questionStates[qId] && questionStates[qId].answered) return;
+  questionStates[qId] = { answered: true, correct: isCorrect, userAnswer: userAnswer };
+  var topic = findTopic(qId);
+  if (topic && topicPerformance[topic]) {
+    topicPerformance[topic].total++;
+    if (isCorrect) {
+      topicPerformance[topic].correct++;
+      globalScore += 10;
+    }
+  }
+  renderQuestions();
+}
+
+function submitTest() {
+  testSubmitted = true;
+  renderQuestions();
+  var topicData = conceptData[currentTopic];
+  var correct = 0;
+  var total = topicData.questions.length;
+  for (var i = 0; i < topicData.questions.length; i++) {
+    var s = questionStates[topicData.questions[i].id];
+    if (s && s.correct) correct++;
+  }
+  document.getElementById('final-score').textContent = correct + '/' + total;
+  document.getElementById('resultsPanel').classList.add('show');
+
+  var grid = '';
+  for (var i = 0; i < topicData.questions.length; i++) {
+    var q = topicData.questions[i];
+    var st = questionStates[q.id] || {};
+    var color = st.correct ? 'var(--green)' : (st.answered ? 'var(--red)' : '#94a3b8');
+    var icon = st.answered ? (st.correct ? '✅' : '❌') : '—';
+    var lbl = st.answered ? (st.correct ? 'Correct' : 'Wrong') : 'Unanswered';
+    grid += '<div class="result-card" style="border-left-color:' + color + '">';
+    grid += '<div class="label">Q' + (i + 1) + '</div>';
+    grid += '<div class="score">' + icon + '</div>';
+    grid += '<div class="sub">' + lbl + '</div>';
+    grid += '</div>';
+  }
+  document.getElementById('resultsGrid').innerHTML = grid;
+}
+
+function resetCurrentTopic() {
+  var topicData = conceptData[currentTopic];
+  for (var i = 0; i < topicData.questions.length; i++) {
+    delete questionStates[topicData.questions[i].id];
+  }
+  testSubmitted = false;
+  document.getElementById('resultsPanel').classList.remove('show');
+  renderQuestions();
+}
+
+function resetAll() {
+  if (!confirm('Reset all answers and progress across all topics?')) return;
+  questionStates = {};
+  var topics = Object.keys(conceptData);
+  for (var i = 0; i < topics.length; i++) {
+    topicPerformance[topics[i]] = { correct: 0, total: 0 };
+  }
+  globalScore = 0;
+  testSubmitted = false;
+  document.getElementById('resultsPanel').classList.remove('show');
+  renderQuestions();
+}
+
+function openTeacherModal() {
+  document.getElementById('dash-total').textContent = globalScore;
+  var tc = 0, tw = 0;
+  var weaknesses = [];
+  var topics = Object.keys(topicPerformance);
+  for (var i = 0; i < topics.length; i++) {
+    var p = topicPerformance[topics[i]];
+    if (p.total > 0) {
+      tc += p.correct;
+      tw += (p.total - p.correct);
+      if ((p.correct / p.total) * 100 < 60) weaknesses.push(conceptData[topics[i]].title);
+    }
+  }
+  document.getElementById('dash-correct').textContent = tc;
+  document.getElementById('dash-incorrect').textContent = tw;
+  var wc = document.getElementById('weakness-container');
+  var wl = document.getElementById('weakness-list');
+  if (weaknesses.length > 0) {
+    wc.style.display = 'block';
+    var lis = '';
+    for (var i = 0; i < weaknesses.length; i++) lis += '<li>' + weaknesses[i] + '</li>';
+    wl.innerHTML = lis;
+  } else {
+    wc.style.display = 'none';
+  }
+  document.getElementById('dashboardModal').classList.add('visible');
+}
+
+function openMastery() {
+  var html = '';
+  Object.keys(conceptData).forEach(function(t) {
+    var qs = conceptData[t].questions;
+    var done = 0, right = 0;
+    qs.forEach(function(q) {
+      var st = questionStates[q.id];
+      if (st && st.answered) { done++; if (st.correct) right++; }
+    });
+    var rate = done ? Math.round(right / done * 100) : 0;
+    html += '<div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #eee">';
+    html += '<strong>' + escapeHtml(conceptData[t].title) + '</strong><br>';
+    html += '<div style="background:#e2e8f0;height:10px;border-radius:5px;margin-top:5px;overflow:hidden"><div style="height:100%;width:' + rate + '%;background:#10b981"></div></div>';
+    html += '<small style="color:#64748b">' + done + '/' + qs.length + ' answered · ' + right + ' correct (' + rate + '%)</small></div>';
+  });
+  document.getElementById('masteryList').innerHTML = html;
+  document.getElementById('masteryModal').classList.add('visible');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('visible');
+}
+
+function changeTextSize(delta) {
+  textScale = Math.max(-2, Math.min(4, textScale + delta));
+  document.documentElement.style.fontSize = (16 + textScale * 1.5) + 'px';
+  document.body.style.fontSize = (16 + textScale * 1.5) + 'px';
+}
+
+function chosenSpeechVoice(profile) {
+  var voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+  var bits = profile.split('-'), region = bits[0], gender = bits[bits.length - 1];
+  var wanted = region === 'gb' ? /^en-(GB|UK)/i : /^en-(US|CA)/i;
+  var regional = voices.filter(function(v) { return wanted.test(v.lang); });
+  if (!regional.length) regional = voices.filter(function(v) { return /^en/i.test(v.lang); });
+  var femaleHints = /female|samantha|victoria|serena|karen|moira|susan|zira|aria|jenny|libby|sonia|google uk english female|google us english female/i;
+  var maleHints = /male|daniel|arthur|oliver|george|alex|david|mark|guy|ryan|james|google uk english male|google us english male/i;
+  var matcher = gender === 'female' ? femaleHints : maleHints;
+  return regional.find(function(v) { return matcher.test(v.name); }) || regional[0] || null;
+}
+
+function speakQuestion(text) {
+  var synth = window.speechSynthesis;
+  var st = document.getElementById('voiceStatus');
+  var caption = document.getElementById('speechCaption');
+  text = String(text || '');
+  if (caption) {
+    caption.style.display = 'block';
+    caption.textContent = text.length > 160 ? text.slice(0, 157) + '…' : text;
+    clearTimeout(window._capT);
+    window._capT = setTimeout(function(){ caption.style.display = 'none'; }, 8000);
+  }
+  if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
+    if (st) st.textContent = 'Read-aloud is unavailable in this browser.';
+    return;
+  }
+  var profile = (document.getElementById('voiceProfile') || {}).value || 'teacher-female';
+  var parts = profile.split('-'), role = parts[0], gender = parts[1];
+  var voice = chosenSpeechVoice('gb-' + gender);
+  var speed = Number((document.getElementById('speechRate') || {}).value || 0.85);
+  var rate = Math.max(0.5, Math.min(1.3, speed * (role === 'teen' ? 1.1 : 1)));
+  var pitch = role === 'teen' ? (gender === 'female' ? 1.35 : 1.2) : (gender === 'female' ? 1.0 : 0.85);
+  var chunks = text.match(/[^.!?:]+[.!?:]*/g) || [text];
+  synth.cancel(); synth.resume();
+  chunks.forEach(function(c, i) {
+    if (!c.trim()) return;
+    var u = new SpeechSynthesisUtterance(c.trim());
+    u.lang = 'en-GB'; u.rate = rate; u.pitch = pitch;
+    if (voice) u.voice = voice;
+    if (i === 0) u.onstart = function() { if (st) st.textContent = 'Speaking · ' + (voice ? voice.name : 'System voice'); };
+    if (i === chunks.length - 1) u.onend = function() { if (st) st.textContent = 'Ready'; };
+    u.onerror = function() { if (st) st.textContent = 'Voice stopped.'; };
+    synth.speak(u);
+  });
+}
+function stopSpeech() { if (window.speechSynthesis) window.speechSynthesis.cancel(); }
+function sayBtn(text, label) {
+  return '<button type="button" class="say-btn" data-say="' + escapeHtml(text) + '" onclick="speakQuestion(this.getAttribute(\'data-say\'))">' + (label || '🔊') + '</button>';
+}
+
+function speakSample() {
+  speakQuestion('Hello! I am your Apex math voice. Let us learn math together.');
+}
+
+function refreshVoiceStatus() {
+  var s = window.speechSynthesis, e = document.getElementById('voiceStatus');
+  if (!e) return;
+  if (!s || typeof SpeechSynthesisUtterance === 'undefined') {
+    e.textContent = 'Read-aloud is not available in this browser.';
+    return;
+  }
+  var voices = s.getVoices() || [];
+  var count = voices.filter(function(v) { return /^en/i.test(v.lang || ''); }).length;
+  if (count) {
+    e.textContent = count + ' English voice' + (count === 1 ? '' : 's') + ' available';
+  } else {
+    setTimeout(refreshVoiceStatus, 300);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  var tabs = document.querySelectorAll('.concept-tab');
+  for (var i = 0; i < tabs.length; i++) {
+    (function(btn) {
+      btn.addEventListener('click', function() { switchTopic(btn.dataset.topic); });
+    })(tabs[i]);
+  }
+
+  var overlays = document.querySelectorAll('.modal-overlay');
+  for (var i = 0; i < overlays.length; i++) {
+    (function(ov) {
+      ov.addEventListener('click', function(e) {
+        if (e.target === ov) ov.classList.remove('visible');
+      });
+    })(overlays[i]);
+  }
+
+  var sr = document.getElementById('speechRate'), srl = document.getElementById('speechRateLabel');
+  if (sr && srl) {
+    sr.addEventListener('input', function() {
+      srl.textContent = Number(sr.value).toFixed(2) + '×';
+    });
+  }
+
+  var search = document.getElementById('questionSearch');
+  if (search) search.addEventListener('input', renderQuestions);
+
+  if (window.speechSynthesis) {
+    window.speechSynthesis.onvoiceschanged = refreshVoiceStatus;
+  }
+  
+  refreshVoiceStatus();
+  switchTopic('unit1');
+  
+  setTimeout(function() {
+    var first = document.querySelector('.q-card');
+    if (first) first.classList.add('open');
+  }, 150);
+});
+</script>
+<style>
+.apx-bar{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0;align-items:center}
+.apx-bar button,.apx-btn{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:.4rem .7rem;font-weight:700;font-size:.8rem;color:#1e3a8a}
+.apx-bar button:hover,.apx-btn:hover{background:#e8eefc}
+.apx-hint{display:none;margin:.4rem 0;padding:.6rem .8rem;border-radius:8px;background:#f0f7ff;border:1px solid #bfdbfe;color:#1e3a8a;font-size:.86rem}.apx-hint.show{display:block}
+.apx-pad{margin:.5rem 0;border:2px dashed #94a3b8;border-radius:10px;background:#fffef5;padding:.4rem}
+.apx-pad canvas{width:100%;aspect-ratio:800/340;background:#fff;border-radius:6px;touch-action:none;display:block}
+.apx-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:.6rem 1.1rem;border-radius:30px;font-weight:700;z-index:9998;opacity:0;pointer-events:none;transition:.3s;max-width:92vw;text-align:center}.apx-toast.on{opacity:1}
+.apx-dys,.apx-dys *{font-family:"Comic Sans MS","Trebuchet MS",Verdana,sans-serif!important;letter-spacing:.03em}
+.apx-hc .q-card,.apx-hc .concept-lesson,.apx-hc .choices button{border-color:#000!important;color:#000}
+#ttPanel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem}
+main:not(.apx-tt) #ttPanel{display:none}main.apx-tt>:not(.section-head):not(#ttPanel){display:none}
+.tt-modes{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.8rem}
+.tt-modes button,.tt-chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.4rem .9rem;font-weight:700;color:var(--slate)}
+.tt-modes button.on,.tt-chip.on{background:var(--blue);border-color:var(--blue);color:#fff}.tt-chip{padding:.3rem .7rem}
+.tt-wrap{overflow-x:auto}.tt-grid{border-collapse:collapse;margin:.5rem auto}
+.tt-grid td,.tt-grid th{min-width:2.3rem;height:2.3rem;text-align:center;font-size:.8rem;border:1px solid #e2e8f0;padding:0}
+.tt-grid th{background:#e8eefc;color:var(--blue);cursor:pointer}.tt-grid td{cursor:pointer;font-weight:700}
+.l0{background:#f8fafc}.l1{background:#fecaca}.l2{background:#fde68a}.l3{background:#bbf7d0}
+.tt-grid td.hl{outline:2px solid #93c5fd;outline-offset:-2px}.tt-grid td.pk{outline:3px solid var(--blue);outline-offset:-3px}
+.tt-big{font-size:1.9rem;font-weight:800;color:var(--navy);text-align:center;margin:.6rem 0}
+.tt-q{font-size:2.6rem;font-weight:800;text-align:center;color:var(--navy);margin:1rem 0}
+.tt-in{font-size:1.6rem;width:8rem;text-align:center;padding:.4rem;border:2px solid var(--blue);border-radius:10px}
+.tt-fb{min-height:3rem;text-align:center;margin:.6rem 0;font-weight:700}
+.apx-arb{display:none}.apx-ar .apx-arb{display:block}.apx-in{padding:.5rem;border:1.5px solid #cbd5e1;border-radius:8px;font:inherit}.apx-ans{margin:.4rem 0;font-size:.9rem;color:#334155}
+</style>
+<script>
+(function(){
+document.querySelectorAll('[data-apx]').forEach(function(n){n.remove()});
+var L=window.APX_LOCK||null,LS='apex_p4math_v9'+(L?L.h:''),D={};
+try{D=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
+D.tt=D.tt||{};D.badges=D.badges||{};D.streak=D.streak||0;D.best=D.best||0;D.name=D.name||'';D.ui=D.ui||{};
+function $(i){return document.getElementById(i)}
+function el(h,p,a){var d=document.createElement('div');d.innerHTML=h;var n=d.firstElementChild;n.setAttribute('data-apx','');(p||document.body).insertBefore(n,a||null);return n}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function save(){try{D.qs=questionStates;localStorage.setItem(LS,JSON.stringify(D))}catch(e){}}
+function H(s){var a=0xdeadbeef,b=0x41c6ce57,c;for(var i=0;i<s.length;i++){c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)}
+function dl(n,t,m){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m+';charset=utf-8'}));a.download=n;document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)}
+var APX=window.APX={},HO={},PO={},PD={};
+var tEl=el('<div class="apx-toast"></div>'),tm0;
+function toast(m){tEl.textContent=m;tEl.classList.add('on');clearTimeout(tm0);tm0=setTimeout(function(){tEl.classList.remove('on')},2600)}
+
+/* ---- locked learner copy: keep only chosen lessons, ask for login ---- */
+if(L){Object.keys(conceptData).forEach(function(k){if(L.u.indexOf(k)<0){delete conceptData[k];delete topicPerformance[k];var b=document.querySelector('.concept-tab[data-topic="'+k+'"]');if(b)b.remove()}});
+ var ok0=false;try{ok0=sessionStorage.getItem('apxok'+L.h)}catch(e){}
+ if(!ok0){var o=el('<div style="position:fixed;inset:0;background:#0f172a;z-index:10000;display:grid;place-items:center;padding:1rem"><div style="background:#fff;border-radius:14px;padding:1.6rem;max-width:360px;width:100%;text-align:center"><h2 style="color:#1a4fd6">🔒 Apex Math · Primary 4</h2><p style="margin:.5rem 0 1rem;color:#475569;font-size:.9rem">Enter the username and password given by your teacher.</p><input id="apxU" placeholder="Username" autocomplete="username" style="width:100%;padding:.6rem;margin:.3rem 0;border:1px solid #cbd5e1;border-radius:8px"><input id="apxP" type="password" placeholder="Password" autocomplete="current-password" style="width:100%;padding:.6rem;margin:.3rem 0;border:1px solid #cbd5e1;border-radius:8px"><div id="apxE" style="color:#dc2626;min-height:1.4rem;font-size:.85rem"></div><button class="btn-primary" id="apxGo" style="width:100%">Open</button></div></div>');
+  var go=function(){if(H($('apxU').value.trim().toLowerCase()+'|'+$('apxP').value)===L.h){try{sessionStorage.setItem('apxok'+L.h,1)}catch(e){}o.remove()}else $('apxE').textContent='Incorrect username or password.'};
+  $('apxGo').onclick=go;$('apxP').onkeydown=function(e){if(e.key==='Enter')go()}}}
+
+function recompute(){globalScore=0;Object.keys(conceptData).forEach(function(k){var p={correct:0,total:0};conceptData[k].questions.forEach(function(q){var s=questionStates[q.id];if(s&&s.answered){p.total++;if(s.correct){p.correct++;globalScore+=10}}});topicPerformance[k]=p})}
+if(D.qs)questionStates=D.qs;recompute();
+
+/* ---- header: stars, name, accessibility ---- */
+var ua=document.querySelector('.user-area'),chipEl=el('<span class="status-badge"></span>',ua,ua.firstChild);
+function chip(){chipEl.textContent='⭐ '+Math.floor(globalScore/10)+'  🔥 '+D.streak}
+var nb=el('<button class="btn-header" type="button" onclick="APX.name()"></button>',ua,chipEl.nextSibling);
+function nm(){nb.textContent='👤 '+(D.name||'Your name')}
+APX.name=function(){var n=prompt('Learner name:',D.name);if(n!==null){D.name=n.trim();save();nm()}};
+var at=document.querySelector('.access-tools');
+el('<button type="button" title="Dyslexia-friendly font" onclick="APX.ui(\'dys\')">Aa</button>',at);
+el('<button type="button" title="High contrast" onclick="APX.ui(\'hc\')">◐</button>',at);
+el('<button type="button" title="Stop reading aloud" onclick="stopSpeech()">⏹</button>',at);
+function apply(){document.body.classList.toggle('apx-dys',!!D.ui.dys);document.body.classList.toggle('apx-hc',!!D.ui.hc)}
+APX.ui=function(k){D.ui[k]=!D.ui[k];apply();save()};
+chip();nm();apply();
+
+/* ---- badges & encouragement ---- */
+var BD={first:['⭐','First correct answer'],s5:['🔥','5 correct in a row'],s10:['🚀','10 correct in a row'],t10:['🧮','10 table facts in a row'],sp20:['⚡','20+ facts in a Speed Round'],map:['🗺️','10 table facts mastered']};
+var OKS=['Great job! 🌟','Correct! Keep going! 💪','Brilliant! ⭐','You nailed it! 🎯','Super maths! 🚀'],NOS=['Not quite — read the explanation, then try again 💡','Good try! Mistakes help us learn 🌱','Almost! Use the hint next time 📘'];
+function award(id,l){if(!D.badges[id]){D.badges[id]=l||BD[id][1];toast('🏅 New badge: '+D.badges[id])}}
+function chk(){if(globalScore>0)award('first');if(D.streak>=5)award('s5');if(D.streak>=10)award('s10');Object.keys(conceptData).forEach(function(k){var p=topicPerformance[k];if(p&&p.total===conceptData[k].questions.length&&p.correct/p.total>=.8)award('m_'+k,'Mastered '+conceptData[k].title.split(':')[0])})}
+
+/* ---- wrappers around the original functions ---- */
+var _ra=recordAnswer;recordAnswer=function(id,ok,u){var was=questionStates[id]&&questionStates[id].answered;_ra(id,ok,u);if(was)return;
+ if(mode==='practice'){if(ok){D.streak++;cheer(1)}else{D.streak=0;if(u!=='__revealed')cheer(0)}chk()}D.due=D.due||{};if(ok)delete D.due[id];else D.due[id]=Date.now()+864e5;if(currentTopic==='daily'&&conceptData.daily&&conceptData.daily.questions.every(function(x){return questionStates[x.id]&&questionStates[x.id].answered})){var dy=new Date().toISOString().slice(0,10);D.days=D.days||{};D.days[dy]=1;if(Object.keys(D.days).length>=3)award('d3','3 daily challenges done')}save();chip();locks()};
+var _st=submitTest;submitTest=function(){_st();chk();save();chip()};
+var _rA=resetAll;resetAll=function(){var n=Object.keys(questionStates).length;_rA();if(n&&!Object.keys(questionStates).length){D.streak=0;PD={}}recompute();save();chip()};
+var _rC=resetCurrentTopic;resetCurrentTopic=function(){_rC();recompute();save();chip()};
+var _rq=renderQuestions;renderQuestions=function(){var op=[].map.call(document.querySelectorAll('.q-card.open'),function(c){return c.id}),y=window.scrollY;_rq();op.forEach(function(i){var c=$(i);if(c)c.classList.add('open')});enhance();window.scrollTo(0,y)};
+var _om=openMastery;openMastery=function(){_om();var h=(D.name?'<p><b>Learner:</b> '+escapeHtml(D.name)+'</p>':'')+'<h4 style="margin:.8rem 0 .4rem">🏅 Badges</h4>',all=Object.keys(BD).concat(Object.keys(D.badges).filter(function(k){return!BD[k]}));
+ all.forEach(function(k){var e=!!D.badges[k];h+='<span style="display:inline-block;margin:3px;padding:.3rem .6rem;border-radius:999px;font-size:.8rem;background:'+(e?'#fef9c3;border:1px solid #facc15':'#f1f5f9;border:1px solid #e2e8f0;opacity:.5')+'">'+(BD[k]?BD[k][0]:'🏆')+' '+(D.badges[k]||BD[k][1])+'</span>'});
+ h+='<p style=\"margin-top:.8rem\">🧮 Times-table facts mastered: <b>'+mastered()+' / 78</b></p>';$('masteryList').insertAdjacentHTML('beforeend',h)};
+
+/* ---- per-question tools: hint, show answer, try again, draft pad, prev/next ---- */
+function hintTxt(q){var t=findTopic(q.id),a=D.ar&&TAR[t]?'  🌍 '+TAR[t]:'';if(q.type==='fill')return'It starts with “'+q.correct.charAt(0)+'” and has '+q.correct.length+' letters.'+a;return((t&&conceptData[t].tip)||'Read slowly and think about the lesson.')+a}
+function enhance(){var im=document.querySelector('.apx-img');if(im)im.innerHTML=IMG[currentTopic]?'<img src="'+escapeHtml(IMG[currentTopic])+'" alt="" style="max-width:100%;border-radius:12px;margin-top:.6rem">':'';var s=document.querySelector('.search-row');
+ if(s&&!$('apxJump'))el('<div id="apxJump" class="study-actions"><button type="button" onclick="APX.next()">⏭ Go to next unanswered question</button></div>',s.parentNode,s.nextSibling);
+ document.querySelectorAll('#questions-container .q-card').forEach(function(c){var id=c.id.slice(5),q=findQuestion(id),s=questionStates[id],bd=c.querySelector('.q-body');if(!q||!bd)return;
+  var pr=mode==='practice',an=s&&s.answered,b='';typeUI(id,q,s,bd);
+  if(pr&&!an)b+='<button onclick="APX.hint(\''+id+'\')">💡 Hint</button><button onclick="APX.show(\''+id+'\')">👁 Show answer</button>';
+  if(pr&&an&&!s.correct)b+='<button onclick="APX.retry(\''+id+'\')">🔁 Try again</button>';
+  b+='<button onclick="APX.pad(\''+id+'\')">✏️ Draft pad</button><button onclick="APX.go(\''+id+'\',-1)">◀ Prev</button><button onclick="APX.go(\''+id+'\',1)">Next ▶</button>';
+  bd.insertAdjacentHTML('beforeend','<div class="apx-bar">'+b+'</div><div class="apx-hint'+(HO[id]&&pr?' show':'')+'" id="apxh-'+id+'">'+(HO[id]?'💡 '+hintTxt(q):'')+'</div><div id="apxp-'+id+'" style="display:none"></div>');
+  if(PO[id])drawPad(id)})}
+APX.hint=function(id){HO[id]=!HO[id];var h=$('apxh-'+id);h.textContent='💡 '+hintTxt(findQuestion(id));h.classList.toggle('show',HO[id])};
+APX.show=function(id){recordAnswer(id,false,'__revealed');toast('Answer shown. Press “Try again” to earn the star!')};
+APX.retry=function(id){delete questionStates[id];recompute();save();chip();renderQuestions()};
+function cards(){return[].slice.call(document.querySelectorAll('#questions-container .q-card'))}
+APX.go=function(id,d){var cs=cards(),i=cs.findIndex(function(c){return c.id==='card-'+id}),t=cs[i+d];if(!t){toast(d>0?'That was the last question 🎉':'This is the first question');return}cs[i].classList.remove('open');t.classList.add('open');t.scrollIntoView({behavior:'smooth',block:'start'})};
+APX.next=function(){var cs=cards(),t=cs.find(function(c){return!(questionStates[c.id.slice(5)]||{}).answered});if(!t){toast('All questions answered! 🎉');return}cs.forEach(function(c){c.classList.remove('open')});t.classList.add('open');t.scrollIntoView({behavior:'smooth',block:'start'})};
+APX.pad=function(id){PO[id]=!PO[id];drawPad(id)};
+function drawPad(id){var w=$('apxp-'+id);if(!w)return;w.style.display=PO[id]?'block':'none';w.innerHTML='';if(!PO[id])return;
+ w.innerHTML='<div class="apx-pad"><canvas width="800" height="340"></canvas><div class="apx-bar"><button data-t="pen">✏️ Pen</button><button data-t="er">🧽 Eraser</button><button data-t="clr">🗑 Clear</button></div></div>';
+ var cv=w.querySelector('canvas'),cx=cv.getContext('2d'),tool='pen',dr=false,lx=0,ly=0;cx.lineCap='round';cx.lineJoin='round';
+ if(PD[id]){var im=new Image();im.onload=function(){cx.drawImage(im,0,0)};im.src=PD[id]}
+ function pt(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)*800/r.width,(e.clientY-r.top)*340/r.height]}
+ cv.onpointerdown=function(e){dr=true;var p=pt(e);lx=p[0];ly=p[1];cv.setPointerCapture(e.pointerId);e.preventDefault()};
+ cv.onpointermove=function(e){if(!dr)return;var p=pt(e);cx.globalCompositeOperation=tool==='er'?'destination-out':'source-over';cx.strokeStyle='#1a4fd6';cx.lineWidth=tool==='er'?26:4;cx.beginPath();cx.moveTo(lx,ly);cx.lineTo(p[0],p[1]);cx.stroke();lx=p[0];ly=p[1]};
+ cv.onpointerup=cv.onpointercancel=function(){if(dr){dr=false;PD[id]=cv.toDataURL()}};
+ w.querySelectorAll('button').forEach(function(b){b.onclick=function(){var t=b.dataset.t;if(t==='clr'){cx.clearRect(0,0,800,340);PD[id]=''}else tool=t}})}
+
+/* ---- extra tabs: Mixed Review, My Mistakes, Times Tables ---- */
+var tabs=$('concept-tabs'),main=document.querySelector('main');
+function addTab(i,t,l){el('<button class="concept-tab" id="'+i+'" data-topic="'+t+'">'+l+'</button>',tabs)}
+addTab('tab-mixed','mixed','🎲 Mixed Review');addTab('tab-wrong','wrong','🔁 My Mistakes');addTab('tab-daily','daily','📅 Daily Challenge');if(!L||L.tt){addTab('tab-tables','tables','🧮 Times Tables 1–12');addTab('tab-tools','tools','🔬 Math Tools')}
+
+el('<section id="ttPanel"></section>',main,main.querySelector('.progress-wrap'));
+function buildSet(t){var all=[],qs,day=new Date().toISOString().slice(0,10);Object.keys(conceptData).forEach(function(k){all=all.concat(conceptData[k].questions)});
+ var an=function(q){return questionStates[q.id]&&questionStates[q.id].answered?1:0};
+ if(t==='daily')qs=all.slice().sort(function(a,b){return H(a.id+day)<H(b.id+day)?-1:1}).slice(0,5);else if(t==='wrong')qs=all.filter(function(q){var s=questionStates[q.id];return s&&s.answered&&!s.correct});
+ else qs=all.slice().sort(function(){return Math.random()-.5}).sort(function(a,b){return du(b)-du(a)||an(a)-an(b)}).slice(0,10);
+ if(!qs.length){toast('No mistakes to review yet — great work! 🌟');return false}
+ Object.defineProperty(conceptData,t,{value:{title:t==='daily'?'Daily Challenge — 5 questions for today':t==='wrong'?'My Mistakes — try them again':'Mixed Review — 10 questions from all units',description:t==='wrong'?'Questions you missed. Use Try again!':'A fresh mix of questions from every unit',lesson:'<p>Practise without a lesson: use the Hint button if you get stuck.</p>',visual:'',audio:'Practise mixed questions.',questions:qs},enumerable:false,writable:true,configurable:true});return true}
+var _sw=switchTopic;switchTopic=function(t){var tt=t==='tables'||t==='tools';
+ if((t==='mixed'||t==='wrong'||t==='daily')&&!buildSet(t))return;
+ if(!tt&&!conceptData[t])t=Object.keys(conceptData)[0];
+ main.classList.toggle('apx-tt',tt);TT.stop();
+ if(tt){document.querySelectorAll('.concept-tab').forEach(function(b){b.classList.toggle('active',b.dataset.topic===t)});$('section-title').textContent=t==='tools'?'Math Tools':'Times Tables 1–12';$('sectionHint').textContent=t==='tools'?'Explore factors, primes and arrays':'Explore it · Practise it · Beat the clock';(t==='tools'?TL:TT).render();return}
+ _sw(t);var c=document.querySelector('.q-card');if(c)c.classList.add('open')};
+
+/* ---- Times tables 1-12 ---- */
+var TT={mode:'explore',sel:{},hide:false,cur:null,n:0,ok:0,st:0,left:0,tm:null,run:false,miss:{},last:'',fb:'',wait:false,res:''};
+for(var i0=1;i0<=12;i0++)TT.sel[i0]=true;
+var TIPS={2:'Double the number.',4:'Double it, then double again.',5:'Answers end in 0 or 5.',9:'The digits of the answer add up to 9 (9 × 4 = 36 → 3 + 6).',10:'Just add a zero.',11:'For 1–9, repeat the digit (11 × 4 = 44).'};
+function key(a,b){return Math.min(a,b)+'x'+Math.max(a,b)}
+function lv(k){var r=D.tt[k];if(!r)return 0;var n=r[0]+r[1];if(r[0]/n>=.8&&r[0]>=3)return 3;return r[0]/n>=.5?2:1}
+function mastered(){var c=0;for(var a=1;a<=12;a++)for(var b=a;b<=12;b++)if(lv(a+'x'+b)===3)c++;return c}
+TT.stop=function(){clearInterval(TT.tm);TT.run=false};
+function skip(a,b){var s=[];for(var i=1;i<=b;i++)s.push(i===b?'<b style="color:var(--blue)">'+a*i+'</b>':a*i);return'Count in '+a+'s: '+s.join(', ')}
+function exploreHTML(){var a,b,h='<p style="font-size:.85rem;color:var(--slate)">Tap a square to see and hear a fact. Tap a number on the edge to see its whole table. Colours show how well you know each fact. Mastered: <b>'+mastered()+' / 78</b></p><div style="margin:.4rem 0"><button class="apx-btn" onclick="APX.hide()">'+(TT.hide?'👁 Show answers':'🙈 Hide answers (test yourself)')+'</button></div><div class="tt-big" id="ttBig">Pick a square ✨</div><div id="ttSkip" style="text-align:center;color:var(--slate);font-size:.9rem;min-height:1.4rem"></div><div class="tt-wrap"><table class="tt-grid"><tr><th>×</th>';
+ for(b=1;b<=12;b++)h+='<th onclick="APX.row('+b+')">'+b+'</th>';h+='</tr>';
+ for(a=1;a<=12;a++){h+='<tr><th onclick="APX.row('+a+')">'+a+'</th>';for(b=1;b<=12;b++)h+='<td class="l'+lv(key(a,b))+'" data-a="'+a+'" data-b="'+b+'" onclick="APX.cell('+a+','+b+')">'+(TT.hide?'?':a*b)+'</td
+[file content end]

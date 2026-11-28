@@ -1,0 +1,2641 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deutsch 4. Jahr · Apex Lernplattform</title>
+<style>
+:root{
+  --navy:#0f172a; --slate:#475569; --pale:#f0f4f8; --line:#d0d7e6;
+  --gold:#facc15; --green:#10b981; --red:#dc2626; --blue:#1a4fd6;
+  --blue-soft:#e8eefc; --green-soft:#e6f6ee; --red-soft:#fdecea; --violet:#8b5cf6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--pale);color:#1e293b;font-family:"Segoe UI",Roboto,system-ui,sans-serif;line-height:1.55;font-size:16px;display:flex;flex-direction:column;overflow-x:hidden;}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:1;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='260'><text x='180' y='135' text-anchor='middle' transform='rotate(-28 180 130)' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%230f172a' fill-opacity='0.055'>Dr. John Louis</text></svg>")}
+button{cursor:pointer;font:inherit;border:none;}
+
+/* ---- English subtitles ---- */
+.en-sub{display:none;font-size:.78rem;color:#64748b;font-style:italic;font-weight:500;margin-top:.25rem;line-height:1.45}
+body.show-en .en-sub{display:block}
+.lesson-en{border-left:3px solid #cbd5e1;padding-left:.75rem;margin-top:.8rem}
+.lesson-en p{margin-bottom:.35rem;color:#64748b;font-size:.8rem}
+.lesson-en ul{margin-left:1.2rem;color:#64748b;font-size:.8rem}
+
+/* ---- Hover translation ---- */
+.tw{cursor:help;border-bottom:1px dotted rgba(26,79,214,.45);transition:background .12s}
+.tw:hover{background:#fef9c3;border-bottom-color:#eab308}
+body.no-hover .tw{border-bottom:none;cursor:inherit}
+body.no-hover .tw:hover{background:transparent}
+#wordTip{position:fixed;z-index:9998;pointer-events:none;background:#0f172a;color:var(--gold);font-weight:800;font-size:.92rem;letter-spacing:.05em;padding:.45rem .8rem;border-radius:9px;box-shadow:0 8px 24px #0005;opacity:0;transform:translateY(6px);transition:opacity .12s,transform .12s;max-width:280px;border:1px solid #facc1555}
+#wordTip.show{opacity:1;transform:translateY(0)}
+#wordTip small{display:block;color:#cbd5e1;font-weight:600;font-size:.72rem;letter-spacing:0;text-transform:none;margin-top:2px}
+
+/* Header */
+.apex-header{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;padding:18px 30px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:4px solid var(--gold);position:relative;z-index:10}
+.brand{display:flex;align-items:center;gap:12px}
+.logo-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:#ffffff18;font-size:1.5rem}
+.brand h1{font-size:1.5rem}.brand h1 span{color:var(--gold)}
+.brand .sub{display:block;font-size:.8rem;opacity:.85;font-weight:400}
+.user-area{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.status-badge,.btn-header{padding:8px 18px;border-radius:30px;background:#ffffff1c;color:#fff;border:1px solid #ffffff33;font-size:.85rem;font-weight:600;transition:.18s}
+.btn-header:hover{background:#ffffff2e}
+.danger-btn{background:#dc2626;border-color:#dc2626}.danger-btn:hover{background:#b91c1c}
+.protect-btn{background:var(--violet);border-color:var(--violet)}.protect-btn:hover{background:#7c3aed}
+.en-btn{background:#059669;border-color:#059669}.en-btn:hover{background:#047857}
+.hover-btn{background:#0891b2;border-color:#0891b2}.hover-btn:hover{background:#0e7490}
+.hover-btn.off{background:#475569;border-color:#475569}
+
+/* Hub Bar */
+.hub-bar{background:#fff;padding:1rem 2rem .8rem;border-bottom:1px solid var(--line);text-align:center;position:relative;z-index:5}
+.hub-bar h2{font-size:1.8rem;color:var(--navy);font-weight:800}.hub-bar h2 span{color:var(--blue)}
+.mode-switch-wrap{margin-top:.5rem;display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.mode-switch{display:inline-flex;background:#eef2f8;border-radius:999px;padding:4px;border:1.5px solid var(--line)}
+.mode-btn{border:none;background:transparent;font-size:.88rem;font-weight:700;padding:.4rem 1.3rem;border-radius:999px;color:var(--slate);transition:.2s;cursor:pointer;}
+.mode-btn.active{background:#fff;color:var(--blue);box-shadow:0 2px 6px rgba(26,79,214,.18)}
+.mode-btn.active[data-mode="test"]{background:#ea580c;color:#fff}
+.mode-hint{font-size:.76rem;color:var(--slate);font-style:italic}
+.voice-panel{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin:.5rem auto 0;color:#334155;font-size:.83rem;}
+
+/* Navigation */
+.concept-tabs{display:flex;flex-wrap:wrap;gap:.5rem;padding:.8rem 2rem;background:#fff;border-bottom:1px solid var(--line);justify-content:center;position:relative;z-index:5}
+.concept-tab{border:1.5px solid var(--line);border-radius:40px;padding:.5rem 1.1rem;background:#fff;color:var(--slate);font-weight:700;font-size:.85rem;transition:.18s;cursor:pointer;}
+.concept-tab:hover{border-color:var(--blue);color:var(--blue)}
+.concept-tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.concept-tab.starter{border-color:#f59e0b;color:#b45309;background:#fffbeb}
+.concept-tab.starter.active{background:#f59e0b;border-color:#f59e0b;color:#fff}
+
+/* Sub-tabs */
+.sub-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem;justify-content:center;}
+.sub-tab{border:1px solid var(--line);background:#fff;color:var(--slate);padding:.4rem 1rem;border-radius:8px;font-size:.85rem;font-weight:600;cursor:pointer;}
+.sub-tab.active{background:var(--blue-soft);border-color:var(--blue);color:var(--blue);}
+
+/* Main Content */
+main{max-width:1200px;margin:1.3rem auto 0;padding:0 1rem;flex:1;width:100%;position:relative;z-index:1}
+.section-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;margin-bottom:.8rem}
+.section-head h2{font-size:1.15rem;color:var(--navy)}
+.progress-wrap{display:flex;align-items:center;gap:.7rem;font-size:.76rem;color:var(--slate);margin-bottom:1rem}
+.progress-bar{flex:1;height:8px;background:#e2e8f2;border-radius:999px;overflow:hidden}
+.progress-bar>div{height:100%;width:0%;background:linear-gradient(90deg,var(--blue),#3b82f6);border-radius:999px;transition:.3s}
+
+/* Comprehension Layout */
+.comp-layout{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start;}
+@media(max-width:900px){.comp-layout{grid-template-columns:1fr;}}
+.comp-pass{position:sticky;top:10px;background:#fff;padding:1.5rem;border-radius:12px;border:1px solid var(--line);line-height:1.9;font-size:1.05rem;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.05);}
+.comp-pass:hover{background:#f8fafc;}
+.comp-pass h3{color:var(--blue);margin-bottom:1rem;font-size:1.2rem;border-bottom:2px solid var(--blue-soft);padding-bottom:0.5rem;}
+.pass-selector{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;}
+.pass-btn{padding:0.4rem 0.8rem;border-radius:20px;border:1px solid var(--line);background:#fff;font-weight:600;color:var(--slate);cursor:pointer;}
+.pass-btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+
+/* Questions */
+.q-card{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.8rem;overflow:hidden;transition:box-shadow .2s;position:relative}
+.q-card.correct{border-left:5px solid var(--green)}
+.q-card.wrong{border-left:5px solid var(--red)}
+.q-card.unanswered{border-left:5px solid var(--line)}
+.q-header{display:flex;align-items:center;gap:.7rem;padding:.8rem 1rem;cursor:pointer;user-select:none}
+.q-num{flex-shrink:0;width:30px;height:30px;border-radius:8px;background:var(--blue-soft);color:var(--blue);font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+.q-card.correct .q-num{background:var(--green-soft);color:var(--green)}
+.q-card.wrong .q-num{background:var(--red-soft);color:var(--red)}
+.q-label{flex:1;font-size:.9rem;font-weight:600;color:var(--navy)}
+.q-status{font-size:.72rem;font-weight:700;padding:.2rem .5rem;border-radius:999px}
+.q-status.correct{background:var(--green-soft);color:var(--green)}
+.q-status.wrong{background:var(--red-soft);color:var(--red)}
+.q-status.unanswered{background:#f0f3f9;color:var(--slate)}
+.q-chev{flex-shrink:0;color:var(--slate);font-size:.75rem;transition:transform .2s}
+.q-card.open .q-chev{transform:rotate(180deg)}
+.q-body{display:none;padding:0 1rem 1rem;border-top:1px solid var(--line)}
+.q-card.open .q-body{display:block}
+
+.choices{list-style:none;margin:.4rem 0}
+.choices li{margin:.3rem 0}
+.choices button{display:flex;width:100%;text-align:left;gap:.5rem;font-size:.9rem;padding:.55rem .8rem;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:#1e293b;transition:.15s;align-items:flex-start}
+.choices button:hover:not(:disabled){border-color:var(--blue);background:var(--blue-soft)}
+.choices button:disabled{cursor:default}
+.choices button .letter{font-weight:800;color:var(--blue);flex-shrink:0;width:1.2rem}
+.choices button.picked-correct{border-color:var(--green);background:var(--green-soft)}
+.choices button.picked-correct .letter{color:var(--green)}
+.choices button.picked-wrong{border-color:var(--red);background:var(--red-soft)}
+.choices button.picked-wrong .letter{color:var(--red)}
+.choices button.show-correct{border-color:var(--green);background:#f0faf5}
+
+.input-group{display:flex;gap:10px;align-items:center;margin-top:10px}
+.input-group input{flex:1;padding:10px 14px;border:2px solid var(--line);border-radius:8px;font-size:1rem;outline:none}
+.btn-submit{background:var(--blue);color:#fff;border:none;padding:10px 20px;border-radius:8px;font-weight:700;cursor:pointer;}
+.feedback{margin-top:.7rem;padding:.7rem .9rem;border-radius:8px;font-size:.85rem}
+.feedback.correct{background:var(--green-soft);border:1px solid #b7e4cd}
+.feedback.wrong{background:var(--red-soft);border:1px solid #f5c6c0}
+.feedback .title{font-weight:800;margin-bottom:.3rem;display:block}
+.feedback.correct .title{color:var(--green)}
+.feedback.wrong .title{color:var(--red)}
+
+/* Lessons */
+.lesson-box{background:#fff;border-left:5px solid var(--gold);padding:1.5rem;border-radius:12px;margin-bottom:1.5rem;box-shadow:0 2px 8px rgba(0,0,0,0.05);position:relative;}
+.lesson-box h3{color:var(--navy);margin-bottom:0.8rem;padding-right:7rem;}
+.lesson-box p{margin-bottom:0.5rem;color:var(--slate);}
+.lesson-box ul{margin-left: 1.5rem; margin-bottom: 0.5rem; color: var(--slate);}
+.lesson-box li{margin-bottom:.25rem}
+.listen-btn{position:absolute;top:1.5rem;right:1.5rem;background:var(--blue);color:#fff;border:none;padding:.4rem .8rem;border-radius:8px;font-weight:600;cursor:pointer;font-size:.8rem;}
+
+/* Description / starter Cards */
+.desc-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:1rem;margin-bottom:1.5rem;}
+.desc-card{background:#fff;border:2px solid var(--line);border-radius:12px;padding:1rem;text-align:center;cursor:pointer;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,0.05);}
+.desc-card:hover{border-color:var(--blue);transform:translateY(-3px);box-shadow:0 6px 15px rgba(26,79,214,0.15);}
+.desc-card .emoji{font-size:4rem;margin-bottom:0.5rem;}
+.desc-card p{font-size:0.9rem;color:var(--slate);font-weight:600;}
+.desc-card .en-cap{display:none;font-size:.75rem;color:#64748b;font-style:italic;margin-top:.2rem}
+body.show-en .desc-card .en-cap{display:block}
+
+/* Alphabet & number cards */
+.alphabet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:.8rem;margin-bottom:1.5rem}
+.alpha-card{background:#fff;border:2px solid var(--line);border-radius:12px;padding:.8rem .5rem;text-align:center;cursor:pointer;transition:.18s}
+.alpha-card:hover{border-color:var(--blue);background:#f8fafc;transform:translateY(-2px)}
+.alpha-card .big{font-size:1.9rem;font-weight:900;color:var(--blue);line-height:1.1}
+.alpha-card .nm{font-size:.72rem;color:var(--slate);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.alpha-card .ex{font-size:.85rem;color:var(--navy);font-weight:600;margin-top:.25rem}
+.alpha-card .ex-en{display:none;font-size:.72rem;color:#64748b;font-style:italic;text-transform:uppercase;letter-spacing:.03em}
+body.show-en .alpha-card .ex-en{display:block}
+
+.num-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.7rem;margin-bottom:1.5rem}
+.num-card{background:#fff;border:2px solid var(--line);border-radius:12px;padding:.7rem .4rem;text-align:center;cursor:pointer;transition:.18s}
+.num-card:hover{border-color:var(--violet);background:#faf5ff;transform:translateY(-2px)}
+.num-card .big{font-size:1.5rem;font-weight:900;color:var(--violet)}
+.num-card .it{font-size:.9rem;font-weight:700;color:var(--navy)}
+.num-card .en{display:none;font-size:.72rem;color:#64748b;font-style:italic;text-transform:uppercase;letter-spacing:.04em}
+body.show-en .num-card .en{display:block}
+
+.word-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.7rem;margin-bottom:1.5rem}
+.word-card{background:#fff;border:2px solid var(--line);border-radius:10px;padding:.6rem .8rem;cursor:pointer;transition:.18s;text-align:left}
+.word-card:hover{border-color:var(--green);background:#f0fdf4;transform:translateY(-2px)}
+.word-card .it{font-weight:700;color:var(--navy);font-size:.95rem}
+.word-card .en{display:none;font-size:.74rem;color:#059669;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+body.show-en .word-card .en{display:block}
+
+/* Vocab Cards */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(180px, 1fr));gap:1rem;margin-bottom:2rem;}
+.vocab-card{background:#fff;border:2px solid var(--line);border-radius:12px;padding:1rem;text-align:center;cursor:pointer;transition:.2s;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.vocab-card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 4px 12px rgba(26,79,214,0.15);}
+.vocab-card .v-emoji{font-size:2.5rem;margin-bottom:0.5rem;}
+.vocab-card h4{color:var(--blue);font-size:1.1rem;margin-bottom:0.3rem;}
+.vocab-card p{font-size:0.85rem;color:var(--slate);}
+
+/* Robot Chat Widget */
+#robotFab{position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:2rem;box-shadow:0 4px 15px rgba(0,0,0,0.3);z-index:1000;cursor:pointer;transition:.2s;}
+#robotFab:hover{transform:scale(1.1);}
+#robotChat{position:fixed;right:20px;bottom:90px;width:350px;height:450px;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.2);display:none;flex-direction:column;z-index:1000;overflow:hidden;border:1px solid var(--line);}
+#robotChat.open{display:flex;}
+.chat-header{background:var(--navy);color:#fff;padding:12px;font-weight:bold;display:flex;justify-content:space-between;align-items:center;}
+.chat-messages{flex:1;padding:15px;overflow-y:auto;background:#f8fafc;display:flex;flex-direction:column;gap:10px;}
+.message{max-width:85%;padding:10px 14px;border-radius:15px;font-size:0.9rem;line-height:1.4;}
+.message.bot{background:#e8eefc;color:#172554;align-self:flex-start;border-bottom-left-radius:2px;}
+.message.user{background:#d1fae5;color:#064e3b;align-self:flex-end;border-bottom-right-radius:2px;}
+.chat-input-area{padding:10px;background:#fff;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;}
+.chat-input-area input{flex:1;padding:10px;border:1px solid var(--line);border-radius:20px;outline:none;font-size:0.9rem;}
+.chat-input-area button{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;border:none;display:flex;align-items:center;justify-content:center;font-size:1.1rem;cursor:pointer;}
+.chat-input-area button.mic-btn{background:var(--red);}
+.chat-input-area button.mic-btn.recording{animation:pulse 1s infinite;}
+@keyframes pulse{0%{transform:scale(1);}50%{transform:scale(1.1);}100%{transform:scale(1);}}
+
+/* Modals */
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:2000;padding:1rem}
+.modal-overlay.visible{display:flex}
+.modal{background:#fff;border-radius:14px;max-width:500px;width:100%;padding:1.5rem;}
+.pm-grid{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:1rem;}
+.pm-grid label{font-weight:700;font-size:.85rem;margin-bottom:0.3rem;display:block;}
+.pm-grid input{width:100%;padding:.6rem;border:1.5px solid #cbd5e1;border-radius:8px;}
+
+/* Feedback & Footer */
+#praise{position:fixed;top:14%;left:50%;transform:translate(-50%,-20px) scale(.8);opacity:0;pointer-events:none;z-index:9999;font-size:1.8rem;font-weight:800;padding:.6rem 1.4rem;border-radius:999px;color:#fff;transition:all .25s}
+#praise.show{opacity:1;transform:translate(-50%,0) scale(1)}
+#praise.good{background:#16a34a}
+#praise.bad{background:#dc2626}
+#sndBtn{position:fixed;left:10px;bottom:10px;z-index:999;border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:.4rem .8rem;font-weight:700;color:#1e3a8a;cursor:pointer;box-shadow:0 2px 6px #0002}
+.apex-footer{margin-top:3rem;padding:2rem 1rem;background:var(--navy);color:#fff;text-align:center;border-top:4px solid var(--gold);position:relative;z-index:1}
+
+/* Speech caption with subtitles */
+#speechCaption{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,0.94);color:#fff;padding:10px 22px;border-radius:18px;font-size:1rem;font-weight:600;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.4);max-width:88%;width:max-content;z-index:2000;display:none;border:1px solid #ffffff22}
+#speechCaption .cap-it{line-height:1.35}
+#speechCaption .cap-en{font-size:.82rem;font-weight:600;color:var(--gold);margin-top:4px;font-style:italic;letter-spacing:.02em;line-height:1.35}
+#speechCaption .cap-en:empty{display:none}
+</style>
+</head>
+<body class="show-en">
+
+<header class="apex-header">
+  <div class="brand">
+    <span class="logo-icon">🇩🇪</span>
+    <div>
+      <h1>Apex <span>Bildung</span></h1>
+      <span class="sub">📘 Deutsch · 4. Jahr</span>
+    </div>
+  </div>
+  <div class="user-area">
+    <span class="status-badge">📊 <span id="headerProgress">0 / 0</span></span>
+    <button class="btn-header en-btn" id="enBtn" onclick="toggleEN()">🇬🇧 English: ON</button>
+    <button class="btn-header hover-btn" id="hoverBtn" onclick="toggleHover()">🔍 Übersetzen: ON</button>
+    <button class="btn-header protect-btn" onclick="openProtect()">🔐 Geschützter Export</button>
+    <button class="btn-header danger-btn" onclick="resetAll()">↺ Neu starten</button>
+  </div>
+</header>
+
+<div class="hub-bar">
+  <h2>Deutsch <span>4. Jahr</span></h2>
+  <div class="mode-switch-wrap">
+    <div class="mode-switch">
+      <button class="mode-btn active" data-mode="practice" onclick="setMode('practice')">📚 Übung</button>
+      <button class="mode-btn" data-mode="test" onclick="setMode('test')">📝 Testmodus</button>
+    </div>
+    <div class="mode-hint" id="modeHint">Übungsmodus: Töne und sofortige Korrektur.</div>
+    <div class="voice-panel">
+      <label for="speechRate">Geschwindigkeit:</label>
+      <input id="speechRate" type="range" min="0.50" max="1.20" step="0.05" value="0.85">
+      <output id="speechRateLabel">0.85×</output>
+      <span class="voice-status" id="voiceStatus">Stimme wird geprüft…</span>
+    </div>
+  </div>
+</div>
+
+<nav class="concept-tabs" id="concept-tabs">
+  <button class="concept-tab starter" data-topic="first">🌱 Erste Schritte</button>
+  <button class="concept-tab active" data-topic="comprehension">📖 Leseverstehen</button>
+  <button class="concept-tab" data-topic="grammar">🔠 Grammatik</button>
+  <button class="concept-tab" data-topic="description">👁️ Beschreibung</button>
+  <button class="concept-tab" data-topic="vocabulary">📚 Wortschatz</button>
+  <button class="concept-tab" data-topic="future">🚀 Einheiten (Zukunft)</button>
+</nav>
+
+<main>
+  <div class="section-head">
+    <h2 id="section-title">Erste Schritte</h2>
+    <span class="hint" id="sectionHint">Alphabet, Zahlen, ähnliche Wörter und Grundwörter.</span>
+  </div>
+  <div class="progress-wrap">
+    <span id="progress-label">0 / 0</span>
+    <div class="progress-bar"><div id="progress-fill"></div></div>
+  </div>
+
+  <div id="content-area"></div>
+
+  <div class="results-panel" id="resultsPanel" style="display:none; margin-top:20px; border-top:2px solid var(--line); padding-top:20px;">
+    <div style="background:var(--navy);color:#fff;border-radius:14px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;">
+      <span>Gesamtpunktzahl</span>
+      <span style="font-size:2rem;font-weight:700" id="final-score">0/0</span>
+    </div>
+  </div>
+
+  <div id="action-buttons" style="display:flex;gap:10px;margin-top:20px;justify-content:center;padding-bottom:2rem;">
+    <button class="btn-submit" onclick="submitTest()">📤 Test absenden</button>
+    <button class="btn-submit" style="background:#eef2f8; color:var(--navy);" onclick="resetCurrentTopic()">🔄 Neu starten</button>
+  </div>
+</main>
+
+<footer class="apex-footer">
+  <div style="font-size:1.5rem; font-family:Georgia, serif; color:var(--gold); font-style:italic;">Dr. John Louis</div>
+  <p style="font-size:0.8rem; margin-top:5px; opacity:0.8;">Programmgestalter · Cambridge International</p>
+</footer>
+
+<!-- Global Robot Chat Widget -->
+<div id="robotFab" onclick="toggleRobot()">🤖</div>
+<div id="robotChat">
+  <div class="chat-header">
+    <span>🤖 Apex - Assistent</span>
+    <button onclick="toggleRobot()" style="background:none;color:#fff;font-size:1.2rem;cursor:pointer;">×</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="message bot">Hallo Perla! Ich bin Apex. Stell mir eine Frage oder klicke auf das Mikrofon, um zu sprechen!</div>
+  </div>
+  <div class="chat-input-area">
+    <input type="text" id="chatInput" placeholder="Schreib hier..." onkeypress="handleChatEnter(event)">
+    <button class="mic-btn" id="micBtn" onclick="toggleSpeechRecognition()" title="Sprechen">🎤</button>
+    <button onclick="sendChatMessage()" title="Senden">➤</button>
+  </div>
+</div>
+
+<!-- Modals -->
+<div class="modal-overlay" id="protectModal">
+  <div class="modal">
+    <h2>🔐 Geschützte Datei erstellen</h2>
+    <p style="font-size:0.85rem; color:var(--slate); margin-bottom:1rem;">Schüler müssen diese Zugangsdaten eingeben, um die Datei zu öffnen.</p>
+    <div class="pm-grid">
+      <div><label>Dateititel</label><input type="text" id="pmTitle" value="Deutsch 4. Jahr - Prüfung"></div>
+      <div><label>Benutzername</label><input type="text" id="pmUser" value="schueler"></div>
+      <div><label>Passwort</label><input type="password" id="pmPass" value="1234"></div>
+    </div>
+    <div style="display:flex; gap:0.5rem; margin-top:1.5rem; justify-content:flex-end;">
+      <button class="btn-submit" style="background:#eef2f8; color:var(--navy);" onclick="document.getElementById('protectModal').classList.remove('visible')">Abbrechen</button>
+      <button class="btn-submit" onclick="generateProtectedFile()">Datei erstellen</button>
+    </div>
+  </div>
+</div>
+
+<div id="speechCaption" aria-live="polite"><div class="cap-it"></div><div class="cap-en"></div></div>
+<div id="wordTip"></div>
+<div id="praise"></div>
+<button id="sndBtn" type="button" onclick="toggleSound()">🔔 Töne: AN</button>
+
+<script>
+/* ==========================================================
+   1. WÖRTERBUCH DE → EN (für Hover-Übersetzung)
+   ========================================================== */
+const DICT_RAW = `
+der=THE
+die=THE
+das=THE
+den=THE
+dem=THE
+des=THE
+ein=A
+eine=A
+einer=A
+eines=A
+einem=A
+einen=A
+und=AND
+oder=OR
+aber=BUT
+nicht=NOT
+kein=NO
+keine=NO
+ist=IS
+sind=ARE
+bin=AM
+bist=ARE
+sein=TO BE
+war=WAS
+waren=WERE
+hat=HAS
+haben=HAVE
+habe=HAVE
+hast=HAVE
+hatte=HAD
+ich=I
+du=YOU
+er=HE
+sie=SHE
+es=IT
+wir=WE
+ihr=YOU
+Sie=YOU
+mich=ME
+dich=YOU
+sich=ONESELF
+uns=US
+euch=YOU
+mein=MY
+meine=MY
+meiner=MY
+meinem=MY
+meinen=MY
+dein=YOUR
+deine=YOUR
+deiner=YOUR
+sein=HIS
+seine=HIS
+ihr=HER
+ihre=HER
+unser=OUR
+unsere=OUR
+euer=YOUR
+eure=YOUR
+dieser=THIS
+diese=THIS
+dieses=THIS
+jener=THAT
+jene=THAT
+hier=HERE
+dort=THERE
+wo=WHERE
+wann=WHEN
+warum=WHY
+wie=HOW
+was=WHAT
+wer=WHO
+welcher=WHICH
+welche=WHICH
+welches=WHICH
+ja=YES
+nein=NO
+vielleicht=MAYBE
+sicher=CERTAINLY
+sehr=VERY
+viel=MUCH
+wenig=LITTLE
+mehr=MORE
+weniger=LESS
+auch=ALSO
+schon=ALREADY
+noch=STILL
+immer=ALWAYS
+nie=NEVER
+oft=OFTEN
+manchmal=SOMETIMES
+jetzt=NOW
+heute=TODAY
+morgen=TOMORROW
+gestern=YESTERDAY
+bald=SOON
+früher=BEFORE
+später=AFTER
+zusammen=TOGETHER
+allein=ALONE
+mit=WITH
+ohne=WITHOUT
+für=FOR
+gegen=AGAINST
+ohne=WITHOUT
+unter=UNDER
+über=OVER
+auf=ON
+in=IN
+an=ON
+vor=BEFORE
+nach=AFTER
+bei=AT
+aus=FROM
+von=FROM
+zu=TO
+zwischen=BETWEEN
+durch=THROUGH
+wegen=BECAUSE OF
+trotz=DESPITE
+während=DURING
+hierher=HERE
+dorthin=THERE
+bitte=PLEASE
+danke=THANK YOU
+gern=GLADLY
+Entschuldigung=SORRY
+Verzeihung=SORRY
+hallo=HELLO
+guten=GOOD
+Morgen=MORNING
+Tag=DAY
+Abend=EVENING
+Nacht=NIGHT
+Tschüss=BYE
+Auf=ON
+Wiedersehen=SEE AGAIN
+bis=UNTIL
+später=SOON
+willkommen=WELCOME
+Name=NAME
+Vorname=FIRST NAME
+Nachname=SURNAME
+Familienname=FAMILY NAME
+Alter=AGE
+Jahr=YEAR
+Jahre=YEARS
+Monat=MONTH
+Monate=MONTHS
+Woche=WEEK
+Wochen=WEEKS
+Tag=DAY
+Tage=DAYS
+Stunde=HOUR
+Stunden=HOURS
+Minute=MINUTE
+Minuten=MINUTES
+Sekunde=SECOND
+Uhr=CLOCK
+Zeit=TIME
+früh=EARLY
+spät=LATE
+Morgen=MORNING
+Vormittag=MORNING
+Mittag=MIDDAY
+Nachmittag=AFTERNOON
+Abend=EVENING
+Nacht=NIGHT
+Mitternacht=MIDNIGHT
+Montag=MONDAY
+Dienstag=TUESDAY
+Mittwoch=WEDNESDAY
+Donnerstag=THURSDAY
+Freitag=FRIDAY
+Samstag=SATURDAY
+Sonntag=SUNDAY
+Januar=JANUARY
+Februar=FEBRUARY
+März=MARCH
+April=APRIL
+Mai=MAY
+Juni=JUNE
+Juli=JULY
+August=AUGUST
+September=SEPTEMBER
+Oktober=OCTOBER
+November=NOVEMBER
+Dezember=DECEMBER
+Frühling=SPRING
+Sommer=SUMMER
+Herbst=AUTUMN
+Winter=WINTER
+Familie=FAMILY
+Vater=FATHER
+Mutter=MOTHER
+Eltern=PARENTS
+Sohn=SON
+Tochter=DAUGHTER
+Bruder=BROTHER
+Schwester=SISTER
+Geschwister=SIBLINGS
+Großvater=GRANDFATHER
+Großmutter=GRANDMOTHER
+Großeltern=GRANDPARENTS
+Onkel=UNCLE
+Tante=AUNT
+Cousin=COUSIN
+Cousine=COUSIN
+Neffe=NEPHEW
+Nichte=NIECE
+Ehemann=HUSBAND
+Ehefrau=WIFE
+Kind=CHILD
+Kinder=CHILDREN
+Junge=BOY
+Mädchen=GIRL
+Jungen=BOYS
+Mädchen=GIRLS
+Mann=MAN
+Frau=WOMAN
+Männer=MEN
+Frauen=WOMEN
+Person=PERSON
+Leute=PEOPLE
+Freund=FRIEND
+Freundin=FRIEND
+Freunde=FRIENDS
+Freundinnen=FRIENDS
+Schule=SCHOOL
+Klasse=CLASS
+Klassenzimmer=CLASSROOM
+Lehrer=TEACHER
+Lehrerin=TEACHER
+Schüler=PUPIL
+Schülerin=PUPIL
+Student=STUDENT
+Studentin=STUDENT
+Hausaufgabe=HOMEWORK
+Hausaufgaben=HOMEWORK
+Lektion=LESSON
+Buch=BOOK
+Bücher=BOOKS
+Heft=NOTEBOOK
+Stift=PEN
+Kugelschreiber=PEN
+Bleistift=PENCIL
+Bleistifte=PENCILS
+Schultasche=SCHOOL BAG
+Tafel=BLACKBOARD
+Bank=BENCH
+Schreibtisch=DESK
+Prüfung=EXAM
+Note=MARK
+Mathematik=MATHS
+Mathe=MATHS
+Deutsch=GERMAN
+Geschichte=HISTORY
+Geografie=GEOGRAPHY
+Erdkunde=GEOGRAPHY
+Biologie=BIOLOGY
+Physik=PHYSICS
+Chemie=CHEMISTRY
+Englisch=ENGLISH
+Französisch=FRENCH
+Kunst=ART
+Musik=MUSIC
+Sport=SPORT
+Fußball=FOOTBALL
+Tennis=TENNIS
+Basketball=BASKETBALL
+Schwimmen=SWIMMING
+Spiel=GAME
+Spielzeug=TOY
+Haus=HOUSE
+Wohnung=FLAT
+Zimmer=ROOM
+Küche=KITCHEN
+Badezimmer=BATHROOM
+Wohnzimmer=LIVING ROOM
+Garten=GARDEN
+Tür=DOOR
+Fenster=WINDOW
+Wand=WALL
+Wände=WALLS
+Dach=ROOF
+Bett=BED
+Tisch=TABLE
+Stuhl=CHAIR
+Schreibtisch=DESK
+Schrank=WARDROBE
+Sofa=SOFA
+Spiegel=MIRROR
+Lampe=LAMP
+Fernseher=TELEVISION
+Radio=RADIO
+Telefon=TELEPHONE
+Computer=COMPUTER
+Kühlschrank=FRIDGE
+Teller=PLATE
+Glas=GLASS
+Tasse=CUP
+Gabel=FORK
+Messer=KNIFE
+Löffel=SPOON
+Essen=FOOD
+Brot=BREAD
+Nudeln=PASTA
+Pizza=PIZZA
+Reis=RICE
+Fleisch=MEAT
+Fisch=FISH
+Obst=FRUIT
+Gemüse=VEGETABLES
+Apfel=APPLE
+Orange=ORANGE
+Banane=BANANA
+Erdbeere=STRAWBERRY
+Traube=GRAPE
+Zitrone=LEMON
+Tomate=TOMATO
+Kartoffel=POTATO
+Salat=SALAD
+Käse=CHEESE
+Butter=BUTTER
+Milch=MILK
+Wasser=WATER
+Wein=WINE
+Saft=JUICE
+Kaffee=COFFEE
+Tee=TEA
+Zucker=SUGAR
+Salz=SALT
+Pfeffer=PEPPER
+Öl=OIL
+Ei=EGG
+Eier=EGGS
+süß=SWEET
+Kuchen=CAKE
+Eis=ICE CREAM
+Schokolade=CHOCOLATE
+Keks=BISCUIT
+Bonbon=SWEET
+Frühstück=BREAKFAST
+Mittagessen=LUNCH
+Abendessen=DINNER
+Snack=SNACK
+Restaurant=RESTAURANT
+Café=CAFE
+Kantine=CANTEEN
+Bäckerei=BAKERY
+Markt=MARKET
+Geschäft=SHOP
+Supermarkt=SUPERMARKET
+Straße=STREET
+Weg=WAY
+Platz=SQUARE
+Stadt=CITY
+Dorf=VILLAGE
+Land=COUNTRY
+Landschaft=COUNTRYSIDE
+Berg=MOUNTAIN
+Meer=SEA
+Fluss=RIVER
+See=LAKE
+Strand=BEACH
+Insel=ISLAND
+Wald=FOREST
+Baum=TREE
+Blume=FLOWER
+Gras=GRASS
+Tier=ANIMAL
+Tiere=ANIMALS
+Hund=DOG
+Katze=CAT
+Pferd=HORSE
+Vogel=BIRD
+Maus=MOUSE
+Löwe=LION
+Tiger=TIGER
+Elefant=ELEPHANT
+Affe=MONKEY
+Bär=BEAR
+Schaf=SHEEP
+Kuh=COW
+Schwein=PIG
+Huhn=HEN
+Kaninchen=RABBIT
+Schmetterling=BUTTERFLY
+Insekt=INSECT
+Körper=BODY
+Kopf=HEAD
+Haar=HAIR
+Haare=HAIR
+Auge=EYE
+Augen=EYES
+Nase=NOSE
+Mund=MOUTH
+Ohr=EAR
+Ohren=EARS
+Zahn=TOOTH
+Zähne=TEETH
+Gesicht=FACE
+Wange=CHEEK
+Wangen=CHEEKS
+Stirn=FOREHEAD
+Hals=NECK
+Schulter=SHOULDER
+Arm=ARM
+Arme=ARMS
+Hand=HAND
+Hände=HANDS
+Finger=FINGER
+Finger=FINGERS
+Bein=LEG
+Beine=LEGS
+Fuß=FOOT
+Füße=FEET
+Rücken=BACK
+Herz=HEART
+Blut=BLOOD
+Haut=SKIN
+Bart=BEARD
+Schnurrbart=MOUSTACHE
+Sommersprossen=FRECKLES
+Lächeln=SMILE
+Stimme=VOICE
+Gesundheit=HEALTH
+Krankheit=ILLNESS
+Arzt=DOCTOR
+Ärztin=DOCTOR
+Tierarzt=VET
+Krankenhaus=HOSPITAL
+Medizin=MEDICINE
+Arbeit=WORK
+Beruf=PROFESSION
+Ingenieur=ENGINEER
+Anwalt=LAWYER
+Journalist=JOURNALIST
+Koch=COOK
+Bäcker=BAKER
+Bauer=FARMER
+Arbeiter=WORKER
+Polizist=POLICEMAN
+Feuerwehrmann=FIREMAN
+Schauspieler=ACTOR
+Sänger=SINGER
+Musiker=MUSICIAN
+Schriftsteller=WRITER
+Maler=PAINTER
+Künstler=ARTIST
+Tourist=TOURIST
+Reise=TRIP
+Urlaub=HOLIDAY
+Ferien=HOLIDAYS
+Hotel=HOTEL
+Flughafen=AIRPORT
+Bahnhof=STATION
+Zug=TRAIN
+Bus=BUS
+Auto=CAR
+Fahrrad=BICYCLE
+Motorrad=MOTORBIKE
+Schiff=SHIP
+Flugzeug=PLANE
+Fahrkarte=TICKET
+Koffer=SUITCASE
+Pass=PASSPORT
+Geld=MONEY
+Euro=EURO
+Preis=PRICE
+Geschenk=GIFT
+Fest=PARTY
+Geburtstag=BIRTHDAY
+Weihnachten=CHRISTMAS
+Ostern=EASTER
+Karneval=CARNIVAL
+Lied=SONG
+Film=FILM
+Kino=CINEMA
+Theater=THEATRE
+Zeitung=NEWSPAPER
+Zeitschrift=MAGAZINE
+Geschichte=STORY
+Gedicht=POEM
+Bild=PICTURE
+Museum=MUSEUM
+Kirche=CHURCH
+Schloss=CASTLE
+Brücke=BRIDGE
+Turm=TOWER
+Spiel=MATCH
+Mannschaft=TEAM
+Ball=BALL
+Sonne=SUN
+Mond=MOON
+Stern=STAR
+Himmel=SKY
+Wolke=CLOUD
+Regen=RAIN
+Schnee=SNOW
+Wind=WIND
+kalt=COLD
+heiß=HOT
+Feuer=FIRE
+Erde=EARTH
+Luft=AIR
+Farbe=COLOUR
+Farben=COLOURS
+rot=RED
+blau=BLUE
+hellblau=LIGHT BLUE
+grün=GREEN
+gelb=YELLOW
+schwarz=BLACK
+weiß=WHITE
+orange=ORANGE
+rosa=PINK
+braun=BROWN
+grau=GREY
+lila=PURPLE
+violett=PURPLE
+hell=LIGHT
+dunkel=DARK
+groß=BIG
+klein=SMALL
+hoch=HIGH
+niedrig=LOW
+lang=LONG
+kurz=SHORT
+dick=FAT
+dünn=THIN
+stark=STRONG
+schwach=WEAK
+jung=YOUNG
+alt=OLD
+neu=NEW
+gut=GOOD
+schlecht=BAD
+schön=BEAUTIFUL
+hässlich=UGLY
+schnell=FAST
+langsam=SLOW
+warm=WARM
+kalt=COLD
+erste=FIRST
+zweite=SECOND
+dritte=THIRD
+letzte=LAST
+gleich=SAME
+anders=DIFFERENT
+mittel=MEDIUM
+Lieblings=FAVOURITE
+berühmt=FAMOUS
+modern=MODERN
+antik=ANCIENT
+voll=FULL
+leer=EMPTY
+offen=OPEN
+geschlossen=CLOSED
+richtig=RIGHT
+falsch=WRONG
+wahr=TRUE
+falsch=FALSE
+beste=BEST
+schlechteste=WORST
+null=ZERO
+eins=ONE
+zwei=TWO
+drei=THREE
+vier=FOUR
+fünf=FIVE
+sechs=SIX
+sieben=SEVEN
+acht=EIGHT
+neun=NINE
+zehn=TEN
+elf=ELEVEN
+zwölf=TWELVE
+dreizehn=THIRTEEN
+vierzehn=FOURTEEN
+fünfzehn=FIFTEEN
+sechzehn=SIXTEEN
+siebzehn=SEVENTEEN
+achtzehn=EIGHTEEN
+neunzehn=NINETEEN
+zwanzig=TWENTY
+einundzwanzig=TWENTY-ONE
+dreißig=THIRTY
+vierzig=FORTY
+fünfzig=FIFTY
+sechzig=SIXTY
+siebzig=SEVENTY
+achtzig=EIGHTY
+neunzig=NINETY
+hundert=ONE HUNDRED
+tausend=ONE THOUSAND
+Italien=ITALY
+Frankreich=FRANCE
+Japan=JAPAN
+Kanada=CANADA
+Ägypten=EGYPT
+Marokko=MOROCCO
+Spanien=SPAIN
+Deutschland=GERMANY
+China=CHINA
+Brasilien=BRAZIL
+Portugal=PORTUGAL
+Griechenland=GREECE
+Schweiz=SWITZERLAND
+Belgien=BELGIUM
+Holland=HOLLAND
+England=ENGLAND
+Irland=IRELAND
+Österreich=AUSTRIA
+Russland=RUSSIA
+Türkei=TURKEY
+Indien=INDIA
+Korea=KOREA
+Mexiko=MEXICO
+Argentinien=ARGENTINA
+Kuba=CUBA
+Australien=AUSTRALIA
+Peru=PERU
+Senegal=SENEGAL
+Vietnam=VIETNAM
+Philippinen=PHILIPPINES
+Europa=EUROPE
+Amerika=AMERICA
+Afrika=AFRICA
+Asien=ASIA
+Italiener=ITALIAN
+Italienerin=ITALIAN
+italienisch=ITALIAN
+japanisch=JAPANESE
+kanadisch=CANADIAN
+ägyptisch=EGYPTIAN
+marokkanisch=MOROCCAN
+spanisch=SPANISH
+deutsch=GERMAN
+chinesisch=CHINESE
+brasilianisch=BRAZILIAN
+portugiesisch=PORTUGUESE
+griechisch=GREEK
+schweizerisch=SWISS
+belgisch=BELGIAN
+niederländisch=DUTCH
+englisch=ENGLISH
+irisch=IRISH
+österreichisch=AUSTRIAN
+polnisch=POLISH
+russisch=RUSSIAN
+türkisch=TURKISH
+indisch=INDIAN
+koreanisch=KOREAN
+mexikanisch=MEXICAN
+argentinisch=ARGENTINIAN
+kubanisch=CUBAN
+australisch=AUSTRALIAN
+peruanisch=PERUVIAN
+senegalesisch=SENEGALESE
+vietnamesisch=VIETNAMESE
+philippinisch=FILIPINO
+amerikanisch=AMERICAN
+europäisch=EUROPEAN
+wie=HOW
+was=WHAT
+wo=WHERE
+wann=WHEN
+warum=WHY
+wieviel=HOW MUCH
+wieviele=HOW MANY
+welcher=WHICH
+welche=WHICH
+welches=WHICH
+hallo=HI
+guten=GOOD
+Morgen=MORNING
+Abend=EVENING
+Nacht=NIGHT
+Tschüss=BYE
+Auf Wiedersehen=GOODBYE
+bald=SOON
+Gefallen=FAVOUR
+danke=THANK YOU
+bitte=PLEASE
+Entschuldigung=SORRY
+ja=YES
+nein=NO
+vielleicht=MAYBE
+sicher=CERTAINLY
+gut=WELL
+schlecht=BADLY
+so=SO-SO
+Freude=PLEASURE
+sehr=VERY
+wenig=LITTLE
+genug=ENOUGH
+zu viel=TOO MUCH
+zusammen=TOGETHER
+wirklich=REALLY
+`;
+const DICT = {};
+DICT_RAW.trim().split('\n').forEach(line => {
+  const i = line.indexOf('=');
+  if (i > 0) DICT[line.slice(0, i).trim().toLowerCase()] = line.slice(i + 1).trim().toUpperCase();
+});
+
+function lookupWord(raw){
+  let w = String(raw).toLowerCase().replace(/[’']/g, "'");
+  if (DICT[w]) return DICT[w];
+  if (w.includes("'")) {
+    const parts = w.split("'").filter(Boolean);
+    for (let i = parts.length - 1; i >= 0; i--) if (DICT[parts[i]]) return DICT[parts[i]];
+  }
+  return '';
+}
+
+/* ==========================================================
+   2. ERSTE SCHRITTE (Alphabet · Zahlen · ähnliche Wörter · Grundwörter)
+   ========================================================== */
+const FIRST = {
+  alphabet: {
+    title: "Das deutsche Alphabet",
+    lesson: `<p>Das deutsche Alphabet hat <strong>26 Buchstaben</strong>. Dazu kommen die Umlaute <strong>Ä, Ö, Ü</strong> und das <strong>ß</strong>.</p>
+    <p><strong>Besondere Laute:</strong></p>
+    <ul>
+      <li><strong>CH</strong> → zwei Laute: weich (ich) oder hart (Bach)</li>
+      <li><strong>SCH</strong> → wie "sh" im Englischen (Schule, Fisch)</li>
+      <li><strong>SP</strong> am Wortanfang → wie "shp" (Sport, Sprache)</li>
+      <li><strong>ST</strong> am Wortanfang → wie "sht" (Stadt, Straße)</li>
+      <li><strong>EI</strong> → wie "eye" (ein, mein)</li>
+      <li><strong>IE</strong> → wie "ee" (Liebe, Bier)</li>
+      <li><strong>EU / ÄU</strong> → wie "oy" (Europa, Häuser)</li>
+      <li><strong>AU</strong> → wie "ow" (Haus, Baum)</li>
+      <li><strong>V</strong> → oft wie "f" (Vater, viel)</li>
+      <li><strong>W</strong> → wie "v" (Wasser, wir)</li>
+      <li><strong>Z</strong> → wie "ts" (Zeit, Zug)</li>
+      <li><strong>ß</strong> → wie "ss" (Straße, Fuß)</li>
+    </ul>`,
+    lessonEN: `<p>The German alphabet has <strong>26 letters</strong>. In addition come the umlauts <strong>Ä, Ö, Ü</strong> and the <strong>ß</strong>.</p>
+    <p><strong>Special sounds:</strong></p>
+    <ul>
+      <li><strong>CH</strong> → two sounds: soft (ich) or hard (Bach)</li>
+      <li><strong>SCH</strong> → like "sh" in English (Schule, Fisch)</li>
+      <li><strong>SP</strong> at word start → like "shp" (Sport, Sprache)</li>
+      <li><strong>ST</strong> at word start → like "sht" (Stadt, Straße)</li>
+      <li><strong>EI</strong> → like "eye" (ein, mein)</li>
+      <li><strong>IE</strong> → like "ee" (Liebe, Bier)</li>
+      <li><strong>EU / ÄU</strong> → like "oy" (Europa, Häuser)</li>
+      <li><strong>AU</strong> → like "ow" (Haus, Baum)</li>
+      <li><strong>V</strong> → often like "f" (Vater, viel)</li>
+      <li><strong>W</strong> → like "v" (Wasser, wir)</li>
+      <li><strong>Z</strong> → like "ts" (Zeit, Zug)</li>
+      <li><strong>ß</strong> → like "ss" (Straße, Fuß)</li>
+    </ul>`,
+    cards: [
+      { l:'A', n:'a', e:'Apfel', en:'APPLE' },
+      { l:'B', n:'be', e:'Buch', en:'BOOK' },
+      { l:'C', n:'ce', e:'Computer', en:'COMPUTER' },
+      { l:'D', n:'de', e:'Dach', en:'ROOF' },
+      { l:'E', n:'e', e:'Elefant', en:'ELEPHANT' },
+      { l:'F', n:'ef', e:'Fisch', en:'FISH' },
+      { l:'G', n:'ge', e:'Garten', en:'GARDEN' },
+      { l:'H', n:'ha', e:'Haus', en:'HOUSE' },
+      { l:'I', n:'i', e:'Insel', en:'ISLAND' },
+      { l:'J', n:'jot', e:'Jahr', en:'YEAR' },
+      { l:'K', n:'ka', e:'Katze', en:'CAT' },
+      { l:'L', n:'el', e:'Lampe', en:'LAMP' },
+      { l:'M', n:'em', e:'Mond', en:'MOON' },
+      { l:'N', n:'en', e:'Nacht', en:'NIGHT' },
+      { l:'O', n:'o', e:'Obst', en:'FRUIT' },
+      { l:'P', n:'pe', e:'Pizza', en:'PIZZA' },
+      { l:'Q', n:'ku', e:'Quelle', en:'SOURCE' },
+      { l:'R', n:'er', e:'Rose', en:'ROSE' },
+      { l:'S', n:'es', e:'Sonne', en:'SUN' },
+      { l:'T', n:'te', e:'Tisch', en:'TABLE' },
+      { l:'U', n:'u', e:'Uhr', en:'CLOCK' },
+      { l:'V', n:'vau', e:'Vater', en:'FATHER' },
+      { l:'W', n:'we', e:'Wasser', en:'WATER' },
+      { l:'X', n:'iks', e:'Taxi', en:'TAXI' },
+      { l:'Y', n:'ypsilon', e:'Yoga', en:'YOGA' },
+      { l:'Z', n:'zet', e:'Zug', en:'TRAIN' }
+    ],
+    extraTitle: 'Umlaute und Sonderzeichen',
+    extra: [
+      { l:'Ä', n:'ä', e:'Äpfel', en:'APPLES' },
+      { l:'Ö', n:'ö', e:'Öl', en:'OIL' },
+      { l:'Ü', n:'ü', e:'Übung', en:'EXERCISE' },
+      { l:'ß', n:'eszett', e:'Straße', en:'STREET' }
+    ],
+    questions: [
+      { id:'al1', q:"Wie viele Buchstaben hat das deutsche Alphabet?", en:"How many letters does the German alphabet have?", options:['26','24','28'], correct:'26', explanation:"Das deutsche Alphabet hat 26 Buchstaben (ohne Umlaute und ß)." },
+      { id:'al2', q:"Wie spricht man 'SCH' aus?", en:"How is 'SCH' pronounced?", options:['Wie "sk"','Wie "sh" im Englischen','Wie "ch"'], correct:'Wie "sh" im Englischen', explanation:"SCH = 'sh' (Schule, Fisch)." },
+      { id:'al3', q:"Wie spricht man 'EI' aus?", en:"How is 'EI' pronounced?", options:['Wie "ee"','Wie "eye"','Wie "a"'], correct:'Wie "eye"', explanation:"EI = 'eye' (ein, mein)." },
+      { id:'al4', q:"Wie spricht man 'IE' aus?", en:"How is 'IE' pronounced?", options:['Wie "ee"','Wie "eye"','Wie "i"'], correct:'Wie "ee"', explanation:"IE = 'ee' (Liebe, Bier)." },
+      { id:'al5', q:"Welcher Buchstabe ist ein Umlaut?", en:"Which letter is an umlaut?", options:['A','Ä','B'], correct:'Ä', explanation:"Umlaute sind Ä, Ö, Ü." },
+      { id:'al6', q:"Wie spricht man 'Z' aus?", en:"How is 'Z' pronounced?", options:['Wie "ts"','Wie "z" im Englischen','Wie "s"'], correct:'Wie "ts"', explanation:"Z = 'ts' (Zeit, Zug)." },
+      { id:'al7', q:"Wie spricht man 'W' aus?", en:"How is 'W' pronounced?", options:['Wie "w" im Englischen','Wie "v"','Wie "f"'], correct:'Wie "v"', explanation:"W = 'v' (Wasser, wir)." },
+      { id:'al8', q:"Wie spricht man 'SP' am Wortanfang aus?", en:"How is 'SP' at the start of a word pronounced?", options:['Wie "sp"','Wie "shp"','Wie "s"'], correct:'Wie "shp"', explanation:"SP am Anfang = 'shp' (Sport, Sprache)." }
+    ]
+  },
+
+  numbers: {
+    title: "Die Zahlen",
+    lesson: `<p>Die Zahlen von <strong>0 bis 12</strong> sind unregelmäßig: man muss sie auswendig lernen.</p>
+    <p>Von <strong>13 bis 19</strong>: Zahl + <em>zehn</em> (dreizehn, vierzehn...).</p>
+    <p>Von <strong>20 an</strong>: <em>Zehner + und + Einer</em>: einundzwanzig (21), zweiunddreißig (32).</p>
+    <p><strong>Achtung:</strong> <em>einundzwanzig</em> (nicht einsundzwanzig), <em>dreißig</em> (nicht dreizig).</p>
+    <p>Ordnungszahlen: <em>erste, zweite, dritte, vierte, fünfte...</em></p>`,
+    lessonEN: `<p>The numbers from <strong>0 to 12</strong> are irregular: you have to learn them by heart.</p>
+    <p>From <strong>13 to 19</strong>: number + <em>zehn</em> (dreizehn = thirteen, vierzehn = fourteen...).</p>
+    <p>From <strong>20 onwards</strong>: <em>tens + und + units</em>: einundzwanzig (21), zweiunddreißig (32).</p>
+    <p><strong>Careful:</strong> <em>einundzwanzig</em> (not einsundzwanzig), <em>dreißig</em> (not dreizig).</p>
+    <p>Ordinal numbers: <em>erste</em> (first), <em>zweite</em> (second), <em>dritte</em> (third), <em>vierte</em> (fourth), <em>fünfte</em> (fifth)...</p>`,
+    cards: [
+      { n:'0', it:'null', en:'ZERO' },
+      { n:'1', it:'eins', en:'ONE' },
+      { n:'2', it:'zwei', en:'TWO' },
+      { n:'3', it:'drei', en:'THREE' },
+      { n:'4', it:'vier', en:'FOUR' },
+      { n:'5', it:'fünf', en:'FIVE' },
+      { n:'6', it:'sechs', en:'SIX' },
+      { n:'7', it:'sieben', en:'SEVEN' },
+      { n:'8', it:'acht', en:'EIGHT' },
+      { n:'9', it:'neun', en:'NINE' },
+      { n:'10', it:'zehn', en:'TEN' },
+      { n:'11', it:'elf', en:'ELEVEN' },
+      { n:'12', it:'zwölf', en:'TWELVE' },
+      { n:'13', it:'dreizehn', en:'THIRTEEN' },
+      { n:'14', it:'vierzehn', en:'FOURTEEN' },
+      { n:'15', it:'fünfzehn', en:'FIFTEEN' },
+      { n:'16', it:'sechzehn', en:'SIXTEEN' },
+      { n:'17', it:'siebzehn', en:'SEVENTEEN' },
+      { n:'18', it:'achtzehn', en:'EIGHTEEN' },
+      { n:'19', it:'neunzehn', en:'NINETEEN' },
+      { n:'20', it:'zwanzig', en:'TWENTY' },
+      { n:'21', it:'einundzwanzig', en:'TWENTY-ONE' },
+      { n:'30', it:'dreißig', en:'THIRTY' },
+      { n:'40', it:'vierzig', en:'FORTY' },
+      { n:'50', it:'fünfzig', en:'FIFTY' },
+      { n:'60', it:'sechzig', en:'SIXTY' },
+      { n:'70', it:'siebzig', en:'SEVENTY' },
+      { n:'80', it:'achtzig', en:'EIGHTY' },
+      { n:'90', it:'neunzig', en:'NINETY' },
+      { n:'100', it:'hundert', en:'ONE HUNDRED' },
+      { n:'1000', it:'tausend', en:'ONE THOUSAND' }
+    ],
+    questions: [
+      { id:'nu1', q:"Wie sagt man 3 auf Deutsch?", en:"How do you say 3 in German?", options:['drei','zwei','fünf'], correct:'drei', explanation:"3 = drei." },
+      { id:'nu2', q:"Wie sagt man 5 auf Deutsch?", en:"How do you say 5 in German?", options:['sieben','fünf','neun'], correct:'fünf', explanation:"5 = fünf." },
+      { id:'nu3', q:"Wie sagt man 7 auf Deutsch?", en:"How do you say 7 in German?", options:['sechs','acht','sieben'], correct:'sieben', explanation:"7 = sieben." },
+      { id:'nu4', q:"Wie sagt man 10 auf Deutsch?", en:"How do you say 10 in German?", options:['zehn','zwölf','zwanzig'], correct:'zehn', explanation:"10 = zehn." },
+      { id:'nu5', q:"Wie sagt man 11 auf Deutsch?", en:"How do you say 11 in German?", options:['elf','zwölf','sechzehn'], correct:'elf', explanation:"11 = elf." },
+      { id:'nu6', q:"Wie sagt man 12 auf Deutsch?", en:"How do you say 12 in German?", options:['elf','zwölf','dreizehn'], correct:'zwölf', explanation:"12 = zwölf." },
+      { id:'nu7', q:"Wie sagt man 17 auf Deutsch?", en:"How do you say 17 in German?", options:['siebzehn','neunzehn','siebzig'], correct:'siebzehn', explanation:"17 = siebzehn." },
+      { id:'nu8', q:"Wie sagt man 20 auf Deutsch?", en:"How do you say 20 in German?", options:['zwanzig','hundert','zehn'], correct:'zwanzig', explanation:"20 = zwanzig." },
+      { id:'nu9', q:"Wie sagt man 21 auf Deutsch?", en:"How do you say 21 in German?", options:['einundzwanzig','zweiundzwanzig','zwanzigein'], correct:'einundzwanzig', explanation:"21 = einundzwanzig (eins + und + zwanzig)." },
+      { id:'nu10', q:"Wie sagt man 100 auf Deutsch?", en:"How do you say 100 in German?", options:['hundert','tausend','zehn'], correct:'hundert', explanation:"100 = hundert." },
+      { id:'nu11', q:"Wie sagt man 1000 auf Deutsch?", en:"How do you say 1000 in German?", options:['hundert','tausend','Million'], correct:'tausend', explanation:"1000 = tausend." },
+      { id:'nu12', q:"Schreibe die Zahl 8 in Worten.", en:"Write the number 8 in words.", type:'text', correct:'acht', explanation:"8 = acht." },
+      { id:'nu13', q:"Schreibe die Zahl 4 in Worten.", en:"Write the number 4 in words.", type:'text', correct:'vier', explanation:"4 = vier." },
+      { id:'nu14', q:"Schreibe die Zahl 15 in Worten.", en:"Write the number 15 in words.", type:'text', correct:'fünfzehn', explanation:"15 = fünfzehn." }
+    ]
+  },
+
+  cognates: {
+    title: "Ähnliche Wörter (und falsche Freunde)",
+    lesson: `<p>Viele deutsche Wörter sind <strong>fast identisch</strong> mit englischen Wörtern: sie sind leicht zu merken!</p>
+    <p><strong>Achtung vor "falschen Freunden"</strong>: Wörter, die englisch aussehen, aber etwas anderes bedeuten.</p>
+    <ul>
+      <li><strong>Gift</strong> = POISON (nicht "gift")</li>
+      <li><strong>bald</strong> = SOON (nicht "bald")</li>
+      <li><strong>also</strong> = SO / THEREFORE (nicht "also")</li>
+      <li><strong>bekommen</strong> = TO RECEIVE (nicht "to become")</li>
+      <li><strong>Boot</strong> = BOAT (nicht "boot")</li>
+      <li><strong>Handy</strong> = MOBILE PHONE (nicht "handy")</li>
+      <li><strong>Chef</strong> = BOSS (nicht "chef")</li>
+      <li><strong>Rat</strong> = ADVICE (nicht "rat")</li>
+      <li><strong>Straße</strong> = STREET (nicht "strasse")</li>
+    </ul>`,
+    lessonEN: `<p>Many German words are <strong>almost identical</strong> to English words: they are easy to remember!</p>
+    <p><strong>Watch out for "false friends"</strong>: words that look English but mean something different.</p>
+    <ul>
+      <li><strong>Gift</strong> = POISON (not "gift")</li>
+      <li><strong>bald</strong> = SOON (not "bald")</li>
+      <li><strong>also</strong> = SO / THEREFORE (not "also")</li>
+      <li><strong>bekommen</strong> = TO RECEIVE (not "to become")</li>
+      <li><strong>Boot</strong> = BOAT (not "boot")</li>
+      <li><strong>Handy</strong> = MOBILE PHONE (not "handy")</li>
+      <li><strong>Chef</strong> = BOSS (not "chef")</li>
+      <li><strong>Rat</strong> = ADVICE (not "rat")</li>
+      <li><strong>Straße</strong> = STREET (not "strasse")</li>
+    </ul>`,
+    cards: [
+      { it:'Musik', en:'MUSIC' }, { it:'Theater', en:'THEATRE' },
+      { it:'Schauspieler', en:'ACTOR' }, { it:'Tourist', en:'TOURIST' },
+      { it:'wichtig', en:'IMPORTANT' }, { it:'möglich', en:'POSSIBLE' },
+      { it:'Nation', en:'NATION' }, { it:'Information', en:'INFORMATION' },
+      { it:'Universität', en:'UNIVERSITY' }, { it:'Fernseher', en:'TELEVISION' },
+      { it:'Radio', en:'RADIO' }, { it:'Computer', en:'COMPUTER' },
+      { it:'Hotel', en:'HOTEL' }, { it:'Taxi', en:'TAXI' },
+      { it:'Pizza', en:'PIZZA' }, { it:'Nudeln', en:'PASTA' },
+      { it:'Kino', en:'CINEMA' }, { it:'Sport', en:'SPORT' },
+      { it:'Problem', en:'PROBLEM' }, { it:'System', en:'SYSTEM' },
+      { it:'Programm', en:'PROGRAMME' }, { it:'Foto', en:'PHOTO' },
+      { it:'Gift', en:'POISON (false friend!)' }, { it:'bald', en:'SOON (false friend!)' },
+      { it:'also', en:'SO (false friend!)' }, { it:'bekommen', en:'TO RECEIVE (false friend!)' },
+      { it:'Handy', en:'MOBILE PHONE (false friend!)' }, { it:'Chef', en:'BOSS (false friend!)' }
+    ],
+    questions: [
+      { id:'co1', q:"Was bedeutet 'Musik'?", en:"What does 'Musik' mean?", options:['MUSIC','MUSEUM','MOSAIC'], correct:'MUSIC', explanation:"Musik = MUSIC." },
+      { id:'co2', q:"Was bedeutet 'Theater'?", en:"What does 'Theater' mean?", options:['THEATRE','TEXT','TENT'], correct:'THEATRE', explanation:"Theater = THEATRE." },
+      { id:'co3', q:"Was bedeutet 'Gift' auf Deutsch?", en:"What does 'Gift' mean in German?", options:['POISON','GIFT','GIVEN'], correct:'POISON', explanation:"Gift = POISON (falscher Freund!)." },
+      { id:'co4', q:"Was bedeutet 'bald' auf Deutsch?", en:"What does 'bald' mean in German?", options:['SOON','BALD','BOLD'], correct:'SOON', explanation:"bald = SOON (falscher Freund!)." },
+      { id:'co5', q:"Was bedeutet 'bekommen'?", en:"What does 'bekommen' mean?", options:['TO RECEIVE','TO BECOME','TO COME'], correct:'TO RECEIVE', explanation:"bekommen = TO RECEIVE. To become = werden." },
+      { id:'co6', q:"Was bedeutet 'wichtig'?", en:"What does 'wichtig' mean?", options:['IMPORTANT','WITCHY','WEIGHTY'], correct:'IMPORTANT', explanation:"wichtig = IMPORTANT." },
+      { id:'co7', q:"Was bedeutet 'möglich'?", en:"What does 'möglich' mean?", options:['POSSIBLE','POSTABLE','POSITION'], correct:'POSSIBLE', explanation:"möglich = POSSIBLE." },
+      { id:'co8', q:"Was bedeutet 'Nation'?", en:"What does 'Nation' mean?", options:['NATION','NOTION','NATURAL'], correct:'NATION', explanation:"Nation = NATION." }
+    ]
+  },
+
+  basics: {
+    title: "Grundwörter",
+    lesson: `<p>Hier sind die <strong>ersten Wörter</strong>, um sofort Deutsch zu sprechen!</p>
+    <p>Klicke auf jedes Wort, um es zu hören und die englische Übersetzung in Großbuchstaben zu sehen.</p>`,
+    lessonEN: `<p>Here are the <strong>first words</strong> to learn so you can speak German straight away!</p>
+    <p>Click on each word to hear it and see the English translation in capitals.</p>`,
+    groups: [
+      { name:'Begrüßungen · Greetings', cards:[
+        { it:'hallo', en:'HI / HELLO' }, { it:'guten Morgen', en:'GOOD MORNING' },
+        { it:'guten Abend', en:'GOOD EVENING' }, { it:'gute Nacht', en:'GOOD NIGHT' },
+        { it:'auf Wiedersehen', en:'GOODBYE' }, { it:'bis bald', en:'SEE YOU SOON' }
+      ]},
+      { name:'Höflichkeit · Politeness', cards:[
+        { it:'bitte', en:'PLEASE' }, { it:'danke', en:'THANK YOU' },
+        { it:'gern geschehen', en:'YOU ARE WELCOME' }, { it:'Entschuldigung', en:'SORRY' },
+        { it:'ja', en:'YES' }, { it:'nein', en:'NO' }
+      ]},
+      { name:'Farben · Colours', cards:[
+        { it:'rot', en:'RED' }, { it:'blau', en:'BLUE' },
+        { it:'hellblau', en:'LIGHT BLUE' }, { it:'grün', en:'GREEN' },
+        { it:'gelb', en:'YELLOW' }, { it:'schwarz', en:'BLACK' },
+        { it:'weiß', en:'WHITE' }, { it:'orange', en:'ORANGE' },
+        { it:'rosa', en:'PINK' }, { it:'braun', en:'BROWN' }
+      ]},
+      { name:'Familie · Family', cards:[
+        { it:'die Familie', en:'FAMILY' }, { it:'der Vater', en:'FATHER' },
+        { it:'die Mutter', en:'MOTHER' }, { it:'der Bruder', en:'BROTHER' },
+        { it:'die Schwester', en:'SISTER' }, { it:'die Großeltern', en:'GRANDPARENTS' }
+      ]},
+      { name:'Tage · Days', cards:[
+        { it:'Montag', en:'MONDAY' }, { it:'Dienstag', en:'TUESDAY' },
+        { it:'Mittwoch', en:'WEDNESDAY' }, { it:'Donnerstag', en:'THURSDAY' },
+        { it:'Freitag', en:'FRIDAY' }, { it:'Samstag', en:'SATURDAY' },
+        { it:'Sonntag', en:'SUNDAY' }
+      ]},
+      { name:'Fragen · Questions', cards:[
+        { it:'wer?', en:'WHO?' }, { it:'was?', en:'WHAT?' },
+        { it:'wo?', en:'WHERE?' }, { it:'wann?', en:'WHEN?' },
+        { it:'warum?', en:'WHY?' }, { it:'wie?', en:'HOW?' },
+        { it:'wieviel?', en:'HOW MUCH?' }
+      ]},
+      { name:'Essen · Food', cards:[
+        { it:'das Wasser', en:'WATER' }, { it:'das Brot', en:'BREAD' },
+        { it:'der Apfel', en:'APPLE' }, { it:'die Milch', en:'MILK' },
+        { it:'das Eis', en:'ICE CREAM' }, { it:'die Pizza', en:'PIZZA' }
+      ]},
+      { name:'Schule · School', cards:[
+        { it:'die Schule', en:'SCHOOL' }, { it:'das Buch', en:'BOOK' },
+        { it:'der Stift', en:'PEN' }, { it:'der Bleistift', en:'PENCIL' },
+        { it:'die Schultasche', en:'SCHOOL BAG' }, { it:'der Lehrer', en:'TEACHER' }
+      ]}
+    ],
+    questions: [
+      { id:'ba1', q:"Wie begrüßt man jemanden am Morgen?", en:"How do you greet someone in the morning?", options:['Guten Morgen','Gute Nacht','Auf Wiedersehen'], correct:'Guten Morgen', explanation:"Guten Morgen = GOOD MORNING." },
+      { id:'ba2', q:"Was bedeutet 'danke'?", en:"What does 'danke' mean?", options:['THANK YOU','PLEASE','SORRY'], correct:'THANK YOU', explanation:"danke = THANK YOU." },
+      { id:'ba3', q:"Wie sagt man 'red' auf Deutsch?", en:"How do you say 'red' in German?", options:['rot','grün','schwarz'], correct:'rot', explanation:"red = rot." },
+      { id:'ba4', q:"Wie sagt man 'blue' (Himmel) auf Deutsch?", en:"How do you say 'blue' (sky) in German?", options:['hellblau','gelb','rosa'], correct:'hellblau', explanation:"blue (sky) = hellblau." },
+      { id:'ba5', q:"Die Mutter meiner Mutter ist meine...", en:"My mother's mother is my...", options:['Großmutter','Tante','Schwester'], correct:'Großmutter', explanation:"Die Mutter der Mutter ist die Großmutter (GRANDMOTHER)." },
+      { id:'ba6', q:"Wie viele Tage hat eine Woche?", en:"How many days are there in a week?", options:['sieben','fünf','zehn'], correct:'sieben', explanation:"Eine Woche hat sieben Tage (SEVEN)." },
+      { id:'ba7', q:"Was bedeutet 'bitte'?", en:"What does 'bitte' mean?", options:['PLEASE','THANK YOU','HELLO'], correct:'PLEASE', explanation:"bitte = PLEASE." },
+      { id:'ba8', q:"Wie sagt man 'water' auf Deutsch?", en:"How do you say 'water' in German?", options:['Wasser','Milch','Wein'], correct:'Wasser', explanation:"water = Wasser." },
+      { id:'ba9', q:"Wie sagt man 'dog' auf Deutsch?", en:"How do you say 'dog' in German?", options:['Hund','Katze','Maus'], correct:'Hund', explanation:"dog = Hund." },
+      { id:'ba10', q:"Wie sagt man 'one' auf Deutsch?", en:"How do you say 'one' in German?", options:['eins','zwei','drei'], correct:'eins', explanation:"one = eins." },
+      { id:'ba11', q:"Wie antwortest du auf 'Wie geht's?'", en:"How do you answer 'How are you?'", options:['Gut, danke','Ich heiße Perla','Ich bin zehn Jahre alt'], correct:'Gut, danke', explanation:"Gut, danke = FINE, THANK YOU." },
+      { id:'ba12', q:"Was bedeutet 'wo?'", en:"What does 'wo?' mean?", options:['WHERE?','WHEN?','WHO?'], correct:'WHERE?', explanation:"wo = WHERE." }
+    ]
+  }
+};
+
+/* ==========================================================
+   3. LESEVERSTEHEN
+   ========================================================== */
+const COMPREHENSION = [
+  {
+    title: "1. Mein Onkel Marco",
+    text: "Mein Onkel heißt Marco. Er ist sehr groß und stark! Er hat kurze, schwarze und graue Haare, einen kleinen Bart und braune Augen. Heute trägt er sein liebstes blaues Hemd. Mein Onkel Marco ist sehr freundlich. Er spielt am Wochenende sehr gern mit mir Fußball, und er hat einen sehr lustigen kleinen Hund, der Rex heißt. Ich liebe es, Zeit mit meinem Onkel Marco zu verbringen!",
+    textEN: "My uncle is called Marco. He is very tall and strong! He has short hair, black and grey, a small beard and brown eyes. Today he is wearing his favourite blue shirt. My uncle Marco is very kind. He loves playing football with me at the weekend, and he has a very funny little dog called Rex. I love spending time with my uncle Marco!",
+    questions: [
+      { id:'c1', q:"Wie sieht Onkel Marco körperlich aus?", en:"What does uncle Marco look like physically?", options:['Klein und dünn','Groß und stark','Groß und dünn'], correct:'Groß und stark', explanation:"Der Text sagt: «Er ist sehr groß und stark!»" },
+      { id:'c2', q:"Welche Farbe hat sein Hemd?", en:"What colour is his shirt?", options:['Rot','Grün','Blau'], correct:'Blau', explanation:"Er trägt sein liebstes blaues Hemd." },
+      { id:'c3', q:"Marco hat eine Katze, die Rex heißt.", en:"Marco has a cat called Rex.", options:['Wahr','Falsch'], correct:'Falsch', explanation:"Es ist ein kleiner Hund (keine Katze)." },
+      { id:'c4', q:"Was macht er am Wochenende gern?", en:"What does he like doing at the weekend?", options:['Lesen','Fußball spielen','Schlafen'], correct:'Fußball spielen', explanation:"Er spielt gern mit mir Fußball." }
+    ]
+  },
+  {
+    title: "2. Meine Cousine Sara",
+    text: "Das ist meine Cousine Sara. Sie ist 9 Jahre alt. Sara ist mittelgroß. Sie hat lange, blonde und glatte Haare. Ihre Augen sind groß und grün. Sie hat eine kleine Nase und Sommersprossen auf den Wangen. Heute trägt Sara ein schönes Kleid mit Blumen und braune Sandalen. Sie trägt auch eine kleine rosa Kappe.",
+    textEN: "This is my cousin Sara. She is 9 years old. Sara is of medium height. She has long, straight blonde hair. Her eyes are big and green. She has a small nose and freckles on her cheeks. Today Sara is wearing a pretty dress with flowers and brown sandals. She is also wearing a small pink cap.",
+    questions: [
+      { id:'c5', q:"Wie alt ist Sara?", en:"How old is Sara?", options:['7 Jahre','8 Jahre','9 Jahre'], correct:'9 Jahre', explanation:"Sie ist 9 Jahre alt." },
+      { id:'c6', q:"Welche Farbe haben ihre Haare?", en:"What colour is her hair?", options:['Braun','Blond','Rot'], correct:'Blond', explanation:"Sie hat lange, blonde Haare." },
+      { id:'c7', q:"Was trägt Sara auf dem Kopf?", en:"What is Sara wearing on her head?", options:['Einen Hut','Eine rosa Kappe','Eine Mütze'], correct:'Eine rosa Kappe', explanation:"Sie trägt eine kleine rosa Kappe." },
+      { id:'c8', q:"Sara hat blaue Augen.", en:"Sara has blue eyes.", options:['Wahr','Falsch'], correct:'Falsch', explanation:"Ihre Augen sind groß und grün." }
+    ]
+  },
+  {
+    title: "3. Leos neue Freunde",
+    text: "Hallo! Ich heiße Leo. Heute stelle ich euch meine zwei guten Schulfreunde vor. Das ist Sara. Sie ist Französin. Sara ist klein und hat blonde Haare und blaue Augen. Sie ist sehr freundlich! Das ist Kenji. Er ist Japaner. Kenji ist groß und dünn. Er hat schwarze Haare und braune Augen. Ich bin Kanadier. Ich bin so groß wie Kenji!",
+    textEN: "Hello! My name is Leo. Today I want to introduce my two great school friends. This is Sara. She is French. Sara is small and she has blonde hair and blue eyes. She is very kind! This is Kenji. He is Japanese. Kenji is tall and slim. He has black hair and brown eyes. I am Canadian. I am as tall as Kenji!",
+    questions: [
+      { id:'c9', q:"Welche Nationalität hat Kenji?", en:"What is Kenji's nationality?", options:['Franzose','Kanadier','Japaner'], correct:'Japaner', explanation:"Kenji ist Japaner." },
+      { id:'c10', q:"Wie ist Sara?", en:"What does Sara look like?", options:['Groß und stark','Klein','Mittelgroß'], correct:'Klein', explanation:"Sara ist klein." },
+      { id:'c11', q:"Leo ist klein.", en:"Leo is small.", options:['Wahr','Falsch'], correct:'Falsch', explanation:"Leo sagt: «Ich bin so groß wie Kenji!»" },
+      { id:'c12', q:"Wer hat schwarze Haare?", en:"Who has black hair?", options:['Leo','Sara','Kenji'], correct:'Kenji', explanation:"Kenji hat schwarze Haare." }
+    ]
+  },
+  {
+    title: "4. Pablos Tag",
+    text: "Pablo wacht um 7 Uhr auf. Er frühstückt und fährt mit dem Bus zur Schule. Am Mittag isst er mit seinen Freunden in der Kantine. Am Nachmittag hat er eine Mathematikstunde. Nach der Schule macht er seine Hausaufgaben und spielt im Park Fußball.",
+    textEN: "Pablo wakes up at 7 o'clock. He has breakfast and goes to school by bus. At midday he eats in the canteen with his friends. In the afternoon he has a maths lesson. After school he does his homework and plays football in the park.",
+    questions: [
+      { id:'c13', q:"Um wie viel Uhr wacht Pablo auf?", en:"What time does Pablo wake up?", options:['Um 6','Um 7','Um 8'], correct:'Um 7', explanation:"Er wacht um 7 Uhr auf." },
+      { id:'c14', q:"Wie fährt er zur Schule?", en:"How does he go to school?", options:['Mit dem Zug','Mit dem Bus','Zu Fuß'], correct:'Mit dem Bus', explanation:"Er fährt mit dem Bus zur Schule." },
+      { id:'c15', q:"Wo isst er am Mittag?", en:"Where does he eat at midday?", options:['Zu Hause','In der Kantine','Im Restaurant'], correct:'In der Kantine', explanation:"Er isst in der Kantine mit seinen Freunden." },
+      { id:'c16', q:"Welchen Sport macht Pablo?", en:"Which sport does Pablo play?", options:['Tennis','Basketball','Fußball'], correct:'Fußball', explanation:"Er spielt im Park Fußball." }
+    ]
+  },
+  {
+    title: "5. Giuliettas Wochenende",
+    text: "Am Samstag geht Giulietta mit ihrer Mutter auf den Markt. Sie kauft Obst und Gemüse. Am Nachmittag liest sie zu Hause ein Buch. Am Sonntag besucht sie ihre Großeltern. Sie essen zusammen zu Mittag und Giulietta erzählt von ihrer Schule.",
+    textEN: "On Saturday, Giulietta goes to the market with her mother. She buys fruit and vegetables. In the afternoon she reads a book at home. On Sunday she visits her grandparents. They have lunch together and Giulietta talks about her school.",
+    questions: [
+      { id:'c17', q:"Mit wem geht sie auf den Markt?", en:"Who does she go to the market with?", options:['Mit ihrem Vater','Mit ihrer Mutter','Mit ihrer Schwester'], correct:'Mit ihrer Mutter', explanation:"Sie geht mit ihrer Mutter auf den Markt." },
+      { id:'c18', q:"Was macht sie am Samstagnachmittag?", en:"What does she do on Saturday afternoon?", options:['Sie liest','Sie spielt','Sie schläft'], correct:'Sie liest', explanation:"Am Nachmittag liest sie ein Buch." },
+      { id:'c19', q:"Wen besucht sie am Sonntag?", en:"Who does she visit on Sunday?", options:['Ihre Freunde','Ihre Cousins','Ihre Großeltern'], correct:'Ihre Großeltern', explanation:"Sie besucht ihre Großeltern." },
+      { id:'c20', q:"Sie kauft Obst und Gemüse.", en:"She buys fruit and vegetables.", options:['Wahr','Falsch'], correct:'Wahr', explanation:"Sie kauft Obst und Gemüse." }
+    ]
+  },
+  {
+    title: "6. Karneval",
+    text: "Heute ist Karneval! Mehdi ist als Pirat verkleidet. Er hat einen schwarzen Hut und eine Augenklappe. Louis ist als Superheld verkleidet, mit einem roten Umhang. Sie gehen mit vielen anderen Kindern durch die Straße. Überall gibt es Musik und Konfetti. Es ist wunderschön!",
+    textEN: "Today it is carnival! Mehdi is dressed as a pirate. He has a black hat and a patch over his eye. Louis is dressed as a superhero, with a red cape. They walk along the street with many other children. There is music and confetti everywhere. It is wonderful!",
+    questions: [
+      { id:'c21', q:"Als was ist Mehdi verkleidet?", en:"What is Mehdi dressed as?", options:['Als Superheld','Als Pirat','Als Clown'], correct:'Als Pirat', explanation:"Mehdi ist als Pirat verkleidet." },
+      { id:'c22', q:"Welche Farbe hat Louis' Umhang?", en:"What colour is Louis's cape?", options:['Blau','Schwarz','Rot'], correct:'Rot', explanation:"Louis hat einen roten Umhang." },
+      { id:'c23', q:"Was gibt es auf der Straße?", en:"What is there in the street?", options:['Regen','Musik und Konfetti','Tiere'], correct:'Musik und Konfetti', explanation:"Überall gibt es Musik und Konfetti." },
+      { id:'c24', q:"Louis ist als Pirat verkleidet.", en:"Louis is dressed as a pirate.", options:['Wahr','Falsch'], correct:'Falsch', explanation:"Louis ist als Superheld verkleidet." }
+    ]
+  },
+  {
+    title: "7. Mein Zimmer",
+    text: "Mein Zimmer ist klein, aber sehr schön. Die Wände sind blau. Es gibt ein Bett, einen großen Schrank und einen Schreibtisch für die Hausaufgaben. Auf dem Schreibtisch liegen viele Bücher und Bleistifte. Ich habe auch ein Poster von meinem Lieblingstier: dem Tiger.",
+    textEN: "My bedroom is small but very pretty. The walls are blue. There is a bed, a big wardrobe and a desk for doing my homework. On the desk there are lots of books and pencils. I also have a poster of my favourite animal: the tiger.",
+    questions: [
+      { id:'c25', q:"Welche Farbe haben die Wände?", en:"What colour are the walls?", options:['Rot','Blau','Grün'], correct:'Blau', explanation:"Die Wände sind blau." },
+      { id:'c26', q:"Wo macht sie die Hausaufgaben?", en:"Where does she do her homework?", options:['Auf dem Bett','Am Schreibtisch','Auf dem Boden'], correct:'Am Schreibtisch', explanation:"Es gibt einen Schreibtisch für die Hausaufgaben." },
+      { id:'c27', q:"Was ist ihr Lieblingstier?", en:"What is her favourite animal?", options:['Der Löwe','Die Katze','Der Tiger'], correct:'Der Tiger', explanation:"Sie hat ein Poster von dem Tiger, ihrem Lieblingstier." },
+      { id:'c28', q:"Ihr Zimmer ist sehr groß.", en:"Her bedroom is very big.", options:['Wahr','Falsch'], correct:'Falsch', explanation:"Ihr Zimmer ist klein." }
+    ]
+  },
+  {
+    title: "8. In der Bäckerei",
+    text: "Jeden Morgen geht mein Vater in die Bäckerei. Er kauft ein Baguette mit frischem Brot und zwei Croissants. Manchmal nimmt er auch einen Schokoladenkuchen für den Nachmittagssnack. Ich liebe den Duft von warmem Brot!",
+    textEN: "Every morning my father goes to the bakery. He buys a fresh baguette and two croissants. Sometimes he also gets a chocolate cake for the afternoon snack. I love the smell of warm bread!",
+    questions: [
+      { id:'c29', q:"Wer geht in die Bäckerei?", en:"Who goes to the bakery?", options:['Meine Mutter','Mein Vater','Mein Bruder'], correct:'Mein Vater', explanation:"Es ist mein Vater, der in die Bäckerei geht." },
+      { id:'c30', q:"Was kauft er immer?", en:"What does he always buy?", options:['Käse','Ein Baguette und zwei Croissants','Obst'], correct:'Ein Baguette und zwei Croissants', explanation:"Er kauft ein Baguette mit frischem Brot und zwei Croissants." },
+      { id:'c31', q:"Welchen Kuchen nimmt er manchmal?", en:"Which cake does he sometimes get?", options:['Schokoladenkuchen','Erdbeerkuchen','Zitronenkuchen'], correct:'Schokoladenkuchen', explanation:"Er nimmt einen Schokoladenkuchen." },
+      { id:'c32', q:"Ich mag den Duft von warmem Brot.", en:"I like the smell of warm bread.", options:['Wahr','Falsch'], correct:'Wahr', explanation:"Der Text sagt: «Ich liebe den Duft von warmem Brot!»" }
+    ]
+  },
+  {
+    title: "9. Mein Traumberuf",
+    text: "Wenn ich groß bin, möchte ich Tierarzt werden. Ich liebe Tiere, besonders Hunde und Katzen. Ein Tierarzt kümmert sich um kranke Tiere. Ich muss in der Schule viel lernen, um diesen Traum zu verwirklichen, besonders in Biologie.",
+    textEN: "When I grow up I want to be a vet. I love animals, especially dogs and cats. A vet looks after sick animals. I have to work hard at school to make this dream come true, especially in biology.",
+    questions: [
+      { id:'c33', q:"Was ist der Traumberuf?", en:"What is the dream job?", options:['Arzt','Tierarzt','Lehrer'], correct:'Tierarzt', explanation:"Wenn ich groß bin, möchte ich Tierarzt werden." },
+      { id:'c34', q:"Welche Tiere mag er am liebsten?", en:"Which animals does he prefer?", options:['Vögel','Fische','Hunde und Katzen'], correct:'Hunde und Katzen', explanation:"Ich liebe Tiere, besonders Hunde und Katzen." },
+      { id:'c35', q:"Welches Schulfach ist für diesen Beruf wichtig?", en:"Which school subject is important for this job?", options:['Musik','Biologie','Sport'], correct:'Biologie', explanation:"Man muss Biologie lernen." },
+      { id:'c36', q:"Ein Tierarzt kümmert sich um Tiere.", en:"A vet looks after animals.", options:['Wahr','Falsch'], correct:'Wahr', explanation:"Das ist die Definition eines Tierarztes." }
+    ]
+  },
+  {
+    title: "10. Ferien am Meer",
+    text: "Diesen Sommer fahren wir ans Meer. Meine Schwester und ich sind sehr glücklich. Wir werden schwimmen, Sandburgen bauen und Eis essen. Am Abend gehen wir mit unseren Eltern ins Restaurant. Ich hoffe, dass das Wetter schön und warm wird!",
+    textEN: "This summer we are going to the seaside. My sister and I are very happy. We are going to swim, build sandcastles and eat ice creams. In the evening we go to a restaurant with our parents. I hope the weather will be sunny and warm!",
+    questions: [
+      { id:'c37', q:"Wohin fahren sie diesen Sommer?", en:"Where are they going this summer?", options:['In die Berge','Ans Meer','Aufs Land'], correct:'Ans Meer', explanation:"Diesen Sommer fahren wir ans Meer." },
+      { id:'c38', q:"Wer aus der Familie kommt mit?", en:"Who in the family is coming with them?", options:['Ihr Bruder','Ihre Schwester','Ihr Cousin'], correct:'Ihre Schwester', explanation:"Meine Schwester und ich sind sehr glücklich." },
+      { id:'c39', q:"Was werden sie essen?", en:"What will they eat?", options:['Pizzen','Eis','Bonbons'], correct:'Eis', explanation:"Wir werden Eis essen." },
+      { id:'c40', q:"Sie hoffen, dass es regnet.", en:"They hope it will rain.", options:['Wahr','Falsch'], correct:'Falsch', explanation:"Ich hoffe, dass das Wetter schön und warm wird!" }
+    ]
+  }
+];
+
+/* ==========================================================
+   4. GRAMMATIK
+   ========================================================== */
+const GRAMMAR = {
+  'sein': {
+    title: "Das Verb Sein",
+    lesson: `<p><strong>Das Verb SEIN</strong> verwendet man, um eine Person (Größe, Charakter, Nationalität) oder eine Sache zu beschreiben.</p>
+    <ul><li>Ich <strong>bin</strong></li><li>Du <strong>bist</strong></li><li>Er/Sie/Es <strong>ist</strong></li><li>Wir <strong>sind</strong></li><li>Ihr <strong>seid</strong></li><li>Sie <strong>sind</strong></li></ul>`,
+    lessonEN: `<p><strong>The verb SEIN (to be)</strong> is used to describe a person (height, character, nationality) or a thing.</p>
+    <ul><li>Ich <strong>bin</strong> — I am</li><li>Du <strong>bist</strong> — you are</li><li>Er/Sie/Es <strong>ist</strong> — he/she/it is</li><li>Wir <strong>sind</strong> — we are</li><li>Ihr <strong>seid</strong> — you are</li><li>Sie <strong>sind</strong> — they are</li></ul>`,
+    questions: Array.from({length: 30}, (_, i) => {
+      const qs = [
+        { q:"Ich ... groß.", en:"I ... tall.", options:['bin','bist','ist'], correct:'bin', exp:"Mit 'Ich' verwendet man 'bin'." },
+        { q:"Sie ... sehr freundlich.", en:"She ... very kind.", options:['bin','bist','ist'], correct:'ist', exp:"Mit 'Sie' (she) verwendet man 'ist'." },
+        { q:"Wir ... Kanadier.", en:"We ... Canadian.", options:['sind','seid','ist'], correct:'sind', exp:"Mit 'Wir' verwendet man 'sind'." },
+        { q:"Sie ... groß.", en:"They ... tall.", options:['sind','seid','ist'], correct:'sind', exp:"Mit 'Sie' (they) verwendet man 'sind'." },
+        { q:"Du ... mein Freund.", en:"You ... my friend.", type:'text', correct:'bist', exp:"Mit 'Du' wird das Verb sein zu 'bist'." },
+        { q:"Er ... klein.", en:"He ... small.", options:['bist','ist','sind'], correct:'ist', exp:"Mit 'Er' wird das Verb sein zu 'ist'." },
+        { q:"Ihr ... Franzosen.", en:"You ... French.", options:['sind','seid','ist'], correct:'seid', exp:"Mit 'Ihr' wird das Verb sein zu 'seid'." },
+        { q:"Maria ... glücklich.", en:"Maria ... happy.", options:['ist','bist','sind'], correct:'ist', exp:"Maria = Sie, also 'ist'." },
+        { q:"Ich ... nicht traurig.", en:"I ... not sad.", options:['bin','ist','bist'], correct:'bin', exp:"Verneinung: Ich bin nicht." },
+        { q:"Wir ... in der Schule.", en:"We ... at school.", options:['sind','seid','ist'], correct:'sind', exp:"Mit 'Wir' ist es 'sind'." },
+        { q:"Du ... ein Schüler.", en:"You ... a pupil.", options:['bist','ist','sind'], correct:'bist', exp:"Mit 'Du' ist es 'bist'." },
+        { q:"Sie ... Freundinnen.", en:"They ... friends.", options:['sind','seid','ist'], correct:'sind', exp:"Mit 'Sie' (they) ist es 'sind'." },
+        { q:"Ich ... in Deutschland.", en:"I ... in Germany.", options:['bin','bist','ist'], correct:'bin', exp:"Ich bin in Deutschland." },
+        { q:"Die Katze ... schwarz.", en:"The cat ... black.", options:['ist','bist','sind'], correct:'ist', exp:"Die Katze = Sie, also 'ist'." },
+        { q:"Ihr ... bereit?", en:"Are you ... ready?", options:['seid','sind','ist'], correct:'seid', exp:"Ihr seid bereit." },
+        { q:"Wir ... nicht krank.", en:"We ... not ill.", options:['sind','seid','ist'], correct:'sind', exp:"Wir sind nicht." },
+        { q:"Du ... zu Hause.", en:"You ... at home.", options:['bist','ist','sind'], correct:'bist', exp:"Du bist zu Hause." },
+        { q:"Sie ... sehr intelligent.", en:"They ... very intelligent.", options:['sind','seid','ist'], correct:'sind', exp:"Sie sind intelligent." },
+        { q:"Ergänze: Ich ... ein Junge.", en:"Complete: I ... a boy.", type:'text', correct:'bin', exp:"Ich bin." },
+        { q:"Ergänze: Sie ... meine Schwester.", en:"Complete: She ... my sister.", type:'text', correct:'ist', exp:"Sie ist." },
+        { q:"Ergänze: Wir ... hier.", en:"Complete: We ... here.", type:'text', correct:'sind', exp:"Wir sind." },
+        { q:"Ergänze: Ihr ... freundlich.", en:"Complete: You ... kind.", type:'text', correct:'seid', exp:"Ihr seid." },
+        { q:"Ergänze: Sie ... groß.", en:"Complete: They ... tall.", type:'text', correct:'sind', exp:"Sie sind." },
+        { q:"Sofia ... Italienerin.", en:"Sofia ... Italian.", options:['ist','bist','sind'], correct:'ist', exp:"Sofia = Sie, also 'ist'." },
+        { q:"Ich ... heute sehr glücklich.", en:"I ... very happy today.", options:['bin','bist','ist'], correct:'bin', exp:"Ich bin." },
+        { q:"Du ... müde?", en:"Are you ... tired?", options:['bist','ist','sind'], correct:'bist', exp:"Du bist." },
+        { q:"Wir ... im Klassenzimmer.", en:"We ... in the classroom.", options:['sind','seid','ist'], correct:'sind', exp:"Wir sind." },
+        { q:"Die Kinder ... draußen.", en:"The children ... outside.", options:['sind','seid','ist'], correct:'sind', exp:"Die Kinder = Sie (they), also 'sind'." },
+        { q:"Ihr ... meine Freunde.", en:"You ... my friends.", options:['seid','sind','ist'], correct:'seid', exp:"Ihr seid." },
+        { q:"Ich ... der Beste!", en:"I ... the best!", options:['bin','bist','ist'], correct:'bin', exp:"Ich bin." }
+      ];
+      return { id:'gs'+(i+1), ...qs[i] };
+    })
+  },
+  'haben': {
+    title: "Das Verb Haben",
+    lesson: `<p><strong>Das Verb HABEN</strong> verwendet man, um über das Alter, Körperteile (Augen, Haare) und Besitz zu sprechen.</p>
+    <ul><li>Ich <strong>habe</strong></li><li>Du <strong>hast</strong></li><li>Er/Sie/Es <strong>hat</strong></li><li>Wir <strong>haben</strong></li><li>Ihr <strong>habt</strong></li><li>Sie <strong>haben</strong></li></ul>`,
+    lessonEN: `<p><strong>The verb HABEN (to have)</strong> is used to talk about age, parts of the body (eyes, hair) and possession.</p>
+    <ul><li>Ich <strong>habe</strong> — I have</li><li>Du <strong>hast</strong> — you have</li><li>Er/Sie/Es <strong>hat</strong> — he/she/it has</li><li>Wir <strong>haben</strong> — we have</li><li>Ihr <strong>habt</strong> — you have</li><li>Sie <strong>haben</strong> — they have</li></ul>`,
+    questions: Array.from({length: 30}, (_, i) => {
+      const qs = [
+        { q:"Ich ... 10 Jahre.", en:"I ... 10 years old.", options:['habe','hast','hat'], correct:'habe', exp:"Mit 'Ich' verwendet man 'habe'." },
+        { q:"Du ... braune Augen.", en:"You ... brown eyes.", options:['habe','hast','hat'], correct:'hast', exp:"Mit 'Du' verwendet man 'hast'." },
+        { q:"Sie ... lange Haare.", en:"She ... long hair.", options:['habe','hast','hat'], correct:'hat', exp:"Mit 'Sie' (she) verwendet man 'hat'." },
+        { q:"Sie ... einen Hund.", en:"They ... a dog.", options:['haben','habt','hat'], correct:'haben', exp:"Mit 'Sie' (they) verwendet man 'haben'." },
+        { q:"Wir ... ein großes Haus.", en:"We ... a big house.", type:'text', correct:'haben', exp:"Mit 'Wir' wird das Verb haben zu 'haben'." },
+        { q:"Ihr ... Stifte.", en:"You ... some pens.", options:['habt','haben','hat'], correct:'habt', exp:"Mit 'Ihr' ist es 'habt'." },
+        { q:"Leo ... 9 Jahre.", en:"Leo ... 9 years old.", options:['hast','hat','habe'], correct:'hat', exp:"Leo = Er, also 'hat'." },
+        { q:"Ich ... einen Bruder.", en:"I ... a brother.", options:['habe','hast','hat'], correct:'habe', exp:"Mit 'Ich' ist es 'habe'." },
+        { q:"Sie ... Spielzeug.", en:"They ... some toys.", options:['haben','habt','hat'], correct:'haben', exp:"Mit 'Sie' (they) ist es 'haben'." },
+        { q:"Du ... keine Katze.", en:"You ... not have a cat.", options:['hast','hat','habe'], correct:'hast', exp:"Verneinung mit 'Du': Du hast nicht." },
+        { q:"Ich ... Hunger.", en:"I ... hungry.", options:['habe','hast','hat'], correct:'habe', exp:"Hunger haben: Ich habe Hunger." },
+        { q:"Du ... Durst.", en:"You ... thirsty.", options:['hast','hat','habe'], correct:'hast', exp:"Durst haben: Du hast Durst." },
+        { q:"Er ... Angst.", en:"He ... afraid.", options:['hat','hast','habe'], correct:'hat', exp:"Angst haben: Er hat Angst." },
+        { q:"Wir ... Recht.", en:"We ... right.", options:['haben','habt','hat'], correct:'haben', exp:"Recht haben: Wir haben Recht." },
+        { q:"Ihr ... Unrecht.", en:"You ... wrong.", options:['habt','haben','hat'], correct:'habt', exp:"Unrecht haben: Ihr habt Unrecht." },
+        { q:"Sie ... Glück.", en:"They ... lucky.", options:['haben','habt','hat'], correct:'haben', exp:"Glück haben: Sie haben Glück." },
+        { q:"Ergänze: Ich ... ein Buch.", en:"Complete: I ... a book.", type:'text', correct:'habe', exp:"Ich habe." },
+        { q:"Ergänze: Sie ... Freunde.", en:"Complete: She ... some friends.", type:'text', correct:'hat', exp:"Sie hat." },
+        { q:"Ergänze: Wir ... ein Auto.", en:"Complete: We ... a car.", type:'text', correct:'haben', exp:"Wir haben." },
+        { q:"Ergänze: Ihr ... Fragen.", en:"Complete: You ... some questions.", type:'text', correct:'habt', exp:"Ihr habt." },
+        { q:"Ergänze: Sie ... Bonbons.", en:"Complete: They ... some sweets.", type:'text', correct:'haben', exp:"Sie haben." },
+        { q:"Marco ... 12 Jahre.", en:"Marco ... 12 years old.", options:['hast','hat','habe'], correct:'hat', exp:"Marco = Er, also 'hat'." },
+        { q:"Ich ... grüne Augen.", en:"I ... green eyes.", options:['habe','hast','hat'], correct:'habe', exp:"Ich habe." },
+        { q:"Du ... einen Hund?", en:"Do you ... a dog?", options:['hast','hat','habe'], correct:'hast', exp:"Du hast." },
+        { q:"Wir ... viele Hausaufgaben.", en:"We ... a lot of homework.", options:['haben','habt','hat'], correct:'haben', exp:"Wir haben." },
+        { q:"Die Mädchen ... Kleider.", en:"The girls ... dresses.", options:['haben','habt','hat'], correct:'haben', exp:"Die Mädchen = Sie (they), also 'haben'." },
+        { q:"Ihr ... einen schönen Garten.", en:"You ... a lovely garden.", options:['habt','haben','hat'], correct:'habt', exp:"Ihr habt." },
+        { q:"Ich ... keine Zeit.", en:"I ... no time.", options:['habe','hast','hat'], correct:'habe', exp:"Ich habe nicht." },
+        { q:"Du ... blonde Haare.", en:"You ... blonde hair.", options:['hast','hat','habe'], correct:'hast', exp:"Du hast." },
+        { q:"Sie ... keine Tiere.", en:"They ... no animals.", options:['haben','habt','hat'], correct:'haben', exp:"Sie haben nicht." }
+      ];
+      return { id:'gh'+(i+1), ...qs[i] };
+    })
+  },
+  'pays': {
+    title: "Präpositionen (Länder)",
+    lesson: `<p>Um zu sagen, wo man wohnt oder wohin man geht, verwendet man normalerweise diese Präpositionen:</p>
+    <ul><li><strong>IN</strong>: fast alle Länder (in Italien, in Frankreich, in Japan, in Kanada, in Ägypten).</li>
+    <li><strong>IN DEN / IN DER</strong>: Länder im Plural (in den USA, in den Niederlanden, auf den Philippinen).</li>
+    <li><strong>NACH</strong>: Städte und Länder ohne Artikel (nach Berlin, nach Frankreich).</li>
+    <li><strong>AUF</strong>: einige Inseln (auf Kuba, auf Malta, auf Zypern).</li></ul>`,
+    lessonEN: `<p>To say where you live or where you are going, these prepositions are usually used:</p>
+    <ul><li><strong>IN</strong>: almost all countries (in Italien = in Italy, in Frankreich = in France, in Japan = in Japan, in Kanada, in Ägypten = in Egypt).</li>
+    <li><strong>IN DEN / IN DER</strong>: plural countries (in den USA = in the USA, in den Niederlanden = in the Netherlands, auf den Philippinen = in the Philippines).</li>
+    <li><strong>NACH</strong>: cities and countries without article (nach Berlin = to Berlin, nach Frankreich = to France).</li>
+    <li><strong>AUF</strong>: some islands (auf Kuba = to Cuba, auf Malta = to Malta, auf Zypern = to Cyprus).</li></ul>`,
+    questions: Array.from({length: 30}, (_, i) => {
+      const qs = [
+        { q:"Ich fahre ... Frankreich.", en:"I am going ... France.", options:['nach','in','auf'], correct:'nach', exp:"Länder ohne Artikel: nach Frankreich." },
+        { q:"Sie wohnen ... Kanada.", en:"They live ... Canada.", options:['in','nach','auf'], correct:'in', exp:"In Kanada." },
+        { q:"Wir fahren ... USA.", en:"We are going ... the USA.", options:['in','nach','in den'], correct:'in den', exp:"Land im Plural: in den USA." },
+        { q:"Sie wohnt ... Marokko.", en:"She lives ... Morocco.", options:['in','nach','auf'], correct:'in', exp:"In Marokko." },
+        { q:"Du fährst ... Kuba.", en:"You are going ... Cuba.", options:['in','nach','auf'], correct:'auf', exp:"Insel: auf Kuba." },
+        { q:"Ich fahre ... Japan.", en:"I am going ... Japan.", options:['nach','in','auf'], correct:'nach', exp:"Land ohne Artikel: nach Japan." },
+        { q:"Er wohnt ... Ägypten.", en:"He lives ... Egypt.", options:['in','nach','auf'], correct:'in', exp:"In Ägypten." },
+        { q:"Sie fahren ... Mexiko.", en:"They are going ... Mexico.", options:['nach','in','auf'], correct:'nach', exp:"Land ohne Artikel: nach Mexiko." },
+        { q:"Wir wohnen ... Spanien.", en:"We live ... Spain.", options:['in','nach','auf'], correct:'in', exp:"In Spanien." },
+        { q:"Ihr fahrt ... Niederlande.", en:"You are going ... the Netherlands.", options:['in','nach','in den'], correct:'in den', exp:"Land im Plural: in den Niederlanden." },
+        { q:"Ich fahre ... China.", en:"I am going ... China.", options:['nach','in','auf'], correct:'nach', exp:"Land ohne Artikel: nach China." },
+        { q:"Sie wohnen ... Brasilien.", en:"They live ... Brazil.", options:['in','nach','auf'], correct:'in', exp:"In Brasilien." },
+        { q:"Sie fährt ... Zypern.", en:"She is going ... Cyprus.", options:['in','nach','auf'], correct:'auf', exp:"Insel: auf Zypern." },
+        { q:"Ich fahre ... Portugal.", en:"I am going ... Portugal.", options:['nach','in','auf'], correct:'nach', exp:"Land ohne Artikel: nach Portugal." },
+        { q:"Du wohnst ... Griechenland.", en:"You live ... Greece.", options:['in','nach','auf'], correct:'in', exp:"In Griechenland." },
+        { q:"Wir fahren ... Philippinen.", en:"We are going ... the Philippines.", options:['in','nach','auf den'], correct:'auf den', exp:"Inselgruppe im Plural: auf den Philippinen." },
+        { q:"Ergänze: Ich fahre ... Frankreich.", en:"Complete: I am going ... France.", type:'text', correct:'nach', exp:"Nach Frankreich." },
+        { q:"Ergänze: Er fährt ... Kanada.", en:"Complete: He is going ... Canada.", type:'text', correct:'nach', exp:"Nach Kanada." },
+        { q:"Ergänze: Sie fahren ... USA.", en:"Complete: They are going ... the USA.", type:'text', correct:'in den', exp:"In den USA." },
+        { q:"Ergänze: Wir fahren ... Italien.", en:"Complete: We are going ... Italy.", type:'text', correct:'nach', exp:"Nach Italien." },
+        { q:"Ergänze: Ihr fahrt ... Marokko.", en:"Complete: You are going ... Morocco.", type:'text', correct:'nach', exp:"Nach Marokko." },
+        { q:"Er wohnt ... Malta.", en:"He lives ... Malta.", options:['in','nach','auf'], correct:'auf', exp:"Insel: auf Malta." },
+        { q:"Ich fahre ... Luxemburg.", en:"I am going ... Luxembourg.", options:['nach','in','auf'], correct:'nach', exp:"Land ohne Artikel: nach Luxemburg." },
+        { q:"Sie wohnt ... Schweiz.", en:"She lives ... Switzerland.", options:['in der','nach','auf'], correct:'in der', exp:"Schweiz = feminin: in der Schweiz." },
+        { q:"Wir fahren ... Vietnam.", en:"We are going ... Vietnam.", options:['nach','in','auf'], correct:'nach', exp:"Land ohne Artikel: nach Vietnam." },
+        { q:"Du fährst ... Indien.", en:"You are going ... India.", options:['nach','in','auf'], correct:'nach', exp:"Land ohne Artikel: nach Indien." },
+        { q:"Sie wohnen ... Senegal.", en:"They live ... Senegal.", options:['in','nach','auf'], correct:'in', exp:"In Senegal." },
+        { q:"Ich fahre ... Australien.", en:"I am going ... Australia.", options:['nach','in','auf'], correct:'nach', exp:"Land ohne Artikel: nach Australien." },
+        { q:"Sie fährt ... Peru.", en:"She is going ... Peru.", options:['nach','in','auf'], correct:'nach', exp:"Land ohne Artikel: nach Peru." },
+        { q:"Ihr fahrt ... Vereinigten Arabischen Emirate.", en:"You are going ... the United Arab Emirates.", options:['in','nach','in den'], correct:'in den', exp:"Land im Plural: in den Vereinigten Arabischen Emiraten." }
+      ];
+      return { id:'gp'+(i+1), ...qs[i] };
+    })
+  },
+  'nationalites': {
+    title: "Die Nationalitäten",
+    lesson: `<p>Nationalitätsadjektive richten sich nach dem Geschlecht (maskulin / feminin).</p>
+    <ul><li>Er ist <strong>Italiener</strong> / Sie ist <strong>Italienerin</strong></li>
+    <li>Er ist <strong>Franzose</strong> / Sie ist <strong>Französin</strong></li>
+    <li>Er ist <strong>Marokkaner</strong> / Sie ist <strong>Marokkanerin</strong></li>
+    <li>Er ist <strong>Kanadier</strong> / Sie ist <strong>Kanadierin</strong></li></ul>`,
+    lessonEN: `<p>Nationality adjectives agree in gender (masculine / feminine).</p>
+    <ul><li>Er ist <strong>Italiener</strong> — he is Italian / Sie ist <strong>Italienerin</strong> — she is Italian</li>
+    <li>Er ist <strong>Franzose</strong> — he is French / Sie ist <strong>Französin</strong> — she is French</li>
+    <li>Er ist <strong>Marokkaner</strong> — he is Moroccan / Sie ist <strong>Marokkanerin</strong> — she is Moroccan</li>
+    <li>Er ist <strong>Kanadier</strong> — he is Canadian / Sie ist <strong>Kanadierin</strong> — she is Canadian</li></ul>`,
+    questions: Array.from({length: 30}, (_, i) => {
+      const qs = [
+        { q:"Marco wohnt in Italien. Er ist ...", en:"Marco lives in Italy. He is ...", options:['Italiener','Italienerin','Italiener'], correct:'Italiener', exp:"Marco ist ein Junge: maskulin." },
+        { q:"Lea wohnt in Marokko. Sie ist ...", en:"Lea lives in Morocco. She is ...", options:['Marokkaner','Marokkanerin','Marokkaner'], correct:'Marokkanerin', exp:"Lea ist ein Mädchen: feminin." },
+        { q:"Emma ist ...", en:"Emma is ...", options:['Französin','Franzose','Franzosen'], correct:'Französin', exp:"Emma ist ein Mädchen: Französin." },
+        { q:"Tommaso ist ...", en:"Tommaso is ...", options:['Kanadier','Kanadierin','Kanadier'], correct:'Kanadier', exp:"Tommaso ist ein Junge: Kanadier." },
+        { q:"Ich bin ein Junge. Ich bin ...", en:"I am a boy. I am ...", options:['Engländer','Engländerin'], correct:'Engländer', exp:"Maskulin: Engländer." },
+        { q:"Du bist ein Mädchen. Du bist ...", en:"You are a girl. You are ...", options:['Spanier','Spanierin'], correct:'Spanierin', exp:"Feminin: Spanierin." },
+        { q:"Kenji wohnt in Japan. Er ist ...", en:"Kenji lives in Japan. He is ...", options:['Japaner','Japanerin'], correct:'Japaner', exp:"Kenji ist ein Junge: Japaner." },
+        { q:"Yuki und Aki sind ...", en:"Yuki and Aki are ...", options:['Japaner','Japanerinnen'], correct:'Japaner', exp:"Plural: Japaner (gemischt oder männlich)." },
+        { q:"Er wohnt in Deutschland. Er ist ...", en:"He lives in Germany. He is ...", options:['Deutscher','Deutsche'], correct:'Deutscher', exp:"Maskulin: Deutscher." },
+        { q:"Sie wohnt in Deutschland. Sie ist ...", en:"She lives in Germany. She is ...", options:['Deutscher','Deutsche'], correct:'Deutsche', exp:"Feminin: Deutsche." },
+        { q:"Er wohnt in China. Er ist ...", en:"He lives in China. He is ...", options:['Chinese','Chinesin'], correct:'Chinese', exp:"Maskulin: Chinese." },
+        { q:"Sie wohnen in China. Sie sind ...", en:"They live in China. They are ...", options:['Chinesen','Chinesinnen'], correct:'Chinesen', exp:"Plural: Chinesen." },
+        { q:"Er wohnt in Brasilien. Er ist ...", en:"He lives in Brazil. He is ...", options:['Brasilianer','Brasilianerin'], correct:'Brasilianer', exp:"Maskulin: Brasilianer." },
+        { q:"Sie wohnt in Brasilien. Sie ist ...", en:"She lives in Brazil. She is ...", options:['Brasilianer','Brasilianerin'], correct:'Brasilianerin', exp:"Feminin: Brasilianerin." },
+        { q:"Er wohnt in Ägypten. Er ist ...", en:"He lives in Egypt. He is ...", options:['Ägypter','Ägypterin'], correct:'Ägypter', exp:"Maskulin: Ägypter." },
+        { q:"Sie wohnt in Ägypten. Sie ist ...", en:"She lives in Egypt. She is ...", options:['Ägypter','Ägypterin'], correct:'Ägypterin', exp:"Feminin: Ägypterin." },
+        { q:"Ergänze: Er ist ... (Italien).", en:"Complete: He is ... (Italy).", type:'text', correct:'Italiener', exp:"Maskulin: Italiener." },
+        { q:"Ergänze: Sie ist ... (Italien).", en:"Complete: She is ... (Italy).", type:'text', correct:'Italienerin', exp:"Feminin: Italienerin." },
+        { q:"Ergänze: Er ist ... (Marokko).", en:"Complete: He is ... (Morocco).", type:'text', correct:'Marokkaner', exp:"Maskulin: Marokkaner." },
+        { q:"Ergänze: Sie ist ... (Marokko).", en:"Complete: She is ... (Morocco).", type:'text', correct:'Marokkanerin', exp:"Feminin: Marokkanerin." },
+        { q:"Er wohnt in den USA. Er ist ...", en:"He lives in the USA. He is ...", options:['Amerikaner','Amerikanerin'], correct:'Amerikaner', exp:"Maskulin: Amerikaner." },
+        { q:"Sie wohnt in den USA. Sie ist ...", en:"She lives in the USA. She is ...", options:['Amerikaner','Amerikanerin'], correct:'Amerikanerin', exp:"Feminin: Amerikanerin." },
+        { q:"Er wohnt in Spanien. Er ist ...", en:"He lives in Spain. He is ...", options:['Spanier','Spanierin'], correct:'Spanier', exp:"Maskulin: Spanier." },
+        { q:"Sie wohnt in Spanien. Sie ist ...", en:"She lives in Spain. She is ...", options:['Spanier','Spanierin'], correct:'Spanierin', exp:"Feminin: Spanierin." },
+        { q:"Er wohnt in Italien. Er ist ...", en:"He lives in Italy. He is ...", options:['Italiener','Italienerin'], correct:'Italiener', exp:"Maskulin: Italiener." },
+        { q:"Sie wohnt in Italien. Sie ist ...", en:"She lives in Italy. She is ...", options:['Italiener','Italienerin'], correct:'Italienerin', exp:"Feminin: Italienerin." },
+        { q:"Er wohnt in Kanada. Er ist ...", en:"He lives in Canada. He is ...", options:['Kanadier','Kanadierin'], correct:'Kanadier', exp:"Maskulin: Kanadier." },
+        { q:"Sie wohnen in Kanada. Sie sind ...", en:"They live in Canada. They are ...", options:['Kanadier','Kanadierinnen'], correct:'Kanadier', exp:"Plural: Kanadier." },
+        { q:"Er wohnt in England. Er ist ...", en:"He lives in England. He is ...", options:['Engländer','Engländerin'], correct:'Engländer', exp:"Maskulin: Engländer." },
+        { q:"Sie wohnen in England. Sie sind ...", en:"They live in England. They are ...", options:['Engländer','Engländerinnen'], correct:'Engländer', exp:"Plural: Engländer." }
+      ];
+      return { id:'gn'+(i+1), ...qs[i] };
+    })
+  }
+};
+
+/* ==========================================================
+   5. BESCHREIBUNG
+   ========================================================== */
+const DESCRIPTION = {
+  lesson: `<p>Um jemanden zu beschreiben, verwendet man das Verb <strong>HABEN</strong> für Haare und Augen und das Verb <strong>SEIN</strong> für Größe und Charakter.</p>
+  <p>Beispiel: <em>Sie <strong>ist</strong> groß und <strong>hat</strong> blonde Haare und blaue Augen.</em></p>`,
+  lessonEN: `<p>To describe someone, use the verb <strong>HABEN</strong> (to have) for hair and eyes, and the verb <strong>SEIN</strong> (to be) for height and character.</p>
+  <p>Example: <em>Sie ist groß und hat blonde Haare und blaue Augen. = She is tall and she has blonde hair and blue eyes.</em></p>`,
+  cards: [
+    { emoji:"👦🏼", text:"Blonde Haare, blaue Augen", en:"Blonde hair, blue eyes", speak:"Er hat blonde Haare und blaue Augen.", speakEN:"He has blonde hair and blue eyes." },
+    { emoji:"👦🏿", text:"Kurze schwarze Haare, braune Augen", en:"Short black hair, brown eyes", speak:"Er hat kurze schwarze Haare und braune Augen.", speakEN:"He has short black hair and brown eyes." },
+    { emoji:"👧🏻", text:"Lange rote Haare, grüne Augen", en:"Long red hair, green eyes", speak:"Sie hat lange rote Haare und grüne Augen.", speakEN:"She has long red hair and green eyes." },
+    { emoji:"👩🏼", text:"Glatte blonde Haare, blaue Augen", en:"Straight blonde hair, blue eyes", speak:"Sie hat glatte blonde Haare und blaue Augen.", speakEN:"She has straight blonde hair and blue eyes." }
+  ],
+  questions: Array.from({length: 30}, (_, i) => {
+    const qs = [
+      { q:"Beschreibe diese Person (Haare und Augen): <br><span style='font-size:3rem;'>👦🏼</span>", en:"Describe this person (hair and eyes).", type:'text', correct:"blonde haare blaue augen", exp:"Er hat blonde Haare und blaue Augen." },
+      { q:"Beschreibe diese Person: <br><span style='font-size:3rem;'>👦🏿</span>", en:"Describe this person (hair and eyes).", type:'text', correct:"schwarze haare braune augen", exp:"Er hat kurze schwarze Haare und braune Augen." },
+      { q:"Ergänze: Sie ... lange Haare.", en:"Complete: She ... long hair.", options:['hat','ist','haben'], correct:'hat', exp:"Für Haare verwendet man 'haben'." },
+      { q:"Ergänze: Er ... grüne Augen.", en:"Complete: He ... green eyes.", options:['hat','ist','hast'], correct:'hat', exp:"Für Augen verwendet man 'haben'." },
+      { q:"Bringe in die richtige Reihenfolge: blaue / Ich habe / Augen", en:"Put in order: blue / I have / eyes", type:'text', correct:"Ich habe blaue Augen", exp:"Der richtige Satz ist 'Ich habe blaue Augen'." },
+      { q:"Bringe in die richtige Reihenfolge: schwarze / Sie hat / Haare", en:"Put in order: black / She has / hair", type:'text', correct:"Sie hat schwarze Haare", exp:"Der richtige Satz ist 'Sie hat schwarze Haare'." },
+      { q:"Sie hat ... Haare (Farbe des Goldes)", en:"She has ... hair (the colour of gold).", options:['blonde','schwarze','rote'], correct:'blonde', exp:"Gold wird mit Blond assoziiert." },
+      { q:"Er hat ... Augen (Farbe des Himmels)", en:"He has ... eyes (the colour of the sky).", options:['braune','grüne','blaue'], correct:'blaue', exp:"Der Himmel ist blau." },
+      { q:"Die Haare sind nicht kurz, sie sind ...", en:"The hair is not short, it is ...", options:['lang','blond','schwarz'], correct:'lang', exp:"Das Gegenteil von kurz ist lang." },
+      { q:"Lea ist ... (Größe)", en:"Lea is ... (height)", options:['groß','großer'], correct:'groß', exp:"Lea ist ein Mädchen: groß." },
+      { q:"Tom ist ... (Größe)", en:"Tom is ... (height)", options:['klein','kleiner'], correct:'klein', exp:"Tom ist ein Junge: klein." },
+      { q:"Sie ... sehr freundlich.", en:"She ... very kind.", options:['ist','hat'], correct:'ist', exp:"Der Charakter verwendet das Verb 'sein'." },
+      { q:"Er ... eine große Nase.", en:"He ... a big nose.", options:['hat','ist'], correct:'hat', exp:"Körperteile verwenden das Verb 'haben'." },
+      { q:"Wir ... braune Augen.", en:"We ... brown eyes.", options:['haben','sind'], correct:'haben', exp:"Körperteile: haben. Wir haben." },
+      { q:"Sie ... rote Haare.", en:"They ... red hair.", options:['haben','sind'], correct:'haben', exp:"Körperteile: haben. Sie haben." },
+      { q:"Bringe in die richtige Reihenfolge: lange / Sie hat / Haare", en:"Put in order: long / She has / hair", type:'text', correct:"Sie hat lange Haare", exp:"Sie hat lange Haare." },
+      { q:"Bringe in die richtige Reihenfolge: grüne / Er hat / Augen", en:"Put in order: green / He has / eyes", type:'text', correct:"Er hat grüne Augen", exp:"Er hat grüne Augen." },
+      { q:"Ich habe ... Haare (Farbe der Nacht)", en:"I have ... hair (the colour of night).", options:['schwarze','weiße','rote'], correct:'schwarze', exp:"Die Nacht ist schwarz." },
+      { q:"Du hast ... Augen (Farbe des Grases)", en:"You have ... eyes (the colour of grass).", options:['blaue','grüne','braune'], correct:'grüne', exp:"Das Gras ist grün." },
+      { q:"Er ist ... (Größe) und stark.", en:"He is ... and strong.", options:['groß','große'], correct:'groß', exp:"Es ist ein Junge: groß." },
+      { q:"Sie ist ... (Größe) und dünn.", en:"She is ... and slim.", options:['klein','kleine'], correct:'klein', exp:"Es ist ein Mädchen: klein." },
+      { q:"Maria ... blaue Augen und blonde Haare.", en:"Maria ... blue eyes and blonde hair.", options:['hat','ist'], correct:'hat', exp:"Körperliche Beschreibung: haben. Maria hat." },
+      { q:"Paolo ... sehr groß.", en:"Paolo ... very tall.", options:['ist','hat'], correct:'ist', exp:"Größe: sein. Paolo ist." },
+      { q:"Wie sind die Haare dieses Mädchens? <br><span style='font-size:3rem;'>👧🏻</span>", en:"What is this girl's hair like?", options:['Blond','Schwarz','Rot'], correct:'Rot', exp:"Sie hat rote Haare." },
+      { q:"Wie sind die Augen dieses Jungen? <br><span style='font-size:3rem;'>👦🏼</span>", en:"What are this boy's eyes like?", options:['Braun','Grün','Blau'], correct:'Blau', exp:"Er hat blaue Augen." },
+      { q:"Ich ... kurze Haare.", en:"I ... short hair.", options:['habe','bin'], correct:'habe', exp:"Haben: Ich habe." },
+      { q:"Du ... sehr sympathisch.", en:"You ... very friendly.", options:['bist','hast'], correct:'bist', exp:"Charakter: sein. Du bist." },
+      { q:"Ihr ... schwarze Augen.", en:"You ... black eyes.", options:['habt','seid'], correct:'habt', exp:"Haben: Ihr habt." },
+      { q:"Sie ... graue Haare.", en:"They ... grey hair.", options:['haben','sind'], correct:'haben', exp:"Haben: Sie haben." },
+      { q:"Die Katze ... grüne Augen.", en:"The cat ... green eyes.", options:['hat','ist'], correct:'hat', exp:"Haben: Die Katze hat." }
+    ];
+    return { id:'d'+(i+1), ...qs[i] };
+  })
+};
+
+/* ==========================================================
+   6. WORTSCHATZ
+   ========================================================== */
+const VOCABULARY = {
+  words: [
+    { word:"Die Schule", translation:"SCHOOL", emoji:"🏫", meaning:"Der Ort, an den man zum Lernen geht.", meaningEN:"The place where you go to learn.", example:"Ich gehe morgens zur Schule.", exampleEN:"I go to school in the morning." },
+    { word:"Ein Freund", translation:"A FRIEND", emoji:"🧑‍🤝‍🧑", meaning:"Eine Person, mit der man gerne Zeit verbringt.", meaningEN:"A person you like spending time with.", example:"Mein Freund heißt Paul.", exampleEN:"My friend is called Paul." },
+    { word:"Ein Buch", translation:"A BOOK", emoji:"📖", meaning:"Ein Gegenstand mit Seiten zum Lesen.", meaningEN:"An object with pages to read.", example:"Ich lese ein interessantes Buch.", exampleEN:"I read an interesting book." },
+    { word:"Spielen", translation:"TO PLAY", emoji:"⚽", meaning:"Sich mit Spielen vergnügen.", meaningEN:"To have fun with games.", example:"Ich spiele gerne Fußball.", exampleEN:"I like playing football." },
+    { word:"Essen", translation:"TO EAT", emoji:"🍎", meaning:"Nahrung zu sich nehmen.", meaningEN:"To take food.", example:"Wir essen einen Apfel.", exampleEN:"We eat an apple." },
+    { word:"Trinken", translation:"TO DRINK", emoji:"💧", meaning:"Eine Flüssigkeit zu sich nehmen.", meaningEN:"To swallow a liquid.", example:"Ich trinke ein Glas Wasser.", exampleEN:"I drink a glass of water." },
+    { word:"Groß", translation:"TALL", emoji:"🦒", meaning:"Wer eine hohe Statur hat.", meaningEN:"Who is tall.", example:"Mein Vater ist groß.", exampleEN:"My father is tall." },
+    { word:"Klein", translation:"SMALL", emoji:"🐁", meaning:"Wer eine niedrige Statur hat.", meaningEN:"Who is small.", example:"Die Maus ist klein.", exampleEN:"The mouse is small." },
+    { word:"Glücklich", translation:"HAPPY", emoji:"😊", meaning:"Wer Freude empfindet.", meaningEN:"Who feels joy.", example:"Ich bin glücklich, dich zu sehen.", exampleEN:"I am happy to see you." },
+    { word:"Traurig", translation:"SAD", emoji:"😢", meaning:"Wer Schmerz empfindet.", meaningEN:"Who feels sad.", example:"Er ist traurig, weil es regnet.", exampleEN:"He is sad because it is raining." },
+    { word:"Das Haus", translation:"THE HOUSE", emoji:"🏠", meaning:"Der Ort, an dem man wohnt.", meaningEN:"The place where you live.", example:"Mein Haus ist groß.", exampleEN:"My house is big." },
+    { word:"Ein Hund", translation:"A DOG", emoji:"🐶", meaning:"Ein Haustier.", meaningEN:"A pet animal.", example:"Der Hund spielt im Garten.", exampleEN:"The dog plays in the garden." },
+    { word:"Rot", translation:"RED", emoji:"🔴", meaning:"Die Farbe des Blutes.", meaningEN:"The colour of blood.", example:"Der Apfel ist rot.", exampleEN:"The apple is red." },
+    { word:"Hellblau", translation:"BLUE", emoji:"🔵", meaning:"Die Farbe des Himmels.", meaningEN:"The colour of the sky.", example:"Der Himmel ist hellblau.", exampleEN:"The sky is blue." },
+    { word:"Die Sonne", translation:"THE SUN", emoji:"☀️", meaning:"Der Stern, der Licht gibt.", meaningEN:"The star that gives light.", example:"Die Sonne scheint.", exampleEN:"The sun is shining." }
+  ],
+  questions: Array.from({length: 30}, (_, i) => {
+    const qs = [
+      { q:"Was bedeutet 'Die Schule'?", en:"What does 'Die Schule' mean?", options:['SCHOOL','HOUSE','PARK'], correct:'SCHOOL', exp:"Die Schule = SCHOOL." },
+      { q:"Ein Freund ist ...", en:"A friend is ...", options:['Ein Feind','Eine Person, die man mag','Ein Lehrer'], correct:'Eine Person, die man mag', exp:"Ein Freund ist eine liebe Person." },
+      { q:"Ich lese ein ...", en:"I read a ...", options:['Buch','Hund','rot'], correct:'Buch', exp:"Man liest ein Buch." },
+      { q:"Spielen bedeutet ...", en:"'Spielen' means ...", options:['TO SLEEP','TO EAT','TO PLAY'], correct:'TO PLAY', exp:"Spielen = TO PLAY." },
+      { q:"Das Gegenteil von 'Groß' ist ...", en:"The opposite of 'Groß' is ...", options:['Klein','Dick','Lang'], correct:'Klein', exp:"Groß ≠ Klein." },
+      { q:"Wenn ich fröhlich bin, bin ich ...", en:"When I am happy, I am ...", options:['Traurig','Glücklich','Müde'], correct:'Glücklich', exp:"Glücklich = HAPPY." },
+      { q:"Wenn ich weine, bin ich ...", en:"When I cry, I am ...", options:['Glücklich','Traurig','Groß'], correct:'Traurig', exp:"Traurig = SAD." },
+      { q:"Mein ... ist groß.", en:"My ... is big.", options:['Haus','Essen','Trinken'], correct:'Haus', exp:"Der Ort, an dem man wohnt." },
+      { q:"Der Hund ist ein Tier.", en:"The dog is an animal.", options:['Wahr','Falsch'], correct:'Wahr', exp:"Ja, er ist ein Tier." },
+      { q:"Die Farbe des Himmels ist ...", en:"The colour of the sky is ...", options:['Rot','Hellblau','Grün'], correct:'Hellblau', exp:"Der Himmel ist hellblau." },
+      { q:"Welche Farbe hat die Erdbeere?", en:"What colour is the strawberry?", options:['Blau','Rot','Gelb'], correct:'Rot', exp:"Die Erdbeere ist rot." },
+      { q:"Die Schule ist ein Ort zum ...", en:"School is a place for ...", options:['Schlafen','Lernen','Essen'], correct:'Lernen', exp:"Man geht dorthin zum Lernen." },
+      { q:"Essen bedeutet ...", en:"'Essen' means ...", options:['TO DRINK','TO EAT','TO PLAY'], correct:'TO EAT', exp:"Essen = TO EAT." },
+      { q:"Trinken bedeutet ...", en:"'Trinken' means ...", options:['TO EAT','TO DRINK','TO SLEEP'], correct:'TO DRINK', exp:"Trinken = TO DRINK." },
+      { q:"Welches Tier bellt?", en:"Which animal barks?", options:['Die Katze','Der Hund','Der Vogel'], correct:'Der Hund', exp:"Der Hund bellt." },
+      { q:"Ich habe einen ..., der Rex heißt.", en:"I have a ... called Rex.", options:['Hund','Buch','Freund'], correct:'Hund', exp:"Rex ist ein Hund." },
+      { q:"Die Sonne scheint am Tag.", en:"The sun shines during the day.", options:['Wahr','Falsch'], correct:'Wahr', exp:"Die Sonne scheint am Tag." },
+      { q:"Ein kleines Tier ist ...", en:"A small animal is ...", options:['Groß','Klein','Dick'], correct:'Klein', exp:"Klein = SMALL." },
+      { q:"Ich trinke etwas ...", en:"I drink some ...", options:['Wasser','Brot','Buch'], correct:'Wasser', exp:"Man trinkt Wasser." },
+      { q:"Eine freundliche Person ist eine ...", en:"A kind person is a ...", options:['Freundin','Feindin','Haus'], correct:'Freundin', exp:"Freundin = FRIEND." },
+      { q:"Die Farbe des Blutes ist ...", en:"The colour of blood is ...", options:['Blau','Rot','Schwarz'], correct:'Rot', exp:"Das Blut ist rot." },
+      { q:"Wo wohnen wir?", en:"Where do we live?", options:['In einer Schule','In einem Haus','In einem Buch'], correct:'In einem Haus', exp:"Wir wohnen in einem Haus." },
+      { q:"Das Wort 'Glücklich' auf Englisch ist ...", en:"The word 'Glücklich' in English is ...", options:['SAD','HAPPY','ANGRY'], correct:'HAPPY', exp:"Glücklich = HAPPY." },
+      { q:"Das Wort 'Traurig' auf Englisch ist ...", en:"The word 'Traurig' in English is ...", options:['HAPPY','SAD','TIRED'], correct:'SAD', exp:"Traurig = SAD." },
+      { q:"Ich spiele mit meinem ...", en:"I play with my ...", options:['Freund','Buch','Schule'], correct:'Freund', exp:"Ich spiele mit meinem Freund." },
+      { q:"Das Gegenteil von 'Glücklich' ist ...", en:"The opposite of 'Glücklich' is ...", options:['Traurig','Groß','Klein'], correct:'Traurig', exp:"Glücklich ≠ Traurig." },
+      { q:"Welchen Gegenstand liest man?", en:"Which object do you read?", options:['Ein Buch','Ein Hund','Ein Apfel'], correct:'Ein Buch', exp:"Man liest ein Buch." },
+      { q:"Der Himmel ist ...", en:"The sky is ...", options:['rot','hellblau','grün'], correct:'hellblau', exp:"Der Himmel ist hellblau." },
+      { q:"Ein sehr großer Junge ist ...", en:"A very tall boy is ...", options:['Klein','Groß','Glücklich'], correct:'Groß', exp:"Er ist groß." },
+      { q:"Ich ... zur Schule.", en:"I ... to school.", options:['gehe','esse','trinke'], correct:'gehe', exp:"Ich gehe zur Schule." }
+    ];
+    return { id:'v'+(i+1), ...qs[i] };
+  })
+};
+
+/* ==========================================================
+   7. EINHEITEN (ZUKUNFT)
+   ========================================================== */
+const UNITS = {
+  'unit1': {
+    title: "Einheit 1: Die Brieffreunde",
+    lesson: `<p><strong>Ziele:</strong> Sich vorstellen, sagen, was man mag, die eigene Familie vorstellen, über Schulsachen sprechen.</p>
+    <p><strong>Wortschatz:</strong> Körperliche Merkmale, Ländernamen, Nationalitäten, Berufe.</p>
+    <p><strong>Sprache:</strong> Sein / Haben, maskulin / feminin, Verben auf -en.</p>`,
+    lessonEN: `<p><strong>Objectives:</strong> Introduce yourself, say what you like, present your family, talk about school supplies.</p>
+    <p><strong>Vocabulary:</strong> Physical features, country names, nationalities, jobs.</p>
+    <p><strong>Language:</strong> Sein / Haben, masculine / feminine, -en verbs.</p>`,
+    questions: [
+      { id:'u1q1', q:"Wie stellt man sich vor?", en:"How do you introduce yourself?", options:['Ich heiße...','Ich habe...','Ich bin...'], correct:'Ich heiße...', explanation:"Um den eigenen Namen zu sagen, sagt man 'Ich heiße'." },
+      { id:'u1q2', q:"Welcher Beruf kümmert sich um Kranke?", en:"Which job looks after sick people?", options:['Der Lehrer','Der Arzt','Der Bäcker'], correct:'Der Arzt', explanation:"Der Arzt kümmert sich um Kranke." },
+      { id:'u1q3', q:"Übersetze 'A teacher' ins Deutsche.", en:"Translate 'A teacher' into German.", type:'text', correct:'lehrer', explanation:"Ein Lehrer unterrichtet (auch: Lehrerin)." },
+      { id:'u1q4', q:"Welche Nationalität hat eine Person, die in Frankreich wohnt?", en:"What is the nationality of a person living in France?", options:['Franzose','Engländer','Italiener'], correct:'Franzose', explanation:"In Frankreich ist man Franzose." },
+      { id:'u1q5', q:"Konjugiere 'spielen' mit 'Ich' (nur das Verb).", en:"Conjugate 'spielen' with 'Ich' (verb only).", type:'text', correct:'spiele', explanation:"Ich spiele (Verb auf -en)." }
+    ]
+  },
+  'unit2': {
+    title: "Einheit 2: Guten Tag!",
+    lesson: `<p><strong>Ziele:</strong> Über tägliche Aktivitäten sprechen, die Uhrzeit sagen, über die Schule sprechen.</p>
+    <p><strong>Wortschatz:</strong> Tageszeiten, Verkehrsmittel, Schulfächer, die Uhrzeit.</p>
+    <p><strong>Sprache:</strong> Reflexive Verben (sich waschen, aufstehen), ist / ist nicht.</p>`,
+    lessonEN: `<p><strong>Objectives:</strong> Talk about daily activities, tell the time, talk about school.</p>
+    <p><strong>Vocabulary:</strong> Times of day, transport, school subjects, the time.</p>
+    <p><strong>Language:</strong> Reflexive verbs (sich waschen = to wash oneself, aufstehen = to get up), ist / ist nicht.</p>`,
+    questions: [
+      { id:'u2q1', q:"Wie sagt man 'I wake up'?", en:"How do you say 'I wake up'?", options:['Ich stehe auf','Ich wache auf','Ich wasche mich'], correct:'Ich wache auf', explanation:"Aufwachen = TO WAKE UP." },
+      { id:'u2q2', q:"Welches Verkehrsmittel fährt auf Schienen?", en:"Which means of transport runs on rails?", options:['Der Bus','Der Zug','Das Auto'], correct:'Der Zug', explanation:"Der Zug fährt auf Schienen." },
+      { id:'u2q3', q:"Welches Fach studiert Zahlen?", en:"Which subject studies numbers?", options:['Deutsch','Mathematik','Geschichte'], correct:'Mathematik', explanation:"Mathematik studiert Zahlen." },
+      { id:'u2q4', q:"Es ist 12:00 Uhr. Es ist ...", en:"It is 12:00. It is ...", options:['Mittag','Mitternacht','Morgen'], correct:'Mittag', explanation:"12 Uhr am Tag ist Mittag." },
+      { id:'u2q5', q:"Ergänze: Ich ... um 7 Uhr auf.", en:"Complete: I get up at 7.", type:'text', correct:'stehe', explanation:"Trennbares Verb: Ich stehe um 7 Uhr auf." }
+    ]
+  },
+  'unit3': {
+    title: "Einheit 3: Karneval",
+    lesson: `<p><strong>Ziele:</strong> Ein Ereignis erkennen, sagen, was man tun wird, ein Kostüm beschreiben.</p>
+    <p><strong>Wortschatz:</strong> Die Monate, Karneval, Zutaten, Kleidung.</p>
+    <p><strong>Sprache:</strong> Die nahe Zukunft (werden + Infinitiv), brauchen + Nomen.</p>`,
+    lessonEN: `<p><strong>Objectives:</strong> Recognise an event, say what you are going to do, describe a costume.</p>
+    <p><strong>Vocabulary:</strong> Months, carnival, ingredients, clothes.</p>
+    <p><strong>Language:</strong> The near future (werden + infinitive), brauchen + noun (to need).</p>`,
+    questions: [
+      { id:'u3q1', q:"Was ist der erste Monat des Jahres?", en:"What is the first month of the year?", options:['Februar','Januar','März'], correct:'Januar', explanation:"Januar ist der erste Monat." },
+      { id:'u3q2', q:"Um einen Kuchen zu machen, ... man Mehl.", en:"To make a cake you ... some flour.", options:['braucht','ist','hat'], correct:'braucht', explanation:"Der Ausdruck ist 'brauchen'." },
+      { id:'u3q3', q:"Nahe Zukunft: Ich ... zum Karneval gehen.", en:"Near future: I ... to go to the carnival.", options:['werde','wirst','wird'], correct:'werde', explanation:"Nahe Zukunft: Ich werde + Infinitiv." },
+      { id:'u3q4', q:"Welches Kleidungsstück trägt man auf dem Kopf?", en:"Which item of clothing is worn on the head?", options:['Die Hose','Ein Hut','Die Schuhe'], correct:'Ein Hut', explanation:"Der Hut wird auf dem Kopf getragen." },
+      { id:'u3q5', q:"Übersetze 'a dress'.", en:"Translate 'a dress'.", type:'text', correct:'ein kleid', explanation:"Ein Kleid ist ein Kleidungsstück." }
+    ]
+  }
+};
+
+/* ==========================================================
+   8. STATUS
+   ========================================================== */
+let currentTopic = 'first';
+let currentPassage = 0;
+let currentGrammarSub = 'sein';
+let currentUnitSub = 'unit1';
+let currentFirstSub = 'alphabet';
+let mode = 'practice';
+let testSubmitted = false;
+let questionStates = {};
+let soundEnabled = true;
+let hoverTranslate = true;
+let audioCtx = null;
+let recognition = null;
+let isRecording = false;
+
+const PRAISE_WORDS = ['Bravo!', 'Gut!', 'Sehr gut!', 'Ausgezeichnet!', 'Wunderbar!'];
+const WRONG_WORDS = ['Nicht korrekt, versuch es nochmal.', 'Ups, das ist nicht richtig.', 'Fast! Versuch es nochmal.', 'Das ist nicht die richtige Antwort.'];
+
+const TITLES = {
+  first:         ['Erste Schritte', 'Alphabet, Zahlen, ähnliche Wörter und Grundwörter.'],
+  comprehension: ['Leseverstehen', 'Wähle einen Text oder klicke ihn an, um ihn zu hören.'],
+  grammar:       ['Grammatik', 'Wähle ein Thema und lies die Lektion.'],
+  description:   ['Beschreibung', 'Klicke auf eine Karte, um sie zu hören.'],
+  vocabulary:    ['Wortschatz', 'Klicke auf ein Wort, um es zu hören.'],
+  future:        ['Einheiten (Zukunft)', 'Themen der nächsten Einheiten.']
+};
+
+/* ==========================================================
+   9. HILFSFUNKTIONEN
+   ========================================================== */
+function esc(s){
+  return String(s == null ? '' : s)
+    .replace(/&/g,'&amp;').replace(/"/g,'&quot;')
+    .replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function stripHTML(html){
+  const d = document.createElement('div');
+  d.innerHTML = html;
+  return (d.textContent || d.innerText || '').replace(/\s+/g,' ').trim();
+}
+function initAudio(){
+  if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if(audioCtx.state === 'suspended') audioCtx.resume();
+}
+function playSound(type){
+  if(!soundEnabled) return;
+  initAudio();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  if(type === 'correct'){
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(1320, audioCtx.currentTime + 0.1);
+    gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+    osc.start(); osc.stop(audioCtx.currentTime + 0.3);
+  } else {
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(250, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.2);
+    gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+    osc.start(); osc.stop(audioCtx.currentTime + 0.3);
+  }
+}
+function toggleSound(){
+  soundEnabled = !soundEnabled;
+  document.getElementById('sndBtn').textContent = soundEnabled ? '🔔 Töne: AN' : '🔕 Töne: AUS';
+  if(soundEnabled) playSound('correct');
+}
+function toggleEN(){
+  document.body.classList.toggle('show-en');
+  const on = document.body.classList.contains('show-en');
+  document.getElementById('enBtn').textContent = on ? '🇬🇧 English: ON' : '🇬🇧 English: OFF';
+}
+function toggleHover(){
+  hoverTranslate = !hoverTranslate;
+  document.body.classList.toggle('no-hover', !hoverTranslate);
+  const b = document.getElementById('hoverBtn');
+  b.textContent = hoverTranslate ? '🔍 Übersetzen: ON' : '🔍 Übersetzen: OFF';
+  b.classList.toggle('off', !hoverTranslate);
+  if(!hoverTranslate) hideTip();
+}
+function showPraise(text, type){
+  const p = document.getElementById('praise');
+  p.textContent = text;
+  p.className = 'show ' + type;
+  clearTimeout(p._t);
+  p._t = setTimeout(() => { p.className = ''; }, 1500);
+}
+
+/* ---- Stimme + englische Untertitel ---- */
+function speakText(text, en){
+  const cap = document.getElementById('speechCaption');
+  if(cap){
+    cap.querySelector('.cap-it').textContent = text || '';
+    cap.querySelector('.cap-en').textContent = en || '';
+    cap.style.display = 'block';
+    clearTimeout(window._captionTimer);
+    window._captionTimer = setTimeout(() => { cap.style.display = 'none'; }, 6000);
+  }
+  if(!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'de-DE';
+  u.rate = parseFloat(document.getElementById('speechRate').value) || 0.85;
+  const voices = speechSynthesis.getVoices();
+  const de = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('de'));
+  if(de) u.voice = de;
+  speechSynthesis.speak(u);
+}
+function speakCard(el){
+  speakText(el.dataset.say, el.dataset.en);
+}
+function persistProgress(){
+  try { localStorage.setItem('apexGerman', JSON.stringify({states: questionStates})); } catch(e){}
+}
+
+/* ==========================================================
+   10. HOVER-ÜBERSETZUNGS-TOOLTIP
+   ========================================================== */
+const TIP = document.getElementById('wordTip');
+let tipPinned = false;
+
+function showTip(word, en, x, y){
+  if(!en) return;
+  TIP.innerHTML = esc(en) + '<small>' + esc(word) + '</small>';
+  TIP.classList.add('show');
+  moveTip(x, y);
+}
+function moveTip(x, y){
+  const w = TIP.offsetWidth, h = TIP.offsetHeight;
+  let left = x + 16, top = y + 20;
+  if(left + w > window.innerWidth - 8) left = x - w - 16;
+  if(top + h > window.innerHeight - 8) top = y - h - 16;
+  if(left < 8) left = 8;
+  if(top < 8) top = 8;
+  TIP.style.left = left + 'px';
+  TIP.style.top = top + 'px';
+}
+function hideTip(){
+  TIP.classList.remove('show');
+}
+
+document.addEventListener('mouseover', e => {
+  if(!hoverTranslate || tipPinned) return;
+  const t = e.target.closest ? e.target.closest('.tw') : null;
+  if(!t) { hideTip(); return; }
+  showTip(t.textContent, t.dataset.en, e.clientX, e.clientY);
+});
+document.addEventListener('mousemove', e => {
+  if(TIP.classList.contains('show') && !tipPinned) moveTip(e.clientX, e.clientY);
+});
+document.addEventListener('mouseout', e => {
+  const t = e.target.closest ? e.target.closest('.tw') : null;
+  if(t && !tipPinned) hideTip();
+});
+document.addEventListener('click', e => {
+  if(!hoverTranslate) return;
+  const t = e.target.closest ? e.target.closest('.tw') : null;
+  if(!t) return;
+  e.stopPropagation();
+  const r = t.getBoundingClientRect();
+  tipPinned = true;
+  showTip(t.textContent, t.dataset.en, r.left + r.width/2, r.bottom);
+  speakText(t.textContent, t.dataset.en);
+  clearTimeout(window._tipTimer);
+  window._tipTimer = setTimeout(() => { tipPinned = false; hideTip(); }, 2600);
+}, true);
+
+function wrapWords(root){
+  if(!hoverTranslate) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(node){
+      if(!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      const p = node.parentNode;
+      if(!p || !p.nodeName) return NodeFilter.FILTER_REJECT;
+      const tag = p.nodeName;
+      if(tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA' || tag === 'INPUT') return NodeFilter.FILTER_REJECT;
+      if(p.closest && p.closest('.en-sub, .tw, #wordTip, #speechCaption, #praise, .chat-messages')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  const nodes = [];
+  while(walker.nextNode()) nodes.push(walker.currentNode);
+
+  const RE = /[A-Za-zÀ-ÖØ-öø-ÿ]+(?:['’][A-Za-zÀ-ÖØ-öø-ÿ]+)?/g;
+  nodes.forEach(node => {
+    const text = node.nodeValue;
+    let m, last = 0, found = false;
+    const frag = document.createDocumentFragment();
+    RE.lastIndex = 0;
+    while((m = RE.exec(text))){
+      const word = m[0];
+      const en = lookupWord(word);
+      if(!en) continue;
+      found = true;
+      if(m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+      const span = document.createElement('span');
+      span.className = 'tw';
+      span.dataset.en = en;
+      span.textContent = word;
+      span.title = word + ' = ' + en;
+      frag.appendChild(span);
+      last = m.index + word.length;
+    }
+    if(found){
+      if(last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      if(node.parentNode) node.parentNode.replaceChild(frag, node);
+    }
+  });
+}
+
+/* ==========================================================
+   11. RENDERING
+   ========================================================== */
+function setMode(m){
+  mode = m;
+  testSubmitted = false;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+  document.getElementById('modeHint').textContent = (m === 'practice')
+    ? 'Übungsmodus: Töne und sofortige Korrektur.'
+    : 'Testmodus: keine Hilfe. Korrektur am Ende.';
+  render();
+}
+function switchTopic(topic){
+  currentTopic = topic;
+  testSubmitted = false;
+  document.querySelectorAll('.concept-tab').forEach(b => b.classList.toggle('active', b.dataset.topic === topic));
+  document.getElementById('resultsPanel').style.display = 'none';
+  render();
+  window.scrollTo(0,0);
+}
+function switchGrammarSub(sub){ currentGrammarSub = sub; render(); }
+function switchUnitSub(sub){ currentUnitSub = sub; render(); }
+function switchFirstSub(sub){ currentFirstSub = sub; render(); }
+
+function render(){
+  const area = document.getElementById('content-area');
+  area.innerHTML = '';
+
+  if(currentTopic === 'first') renderFirst(area);
+  else if(currentTopic === 'comprehension') renderComprehension(area);
+  else if(currentTopic === 'grammar') renderGrammar(area);
+  else if(currentTopic === 'description') renderDescription(area);
+  else if(currentTopic === 'vocabulary') renderVocabulary(area);
+  else if(currentTopic === 'future') renderFuture(area);
+
+  const t = TITLES[currentTopic] || ['', ''];
+  document.getElementById('section-title').textContent = t[0];
+  document.getElementById('sectionHint').textContent = t[1];
+
+  wrapWords(area);
+  updateProgress();
+}
+
+/* ---------- ERSTE SCHRITTE ---------- */
+function renderFirst(container){
+  const tabs = `<div class="sub-tabs">
+    <button class="sub-tab ${currentFirstSub==='alphabet'?'active':''}" onclick="switchFirstSub('alphabet')">🔤 Alphabet</button>
+    <button class="sub-tab ${currentFirstSub==='numbers'?'active':''}" onclick="switchFirstSub('numbers')">🔢 Zahlen</button>
+    <button class="sub-tab ${currentFirstSub==='cognates'?'active':''}" onclick="switchFirstSub('cognates')">🔗 Ähnliche Wörter</button>
+    <button class="sub-tab ${currentFirstSub==='basics'?'active':''}" onclick="switchFirstSub('basics')">💬 Grundwörter</button>
+  </div>`;
+
+  const f = FIRST[currentFirstSub];
+  let html = tabs;
+
+  html += `<div class="lesson-box">
+    <button class="listen-btn" data-say="${esc(stripHTML(f.lesson))}" data-en="${esc(stripHTML(f.lessonEN))}" onclick="speakCard(this)">🔊 Anhören</button>
+    <h3>📖 ${esc(f.title)}</h3>
+    ${f.lesson}
+    <div class="en-sub lesson-en">${f.lessonEN}</div>
+  </div>`;
+
+  if(currentFirstSub === 'alphabet' || currentFirstSub === 'numbers'){
+    if(currentFirstSub === 'alphabet'){
+      html += `<div class="alphabet-grid">`;
+      f.cards.forEach(c => {
+        html += `<div class="alpha-card" data-say="${esc(c.l + '. ' + c.e + '.')}" data-en="${esc(c.e + ' = ' + c.en)}" onclick="speakCard(this)">
+          <div class="big">${esc(c.l)}</div>
+          <div class="nm">${esc(c.n)}</div>
+          <div class="ex">${esc(c.e)}</div>
+          <div class="ex-en">${esc(c.en)}</div>
+        </div>`;
+      });
+      html += `</div>`;
+      html += `<h3 style="margin:.5rem 0 1rem;color:var(--navy);">${esc(f.extraTitle)}</h3>`;
+      html += `<div class="alphabet-grid">`;
+      f.extra.forEach(c => {
+        html += `<div class="alpha-card" data-say="${esc(c.l + '. ' + c.e + '.')}" data-en="${esc(c.e + ' = ' + c.en)}" onclick="speakCard(this)">
+          <div class="big">${esc(c.l)}</div>
+          <div class="nm">${esc(c.n)}</div>
+          <div class="ex">${esc(c.e)}</div>
+          <div class="ex-en">${esc(c.en)}</div>
+        </div>`;
+      });
+      html += `</div>`;
+    } else {
+      html += `<div class="num-grid">`;
+      f.cards.forEach(c => {
+        html += `<div class="num-card" data-say="${esc(c.it)}" data-en="${esc(c.en)}" onclick="speakCard(this)">
+          <div class="big">${esc(c.n)}</div>
+          <div class="it">${esc(c.it)}</div>
+          <div class="en">${esc(c.en)}</div>
+        </div>`;
+      });
+      html += `</div>`;
+    }
+  } else if(currentFirstSub === 'cognates'){
+    html += `<div class="word-grid">`;
+    f.cards.forEach(c => {
+      html += `<div class="word-card" data-say="${esc(c.it)}" data-en="${esc(c.en)}" onclick="speakCard(this)">
+        <div class="it">${esc(c.it)}</div>
+        <div class="en">${esc(c.en)}</div>
+      </div>`;
+    });
+    html += `</div>`;
+  } else if(currentFirstSub === 'basics'){
+    f.groups.forEach(g => {
+      html += `<h3 style="margin:1.2rem 0 .7rem;color:var(--navy);font-size:1rem;">${esc(g.name)}</h3>`;
+      html += `<div class="word-grid">`;
+      g.cards.forEach(c => {
+        html += `<div class="word-card" data-say="${esc(c.it)}" data-en="${esc(c.en)}" onclick="speakCard(this)">
+          <div class="it">${esc(c.it)}</div>
+          <div class="en">${esc(c.en)}</div>
+        </div>`;
+      });
+      html += `</div>`;
+    });
+  }
+
+  html += `<h3 style="margin:1.5rem 0 .8rem;color:var(--navy);">✍️ Übungen — ${esc(f.title)}</h3>`;
+  html += `<div id="first-questions">`;
+  f.questions.forEach((q, idx) => { html += renderQuestionHTML(q, idx); });
+  html += `</div>`;
+
+  container.innerHTML = html;
+}
+
+/* ---------- LESEVERSTEHEN ---------- */
+function renderComprehension(container){
+  let sel = `<div class="pass-selector">`;
+  COMPREHENSION.forEach((p, i) => {
+    sel += `<button class="pass-btn ${i === currentPassage ? 'active' : ''}" onclick="changePassage(${i})">${esc(p.title)}</button>`;
+  });
+  sel += `</div>`;
+
+  const p = COMPREHENSION[currentPassage];
+
+  let html = sel;
+  html += `<div class="comp-layout">`;
+  html += `<div class="comp-pass" onclick="readSelectedText(event)" onmouseup="handleSelection()">`;
+  html += `<h3>${esc(p.title)}</h3>`;
+  html += `<p>${p.text}</p>`;
+  html += `<p class="en-sub">${esc(p.textEN)}</p>`;
+  html += `<div style="font-size:.8rem;color:var(--slate);margin-top:1rem;font-style:italic;">💡 Klicke zum Anhören (mit englischen Untertiteln) · fahre mit der Maus über ein Wort für die Übersetzung.</div>`;
+  html += `</div>`;
+  html += `<div class="comp-qs">`;
+  p.questions.forEach((q, idx) => { html += renderQuestionHTML(q, idx); });
+  html += `</div></div>`;
+
+  container.innerHTML = html;
+}
+function changePassage(i){ currentPassage = i; render(); }
+function readSelectedText(){
+  const sel = window.getSelection().toString();
+  const p = COMPREHENSION[currentPassage];
+  if(sel && sel.trim().length > 0){
+    speakText(sel.trim(), lookupWord(sel.trim().split(/\s+/)[0]) || '');
+  } else {
+    speakText(p.text, p.textEN);
+  }
+}
+function handleSelection(){
+  const sel = window.getSelection().toString();
+  if(sel && sel.trim().length > 0 && sel.trim().split(/\s+/).length <= 3){
+    const w = sel.trim();
+    const en = lookupWord(w);
+    if(en) speakText(w, en);
+  }
+}
+
+/* ---------- GRAMMATIK ---------- */
+function renderGrammar(container){
+  let tabs = `<div class="sub-tabs">`;
+  for(const key in GRAMMAR){
+    tabs += `<button class="sub-tab ${key === currentGrammarSub ? 'active' : ''}" onclick="switchGrammarSub('${key}')">${esc(GRAMMAR[key].title)}</button>`;
+  }
+  tabs += `</div>`;
+
+  const g = GRAMMAR[currentGrammarSub];
+
+  let html = tabs;
+  html += `<div class="lesson-box">
+    <button class="listen-btn" data-say="${esc(stripHTML(g.lesson))}" data-en="${esc(stripHTML(g.lessonEN))}" onclick="speakCard(this)">🔊 Anhören</button>
+    <h3>📖 ${esc(g.title)}</h3>
+    ${g.lesson}
+    <div class="en-sub lesson-en">${g.lessonEN}</div>
+  </div>`;
+
+  html += `<div id="grammar-questions">`;
+  g.questions.forEach((q, idx) => { html += renderQuestionHTML(q, idx); });
+  html += `</div>`;
+  container.innerHTML = html;
+}
+
+/* ---------- BESCHREIBUNG ---------- */
+function renderDescription(container){
+  let html = `<div class="lesson-box">
+    <button class="listen-btn" data-say="${esc(stripHTML(DESCRIPTION.lesson))}" data-en="${esc(stripHTML(DESCRIPTION.lessonEN))}" onclick="speakCard(this)">🔊 Anhören</button>
+    <h3>📖 Lektion: Haare und Augen beschreiben</h3>
+    ${DESCRIPTION.lesson}
+    <div class="en-sub lesson-en">${DESCRIPTION.lessonEN}</div>
+  </div>`;
+
+  html += `<div class="desc-grid">`;
+  DESCRIPTION.cards.forEach(c => {
+    html += `<div class="desc-card" data-say="${esc(c.speak)}" data-en="${esc(c.speakEN)}" onclick="speakCard(this)">
+      <div class="emoji">${c.emoji}</div>
+      <p>${esc(c.text)}</p>
+      <div class="en-cap">${esc(c.en)}</div>
+      <div style="font-size:.75rem;color:var(--blue);margin-top:.5rem;">🔊 Klicken</div>
+    </div>`;
+  });
+  html += `</div>`;
+
+  html += `<div id="desc-questions">`;
+  DESCRIPTION.questions.forEach((q, idx) => { html += renderQuestionHTML(q, idx); });
+  html += `</div>`;
+  container.innerHTML = html;
+}
+
+/* ---------- WORTSCHATZ ---------- */
+function renderVocabulary(container){
+  let html = `<h3 style="margin-bottom:1rem;color:var(--navy);">📚 Klicke auf ein Wort, um es zu hören und die Bedeutung zu sehen</h3>`;
+  html += `<div class="vocab-grid">`;
+  VOCABULARY.words.forEach((w, i) => {
+    html += `<div class="vocab-card" data-say="${esc(w.word + '. ' + w.meaning + ' Zum Beispiel: ' + w.example)}" data-en="${esc(w.translation + '. ' + w.meaningEN + ' For example: ' + w.exampleEN)}" onclick="speakCard(this)">
+      <div class="v-emoji">${w.emoji}</div>
+      <h4>${esc(w.word)}</h4>
+      <p>${esc(w.translation)}</p>
+    </div>`;
+  });
+  html += `</div>`;
+
+  html += `<h3 style="margin-bottom:1rem;color:var(--navy);">✍️ Übungen</h3>`;
+  html += `<div id="vocab-questions">`;
+  VOCABULARY.questions.forEach((q, idx) => { html += renderQuestionHTML(q, idx); });
+  html += `</div>`;
+  container.innerHTML = html;
+}
+
+/* ---------- EINHEITEN ---------- */
+function renderFuture(container){
+  let tabs = `<div class="sub-tabs">`;
+  for(const key in UNITS){
+    tabs += `<button class="sub-tab ${key === currentUnitSub ? 'active' : ''}" onclick="switchUnitSub('${key}')">${esc(UNITS[key].title)}</button>`;
+  }
+  tabs += `</div>`;
+
+  const u = UNITS[currentUnitSub];
+
+  let html = tabs;
+  html += `<div class="lesson-box">
+    <button class="listen-btn" data-say="${esc(stripHTML(u.lesson))}" data-en="${esc(stripHTML(u.lessonEN))}" onclick="speakCard(this)">🔊 Anhören</button>
+    <h3>📖 ${esc(u.title)}</h3>
+    ${u.lesson}
+    <div class="en-sub lesson-en">${u.lessonEN}</div>
+  </div>`;
+
+  html += `<h3 style="margin-bottom:1rem;color:var(--navy);">✍️ Übungen der Einheit</h3>`;
+  html += `<div id="unit-questions">`;
+  u.questions.forEach((q, idx) => { html += renderQuestionHTML(q, idx); });
+  html += `</div>`;
+  container.innerHTML = html;
+}
+
+/* ==========================================================
+   12. FRAGEN
+   ========================================================== */
+function renderQuestionHTML(q, idx){
+  const st = questionStates[q.id] || { answered: false };
+  const feedback = (mode === 'practice' || testSubmitted) && st.answered;
+
+  const plainQ = stripHTML(q.q);
+  const enQ = q.en || '';
+
+  let html = `<article class="q-card ${feedback ? (st.correct ? 'correct' : 'wrong') : (st.answered ? 'answered-neutral' : 'unanswered')}" id="card-${q.id}">`;
+  html += `<div class="q-header" onclick="toggleCard('${q.id}')">`;
+  html += `<span class="q-num">${idx + 1}</span>`;
+  html += `<span class="q-label">${q.q}<span class="en-sub">${esc(enQ)}</span></span>`;
+  html += `<button style="border:1px solid #cbd5e1;background:#f8fafc;color:#1e40af;border-radius:8px;padding:.2rem .5rem;font-weight:700;font-size:.8rem;margin:0 .5rem;" data-say="${esc(plainQ)}" data-en="${esc(enQ)}" onclick="event.stopPropagation();speakCard(this)">🔊</button>`;
+  html += `<span class="q-status ${st.answered ? (feedback ? (st.correct ? 'correct' : 'wrong') : 'answered-neutral') : 'unanswered'}">`;
+  html += `${st.answered ? (feedback ? (st.correct ? 'Richtig' : 'Fehler') : 'Beantwortet') : 'Zu tun'}</span>`;
+  html += `<span class="q-chev">▼</span></div>`;
+
+  html += `<div class="q-body">`;
+
+  if(q.options){
+    html += `<ul class="choices">`;
+    q.options.forEach((o, i) => {
+      const picked = st.userAnswer === o;
+      const cls = feedback ? (o === q.correct ? 'show-correct' : (picked ? 'picked-wrong' : '')) : (picked ? 'picked-correct' : '');
+      html += `<li><button class="${cls}" ${feedback ? 'disabled' : ''} onclick="checkAnswer('${q.id}', '${o.replace(/'/g, "\\'")}')"><span class="letter">${String.fromCharCode(65 + i)}</span><span>${esc(o)}</span></button></li>`;
+    });
+    html += `</ul>`;
+  } else {
+    html += `<div class="prompt">Schreibe deine Antwort:</div>`;
+    html += `<div class="input-group"><input id="input-${q.id}" type="text" placeholder="Deine Antwort..." value="${esc(st.userAnswer || '')}" ${feedback ? 'disabled' : ''}>`;
+    if(!feedback) html += `<button class="btn-submit" onclick="checkInputAnswer('${q.id}')">Prüfen</button>`;
+    html += `</div>`;
+  }
+
+  if(feedback){
+    html += `<div class="feedback ${st.correct ? 'correct' : 'wrong'}">`;
+    html += `<span class="title">${st.correct ? '✅ Bravo!' : '❌ Weiter versuchen'}</span>`;
+    html += `<p>${esc(q.explanation || 'Antwort geprüft.')}</p>`;
+    if(!st.correct) html += `<p class="answer-line">Die richtige Antwort war: <b>${esc(q.correct)}</b></p>`;
+    html += `</div>`;
+  }
+
+  html += `</div></article>`;
+  return html;
+}
+
+function toggleCard(qId){
+  const card = document.getElementById('card-' + qId);
+  if(card) card.classList.toggle('open');
+}
+function checkAnswer(id, ans){
+  const q = findQuestion(id);
+  if(q) attempt(id, ans === q.correct, ans);
+}
+function checkInputAnswer(id){
+  const el = document.getElementById('input-' + id);
+  if(!el) return;
+  const q = findQuestion(id);
+  if(!q) return;
+  const userVal = el.value.trim().toLowerCase();
+  const correctVal = q.correct.toLowerCase();
+  const ok = userVal.replace(/\s+/g, ' ') === correctVal.replace(/\s+/g, ' ');
+  if(!el.value.trim()){ el.focus(); return; }
+  attempt(id, ok, el.value.trim());
+}
+function attempt(id, ok, ans){
+  const st = questionStates[id] || {};
+  if(st.answered) return;
+
+  questionStates[id] = { answered: true, correct: ok, userAnswer: ans };
+
+  if(ok){
+    playSound('correct');
+    const msg = PRAISE_WORDS[Math.floor(Math.random() * PRAISE_WORDS.length)];
+    showPraise(msg, 'good');
+    speakText(msg, 'Well done!');
+  } else {
+    playSound('wrong');
+    const msg = WRONG_WORDS[Math.floor(Math.random() * WRONG_WORDS.length)];
+    showPraise(msg, 'bad');
+    speakText(msg, 'Not correct, try again.');
+  }
+
+  persistProgress();
+  render();
+
+  const card = document.getElementById('card-' + id);
+  if(card) card.classList.add('open');
+}
+function findQuestion(qId){
+  const all = [
+    ...Object.values(FIRST).flatMap(f => f.questions),
+    ...COMPREHENSION.flatMap(p => p.questions),
+    ...Object.values(GRAMMAR).flatMap(g => g.questions),
+    ...DESCRIPTION.questions,
+    ...VOCABULARY.questions,
+    ...Object.values(UNITS).flatMap(u => u.questions)
+  ];
+  return all.find(q => q.id === qId);
+}
+
+/* ==========================================================
+   13. GLOBALE AKTIONEN
+   ========================================================== */
+function currentQuestions(){
+  if(currentTopic === 'first') return FIRST[currentFirstSub].questions;
+  if(currentTopic === 'comprehension') return COMPREHENSION[currentPassage].questions;
+  if(currentTopic === 'grammar') return GRAMMAR[currentGrammarSub].questions;
+  if(currentTopic === 'description') return DESCRIPTION.questions;
+  if(currentTopic === 'vocabulary') return VOCABULARY.questions;
+  if(currentTopic === 'future') return UNITS[currentUnitSub].questions;
+  return [];
+}
+function submitTest(){
+  testSubmitted = true;
+  const qs = currentQuestions();
+  const total = qs.length;
+  const right = qs.filter(q => questionStates[q.id] && questionStates[q.id].correct).length;
+  document.getElementById('final-score').textContent = `${right}/${total}`;
+  document.getElementById('resultsPanel').style.display = 'block';
+  render();
+}
+function resetCurrentTopic(){
+  questionStates = {};
+  testSubmitted = false;
+  document.getElementById('resultsPanel').style.display = 'none';
+  persistProgress();
+  render();
+}
+function resetAll(){
+  if(!confirm('Willst du wirklich alles zurücksetzen?')) return;
+  resetCurrentTopic();
+}
+function updateProgress(){
+  const qs = currentQuestions();
+  const total = qs.length;
+  const done = qs.filter(q => questionStates[q.id] && questionStates[q.id].answered).length;
+  document.getElementById('progress-label').textContent = `${done} / ${total} abgeschlossen`;
+  document.getElementById('progress-fill').style.width = (total ? (done / total * 100) : 0) + '%';
+  document.getElementById('headerProgress').textContent = `${done} / ${total}`;
+}
+
+/* ==========================================================
+   14. ROBOTER-CHAT + SPRACHERKENNUNG
+   ========================================================== */
+function toggleRobot(){
+  const chat = document.getElementById('robotChat');
+  chat.classList.toggle('open');
+  if(chat.classList.contains('open')) document.getElementById('chatInput').focus();
+}
+function handleChatEnter(e){ if(e.key === 'Enter') sendChatMessage(); }
+function sendChatMessage(){
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if(!text) return;
+  const chat = document.getElementById('chatMessages');
+  chat.innerHTML += `<div class="message user">${esc(text)}</div>`;
+  input.value = '';
+  chat.scrollTop = chat.scrollHeight;
+
+  setTimeout(() => {
+    const reply = getBotReply(text);
+    chat.innerHTML += `<div class="message bot">${esc(reply.it)}</div>`;
+    chat.scrollTop = chat.scrollHeight;
+    speakText(reply.it, reply.en);
+  }, 500);
+}
+function getBotReply(text){
+  const t = text.toLowerCase();
+  if(t.includes('auf wiedersehen') || t.includes('tschüss')) return {it:"Auf Wiedersehen Perla! Bis bald zu neuen Lektionen!", en:"Goodbye Perla! See you soon for new lessons!"};
+  if(t.includes('guten morgen') || t.includes('hallo') || t.includes('servus')) return {it:"Hallo Perla! Wie geht es dir heute?", en:"Hi Perla! How are you today?"};
+  if(t.includes('wie geht') || t.includes('wie geht es')) return {it:"Mir geht es sehr gut, danke Perla! Und dir, wie geht es dir?", en:"I am very well, thank you Perla! And you, how are you?"};
+  if(t.includes('gut') || t.includes('ja')) return {it:"Das ist schön! Was machst du gerne in der Schule?", en:"Great! What do you like doing at school?"};
+  if(t.includes('ich heiße') || t.includes('ich bin perla')) return {it:"Freut mich Perla! Ich bin Apex, dein Assistent. Worüber möchtest du sprechen?", en:"Nice to meet you Perla! I am Apex, your assistant. What do you want to talk about?"};
+  if(t.includes('jahre alt')) return {it:"Das ist ein schönes Alter, Perla! Magst du Tiere?", en:"That is a nice age, Perla! Do you like animals?"};
+  if(t.includes('danke')) return {it:"Gern geschehen Perla! Ich bin hier, um dir zu helfen.", en:"You are welcome Perla! I am here to help you."};
+  if(t.includes('hilfe') || t.includes('helfen')) return {it:"Ich kann dir helfen Perla! Stell mir eine Frage zum Verb sein, haben, den Ländern, Beschreibungen, oder frag mich nach Zahlen und dem Alphabet.", en:"I can help you Perla! Ask me about the verb sein, haben, countries, descriptions, or ask me about numbers and the alphabet."};
+  if(t.includes('alphabet')) return {it:"Das deutsche Alphabet hat 26 Buchstaben: A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z. Dazu kommen Ä, Ö, Ü und ß.", en:"The German alphabet has 26 letters: A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z. Plus Ä, Ö, Ü and ß."};
+  if(t.includes('zahl')) return {it:"Die Zahlen von 1 bis 10: eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn.", en:"The numbers from 1 to 10: one, two, three, four, five, six, seven, eight, nine, ten."};
+  if(t.includes('sein')) return {it:"Das Verb sein: ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie sind.", en:"The verb to be: I am, you are, he/she/it is, we are, you are, they are."};
+  if(t.includes('haben')) return {it:"Das Verb haben: ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie haben.", en:"The verb to have: I have, you have, he/she/it has, we have, you have, they have."};
+  if(t.includes('länder') || t.includes('präposition')) return {it:"Für Länder: IN verwendet man fast immer (in Italien, in Frankreich). IN DEN/IN DER für Länder im Plural. AUF für einige Inseln (auf Kuba). NACH für Städte und Länder ohne Artikel.", en:"For countries: IN is almost always used (in Italy, in France). IN DEN/IN DER for plural countries. AUF for some islands (to Cuba). NACH for cities and countries without article."};
+  if(t.includes('nationalit')) return {it:"Die Nationalitäten richten sich nach dem Geschlecht: Er ist Italiener, sie ist Italienerin. Er ist Franzose, sie ist Französin.", en:"Nationalities agree: he is Italian, she is Italian. He is French, she is French."};
+  if(t.includes('beschreib') || t.includes('haare') || t.includes('augen')) return {it:"Zum Beschreiben verwendet man 'haben': Er hat blonde Haare und blaue Augen. Sie hat schwarze Haare.", en:"To describe, use 'to have': He has blonde hair and blue eyes. She has black hair."};
+  if(t.includes('wetter')) return {it:"Heute ist die Sonne da! Aber manchmal regnet es und im Winter ist es kalt.", en:"Today it is sunny! But sometimes it rains and it is cold in winter."};
+  if(t.includes('familie')) return {it:"Meine Familie ist groß. Ich habe einen Vater, eine Mutter, einen Bruder und eine Schwester. Und du Perla, hast du Geschwister?", en:"My family is big. I have a father, a mother, a brother and a sister. And you Perla, do you have siblings?"};
+  if(t.includes('tier') || t.includes('hund') || t.includes('katze')) return {it:"Ich mag Tiere sehr. Ich habe einen Hund, der Rex heißt. Er ist sehr freundlich. Was ist dein Lieblingstier Perla?", en:"I really like animals. I have a dog called Rex. He is very kind. What is your favourite animal, Perla?"};
+  if(t.includes('farb')) return {it:"Die Farben: rot, blau, grün, gelb, schwarz, weiß, orange, rosa, braun, grau. Was ist deine Lieblingsfarbe?", en:"The colours: red, blue, green, yellow, black, white, orange, pink, brown, grey. What is your favourite colour?"};
+  if(t.includes('schule')) return {it:"In der Schule lerne ich Deutsch, Mathematik, Geschichte und Biologie. Ich lese sehr gerne. Und du Perla, was ist dein Lieblingsfach?", en:"At school I learn German, maths, history and biology. I really like reading. And you Perla, what is your favourite subject?"};
+  if(t.includes('essen') || t.includes('essen')) return {it:"Ich esse sehr gerne Pizza und Eis. Und du Perla, was isst du gerne?", en:"I love eating pizza and ice cream. And you Perla, what do you like eating?"};
+  if(t.includes('sport')) return {it:"Am Wochenende mache ich Sport. Ich spiele gerne Fußball und Tennis. Magst du Sport Perla?", en:"I do sport at the weekend. I like playing football and tennis. Do you like sport, Perla?"};
+  if(t.includes('urlaub') || t.includes('ferien')) return {it:"In den Sommerferien fahre ich mit meiner Familie ans Meer. Es ist fantastisch! Wohin fährst du in den Urlaub?", en:"During the summer holidays I go to the seaside with my family. It is fantastic! Where do you go on holiday?"};
+  if(t.includes('uhr') || t.includes('zeit')) return {it:"Um die Uhrzeit zu sagen: Es ist ein Uhr, es ist zwei Uhr... und am Mittag ist es zwölf Uhr!", en:"To tell the time: It is one o'clock, it is two o'clock... and at midday it is twelve!"};
+  if(t.includes('glücklich') || t.includes('traurig') || t.includes('stimmung')) return {it:"Heute bin ich sehr glücklich, mit dir zu sprechen! Und du, wie fühlst du dich?", en:"Today I am very happy to talk to you! And you, how do you feel?"};
+  return {it:"Ich habe dich nicht ganz verstanden Perla. Du kannst mich nach Hilfe zum Verb sein, haben, den Ländern, Beschreibungen, Zahlen oder dem Alphabet fragen!", en:"I did not quite understand Perla. You can ask me about the verb sein, haben, countries, descriptions, numbers or the alphabet!"};
+}
+
+if('webkitSpeechRecognition' in window || 'SpeechRecognition' in window){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  recognition = new SR();
+  recognition.lang = 'de-DE';
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+  recognition.onresult = e => {
+    document.getElementById('chatInput').value = e.results[0][0].transcript;
+    sendChatMessage();
+  };
+  recognition.onend = () => {
+    isRecording = false;
+    const b = document.getElementById('micBtn');
+    b.classList.remove('recording'); b.style.background = 'var(--red)';
+  };
+  recognition.onerror = () => {
+    isRecording = false;
+    const b = document.getElementById('micBtn');
+    b.classList.remove('recording'); b.style.background = 'var(--red)';
+  };
+}
+function toggleSpeechRecognition(){
+  if(!recognition){ alert("Spracherkennung wird von deinem Browser nicht unterstützt. Verwende Chrome oder Edge."); return; }
+  if(isRecording){ recognition.stop(); }
+  else {
+    recognition.start();
+    isRecording = true;
+    document.getElementById('micBtn').classList.add('recording');
+    document.getElementById('micBtn').style.background = 'var(--green)';
+  }
+}
+
+/* ==========================================================
+   15. SICHERHEIT / EXPORT
+   ========================================================== */
+function b64(u8){ let s=''; for(let i=0;i<u8.length;i+=0x8000) s += String.fromCharCode.apply(null, u8.subarray(i,i+0x8000)); return btoa(s); }
+function normUser(u){ return String(u).trim().toLowerCase(); }
+async function encryptText(text, user, pass){
+  const enc = new TextEncoder();
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const km = await crypto.subtle.importKey('raw', enc.encode(normUser(user) + String.fromCharCode(0) + pass), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({name:'PBKDF2', salt, iterations:200000, hash:'SHA-256'}, km, {name:'AES-GCM', length:256}, false, ['encrypt']);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, enc.encode(text)));
+  return { s:b64(salt), i:b64(iv), c:b64(ct) };
+}
+function openProtect(){ document.getElementById('protectModal').classList.add('visible'); }
+
+async function generateProtectedFile(){
+  const title = document.getElementById('pmTitle').value;
+  const user = document.getElementById('pmUser').value;
+  const pass = document.getElementById('pmPass').value;
+  if(!user || !pass){ alert('Fülle Benutzername und Passwort aus.'); return; }
+
+  try {
+    const root = document.documentElement.cloneNode(true);
+    ['protectModal','speechCaption','praise','sndBtn','robotFab','robotChat','wordTip'].forEach(id => {
+      const el = root.querySelector('#' + id);
+      if(el) el.remove();
+    });
+    const qc = root.querySelector('#content-area');
+    if(qc) qc.innerHTML = '';
+
+    let html = '<!DOCTYPE html>\n' + root.outerHTML;
+    html = html.replace('<head>', '<head><script>window.APEX_STUDENT = true;<\/script>');
+
+    const enc = await encryptText(html, user, pass);
+
+    const shell = `<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${esc(title)}</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f0f4f8;font-family:"Segoe UI",sans-serif;color:#1e293b}
+.card{background:#fff;border-radius:16px;border-top:6px solid #facc15;box-shadow:0 10px 40px #0f172a22;padding:28px;width:min(92vw,400px)}
+h1{font-size:1.25rem;color:#0f172a;margin:0 0 4px}
+p{color:#475569;font-size:.9rem;margin:0 0 16px}
+label{display:block;font-weight:700;font-size:.82rem;margin:10px 0 4px}
+input{width:100%;padding:11px;border:1.5px solid #d0d7e6;border-radius:9px;font-size:1rem;box-sizing:border-box}
+button{width:100%;margin-top:16px;padding:12px;border:0;border-radius:10px;background:#1a4fd6;color:#fff;font-weight:800;font-size:1rem;cursor:pointer}
+#m{min-height:1.3em;margin-top:10px;color:#dc2626;font-size:.88rem;font-weight:600}
+</style>
+</head>
+<body>
+<form class="card" id="f" autocomplete="off">
+  <div style="font-size:2rem">🔐</div>
+  <h1>${esc(title)}</h1>
+  <p>Gib den Benutzernamen und das Passwort ein, die dein Lehrer dir gegeben hat.</p>
+  <label for="u">Benutzername</label>
+  <input id="u" required>
+  <label for="p">Passwort</label>
+  <input id="p" type="password" required>
+  <button type="submit">Öffnen</button>
+  <div id="m" role="alert"></div>
+</form>
+<script>
+(function(){
+  var D = ${JSON.stringify(enc)};
+  function d64(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+  document.getElementById('f').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var m=document.getElementById('m');
+    m.textContent='Prüfung läuft...';
+    var u=document.getElementById('u').value.trim().toLowerCase(), p=document.getElementById('p').value;
+    try{
+      var enc=new TextEncoder();
+      var km=await crypto.subtle.importKey('raw',enc.encode(u+String.fromCharCode(0)+p),'PBKDF2',false,['deriveKey']);
+      var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:d64(D.s),iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+      var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:d64(D.i)},key,d64(D.c));
+      var html=new TextDecoder().decode(pt);
+      document.open();document.write(html);document.close();
+    }catch(err){ m.textContent='Fehler: Benutzername oder Passwort nicht korrekt.'; }
+  });
+})();
+<\/script>
+</body>
+</html>`;
+
+    const blob = new Blob([shell], {type:'text/html;charset=utf-8'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = title.toLowerCase().replace(/[^a-z0-9]+/g,'-') + '-geschuetzt.html';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { a.remove(); URL.revokeObjectURL(a.href); }, 500);
+
+    document.getElementById('protectModal').classList.remove('visible');
+  } catch(e){
+    console.error(e);
+    alert('Fehler beim Erstellen der Datei.');
+  }
+}
+
+/* ==========================================================
+   16. INIT
+   ========================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem('apexGerman') || 'null');
+    if(saved && saved.states) questionStates = saved.states;
+  } catch(e){}
+
+  const sr = document.getElementById('speechRate');
+  const srl = document.getElementById('speechRateLabel');
+  if(sr && srl) sr.addEventListener('input', () => { srl.textContent = Number(sr.value).toFixed(2) + '×'; });
+
+  if(window.speechSynthesis){
+    const upd = () => {
+      const count = speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith('de')).length;
+      document.getElementById('voiceStatus').textContent = count ? `${count} DE-Stimmen verfügbar` : 'Keine DE-Stimme gefunden';
+    };
+    window.speechSynthesis.onvoiceschanged = upd;
+    setTimeout(upd, 400);
+  }
+
+  document.querySelectorAll('.concept-tab').forEach(b => {
+    b.addEventListener('click', () => switchTopic(b.dataset.topic));
+  });
+
+  render();
+});
+</script>
+</body>
+</html>

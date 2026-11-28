@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Français 4ème année · Plateforme Éducative Apex</title>
+<style>
+:root{
+  --navy:#0f172a; --slate:#475569; --pale:#f0f4f8; --line:#d0d7e6;
+  --gold:#facc15; --green:#10b981; --red:#dc2626; --blue:#1a4fd6;
+  --blue-soft:#e8eefc; --green-soft:#e6f6ee; --red-soft:#fdecea; --violet:#8b5cf6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--pale);color:#1e293b;font-family:"Segoe UI",Roboto,system-ui,sans-serif;line-height:1.55;font-size:16px;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:1;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='260'><text x='180' y='135' text-anchor='middle' transform='rotate(-28 180 130)' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%230f172a' fill-opacity='0.055'>Dr. John Louis</text></svg>")}
+button{cursor:pointer;font:inherit}
+
+.apex-header{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;padding:18px 30px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:4px solid var(--gold);position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:12px}
+.logo-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:#ffffff18;font-size:1.5rem}
+.brand h1{font-size:1.5rem}.brand h1 span{color:var(--gold)}
+.brand .sub{display:block;font-size:.8rem;opacity:.85;font-weight:400}
+.user-area{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.status-badge,.btn-header{padding:8px 18px;border-radius:30px;background:#ffffff1c;color:#fff;border:1px solid #ffffff33;font-size:.85rem;font-weight:600;transition:.18s}
+.btn-header:hover{background:#ffffff2e}
+.danger-btn{background:#dc2626;border-color:#dc2626}
+.danger-btn:hover{background:#b91c1c}
+
+.hub-bar{background:#fff;padding:1rem 2rem .8rem;border-bottom:1px solid var(--line);text-align:center;position:relative;z-index:1}
+.hub-bar h2{font-size:1.8rem;color:var(--navy);font-weight:800}.hub-bar h2 span{color:var(--blue)}
+.hub-bar p{color:var(--slate);font-size:.88rem;margin-top:.25rem}
+.mode-switch-wrap{margin-top:.8rem;display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.mode-switch{display:inline-flex;background:#eef2f8;border-radius:999px;padding:4px;border:1.5px solid var(--line)}
+.mode-btn{border:none;background:transparent;font-size:.88rem;font-weight:700;padding:.5rem 1.3rem;border-radius:999px;color:var(--slate);transition:.2s}
+.mode-btn.active{background:#fff;color:var(--blue);box-shadow:0 2px 6px rgba(26,79,214,.18)}
+.mode-btn.active[data-mode="test"]{background:#ea580c;color:#fff}
+.mode-hint{font-size:.76rem;color:var(--slate);font-style:italic}
+
+.voice-panel{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin:.75rem auto 0;max-width:900px;color:#334155;font-size:.83rem;position:relative;z-index:1}
+.voice-panel select{padding:.48rem .65rem;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#0f172a;font:inherit}
+.voice-status{color:#475569;font-size:.76rem}
+.speed-row{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap;margin-top:.4rem}
+.speed-row button{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:.25rem .7rem;font-size:.78rem;font-weight:700;color:#1e3a8a}
+
+.concept-tabs{display:flex;flex-wrap:wrap;gap:.5rem;padding:.8rem 2rem;background:#fff;border-bottom:1px solid var(--line);justify-content:center;position:relative;z-index:1}
+.concept-tab{border:1.5px solid var(--line);border-radius:40px;padding:.5rem 1.1rem;background:#fff;color:var(--slate);font-weight:700;font-size:.85rem;transition:.18s}
+.concept-tab:hover{border-color:var(--blue);color:var(--blue)}
+.concept-tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+
+main{max-width:1000px;margin:1.3rem auto 0;padding:0 1rem;flex:1;width:100%;position:relative;z-index:1}
+.section-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;margin-bottom:.8rem}
+.section-head h2{font-size:1.15rem;color:var(--navy)}
+.section-head .hint{font-size:.76rem;color:var(--slate)}
+.progress-wrap{display:flex;align-items:center;gap:.7rem;font-size:.76rem;color:var(--slate);margin-bottom:1rem}
+.progress-bar{flex:1;height:8px;background:#e2e8f2;border-radius:999px;overflow:hidden}
+.progress-bar>div{height:100%;width:0%;background:linear-gradient(90deg,var(--blue),#3b82f6);border-radius:999px;transition:.3s}
+
+.q-card{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.8rem;overflow:hidden;transition:box-shadow .2s;position:relative}
+.q-card:hover{box-shadow:0 3px 14px rgba(26,79,214,.07)}
+.q-card.correct{border-left:5px solid var(--green)}
+.q-card.wrong{border-left:5px solid var(--red)}
+.q-card.answered-neutral{border-left:5px solid var(--blue)}
+.q-card.unanswered{border-left:5px solid var(--line)}
+.q-header{display:flex;align-items:center;gap:.7rem;padding:.8rem 1rem;cursor:pointer;user-select:none}
+.q-num{flex-shrink:0;width:30px;height:30px;border-radius:8px;background:var(--blue-soft);color:var(--blue);font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+.q-card.correct .q-num{background:var(--green-soft);color:var(--green)}
+.q-card.wrong .q-num{background:var(--red-soft);color:var(--red)}
+.q-label{flex:1;font-size:.86rem;font-weight:600;color:var(--navy)}
+.q-status{font-size:.72rem;font-weight:700;padding:.2rem .5rem;border-radius:999px}
+.q-status.correct{background:var(--green-soft);color:var(--green)}
+.q-status.wrong{background:var(--red-soft);color:var(--red)}
+.q-status.unanswered{background:#f0f3f9;color:var(--slate)}
+.q-chev{flex-shrink:0;color:var(--slate);font-size:.75rem;transition:transform .2s}
+.q-card.open .q-chev{transform:rotate(180deg)}
+.q-body{display:none;padding:0 1rem 1rem;border-top:1px solid var(--line)}
+.q-card.open .q-body{display:block}
+.prompt{font-size:.9rem;font-weight:600;margin:.7rem 0 .5rem;color:var(--navy)}
+
+.choices{list-style:none;margin:.4rem 0}
+.choices li{margin:.3rem 0}
+.choices button{display:flex;width:100%;text-align:left;gap:.5rem;font-size:.85rem;padding:.55rem .8rem;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:#1e293b;transition:.15s;align-items:flex-start}
+.choices button:hover:not(:disabled){border-color:var(--blue);background:var(--blue-soft)}
+.choices button:disabled{cursor:default}
+.choices button .letter{font-weight:800;color:var(--blue);flex-shrink:0;width:1.2rem}
+.choices button.picked-correct{border-color:var(--green);background:var(--green-soft)}
+.choices button.picked-correct .letter{color:var(--green)}
+.choices button.picked-wrong{border-color:var(--red);background:var(--red-soft)}
+.choices button.picked-wrong .letter{color:var(--red)}
+.choices button.show-correct{border-color:var(--green);background:#f0faf5}
+.choices button.show-correct .letter{color:var(--green)}
+
+.input-group{display:flex;gap:10px;align-items:center;margin-top:10px}
+.input-group input{flex:1;padding:10px 14px;border:2px solid var(--line);border-radius:8px;font-size:1rem;outline:none}
+.input-group input:focus{border-color:var(--blue)}
+.btn-submit{background:var(--blue);color:#fff;border:none;padding:10px 20px;border-radius:8px;font-weight:700}
+.btn-submit:hover{background:#143fa8}
+
+.feedback{margin-top:.7rem;padding:.7rem .9rem;border-radius:8px;font-size:.84rem}
+.feedback.correct{background:var(--green-soft);border:1px solid #b7e4cd}
+.feedback.wrong{background:var(--red-soft);border:1px solid #f5c6c0}
+.feedback .title{font-weight:800;margin-bottom:.3rem;display:block}
+.feedback.correct .title{color:var(--green)}
+.feedback.wrong .title{color:var(--red)}
+.feedback p{margin:.3rem 0}
+.feedback .answer-line{font-weight:700;margin-top:.4rem}
+
+.hint-box2{margin:.5rem 0;padding:.6rem .8rem;border-radius:8px;background:#ecfeff;border:1px solid #67e8f9;color:#155e75;font-size:.9rem}
+.hint-box2 .hb-top{display:flex;justify-content:space-between;gap:.5rem;align-items:center;margin-bottom:.25rem;font-weight:800}
+
+.results-panel{margin-top:20px;border-top:2px solid var(--line);padding-top:20px;display:none}
+.results-panel.show{display:block}
+.results-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:12px 0}
+.result-card{background:#fff;border-radius:12px;padding:12px;text-align:center;border-left:4px solid #94a3b8}
+
+.apex-footer{margin-top:3rem;padding:2.5rem 1.25rem 2rem;background:var(--navy);color:#ffffffcc;text-align:center;border-top:4px solid var(--gold);position:relative;z-index:1}
+.dr-name{display:block;color:var(--gold);font-family:Georgia,serif;font-size:2rem;font-style:italic;font-weight:700;margin:5px 0 10px}
+
+@media(max-width:640px){
+  .apex-header{padding:14px}.brand h1{font-size:1.2rem}
+  .hub-bar h2{font-size:1.4rem}.concept-tabs{padding:.7rem .8rem}
+  .q-header{padding:.7rem .85rem}.q-body{padding:0 .85rem .9rem}
+}
+</style>
+</head>
+<body>
+
+<header class="apex-header">
+  <div class="brand">
+    <span class="logo-icon">🇫🇷</span>
+    <div>
+      <h1>Apex <span>Éducatif</span></h1>
+      <span class="sub">📘 Français · 4ème année · Fiche d'application</span>
+    </div>
+  </div>
+  <div class="user-area">
+    <span class="status-badge">📊 <span id="headerProgress">0 / 0</span></span>
+    <button class="btn-header danger-btn" onclick="resetAll()">↺ Recommencer</button>
+  </div>
+</header>
+
+<div class="hub-bar">
+  <h2>Français <span>4ème année</span></h2>
+  <p>Sélectionnez un thème ci-dessous · Mode entraînement et mode test disponibles</p>
+  <div class="mode-switch-wrap">
+    <div class="mode-switch">
+      <button class="mode-btn active" data-mode="practice" onclick="setMode('practice')">📚 Mode Entraînement</button>
+      <button class="mode-btn" data-mode="test" onclick="setMode('test')">📝 Mode Test</button>
+    </div>
+    <div class="mode-hint" id="modeHint">Mode entraînement : correction immédiate après chaque réponse.</div>
+    <div class="voice-panel">
+      <label for="speechRate">Vitesse de lecture :</label>
+      <input id="speechRate" type="range" min="0.50" max="1.20" step="0.05" value="0.85">
+      <output id="speechRateLabel">0.85×</output>
+      <span class="voice-status" id="voiceStatus">Vérification de la synthèse vocale…</span>
+    </div>
+  </div>
+</div>
+
+<nav class="concept-tabs" id="concept-tabs">
+  <button class="concept-tab active" data-topic="comprehension">📖 Compréhension Écrite</button>
+  <button class="concept-tab" data-topic="grammar">🔠 Grammaire (Être/Avoir, Pays)</button>
+  <button class="concept-tab" data-topic="description">👁️ Description Physique</button>
+  <button class="concept-tab" data-topic="vocabulary">📅 Vocabulaire (Famille, Mois, Jours)</button>
+</nav>
+
+<main>
+  <div class="section-head">
+    <h2 id="section-title">Compréhension Écrite</h2>
+    <span class="hint" id="sectionHint">Lisez le texte et répondez aux questions.</span>
+  </div>
+  <div class="progress-wrap">
+    <span id="progress-label">0 / 0</span>
+    <div class="progress-bar"><div id="progress-fill"></div></div>
+  </div>
+
+  <div id="reading-material" style="display:none; background:#fff; padding:1.5rem; border-radius:12px; border:1px solid var(--line); margin-bottom:1rem;"></div>
+  
+  <div id="questions-container"></div>
+
+  <div class="results-panel" id="resultsPanel">
+    <div style="background:var(--navy);color:#fff;border-radius:14px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:12px 0">
+      <span>Score Global</span>
+      <span style="font-size:2rem;font-weight:700" id="final-score">0/0</span>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:10px;margin-top:20px;justify-content:center">
+    <button class="btn-primary" style="background:var(--blue); color:#fff; border:none; padding:10px 20px; border-radius:8px; font-weight:700;" onclick="submitTest()">📤 Soumettre le test</button>
+    <button class="btn-secondary" style="background:#eef2f8; color:var(--navy); border:none; padding:10px 20px; border-radius:8px; font-weight:700;" onclick="resetCurrentTopic()">🔄 Recommencer ce thème</button>
+  </div>
+</main>
+
+<footer class="apex-footer">
+  <div class="prepared-by">Préparé et conçu par</div>
+  <div class="dr-name">Dr. John Louis</div>
+  <div class="roles">Concepteur de programmes, examinateur certifié Cambridge International et consultant en éducation</div>
+</footer>
+
+<div id="speechCaption" style="position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,0.92);color:#fff;padding:10px 20px;border-radius:30px;font-size:1.1rem;font-weight:600;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.4);max-width:85%;width:max-content;z-index:2000;display:none;" aria-live="polite"></div>
+
+<script>
+// ==========================================
+// 1. DONNÉES (Contenu des fiches)
+// ==========================================
+const conceptData = {
+  'comprehension': {
+    title: 'Compréhension Écrite',
+    description: 'Lisez les textes et répondez aux questions.',
+    reading: `
+      <div style="margin-bottom:20px;">
+        <h3 style="color:var(--blue); margin-bottom:8px;">Texte 1 : Mon Oncle Marc</h3>
+        <p>Mon oncle s'appelle Marc. Il est très grand et fort ! Il a des cheveux courts, noirs / gris, une petite barbe et des yeux marron. Aujourd'hui, il porte sa chemise bleue préférée. Mon oncle Marc est très gentil. Il aime beaucoup jouer au football avec moi le week-end, et il a un petit chien très rigolo qui s'appelle Rex. J'adore passer du temps avec mon oncle Marc !</p>
+      </div>
+      <div style="margin-bottom:20px;">
+        <h3 style="color:var(--blue); margin-bottom:8px;">Texte 2 : Ma cousine Sarah</h3>
+        <p>Voici ma cousine Sarah. Elle a 9 ans. Sarah est de taille moyenne. Elle a de longs cheveux blonds et lisses. Ses yeux sont grands et verts. Elle a un petit nez et des taches de rousseur sur les joues. Aujourd'hui, Sarah porte une jolie robe avec des fleurs et des sandales marron. Elle porte aussi une petite casquette rose.</p>
+      </div>
+      <div>
+        <h3 style="color:var(--blue); margin-bottom:8px;">Texte 3 : Les nouveaux amis de Léo</h3>
+        <p>Bonjour ! Je m'appelle Léo. Aujourd'hui, je vous présente mes deux grands amis d'école.<br>
+        Voici Sarah. Elle est française. Sarah est petite et elle a les cheveux blonds et les yeux bleus. Elle est très gentille !<br>
+        Voici Kenji. Il est japonais. Kenji est grand et mince. Il a les cheveux noirs et les yeux marrons.<br>
+        Moi, je suis canadien. Je suis grand comme Kenji !</p>
+      </div>
+    `,
+    questions: [
+      { id: 'c1', q: "Comment est l'oncle Marc ? (Texte 1)", type: 'text', correct: 'grand et fort', hint: "Regardez la deuxième phrase du texte.", explanation: "Il est écrit : « Il est très grand et fort ! »." },
+      { id: 'c2', q: "Quelle est la couleur de la chemise de Marc ? (Texte 1)", type: 'text', correct: 'bleue', hint: "Cherchez le mot 'chemise' dans le texte.", explanation: "Sa chemise préférée est bleue." },
+      { id: 'c3', q: "Marc a un chat qui s'appelle Rex.", type: 'mc', options: ['Vrai', 'Faux'], correct: 'Faux', hint: "Lisez la fin du texte 1.", explanation: "C'est un petit chien qui s'appelle Rex, pas un chat." },
+      { id: 'c4', q: "Quel âge a Sarah ? (Texte 2)", type: 'mc', options: ['7 ans', '8 ans', '9 ans', '10 ans'], correct: '9 ans', hint: "La réponse est dans la première phrase.", explanation: "Sarah a 9 ans." },
+      { id: 'c5', q: "De quelle couleur sont les cheveux de Sarah ? (Texte 2)", type: 'text', correct: 'blonds', hint: "Cherchez le mot 'cheveux'.", explanation: "Elle a de longs cheveux blonds." },
+      { id: 'c6', q: "Que porte Sarah sur la tête ? (Texte 2)", type: 'text', correct: 'casquette rose', hint: "Regardez la dernière phrase du texte 2.", explanation: "Elle porte une petite casquette rose." },
+      { id: 'c7', q: "Quelle est la nationalité de Kenji ? (Texte 3)", type: 'mc', options: ['Français', 'Canadien', 'Japonais', 'Chinois'], correct: 'Japonais', hint: "Lisez la description de Kenji.", explanation: "Il est écrit : « Il est japonais. »." },
+      { id: 'c8', q: "Léo est petit.", type: 'mc', options: ['Vrai', 'Faux'], correct: 'Faux', hint: "Lisez la dernière phrase du texte 3.", explanation: "Léo dit : « Je suis grand comme Kenji ! »." }
+    ]
+  },
+  'grammar': {
+    title: 'Grammaire',
+    description: 'Verbes Être/Avoir, Nationalités et Prépositions.',
+    questions: [
+      { id: 'g1', q: "Marco habite en Italie. Il est ...", type: 'mc', options: ['espagnol', 'italien', 'italienne'], correct: 'italien', hint: "Le sujet est 'Il'.", explanation: "Marco est un garçon, on utilise le masculin 'italien'." },
+      { id: 'g2', q: "Léa est belge. Elle habite ... Belgique.", type: 'mc', options: ['en', 'au', 'aux'], correct: 'en', hint: "La Belgique est un pays féminin.", explanation: "Pour les pays féminins, on utilise 'en'." },
+      { id: 'g3', q: "Ahmed est égyptien. Il habite ... Égypte.", type: 'mc', options: ['au', 'en', 'aux'], correct: 'en', hint: "L'Égypte commence par une voyelle.", explanation: "On utilise 'en' pour les pays qui commencent par une voyelle." },
+      { id: 'g4', q: "Thomas habite ... Canada.", type: 'mc', options: ['en', 'au', 'aux'], correct: 'au', hint: "Le Canada est un pays masculin.", explanation: "Pour les pays masculins, on utilise 'au'." },
+      { id: 'g5', q: "Complétez : Marc ... grand.", type: 'mc', options: ['a', 'est', 'es'], correct: 'est', hint: "Il s'agit d'une description physique globale.", explanation: "On utilise le verbe 'être' pour la taille : Il est grand." },
+      { id: 'g6', q: "Complétez : Lilly ... des yeux verts.", type: 'mc', options: ['a', 'est', 'as'], correct: 'a', hint: "Il s'agit d'une partie du corps.", explanation: "On utilise le verbe 'avoir' pour les yeux et les cheveux." },
+      { id: 'g7', q: "Complétez : J' ... une sœur.", type: 'mc', options: ['ai', 'suis', 'as'], correct: 'ai', hint: "Le verbe est 'avoir' avec 'Je'.", explanation: "Au présent : J'ai." },
+      { id: 'g8', q: "Complétez : Je ... canadien.", type: 'mc', options: ['ai', 'suis', 'est'], correct: 'suis', hint: "Verbe être avec 'Je'.", explanation: "Au présent : Je suis." }
+    ]
+  },
+  'description': {
+    title: 'Description Physique',
+    description: 'Les cheveux et les yeux.',
+    questions: [
+      { id: 'd1', q: "Elle a les cheveux ... et les yeux ... (La princesse blonde)", type: 'mc', options: ['blonds / bleus', 'noirs / marron', 'roux / verts'], correct: 'blonds / bleus', hint: "Regardez la couleur de ses cheveux et de ses yeux.", explanation: "Elle a les cheveux blonds et les yeux bleus." },
+      { id: 'd2', q: "Il a les cheveux ... et les yeux ... (Le garçon aux cheveux bruns)", type: 'mc', options: ['courts / marron', 'longs / verts', 'blonds / noirs'], correct: 'courts / marron', hint: "Les cheveux sont courts et la couleur est sombre.", explanation: "Il a les cheveux courts et les yeux marron." },
+      { id: 'd3', q: "Mets la phrase dans l'ordre : bleus / J'ai / les yeux / .", type: 'text', correct: "J'ai les yeux bleus", hint: "Sujet + Verbe + Complément.", explanation: "La phrase correcte est 'J'ai les yeux bleus'." },
+      { id: 'd4', q: "Mets la phrase dans l'ordre : noirs / les cheveux / Tu as / .", type: 'text', correct: "Tu as les cheveux noirs", hint: "Commence par 'Tu'.", explanation: "La phrase correcte est 'Tu as les cheveux noirs'." },
+      { id: 'd5', q: "Mets la phrase dans l'ordre : longs / Elle a / les cheveux / .", type: 'text', correct: "Elle a les cheveux longs", hint: "Commence par 'Elle'.", explanation: "La phrase correcte est 'Elle a les cheveux longs'." },
+      { id: 'd6', q: "Comment dit-on 'Les yeux verts' ?", type: 'mc', options: ['Les yeux verts', 'Les cheveux verts', 'Les yeux bleus'], correct: 'Les yeux verts', hint: "C'est écrit exactement comme la question.", explanation: "La traduction et l'orthographe restent les mêmes." }
+    ]
+  },
+  'vocabulary': {
+    title: 'Vocabulaire',
+    description: 'Famille, Mois et Jours.',
+    questions: [
+      { id: 'v1', q: "Remettez les lettres dans l'ordre pour retrouver le mois : unji", type: 'text', correct: 'juin', hint: "C'est le 6ème mois de l'année.", explanation: "J-U-I-N." },
+      { id: 'v2', q: "Remettez les lettres dans l'ordre : amrs", type: 'text', correct: 'mars', hint: "C'est le 3ème mois de l'année.", explanation: "M-A-R-S." },
+      { id: 'v3', q: "Remettez les lettres dans l'ordre : vrifeér", type: 'text', correct: 'février', hint: "C'est le 2ème mois, il y a un accent.", explanation: "F-É-V-R-I-E-R." },
+      { id: 'v4', q: "Reliez : Dimanche = ?", type: 'mc', options: ['Sunday', 'Monday', 'Saturday'], correct: 'Sunday', hint: "C'est le jour du repos en fin de semaine.", explanation: "Dimanche se traduit par Sunday." },
+      { id: 'v5', q: "Reliez : Lundi = ?", type: 'mc', options: ['Monday', 'Tuesday', 'Friday'], correct: 'Monday', hint: "C'est le premier jour de la semaine.", explanation: "Lundi se traduit par Monday." },
+      { id: 'v6', q: "Qui est le père de Lucas ? (Arbre généalogique)", type: 'mc', options: ['Pierre', 'Jean', 'Antoine'], correct: 'Jean', hint: "Regardez la ligne au-dessus de Lucas.", explanation: "Jean est le père de Lucas." },
+      { id: 'v7', q: "Qui est la mère de Chloé ?", type: 'mc', options: ['Sophie', 'Camille', 'Manon'], correct: 'Sophie', hint: "Regardez la ligne au-dessus de Chloé.", explanation: "Sophie est la mère de Chloé." },
+      { id: 'v8', q: "Léa est la ... de Lucas.", type: 'mc', options: ['mère', 'sœur', 'tante'], correct: 'sœur', hint: "Ils sont sur la même ligne.", explanation: "Léa est la sœur de Lucas." }
+    ]
+  }
+};
+
+// ==========================================
+// 2. ÉTAT DE L'APPLICATION
+// ==========================================
+let currentTopic = 'comprehension';
+let mode = 'practice';
+let testSubmitted = false;
+let questionStates = {};
+let textScale = 0;
+
+function persistProgress() {
+  try { localStorage.setItem('apexFrenchGrade4', JSON.stringify({states: questionStates})); } catch(e) {}
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, function(c) {
+    if (c === '&') return '&amp;'; if (c === '<') return '&lt;'; if (c === '>') return '&gt;';
+    if (c === '"') return '&quot;'; return '&#39;';
+  });
+}
+
+function findQuestion(qId) {
+  for (let t in conceptData) {
+    let q = conceptData[t].questions.find(q => q.id === qId);
+    if (q) return q;
+  }
+  return null;
+}
+
+function findTopic(qId) {
+  for (let t in conceptData) {
+    if (conceptData[t].questions.some(q => q.id === qId)) return t;
+  }
+  return null;
+}
+
+// Charger les progrès
+try {
+  let saved = JSON.parse(localStorage.getItem('apexFrenchGrade4') || 'null');
+  if (saved && saved.states) questionStates = saved.states;
+} catch(e) {}
+
+// ==========================================
+// 3. SYNTHÈSE VOCALE (Français)
+// ==========================================
+function speakText(text) {
+  const caption = document.getElementById('speechCaption');
+  if (caption) {
+    caption.textContent = text;
+    caption.style.display = 'block';
+    clearTimeout(window._captionTimer);
+    window._captionTimer = setTimeout(() => { caption.style.display = 'none'; }, 4000);
+  }
+  
+  if (!window.speechSynthesis) return;
+  
+  speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'fr-FR';
+  
+  let rate = parseFloat(document.getElementById('speechRate').value) || 0.85;
+  utterance.rate = rate;
+  
+  // Essayer de trouver une voix française
+  let voices = speechSynthesis.getVoices();
+  let frVoice = voices.find(v => v.lang.includes('fr'));
+  if (frVoice) utterance.voice = frVoice;
+  
+  speechSynthesis.speak(utterance);
+}
+
+function refreshVoiceStatus() {
+  let s = window.speechSynthesis, e = document.getElementById('voiceStatus');
+  if (!e) return;
+  if (!s) { e.textContent = 'Lecture audio non disponible.'; return; }
+  let count = s.getVoices().filter(v => v.lang.includes('fr')).length;
+  e.textContent = count ? `${count} voix française(s) disponible(s)` : 'En attente des voix…';
+}
+
+// ==========================================
+// 4. RENDU (UI)
+// ==========================================
+function setMode(m) {
+  mode = m;
+  testSubmitted = false;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+  document.getElementById('modeHint').textContent = (m === 'practice') 
+    ? 'Mode entraînement : correction immédiate après chaque réponse.' 
+    : 'Mode test : pas d\'indices. Les réponses sont corrigées à la fin.';
+  renderQuestions();
+  document.getElementById('resultsPanel').classList.remove('show');
+}
+
+function switchTopic(topic) {
+  currentTopic = topic;
+  testSubmitted = false;
+  document.querySelectorAll('.concept-tab').forEach(b => b.classList.toggle('active', b.dataset.topic === topic));
+  document.getElementById('section-title').textContent = conceptData[topic].title;
+  document.getElementById('sectionHint').textContent = conceptData[topic].description;
+  
+  const readingDiv = document.getElementById('reading-material');
+  if (conceptData[topic].reading) {
+    readingDiv.innerHTML = conceptData[topic].reading;
+    readingDiv.style.display = 'block';
+  } else {
+    readingDiv.style.display = 'none';
+  }
+  
+  renderQuestions();
+  document.getElementById('resultsPanel').classList.remove('show');
+  window.scrollTo(0,0);
+}
+
+function toggleCard(qId) {
+  let card = document.getElementById('card-' + qId);
+  if (card) card.classList.toggle('open');
+}
+
+function renderQuestions() {
+  const c = document.getElementById('questions-container');
+  if (!c) return;
+
+  let entries = conceptData[currentTopic].questions;
+  let html = '';
+
+  entries.forEach((q, idx) => {
+    let st = questionStates[q.id] || { answered: false };
+    let feedback = (mode === 'practice' || testSubmitted) && st.answered;
+    
+    html += `<article class="q-card ${feedback ? (st.correct ? 'correct' : 'wrong') : (st.answered ? 'answered-neutral' : 'unanswered')}" id="card-${q.id}">`;
+    html += `<div class="q-header" onclick="toggleCard('${q.id}')">`;
+    html += `<span class="q-num">${idx + 1}</span>`;
+    html += `<span class="q-label">${escapeHtml(q.q)}</span>`;
+    html += `<button style="border:1px solid #cbd5e1; background:#f8fafc; color:#1e40af; border-radius:8px; padding:0.2rem 0.5rem; font-weight:700; font-size:0.8rem; margin:0 0.5rem;" onclick="event.stopPropagation();speakText('${escapeHtml(q.q).replace(/'/g, "\\'")}')">🔊 Écouter</button>`;
+    html += `<span class="q-status ${st.answered ? (feedback ? (st.correct ? 'correct' : 'wrong') : 'answered-neutral') : 'unanswered'}">`;
+    html += `${st.answered ? (feedback ? (st.correct ? 'Correct' : 'Erreur') : 'Répondu') : 'À faire'}</span>`;
+    html += `<span class="q-chev">▼</span></div>`;
+    
+    html += `<div class="q-body">`;
+    
+    if (q.type === 'mc') {
+      html += `<ul class="choices">`;
+      q.options.forEach((o, i) => {
+        let picked = st.userAnswer === o;
+        let cls = feedback ? (o === q.correct ? 'show-correct' : (picked ? 'picked-wrong' : '')) : (picked ? 'picked-correct' : '');
+        html += `<li><button class="${cls}" ${feedback ? 'disabled' : ''} onclick="checkAnswer('${q.id}', '${escapeHtml(o)}')"><span class="letter">${String.fromCharCode(65 + i)}</span><span>${escapeHtml(o)}</span></button></li>`;
+      });
+      html += `</ul>`;
+    } else {
+      html += `<div class="prompt">Écrivez votre réponse :</div>`;
+      html += `<div class="input-group"><input id="input-${q.id}" type="text" placeholder="Votre réponse..." value="${st.userAnswer || ''}" ${feedback ? 'disabled' : ''}>`;
+      if (!feedback) html += `<button class="btn-submit" onclick="checkInputAnswer('${q.id}')">Vérifier</button>`;
+      html += `</div>`;
+    }
+
+    if (feedback) {
+      html += `<div class="feedback ${st.correct ? 'correct' : 'wrong'}">`;
+      html += `<span class="title">${st.correct ? '✅ Bravo !' : '❌ Continue tes efforts'}</span>`;
+      html += `<p>${escapeHtml(q.explanation)}</p>`;
+      if (!st.correct) {
+        html += `<p class="answer-line">La bonne réponse était : <b>${escapeHtml(q.correct)}</b></p>`;
+      }
+      html += `</div>`;
+    } else if (mode === 'practice') {
+       // Indice
+       html += `<div style="margin-top:10px;"><button onclick="showHint('${q.id}')" style="border:1px solid #facc15; background:#fffbea; color:#854d0e; border-radius:8px; padding:0.4rem 0.7rem; font-size:0.8rem; font-weight:700;">💡 Indice</button></div>`;
+       html += `<div id="hint-${q.id}" style="display:none; margin-top:10px; padding:10px; background:#ecfeff; border:1px solid #67e8f9; border-radius:8px; font-size:0.85rem; color:#155e75;">${escapeHtml(q.hint)}</div>`;
+    }
+    
+    html += `</div></article>`;
+  });
+
+  c.innerHTML = html;
+  
+  // Mise à jour de la barre de progression
+  let total = conceptData[currentTopic].questions.length;
+  let done = conceptData[currentTopic].questions.filter(q => questionStates[q.id] && questionStates[q.id].answered).length;
+  
+  document.getElementById('progress-label').textContent = `${done} / ${total} terminé(s)`;
+  document.getElementById('progress-fill').style.width = (total ? (done / total * 100) : 0) + '%';
+  document.getElementById('headerProgress').textContent = `${done} / ${total}`;
+}
+
+function showHint(id) {
+  let el = document.getElementById('hint-' + id);
+  if(el) el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+// ==========================================
+// 5. LOGIQUE DES RÉPONSES
+// ==========================================
+function checkAnswer(id, ans) {
+  let q = findQuestion(id);
+  if (q) attempt(id, ans === q.correct, ans);
+}
+
+function checkInputAnswer(id) {
+  let el = document.getElementById('input-' + id);
+  if (!el) return;
+  let q = findQuestion(id);
+  if (!q) return;
+  
+  // Nettoyage basique pour accepter les majuscules/minuscules et les espaces
+  let userVal = el.value.trim().toLowerCase();
+  let correctVal = q.correct.toLowerCase();
+  
+  // Accepter si l'utilisateur a écrit la bonne phrase (ou une partie)
+  let isCorrect = userVal === correctVal || userVal.includes(correctVal);
+  
+  if (!el.value.trim()) { el.focus(); return; }
+  attempt(id, isCorrect, el.value.trim());
+}
+
+function attempt(id, ok, ans) {
+  let st = questionStates[id] || {};
+  if (st.answered) return;
+  
+  questionStates[id] = { answered: true, correct: ok, userAnswer: ans };
+  persistProgress();
+  renderQuestions();
+  
+  // Animation visuelle de la carte
+  let card = document.getElementById('card-' + id);
+  if(card) card.classList.add('open');
+}
+
+// ==========================================
+// 6. ACTIONS GLOBALES
+// ==========================================
+function submitTest() {
+  testSubmitted = true;
+  let entries = conceptData[currentTopic].questions;
+  let right = entries.filter(q => questionStates[q.id] && questionStates[q.id].correct).length;
+  
+  document.getElementById('final-score').textContent = `${right}/${entries.length}`;
+  document.getElementById('resultsPanel').classList.add('show');
+  renderQuestions();
+}
+
+function resetCurrentTopic() {
+  conceptData[currentTopic].questions.forEach(q => delete questionStates[q.id]);
+  testSubmitted = false;
+  document.getElementById('resultsPanel').classList.remove('show');
+  persistProgress();
+  renderQuestions();
+}
+
+function resetAll() {
+  if (!confirm('Voulez-vous vraiment tout réinitialiser ?')) return;
+  questionStates = {};
+  testSubmitted = false;
+  document.getElementById('resultsPanel').classList.remove('show');
+  persistProgress();
+  renderQuestions();
+}
+
+// ==========================================
+// 7. INITIALISATION
+// ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+  refreshVoiceStatus();
+  if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = refreshVoiceStatus;
+  
+  let sr = document.getElementById('speechRate');
+  let srl = document.getElementById('speechRateLabel');
+  sr.addEventListener('input', () => { srl.textContent = Number(sr.value).toFixed(2) + '×'; });
+  
+  document.querySelectorAll('.concept-tab').forEach(b => {
+    b.addEventListener('click', () => switchTopic(b.dataset.topic));
+  });
+  
+  switchTopic('comprehension');
+});
+</script>
+</body>
+</html>
