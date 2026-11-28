@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Primary 4 English · Apex Educational Platform v10</title>
+<style>
+:root{
+  --navy:#0f172a; --slate:#475569; --pale:#f0f4f8; --line:#d0d7e6;
+  --gold:#facc15; --green:#10b981; --red:#dc2626; --blue:#1a4fd6;
+  --blue-soft:#e8eefc; --green-soft:#e6f6ee; --red-soft:#fdecea; --violet:#8b5cf6;
+  --teal:#0d9488; --teal-soft:#ccfbf1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--pale);color:#1e293b;font-family:"Segoe UI",Roboto,system-ui,sans-serif;line-height:1.55;font-size:16px;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:1;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='260'><text x='180' y='135' text-anchor='middle' transform='rotate(-28 180 130)' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%230f172a' fill-opacity='0.055'>Dr. John Louis</text></svg>")}
+button{cursor:pointer;font:inherit}
+
+.apex-header{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;padding:18px 30px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:4px solid var(--gold);position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:12px}
+.logo-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:#ffffff18;font-size:1.5rem}
+.brand h1{font-size:1.5rem}.brand h1 span{color:var(--gold)}
+.brand .sub{display:block;font-size:.8rem;opacity:.85;font-weight:400}
+.user-area{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.status-badge,.btn-header{padding:8px 18px;border-radius:30px;background:#ffffff1c;color:#fff;border:1px solid #ffffff33;font-size:.85rem;font-weight:600;transition:.18s}
+.btn-header:hover{background:#ffffff2e}
+.dashboard-btn{background:var(--violet);border-color:var(--violet)}
+.dashboard-btn:hover{background:#7c3aed}
+.access-tools{display:flex;align-items:center;gap:5px}.access-tools button{border:1px solid #ffffff55;background:#ffffff12;color:#fff;border-radius:7px;padding:.35rem .55rem;font-weight:700}
+
+.hub-bar{background:#fff;padding:1rem 2rem .8rem;border-bottom:1px solid var(--line);text-align:center;position:relative;z-index:1}
+.hub-bar h2{font-size:1.8rem;color:var(--navy);font-weight:800}.hub-bar h2 span{color:var(--blue)}
+.hub-bar p{color:var(--slate);font-size:.88rem;margin-top:.25rem}
+
+.concept-tabs{display:flex;flex-wrap:wrap;gap:.5rem;padding:.8rem 2rem;background:#fff;border-bottom:1px solid var(--line);justify-content:center;position:relative;z-index:1}
+.concept-tab{border:1.5px solid var(--line);border-radius:40px;padding:.5rem 1.1rem;background:#fff;color:var(--slate);font-weight:700;font-size:.85rem;transition:.18s}
+.concept-tab:hover{border-color:var(--blue);color:var(--blue)}
+.concept-tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+
+main{max-width:1280px;margin:1.3rem auto 0;padding:0 1rem;flex:1;width:100%;position:relative;z-index:1}
+.section-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;margin-bottom:1.5rem}
+.section-head h2{font-size:1.3rem;color:var(--navy)}
+.section-head .hint{font-size:.85rem;color:var(--slate);font-style:italic}
+
+/* UI Blocks */
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:1.5rem;padding:1.5rem;box-shadow:0 4px 12px rgba(0,0,0,0.03)}
+.card h3{color:var(--navy);margin-bottom:.8rem;font-size:1.15rem;border-bottom:2px solid var(--blue-soft);padding-bottom:5px;display:inline-block}
+.card p{color:var(--slate);font-size:.95rem;margin-bottom:1rem}
+
+.speak-btn{background:var(--blue-soft);color:var(--blue);border:1px solid var(--blue);border-radius:8px;padding:0.4rem 0.8rem;font-size:0.8rem;font-weight:700;display:inline-flex;align-items:center;gap:5px;transition:0.2s; margin-bottom: 10px;}
+.speak-btn:hover{background:var(--blue);color:#fff}
+
+/* Reading Layout Alignment */
+.reading-passage{background:#f8fafc;border:1px solid var(--line);border-radius:10px;margin-bottom:2rem;overflow:hidden}
+.passage-header{background:var(--blue-soft);padding:12px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.passage-header h4{color:var(--blue);margin:0;font-size:1.1rem}
+.passage-text{padding:20px;font-size:1rem;line-height:1.7;color:#1e293b;border-bottom:2px dashed var(--line);background:#fff}
+.passage-questions{padding:20px;background:#fff}
+.q-block{margin-bottom:15px;padding:15px;background:#f1f5f9;border-radius:8px;border-left:4px solid var(--gold)}
+.q-text{font-weight:700;font-size:0.95rem;margin-bottom:10px;display:block}
+.q-options label{display:block;margin-bottom:8px;font-size:0.9rem;cursor:pointer;padding:8px;border-radius:6px;transition:0.2s;border:1px solid transparent}
+.q-options label:hover{background:#e2e8f0;border-color:#cbd5e1}
+.q-options input{margin-right:10px;transform:scale(1.2)}
+.feedback-msg{margin-top:10px;font-weight:bold;font-size:0.9rem;display:none;}
+.feedback-msg.correct{color:var(--green);display:block}
+.feedback-msg.wrong{color:var(--red);display:block}
+
+/* Writing Layout */
+.prompt-box{background:#f8fafc;border-left:5px solid var(--blue);padding:15px;margin-bottom:15px;border-radius:0 8px 8px 0}
+.prompt-box p{font-style:italic;font-weight:600;color:var(--navy);margin:0}
+.writing-guide{background:#fffbeb;border:1px solid #fcd34d;padding:15px;border-radius:8px;margin-bottom:15px;font-size:0.9rem;color:#92400e}
+.writing-guide strong{color:#b45309;display:block;margin-bottom:5px}
+.sample-answer{background:#ecfdf5;border:1px solid #6ee7b7;padding:15px;border-radius:8px;margin-bottom:15px;font-size:0.9rem;color:#065f46}
+.sample-answer strong{color:#047857;display:block;margin-bottom:5px}
+.story-input{width:100%;height:120px;border:2px solid var(--line);border-radius:8px;padding:12px;font-family:inherit;font-size:0.95rem;resize:vertical;margin-bottom:10px}
+.story-input:focus{border-color:var(--blue);outline:none}
+.btn-check{background:var(--blue);color:#fff;border:none;padding:10px 20px;border-radius:8px;font-weight:bold;transition:0.2s}
+.btn-check:hover{background:#143fa8}
+.ai-feedback{background:#f0f9ff;border:1px solid #bae6fd;padding:15px;border-radius:8px;margin-top:15px;display:none;font-size:0.9rem;color:#0369a1}
+.ai-feedback.show{display:block}
+
+/* Vocabulary Styles */
+.flashcard-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:15px}
+.flashcard{background:#fff;border:2px solid var(--line);border-radius:12px;padding:20px;text-align:center;cursor:pointer;transition:transform 0.2s, box-shadow 0.2s;position:relative;min-height:140px;display:flex;flex-direction:column;justify-content:center}
+.flashcard:hover{transform:translateY(-3px);border-color:var(--blue);box-shadow:0 6px 15px rgba(26,79,214,0.1)}
+.flashcard .front{font-size:1.2rem;font-weight:bold;color:var(--navy)}
+.flashcard .back{display:none;font-size:0.9rem;color:var(--slate);margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.flashcard.flipped .front{display:none}
+.flashcard.flipped .back{display:block}
+.expressions-list{display:flex;flex-direction:column;gap:10px}
+.exp-item{background:#f8fafc;border-left:4px solid var(--violet);padding:12px 15px;border-radius:0 8px 8px 0;display:flex;justify-content:space-between;align-items:center}
+.exp-text{font-size:0.95rem}
+.exp-text strong{color:var(--violet)}
+
+/* Grammar Styles */
+.grammar-block{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:20px;padding:20px}
+.grammar-example{background:#e8eefc;padding:10px 15px;border-radius:8px;margin-bottom:15px;font-family:monospace;font-size:1rem;color:var(--navy);border-left:4px solid var(--blue)}
+.grammar-q{margin-bottom:15px;padding-bottom:15px;border-bottom:1px solid #e2e8f0}
+.grammar-q:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.g-options{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.g-opt-btn{background:#fff;border:2px solid var(--line);padding:8px 16px;border-radius:20px;font-size:0.9rem;font-weight:600;color:var(--slate);transition:0.2s}
+.g-opt-btn:hover{background:var(--blue-soft);border-color:var(--blue)}
+.g-opt-btn.correct{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.g-opt-btn.wrong{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+
+.apex-footer{margin-top:3rem;padding:2.5rem 1.25rem 2rem;background:var(--navy);color:#ffffffcc;text-align:center;border-top:4px solid var(--gold);position:relative;z-index:1}
+.prepared-by{font-size:.92rem;color:#e2e8f0;margin-bottom:5px}
+.dr-name{display:block;color:var(--gold);font-family:Georgia,serif;font-size:2rem;font-style:italic;font-weight:700;margin:5px 0 10px}
+.roles{font-size:.85rem;color:#c4b5fd;max-width:620px;margin:0 auto}
+.apex-footer .copy{margin-top:20px;font-size:.76rem;color:#94a3b8}
+
+@media(max-width:640px){
+  .apex-header{padding:14px}.brand h1{font-size:1.2rem}
+  .hub-bar h2{font-size:1.4rem}.concept-tabs{padding:.7rem .8rem}
+  .passage-header{flex-direction:column;align-items:flex-start;gap:10px}
+}
+.rp-grid{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+.reading-passage .passage-text{position:sticky;top:8px;max-height:92vh;overflow:auto;border-bottom:none;border-right:2px dashed var(--line);font-size:1.05rem}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{text-align:left;background:#fff;border:2px solid var(--line);border-radius:8px;padding:9px 12px;font-size:.92rem;color:#1e293b;transition:.18s}
+.opt:hover:not(:disabled){background:var(--blue-soft);border-color:var(--blue)}
+.opt b{color:var(--blue);margin-right:6px}
+.opt.correct{background:var(--green-soft);border-color:var(--green);color:#065f46}
+.opt.wrong{background:var(--red-soft);border-color:var(--red);color:var(--red);opacity:.8}
+.score{display:inline-block;background:var(--navy);color:#fff;border-radius:20px;padding:4px 14px;font-size:.82rem;font-weight:700;margin-bottom:12px}
+.done-box{background:#ecfdf5;border:2px solid var(--green);border-radius:10px;padding:12px;font-weight:700;color:#065f46;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:30px;padding:5px 13px;font-size:.84rem;font-weight:600;color:var(--slate);transition:.15s}
+.chip:hover{border-color:var(--blue);color:var(--blue)}
+.chip.tab.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.mix{border-color:var(--violet);color:var(--violet)}.chip.mix.on{background:var(--violet);color:#fff}
+#wbchips .chip{background:#f5f3ff;border-color:#ddd6fe;color:#5b21b6}
+.mini{font-size:.8rem;color:var(--slate)}
+.mini-btn{background:var(--blue-soft);color:var(--blue);border:1px solid var(--blue);border-radius:8px;padding:4px 10px;font-size:.8rem;font-weight:700}
+.mini-btn:hover,.mini-btn.on{background:var(--blue);color:#fff}
+.btn-check.alt{background:#7c3aed}
+.wtools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.wc{font-size:.82rem;font-weight:700;color:var(--slate);margin-right:auto}
+.writing-guide ol{margin:4px 0 0 20px}
+.story-input{height:170px}
+.chk{list-style:none;margin:8px 0}.chk li{padding:3px 0}.chk .no{color:#92400e}
+.vtools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.vsearch{flex:1;min-width:180px;padding:9px 14px;border:2px solid var(--line);border-radius:30px;font:inherit}
+.flashcard{padding-bottom:42px}
+.fc-btns{position:absolute;bottom:8px;right:10px;display:flex;gap:5px}
+.grammar-q{border:0}
+.qz .q-block u{text-decoration:none;border-bottom:2px solid var(--blue);padding:0 6px}
+[hidden]{display:none!important}
+@media(max-width:860px){.rp-grid{grid-template-columns:1fr}.reading-passage .passage-text{position:static;max-height:none;border-right:none;border-bottom:2px dashed var(--line)}}
+
+/* NEW: Vocabulary Practice Styles */
+.vp-group{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:20px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.02)}
+.vp-group h4{color:var(--blue);margin-bottom:12px;font-size:1.05rem;border-bottom:2px solid var(--blue-soft);padding-bottom:6px}
+.vp-word-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-bottom:15px}
+.vp-word-card{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:.9rem;position:relative}
+.vp-word-card .vp-word{font-weight:800;color:var(--navy);font-size:1rem}
+.vp-word-card .vp-pron{font-size:.78rem;color:var(--teal);font-weight:600;margin-left:6px}
+.vp-word-card .vp-meaning{color:var(--slate);font-size:.85rem;margin-top:2px}
+.vp-word-card .vp-example{font-style:italic;color:#64748b;font-size:.8rem;margin-top:2px}
+.vp-word-card .vp-speak{position:absolute;top:8px;right:8px;background:none;border:none;font-size:.9rem;opacity:.6;transition:.2s}
+.vp-word-card .vp-speak:hover{opacity:1;transform:scale(1.15)}
+.vp-mixed{margin-top:25px;padding:20px;background:linear-gradient(135deg,#f5f3ff,#ede9fe);border:2px solid var(--violet);border-radius:12px}
+.vp-mixed h3{color:var(--violet);border-bottom-color:#ddd6fe}
+.vp-mixed p{color:#5b21b6;font-size:.9rem;margin-bottom:12px}
+</style>
+</head>
+<body>
+
+<header class="apex-header">
+  <div class="brand">
+    <span class="logo-icon">📘</span>
+    <div>
+      <h1>Apex <span>Educational</span> Platform</h1>
+      <span class="sub">📘 Primary 4 English · Interactive Mastery · v10</span>
+    </div>
+  </div>
+  <div class="user-area">
+    <div class="access-tools" aria-label="Text size"><button type="button" onclick="changeTextSize(-1)">A−</button><button type="button" onclick="changeTextSize(1)">A+</button></div>
+    <span class="status-badge" id="pts">⭐ 0</span><button class="btn-header dashboard-btn" onclick="dashboard()">👩‍🏫 Teacher Dashboard</button>
+  </div>
+</header>
+
+<div class="hub-bar">
+  <h2>Primary 4 <span>English Practice Hub</span></h2>
+  <p>Read · Write · Learn new words · Practise grammar — earn ⭐ for every first-try answer</p>
+</div>
+
+<nav class="concept-tabs" id="concept-tabs">
+  <button class="concept-tab active" data-topic="reading">📰 Reading Comprehension</button>
+  <button class="concept-tab" data-topic="writing">✍️ Story Writing</button>
+  <button class="concept-tab" data-topic="vocab">📚 Vocabulary & Expressions</button>
+  <button class="concept-tab" data-topic="grammar">🔠 Grammar Practice</button>
+  <button class="concept-tab" data-topic="vpractice">🧠 Vocabulary Practice</button>
+</nav>
+
+<main id="main-content">
+  <!-- Content injected via JS -->
+</main>
+
+<footer class="apex-footer">
+  <div class="prepared-by">Prepared and designed by</div>
+  <div class="dr-name">Dr. John Louis</div>
+  <div class="roles">Curriculum designer, Cambridge International Certified Examiner, and educational consultant</div>
+  <div class="copy">&copy; 2026 Apex Educational Platform · Primary 4 English · All Rights Reserved</div>
+</footer>
+
+<script>
+const READ=[
+{t:"The Story Club",x:"Every Thursday after school, a group of children meets in the library for the Story Club. The club is run by Mrs Adams, who has worked as a librarian for twenty years. At the start of each meeting, the children talk about the plot of the book they are reading. They also discuss the characters and the setting, and they say which parts they liked best. Last month, they read a fantasy book about a sorceress who lived in a tower. Mrs Adams says the club helps children to become more confident readers. “When you hear other people’s ideas, you see the story in a new way,” she explains. This month’s book is a mystery set on a ship. Everyone has voted for it and is excited to find out what happens at the end.",
+q:[["On which day does the Story Club meet?",["Tuesday","Thursday","Saturday"],1,"It meets every Thursday after school."],
+["Where does the club meet?",["In the classroom","In the library","In the playground"],1,"The children meet in the library."],
+["Who runs the club?",["Mrs Adams","The children","A bookshop owner"],0,"The club is run by Mrs Adams."],
+["How long has Mrs Adams worked as a librarian?",["Ten years","Twenty years","Thirty years"],1,"She has worked as a librarian for twenty years."],
+["Which of these do the children NOT discuss?",["The plot","The characters","The price of the book"],2,"They discuss the plot, characters, setting and favourite parts."],
+["True or false: This month’s book is a fantasy about a sorceress.",["True","False"],1,"That was last month’s book. This month’s is a mystery on a ship."],
+["What does Mrs Adams say the club helps children to do?",["Become more confident readers","Run faster","Learn to draw"],0,"“Confident readers” is in the text."],
+["How do the children feel about this month’s book?",["Bored","Excited","Angry"],1,"They voted for it and are excited to find out the ending."]]},
+{t:"Camping by the Lake",x:"Last summer, my family went camping by a lake. We put up our tent under a big tree. My little brother was very excited, so he ran into the water before breakfast. Dad tried to catch fish for our lunch, but he caught nothing! That evening, we sat round the fire and Mum told us a story about a giant fish that lived in the lake. Nobody believed her, but we all enjoyed listening. I remember this was a holiday I would never forget.",
+q:[["When did the family go camping?",["Last winter","Last summer","Yesterday"],1,"The passage begins with “Last summer”."],
+["Where did the family put up their tent?",["Near the water","Under a big tree","On a hill"],1,"They put up the tent under a big tree."],
+["Why did the little brother run into the water?",["He was very excited","He was cold","He lost his hat"],0,"He was very excited."],
+["What did Dad catch?",["A big fish","A small fish","Nothing"],2,"Dad caught nothing!"],
+["Who told the story by the fire?",["Dad","Mum","The little brother"],1,"Mum told the story."],
+["What was the story about?",["A giant fish in the lake","A ghost in the tent","A lost dog"],0,"It was about a giant fish that lived in the lake."],
+["True or false: Everybody believed Mum’s story.",["True","False"],1,"Nobody believed her, but they enjoyed listening."],
+["What does “a holiday I would never forget” mean?",["The writer will always remember it","The writer forgot it","The writer did not enjoy it"],0,"It was so special that the writer will remember it forever."]]},
+{t:"The Lost Puppy",x:"On a rainy Tuesday afternoon, Mia found a small brown puppy shivering outside the bakery. It had no collar and looked very hungry. Mia gently picked it up and wrapped it in her scarf. She knocked on every door on the street, but nobody knew who the puppy belonged to. Finally, she took it to the local animal shelter. The kind lady at the desk scanned the puppy for a microchip. It beeped! The puppy’s name was Buster, and his owner lived just two streets away. When Buster’s owner arrived, she cried tears of joy. She thanked Mia for being so kind and careful.",
+q:[["What was the weather like?",["Sunny","Rainy","Windy"],1,"It was a rainy Tuesday afternoon."],
+["Where did Mia find the puppy?",["Outside the bakery","In the park","At school"],0,"The puppy was shivering outside the bakery."],
+["How did Mia keep the puppy warm?",["With her coat","With her scarf","With a blanket"],1,"She wrapped it in her scarf."],
+["What did Mia do when she saw the puppy had no collar?",["She knocked on every door","She left it there","She took it home to keep"],0,"She knocked on every door to find the owner."],
+["Where did Mia finally take the puppy?",["The police station","The animal shelter","The vet’s house"],1,"She took it to the local animal shelter."],
+["How did the lady find the owner?",["She scanned for a microchip","She read the collar","She put up a poster"],0,"The microchip beeped."],
+["How far away did the owner live?",["Two streets away","In another city","Next door"],0,"The owner lived just two streets away."],
+["Which word best describes Mia?",["Kind","Lazy","Rude"],0,"The owner thanked her for being kind and careful."]]},
+{t:"The Magic Paintbrush",x:"Leo was exploring his grandfather’s attic when he found an old, dusty paintbrush. As soon as he touched it, the brush glowed with a soft golden light. Leo decided to test it. He painted a juicy red apple on a blank canvas, and suddenly, a real apple appeared on the table! He was amazed. However, he remembered his grandfather’s warning: “Only paint things that are useful, not greedy.” Leo painted a warm blanket for his cold dog, and a fresh loaf of bread for his family’s dinner. He didn’t paint a mountain of gold, because he knew that sharing and kindness were the real magic.",
+q:[["Where did Leo find the paintbrush?",["In the attic","In the garden","In a shop"],0,"He was exploring his grandfather’s attic."],
+["What happened when Leo touched the brush?",["It broke","It glowed golden","It disappeared"],1,"The brush glowed with a soft golden light."],
+["What did Leo paint first?",["A red apple","A blanket","A loaf of bread"],0,"He painted a juicy red apple first."],
+["What happened to the painted apple?",["It became real","It melted","It turned to gold"],0,"A real apple appeared on the table."],
+["What was grandfather’s warning?",["Never go in the attic","Only paint useful things, not greedy ones","Paint every day"],1,"He warned Leo to paint only useful things."],
+["Why did Leo paint a blanket?",["His dog was cold","He was bored","It was a gift"],0,"It was for his cold dog."],
+["True or false: Leo painted a mountain of gold.",["True","False"],1,"He chose not to, because sharing and kindness were the real magic."],
+["What is the lesson of the story?",["Kindness matters more than greed","Magic is dangerous","Dogs love blankets"],0,"Leo knew that sharing and kindness were the real magic."]]}];
+
+const WP=[
+["The Surprising Box","When I opened the old box, I could not believe what I found.",["Start with the prompt sentence.","Use adjectives to describe the box (dusty, wooden, magical).","Reveal what is inside (a golden key, a tiny dragon, a map).","End with how you feel (shocked, excited, scared)."],"When I opened the old box, I could not believe what I found. Inside, there was a glowing, golden key resting on a velvet cushion. It felt warm in my hand. I ran to the garden and tried it on the secret door. It fit perfectly! I pushed the door open and discovered a beautiful, hidden garden full of talking flowers."],
+["The Lost Dog","One sunny day, Mia and her dog Max went to the park to play. Suddenly, Max ran off to chase a squirrel, and Mia couldn’t find him.",["Show Mia’s feelings (worried, panicked).","Describe the search (calling his name, looking under bushes).","Solve the problem (a kind person found him, or he followed a sound).","Use an ending phrase like “At last…” or “Finally…”."],"Mia felt very worried and started to cry. She shouted Max’s name loudly, but there was no answer. She searched under the tall trees and near the pond. At last, she heard a familiar bark coming from behind the ice cream van. Max was happily eating a dropped ice cream! Mia hugged him tightly and laughed with relief."],
+["The Mysterious Door","Sarah was playing in the garden when she noticed a tiny wooden door at the bottom of an old oak tree.",["Describe the door (tiny, carved, covered in moss).","What does she do? (knocks, opens it).","What is inside? (a fairy house, a tunnel, a glowing gem).","Add a surprising ending."],"The door was tiny, with beautiful carvings of leaves on it. Sarah knelt down and gently pushed it open. To her surprise, a small, glowing fairy flew out. “Thank you for opening the door!” the fairy said. “We have been trapped inside for a hundred years!” Sarah smiled as the fairy sprinkled magic dust all over the garden."],
+["The Robot Who Wanted a Friend","Zed the robot stood alone in the corner of the workshop. He wished he had a friend.",["Describe Zed and how he feels (lonely, sad).","Show what he tries (waves, beeps, builds something).","Who becomes his friend, and how?","End with a lesson about kindness."],"Zed’s metal arms drooped and his lights blinked sadly. One day, he built a tiny flower from old wires and gave it to a shy girl called Ana. She gasped and smiled. “It’s beautiful!” she said. From that day on, they were best friends, and Zed was never lonely again."],
+["A Strange Visitor","One morning, a tiny silver spaceship landed in my garden.",["Describe the spaceship (shiny, humming, tiny).","Who steps out? Describe the visitor.","What does the visitor want? Add some dialogue.","How does the story end? Do you say goodbye?"],"One morning, a tiny silver spaceship landed in my garden. A green creature with three curious eyes stepped out. “Hello,” it whispered. “I am lost.” I gave it a cup of warm milk and showed it the way to the sky. It waved happily and zoomed away, leaving a trail of sparkling stars."],
+["The Rainy Day Adventure","It was raining hard, so we could not play outside. Then I had a brilliant idea.",["Say who “we” are and how they feel (bored, restless).","Explain the brilliant idea.","Describe the adventure step by step (First, Next, Then).","End with how the day finished."],"We were bored and sighed loudly. Then I had a brilliant idea: a pirate adventure in the living room! First, we turned the sofa into a ship. Next, we sailed across the carpet sea. Suddenly, Dad roared like a sea monster and we all laughed. In the end, it was the best rainy day ever."],
+["The Secret Cave","Behind the waterfall, Ben noticed a dark opening in the rocks.",["Describe the waterfall and the dark opening (misty, echoing).","How does Ben feel? What does he do?","What does he find inside?","How does he get out and what does he do next?"],"Ben felt nervous but curious. He crept through the opening, and his footsteps began to echo. Deep inside, a pile of sparkling crystals glowed softly. He gasped in amazement! Carefully, he took one tiny crystal and hurried home to show his family."],
+["The Mysterious Parcel","I woke up on my birthday and found a mysterious parcel at the door.",["Describe the parcel (wrapped, heavy, ticking?).","How do you feel? Who is it from?","Open it! What is inside?","End with your feelings and what happens next."],"I woke up on my birthday and found a mysterious parcel at the door. My heart was beating fast with excitement. I tore off the shiny paper and found a tiny wooden boat inside. A note said: “Sail me, and see.” I put it in the stream, and it began to glow. What a magical birthday!"]];
+
+const CATS=[
+["Story openers","🌅",["Once upon a time|a classic way to begin a fairy tale|Once upon a time, a brave girl lived in a tower.","One bright morning|starts a story at a certain time|One bright morning, Sam found a map under his bed.","Long, long ago|starts a story in the distant past|Long, long ago, dragons ruled the mountains.","It was a dark and stormy night|sets a scary or mysterious mood|It was a dark and stormy night when the door creaked open.","Without warning|something happened unexpectedly|Without warning, the lights went out.","Deep in the forest|sets the scene in a place|Deep in the forest, a tiny cottage glowed with light.","As the sun rose|describes the start of a new day|As the sun rose, the campers woke up to birdsong.","Little did she know|hints that a surprise is coming|Little did she know, the box held a secret.","On the day of the festival|links the story to a special event|On the day of the festival, the whole town sang.","Nobody believed him|opens with a problem or mystery|Nobody believed him when he said he saw a dragon."]],
+["Time & sequence","⏱️",["First of all|introduces the first event|First of all, we packed our bags.","Next|what happens after that|Next, we put up the tent.","After a while|some time later|After a while, the rain stopped.","Meanwhile|at the same time, somewhere else|Meanwhile, Dad was cooking dinner.","Just then|at that exact moment|Just then, we heard a loud roar.","A few minutes later|shows a short time passing|A few minutes later, the bus arrived.","By the time|before or when something else happened|By the time we arrived, the show had started.","Soon afterwards|a short time after|Soon afterwards, the sky turned dark.","All of a sudden|very quickly and unexpectedly|All of a sudden, the ground began to shake.","In the end|finally, after everything|In the end, everyone was safe."]],
+["Feelings","😊",["delighted|very happy|Mia was delighted with her new bike.","terrified|extremely scared|The boy was terrified of the dark cave.","nervous|a little afraid or worried|I felt nervous before the test.","furious|very angry|Dad was furious when the window broke.","curious|wanting to know more|Leo was curious about the glowing box.","exhausted|extremely tired|We were exhausted after the long walk.","proud|pleased about what you did|She felt proud of her painting.","embarrassed|shy or uncomfortable|He was embarrassed when he tripped.","relieved|happy because a worry has gone|Mia was relieved when she found Max.","astonished|very surprised|The children were astonished to see a giant fish."]],
+["Describing words","🎨",["gloomy|dark and sad|The gloomy sky made everyone sleepy.","sparkling|shining with little flashes|A sparkling river ran through the valley.","enormous|extremely big|An enormous dragon filled the cave.","tiny|very small|A tiny mouse hid in the corner.","ancient|very old|They found an ancient map.","mysterious|strange and hard to explain|A mysterious light shone in the attic.","fluffy|soft and light|The fluffy puppy fell asleep.","rusty|covered in orange rust|He opened the rusty gate.","delicious|tasting very good|Mum baked a delicious cake.","terrifying|very frightening|A terrifying roar came from the woods."]],
+["Strong verbs","🏃",["stroll|to walk slowly and happily|On Sundays, we stroll along the beach.","dash|to run fast for a short distance|I had to dash to catch the bus.","tiptoe|to walk quietly on your toes|Please tiptoe past the sleeping baby.","gaze|to look at something for a long time|They gaze at the stars every night.","grab|to take something quickly|Quick, grab your coat!","whisper|to speak very softly|Please whisper in the library.","gasp|to breathe in suddenly in surprise|The crowd began to gasp.","wander|to walk around without a plan|We wander through the old market.","tremble|to shake with fear or cold|His hands tremble when he is scared.","leap|to jump high or far|Frogs can leap very far."]],
+["Dialogue words","💬",["shouted|said very loudly|“Help!” shouted Mia.","whispered|said very quietly|“Be quiet,” whispered Dad.","replied|answered|“I agree,” replied Leo.","exclaimed|said suddenly with excitement|“Look at that!” exclaimed Sara.","muttered|said quietly and unclearly, often upset|“It’s not fair,” he muttered.","giggled|laughed in a silly way|“That’s funny!” she giggled.","sighed|let out a long breath of sadness or tiredness|“I’m so bored,” sighed Tom.","cried|called out loudly|“Over here!” cried the girl.","asked|said something to get an answer|“Where are we?” asked Leo.","announced|told everyone something important|“Dinner is ready,” announced Mum."]],
+["Settings & places","🏞️",["a misty mountain|a mountain covered in light cloud|They climbed a misty mountain.","a busy marketplace|a place full of shoppers and noise|We walked through a busy marketplace.","an abandoned house|a house nobody lives in|The children hid in an abandoned house.","a quiet meadow|a peaceful field of grass|Cows rested in a quiet meadow.","a dark cave|a hole in the rock with no light|A bat flew out of the dark cave.","a sandy beach|a shore covered in sand|We built castles on a sandy beach.","a hidden garden|a secret garden|Mary found a hidden garden.","the top of the tower|the highest part of a tall building|A sorceress lived at the top of the tower.","a rocky shore|a beach with many stones|Waves crashed on a rocky shore.","a snowy village|a small town covered in snow|Lights glowed in a snowy village."]],
+["Sounds & senses","👂",["crash|a loud noise of something breaking|There was a loud crash in the kitchen.","rustle|the soft sound of leaves or paper|We heard leaves rustle in the wind.","creak|a long squeaky sound from old wood|The old door began to creak.","splash|the sound of water hitting something|The frog jumped in with a splash.","roar|a deep loud sound like a lion|We heard a roar from the cave.","sweet smell|a pleasant scent|A sweet smell came from the bakery.","chilly breeze|a cold, light wind|A chilly breeze blew across the lake.","sticky|clinging to your fingers|The honey was sticky.","bitter taste|a sharp, unpleasant flavour|The medicine had a bitter taste.","echo|a sound that bounces back|Her voice made an echo in the cave."]],
+["Similes & idioms","✨",["as brave as a lion|very brave|Leo was as brave as a lion.","as quiet as a mouse|very quiet|She was as quiet as a mouse.","as light as a feather|very light|The box was as light as a feather.","as quick as a flash|very fast|He ran as quick as a flash.","as good as gold|very well behaved|The puppy was as good as gold.","a piece of cake|very easy|The test was a piece of cake.","over the moon|extremely happy|Mia was over the moon.","under the weather|slightly ill|Dad is under the weather today.","butterflies in my stomach|a nervous feeling|I had butterflies in my stomach before the show.","once in a blue moon|very rarely|We eat out once in a blue moon."]],
+["Endings & morals","🏁",["At last|after a long wait|At last, the rain stopped.","Finally|after everything else|Finally, Mia found her puppy.","From that day on|starting then and always after|From that day on, they were best friends.","They lived happily ever after|a classic happy ending|The prince and princess lived happily ever after.","Ever since then|from that time until now|Ever since then, I always check the weather.","The moral of the story is|the lesson we learn|The moral of the story is to be kind.","It taught him that|shows what a character learned|It taught him that sharing is better than greed.","Everything was back to normal|the problem is solved|By evening, everything was back to normal.","She would never forget|a memory that will last|She would never forget that day.","And that was the end of|closes an event|And that was the end of the dragon."]]];
+
+const GR=[
+["Past Simple","Use the past form for finished actions: walk → walked, go → went.",["Yesterday we ___ to the museum.|go;went;gone|1","She ___ her homework last night.|finished;finish;finishing|0","I ___ a strange noise at midnight.|hear;heard;hearing|1","They ___ football on Saturday.|played;play;plays|0","Mum ___ a delicious cake yesterday.|bakes;baked;bake|1","Did you ___ the film?|enjoyed;enjoy;enjoys|1","He ___ his keys and felt worried.|lost;lose;loses|0","We did not ___ the dragon.|saw;see;seen|1"]],
+["Present Simple & Continuous","Habits use the present simple. Actions happening now use am/is/are + -ing.",["The sun ___ in the east.|rises;rising;rise|0","Look! The children ___ in the garden.|play;are playing;plays|1","My dad ___ to work by bus every day.|go;goes;going|1","Be quiet! The baby ___.|sleeps;is sleeping;sleep|1","I ___ my teeth twice a day.|brush;brushes;am brushing|0","She ___ a letter at the moment.|writes;is writing;write|1","We usually ___ lunch at one o’clock.|have;having;has|0","They ___ TV right now.|watch;are watching;watches|1"]],
+["Articles: a / an / the","Use a before consonant sounds, an before vowel sounds, and the for something specific.",["I saw ___ elephant at the zoo.|a;an;the|1","She is ___ best player in the team.|a;an;the|2","He has ___ umbrella.|a;an;the|1","Can I have ___ apple, please?|a;an;the|1","We live in ___ small house.|a;an;the|0","___ moon goes around the Earth.|A;An;The|2","My mum is ___ engineer.|a;an;the|1","Open ___ window, please. It is hot in here.|a;an;the|2"]],
+["Prepositions","at = exact time, on = days, in = months and parts of the day; under, between, across, into show place and movement.",["The school starts ___ 8 o’clock.|at;on;in|0","My birthday is ___ June.|at;on;in|2","We have art ___ Monday.|at;on;in|1","The bird sat ___ the branch.|on;at;between|0","She walked ___ the bridge to cross the river.|across;under;into|0","The shop is ___ the bank and the library.|between;under;across|0","We play outside ___ the afternoon.|at;on;in|2","He jumped ___ the pool.|into;between;at|0"]],
+["Plurals","Most nouns add -s. Add -es after s, x, ch, sh. Some are irregular: child → children.",["One child, two ___.|childs;children;childrens|1","One mouse, two ___.|mouses;mice;mices|1","There are three ___ on the shelf.|boxes;boxs;boxies|0","I need two sharp ___.|knifes;knives;knive|1","The ___ are eating grass in the field.|sheeps;sheep;sheepes|1","She has big ___.|foots;feet;feets|1","We saw many ___ in the garden.|butterflys;butterflies;butterflyes|1","Two ___ are mending the road.|man;mans;men|2"]],
+["Comparatives & Superlatives","Compare two things with -er / more. Compare three or more with the -est / most.",["A cheetah is ___ than a horse.|fast;faster;fastest|1","Mount Everest is the ___ mountain in the world.|high;higher;highest|2","This book is ___ than that one.|more interesting;most interesting;interestinger|0","Today is the ___ day of the year.|hot;hotter;hottest|2","My bag is ___ than yours.|heavy;heavier;heaviest|1","She is the ___ girl in our class.|tall;taller;tallest|2","Maths is ___ than English for me.|more difficult;most difficult;difficulter|0","It was the ___ film I have ever seen.|good;better;best|2"]],
+["Adjectives & Adverbs","Adjectives describe nouns (a kind boy). Adverbs describe verbs and usually end in -ly (sings beautifully).",["She sings ___.|beautiful;beautifully;beauty|1","The turtle is a ___ animal.|slow;slowly;slowness|0","He ran ___ to catch the bus.|quick;quickly;quickness|1","Please speak ___ in the library.|quiet;quietly;quieter|1","Leo is a ___ boy.|kind;kindly;kindness|0","She plays the piano ___.|good;well;best|1","He opened the door ___ so he would not wake anyone.|carefully;careful;care|0","The ___ puppy wagged its tail.|happily;happy;happiness|1"]],
+["Pronouns & Possessives","I/he/she/we/they are subjects. me/him/her/us/them are objects. my/his/her/our/their show belonging.",["Sara is my friend. ___ is very funny.|She;Her;Hers|0","Give the book to ___.|he;him;his|1","This is my bag and that is ___.|your;yours;you|1","The dog wagged ___ tail.|its;it’s;it|0","Tom and I are friends. ___ play together.|We;Us;Our|0","Please help ___, I am lost.|I;me;my|1","Is this pencil ___?|your;yours;you|1","The children love ___ teacher.|they;them;their|2"]],
+["Conjunctions","and adds, but shows contrast, because gives a reason, so gives a result, or gives a choice.",["I was tired, ___ I kept walking.|but;because;or|0","We stayed inside ___ it was raining.|because;but;so|0","Do you want tea ___ milk?|and;or;but|1","It was cold, ___ I wore a coat.|so;because;but|0","She smiled ___ she was happy.|because;but;or|0","He is small ___ strong.|but;so;because|0","___ it was late, they kept playing.|Although;Because;So|0","Mia opened the box ___ gasped.|and;or;because|0"]],
+["Question Words","Who = person, What = thing, Where = place, When = time, Why = reason, How = way, Which = choice.",["___ is your birthday?|When;Where;Who|0","___ is the Story Club held?|Where;Who;Why|0","___ runs the club?|What;Who;How|1","___ did you cry?|Why;Where;Which|0","___ old are you?|What;How;Who|1","___ is your favourite colour?|What;Who;Where|0","___ one do you like, the red or the blue?|Which;Who;When|0","___ many books did you read?|How;What;Why|0"]],
+["Modal Verbs","can = ability, could = past ability or polite request, must = strong rule, should = advice, might = possibility, may = permission.",["You ___ stop at a red light.|must;might;can|0","I ___ swim when I was five.|can;could;must|1","___ I borrow your pencil, please?|May;Must;Will|0","You ___ eat healthy food to grow strong.|should;might;could|0","It ___ rain later, so take an umbrella.|might;must;should|0","Birds ___ fly, but fish cannot.|can;must;should|0","Children should not ___ in the corridor.|run;ran;running|0","She ___ speak three languages.|can;must;should|0"]],
+["Punctuation & Capitals","Start sentences and names with a capital. End with . ? or !. Use ’ for it’s and quotation marks for speech.",["Which sentence is correct?|my name is sam.;My name is Sam.;my name is Sam.|1","Which sentence is correct?|We visited paris in june.;We visited Paris in June.;we visited Paris in June.|1","Which sentence is correct?|Where are you going.;Where are you going?;Where are you going!|1","Which sentence is correct?|I like apples, oranges and bananas.;I like, apples oranges and bananas.;I like apples oranges, and, bananas.|0","Choose the best ending: “Wow, that was amazing___”|.;!;?|1","Which sentence is correct?|Its raining today.;It’s raining today.;Its’ raining today.|1","Which sentence is correct?|“Come here,” said Mum.;“Come here” said Mum.;“Come here,said” Mum.|0","Choose the right ending: “What time is it___”|.;?;!|1"]]];
+
+// ===== AUDIO / VOICE =====
+let audioCtx;
+function initAudio(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();}
+function playTone(f,t,d){try{initAudio();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=t;o.frequency.setValueAtTime(f,audioCtx.currentTime);g.gain.setValueAtTime(.1,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+d);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d);}catch(e){}}
+function playCorrectSound(){playTone(523.25,'sine',.1);setTimeout(()=>playTone(659.25,'sine',.1),100);setTimeout(()=>playTone(783.99,'sine',.2),200);}
+function playWrongSound(){playTone(200,'sawtooth',.15);setTimeout(()=>playTone(180,'sawtooth',.2),150);}
+function speakText(text){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text),v=speechSynthesis.getVoices();const voice=v.find(x=>x.lang==='en-GB'&&/female/i.test(x.name))||v.find(x=>x.lang==='en-GB')||v.find(x=>x.lang.indexOf('en')===0);if(voice)u.voice=voice;u.rate=.9;u.pitch=1.1;u.lang='en-GB';speechSynthesis.speak(u);}
+function changeTextSize(d){const c=parseFloat(getComputedStyle(document.body).fontSize),n=c+d*1.5;if(n>12&&n<24)document.body.style.fontSize=n+'px';}
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+let PTS=0;
+function addPts(n){PTS+=n;$('pts').textContent='⭐ '+PTS;}
+
+// ===== QUIZ ENGINE =====
+const S={};
+function quiz(id,items){
+  S[id]={n:items.length,ok:0,done:0,tried:{},items:items};
+  return '<div class="qz" id="qz-'+id+'"><div class="score" id="sc-'+id+'">Score: 0 / '+items.length+'</div>'+
+  items.map((it,i)=>'<div class="q-block" id="'+id+'-'+i+'"><span class="q-text">'+(i+1)+'. '+it[0]+'</span><div class="opts">'+
+  it[1].map((o,j)=>'<button class="opt" onclick="ans(\''+id+'\','+i+','+j+')"><b>'+'ABCD'[j]+'</b> '+o+'</button>').join('')+
+  '</div><div class="feedback-msg"></div></div>').join('')+'<div class="qz-end" id="end-'+id+'"></div></div>';
+}
+function ans(id,i,j){
+  const s=S[id],it=s.items[i],b=$(id+'-'+i);if(b.dataset.done)return;
+  const bs=b.querySelectorAll('.opt'),fb=b.querySelector('.feedback-msg');
+  if(j===it[2]){b.dataset.done=1;bs[j].classList.add('correct');bs.forEach(x=>x.disabled=true);s.done++;
+    if(!s.tried[i]){s.ok++;addPts(1);}
+    fb.className='feedback-msg correct';fb.textContent='✅ Correct! '+(it[3]||'');playCorrectSound();}
+  else{s.tried[i]=1;bs[j].classList.add('wrong');bs[j].disabled=true;fb.className='feedback-msg wrong';fb.textContent='❌ Not quite — try again!';playWrongSound();}
+  $('sc-'+id).textContent='Score: '+s.ok+' / '+s.n+' (first try) · Answered: '+s.done+' / '+s.n;
+  if(s.done===s.n){const p=s.ok/s.n;$('end-'+id).innerHTML='<div class="done-box">'+(p>=.9?'🏆 Outstanding!':p>=.7?'🌟 Great work!':p>=.5?'👍 Good effort!':'💪 Keep practising!')+' You got '+s.ok+' out of '+s.n+' on the first try. <button class="btn-check" onclick="retry(\''+id+'\')">🔄 Try again</button></div>';}
+}
+function retry(id){const s=S[id];$('qz-'+id).outerHTML=quiz(id,s.items.map(q=>q));}
+function mk(q,c,w,e){const o=shuffle([c].concat(w));return[q,o,o.indexOf(c),e];}
+
+// ===== READING =====
+function rReading(){
+  return '<div class="section-head"><h2>📰 Reading Comprehension</h2><span class="hint">Passage on the left · questions on the right · 8 questions per passage</span></div>'+
+  READ.map((p,i)=>'<section class="reading-passage"><div class="passage-header"><h4>Passage '+(i+1)+': '+p.t+'</h4><button class="speak-btn" onclick="speakText(READ['+i+'].x)">🔊 Listen</button></div><div class="rp-grid"><div class="passage-text"><p>'+p.x+'</p></div><div class="passage-questions">'+quiz('rq'+i,p.q)+'</div></div></section>').join('');
+}
+
+// ===== WRITING =====
+let lastTA=null,wbCat=0,rec=null,recTA=null;
+const OPENERS=['suddenly','one day','one morning','once upon a time','long ago','without warning','as the sun','it was a','one bright','all of a sudden','just then','deep in'];
+const LINKERS=['then','next','after that','meanwhile','finally','at last','in the end','however','because','so ','first','after a while','soon'];
+const FEEL=['happy','scared','surprised','worried','excited','nervous','proud','shocked','delighted','terrified','relieved','sad','angry','curious','astonished','furious','lonely','amazed','bored','embarrassed'];
+const ADJ=['dusty','tiny','golden','glowing','huge','shiny','old','beautiful','dark','mysterious','gloomy','sparkling','enormous','ancient','fluffy','rusty','delicious','terrifying','magical','wooden','silver','tall','soft','warm','cold','brave','strange','bright','misty','quiet','velvet','metal','sandy'];
+const ENDS=['at last','finally','in the end','from that day','ever since','happily ever after','moral','never forget','back to normal','best day'];
+function rWriting(){
+  const wb=[0,1,2,3,4,5,9];
+  return '<div class="section-head"><h2>✍️ Story Writing</h2><span class="hint">8 prompts · tap a word to add it to your story · dictate or type</span></div>'+
+  '<div class="card"><h3>🧰 Word Bank</h3><div class="chips tabs">'+wb.map((c,k)=>'<button class="chip tab'+(k?'':' on')+'" onclick="wbPick('+k+')">'+CATS[c][1]+' '+CATS[c][0]+'</button>').join('')+'</div><div class="chips" id="wbchips"></div><p class="mini">Click inside a story box first, then tap a word or phrase to insert it.</p></div>'+
+  WP.map((w,i)=>'<div class="card wcard"><h3>Prompt '+(i+1)+': '+w[0]+'</h3><div class="prompt-box"><p>“'+w[1]+'”</p></div>'+
+  '<button class="speak-btn" onclick="speakText(WP['+i+'][1])">🔊 Hear Prompt</button>'+
+  '<div class="writing-guide"><strong>📝 How to write it:</strong><ol>'+w[2].map(s=>'<li>'+s+'</li>').join('')+'</ol></div>'+
+  '<textarea class="story-input" id="w'+i+'" placeholder="Write your story here…" oninput="wc('+i+')"></textarea>'+
+  '<div class="wtools"><span class="wc" id="wc'+i+'">0 words</span><button class="mini-btn" onclick="dictate('+i+')" id="mic'+i+'">🎤 Dictate</button><button class="mini-btn" onclick="readMine('+i+')">🔊 Read my story</button><button class="mini-btn" onclick="$(\'w'+i+'\').value=\'\';wc('+i+')">🗑️ Clear</button></div>'+
+  '<button class="btn-check" onclick="checkStory('+i+')">🤖 Get Feedback</button> <button class="btn-check alt" onclick="tog(\'sa'+i+'\')">🌟 Sample Answer</button>'+
+  '<div class="sample-answer" id="sa'+i+'" hidden><strong>🌟 Sample Answer: <button class="mini-btn" onclick="speakText(WP['+i+'][3])">🔊</button></strong>'+w[3]+'</div>'+
+  '<div class="ai-feedback" id="fb'+i+'"></div></div>').join('');
+}
+function wbPick(k){const wb=[0,1,2,3,4,5,9];wbCat=wb[k];document.querySelectorAll('.tabs .tab').forEach((b,x)=>b.classList.toggle('on',x===k));
+  $('wbchips').innerHTML=CATS[wbCat][2].map(s=>{const p=s.split('|')[0];return '<button class="chip" title="'+s.split('|')[1]+'" onclick="addWord(this.textContent)">'+p+'</button>';}).join('');}
+function addWord(w){const t=lastTA;if(!t){alert('Click inside a story box first.');return;}const a=t.selectionStart||t.value.length,b=t.selectionEnd||a;const pre=t.value.slice(0,a),sp=pre&&!/\s$/.test(pre)?' ':'';t.value=pre+sp+w+' '+t.value.slice(b);t.focus();t.selectionStart=t.selectionEnd=(pre+sp+w+' ').length;t.dispatchEvent(new Event('input'));}
+function wc(i){const n=($('w'+i).value.trim().match(/\S+/g)||[]).length;$('wc'+i).textContent=n+' words';}
+function tog(id){$(id).hidden=!$(id).hidden;}
+function readMine(i){const t=$('w'+i).value.trim();if(t)speakText(t);else alert('Write something first.');}
+function dictate(i){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition,btn=$('mic'+i);
+  if(!SR){alert('Dictation is not supported in this browser. Please use Chrome on Android or PC.');return;}
+  if(rec){const r=rec;rec=null;r.stop();document.querySelectorAll('[id^=mic]').forEach(b=>b.textContent='🎤 Dictate');return;}
+  const go=()=>{recTA=$('w'+i);const r=new SR();r.lang='en-GB';r.continuous=false;r.interimResults=false;
+    r.onresult=e=>{const t=e.results[e.results.length-1][0].transcript.trim();if(t){recTA.value+=(recTA.value&&!/\s$/.test(recTA.value)?' ':'')+t.charAt(0).toUpperCase()+t.slice(1)+' ';wc(i);}};
+    r.onend=()=>{if(rec===r){try{r.start();}catch(e){}}};r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){rec=null;btn.textContent='🎤 Dictate';alert('Please allow microphone access.');}};
+    rec=r;btn.textContent='⏹️ Stop';try{r.start();}catch(e){}};
+  if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){navigator.mediaDevices.getUserMedia({audio:true}).then(s=>{s.getTracks().forEach(t=>t.stop());go();}).catch(()=>alert('Please allow microphone access.'));}else go();
+}
+function checkStory(i){
+  const text=$('w'+i).value.trim(),fb=$('fb'+i),low=' '+text.toLowerCase()+' ';
+  if(text.length<20){fb.innerHTML='⚠️ <strong>Feedback:</strong> Your story is too short. Write at least 4 full sentences.';fb.classList.add('show');playWrongSound();return;}
+  const words=(text.match(/\S+/g)||[]).length,sents=text.split(/[.!?]+/).filter(s=>s.trim()).length,has=l=>l.filter(x=>low.indexOf(x)>-1);
+  const adj=has(ADJ),feel=has(FEEL),link=has(LINKERS),open=has(OPENERS),end=has(ENDS);
+  const C=[
+   [words>=40,'Length: '+words+' words (aim for 40+).','Write a little more — aim for at least 40 words.'],
+   [sents>=4,'Sentences: '+sents,'Use at least 4 sentences.'],
+   [/^[A-Z“"]/.test(text)&&/[.!?”"]$/.test(text),'Capital letter at the start and full stop at the end.','Start with a capital letter and finish with . ! or ?'],
+   [adj.length>=2,'Describing words: '+adj.slice(0,4).join(', '),'Add 2+ describing words (e.g. dusty, glowing, tiny).'],
+   [feel.length>=1,'Feeling words: '+feel.slice(0,3).join(', '),'Show how the character feels (worried, delighted, terrified).'],
+   [open.length>=1,'Story expression: '+open[0],'Try an opener such as “Suddenly,” or “One bright morning,”.'],
+   [link.length>=2,'Linking words: '+link.slice(0,3).join(', '),'Use linking words: first, then, next, after a while.'],
+   [/[“"][^”"]+[”"]/.test(text),'Dialogue with speech marks.','Add speech: “Look!” shouted Mia.'],
+   [end.length>=1,'Good ending phrase.','Finish with At last, / In the end, / From that day on']];
+  const sc=C.filter(c=>c[0]).length,st=Math.round(sc/C.length*5);
+  fb.innerHTML='🤖 <strong>Feedback — '+'⭐'.repeat(st)+'☆'.repeat(5-st)+' ('+sc+'/'+C.length+')</strong><ul class="chk">'+C.map(c=>'<li class="'+(c[0]?'ok':'no')+'">'+(c[0]?'✅ '+c[1]:'💡 '+c[2])+'</li>').join('')+'</ul>'+(sc>=7?'Excellent story! Read it aloud to a friend.':'Good start! Fix the 💡 tips and press Get Feedback again.');
+  fb.classList.add('show');if(sc>=5){playCorrectSound();addPts(sc>=7?5:2);}else playWrongSound();
+}
+
+// ===== VOCABULARY (Old Section) =====
+const VOC=[];CATS.forEach((c,ci)=>c[2].forEach(s=>{const a=s.split('|');VOC.push({c:ci,p:a[0],m:a[1],e:a[2]});}));
+let vCat=-1,vFav={},vOnly=false;
+function rVocab(){
+  return '<div class="section-head"><h2>📚 Vocabulary & Story Expressions</h2><span class="hint">'+VOC.length+' words & phrases in '+CATS.length+' topics · tap a card to flip it</span></div>'+
+  '<div class="card"><div class="chips tabs" id="vcats"><button class="chip tab on" onclick="vFilter(-1,this)">All</button>'+CATS.map((c,i)=>'<button class="chip tab" onclick="vFilter('+i+',this)">'+c[1]+' '+c[0]+'</button>').join('')+'</div>'+
+  '<div class="vtools"><input id="vsearch" class="vsearch" placeholder="🔍 Search a word…" oninput="vList()"><button class="mini-btn" id="vfavbtn" onclick="vOnly=!vOnly;this.classList.toggle(\'on\',vOnly);vList()">⭐ My favourites</button><button class="btn-check" onclick="vQuiz()">🎯 Quiz me (10)</button></div></div>'+
+  '<div id="vquiz"></div><div class="flashcard-container" id="vgrid"></div>';
+}
+function vFilter(c,b){vCat=c;document.querySelectorAll('#vcats .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');vList();}
+function vList(){const q=($('vsearch').value||'').toLowerCase();
+  $('vgrid').innerHTML=VOC.map((v,i)=>({v:v,i:i})).filter(o=>(vCat<0||o.v.c===vCat)&&(!vOnly||vFav[o.i])&&(!q||(o.v.p+' '+o.v.m).toLowerCase().indexOf(q)>-1)).map(o=>'<div class="flashcard" onclick="this.classList.toggle(\'flipped\')"><div class="front">'+o.v.p+'</div><div class="back"><b>'+o.v.m+'</b><br><i>“'+o.v.e+'”</i></div><div class="fc-btns"><button class="mini-btn" onclick="event.stopPropagation();speakText(VOC['+o.i+'].p+\'. \'+VOC['+o.i+'].e)">🔊</button><button class="mini-btn" onclick="event.stopPropagation();vFav['+o.i+']=!vFav['+o.i+'];this.textContent=vFav['+o.i+']?\'⭐\':\'☆\'">'+(vFav[o.i]?'⭐':'☆')+'</button></div></div>').join('')||'<p>No words found.</p>';}
+function vQuiz(){
+  const pool=VOC.filter(v=>vCat<0||v.c===vCat),items=shuffle(pool).slice(0,10).map(v=>{
+    const others=shuffle(VOC.filter(x=>x.c===v.c&&x!==v)).slice(0,2),re=new RegExp(esc(v.p),'i');
+    if(re.test(v.e))return mk('Fill the gap: “'+v.e.replace(re,'_____')+'”',v.p,others.map(x=>x.p),v.p+' = '+v.m);
+    return mk('What does “'+v.p+'” mean?',v.m,others.map(x=>x.m),'');});
+  $('vquiz').innerHTML='<div class="card"><h3>🎯 Vocabulary Quiz</h3>'+quiz('vq'+Date.now(),items)+'</div>';$('vquiz').scrollIntoView({behavior:'smooth'});
+}
+
+// ===== GRAMMAR =====
+function gItems(t){const rule=GR[t][1];return GR[t][2].map(s=>{const a=s.split('|'),o=a[1].split(';'),k=+a[2],c=o[k];return[a[0].replace('___','<u>_____</u>'),o,k,'✔ '+(a[0].indexOf('___')>-1?a[0].replace('___',c):c)+' — '+rule];});}
+function rGrammar(){
+  return '<div class="section-head"><h2>🔠 Grammar Practice</h2><span class="hint">'+GR.length+' topics · '+GR.length*8+' questions</span></div>'+
+  '<div class="card"><div class="chips tabs" id="gtabs">'+GR.map((g,i)=>'<button class="chip tab'+(i?'':' on')+'" onclick="gPick('+i+')">'+g[0]+'</button>').join('')+'<button class="chip tab mix" onclick="gMix()">🎲 Mixed Challenge (15)</button></div></div><div id="gbody"></div>';
+}
+const GI={};
+function gPick(t){document.querySelectorAll('#gtabs .chip').forEach((b,i)=>b.classList.toggle('on',i===t));
+  if(!GI[t])GI[t]=gItems(t).map(x=>x);
+  $('gbody').innerHTML='<div class="grammar-block"><h3>'+GR[t][0]+'</h3><div class="grammar-example"><b>Rule:</b> '+GR[t][1]+'</div>'+(S['g'+t]?quiz('g'+t,S['g'+t].items):quiz('g'+t,GI[t]))+'</div>';}
+function gMix(){const all=[];GR.forEach((g,t)=>gItems(t).forEach(x=>all.push(x)));
+  document.querySelectorAll('#gtabs .chip').forEach(b=>b.classList.remove('on'));document.querySelector('#gtabs .mix').classList.add('on');
+  $('gbody').innerHTML='<div class="grammar-block"><h3>🎲 Mixed Challenge</h3>'+quiz('gm'+Date.now(),shuffle(all).slice(0,15))+'</div>';}
+
+// ===== NEW: VOCABULARY PRACTICE (From Images) =====
+const V_PRAC = [
+  {group: 1, words: ["Synonym", "Summary", "Plot", "Narrative", "Dialogue", "Legend", "Skim"]},
+  {group: 2, words: ["Scan", "Fluent", "Hobby", "Churning", "Tousled", "Tracker", "Spud"]},
+  {group: 3, words: ["Feature", "Quirky", "Character", "Author", "Setting", "Introduction", "Conclusion"]},
+  {group: 4, words: ["Resolution", "Extract", "Tale", "Genre", "Figurative", "Literal", "Pronoun"]},
+  {group: 5, words: ["Visualise", "Irregular", "Root word", "Glare", "Braid", "Peonies", "Embroidery"]},
+  {group: 6, words: ["Taunt", "Intriguing", "Hooked", "Predict", "Fantasy", "Thesaurus", "Context"]},
+  {group: 7, words: ["Connective", "Preposition", "Definite article", "Indefinite article", "Calmness", "Shrieking", "Descended"]},
+  {group: 8, words: ["Stinging", "Gentry", "Scurried", "Disappearing", "Tended", "Regularly", "Rejoicing"]},
+  {group: 9, words: ["Unraveled", "Puzzled", "Chuckled", "Stammering", "Chastised", "Vain", "Protruding"]},
+  {group: 10, words: ["Unanimous", "Luminous", "Jade", "Lingers", "Interwoven", "Immortality", "Ajar"]},
+  {group: 11, words: ["Mused", "Fanciful", "Captivated", "Punctuation", "Deficiency", "Sorceress", "Cunning"]},
+  {group: 12, words: ["Mysterious", "Enchanting", "Proclamation", "Enthralling", "Absorbing", "Gripping", "Suspense"]}
+];
+
+// Simple phonetic approximations for primary students
+const V_PRON = {
+  "Synonym": "sin-uh-nim", "Summary": "sum-uh-ree", "Plot": "plot", "Narrative": "nar-uh-tiv", "Dialogue": "dy-uh-log", "Legend": "lej-uhnd", "Skim": "skim",
+  "Scan": "skan", "Fluent": "floo-uhnt", "Hobby": "hob-ee", "Churning": "chur-ning", "Tousled": "tow-zuhld", "Tracker": "trak-er", "Spud": "spuhd",
+  "Feature": "fee-cher", "Quirky": "kwur-kee", "Character": "kar-ik-ter", "Author": "aw-ther", "Setting": "set-ing", "Introduction": "in-truh-duhk-shuhn", "Conclusion": "kuhn-kloo-zhuhn",
+  "Resolution": "rez-uh-loo-shuhn", "Extract": "ek-strakt", "Tale": "tayl", "Genre": "zhahn-ruh", "Figurative": "fig-yer-uh-tiv", "Literal": "lit-er-uhl", "Pronoun": "proh-nown",
+  "Visualise": "vizh-oo-uh-lyz", "Irregular": "ih-reg-yuh-ler", "Root word": "root wurd", "Glare": "glair", "Braid": "brayd", "Peonies": "pee-uh-neez", "Embroidery": "im-broy-der-ee",
+  "Taunt": "tawnt", "Intriguing": "in-tree-ging", "Hooked": "hookt", "Predict": "prih-dikt", "Fantasy": "fan-tuh-see", "Thesaurus": "thi-sawr-uhs", "Context": "kon-tekst",
+  "Connective": "kuh-nek-tiv", "Preposition": "prep-uh-zish-uhn", "Definite article": "def-uh-nit ar-ti-kuhl", "Indefinite article": "in-def-uh-nit ar-ti-kuhl", "Calmness": "kahm-nis", "Shrieking": "shree-king", "Descended": "dih-sen-did",
+  "Stinging": "sting-ing", "Gentry": "jen-tree", "Scurried": "skur-eed", "Disappearing": "dis-uh-peer-ing", "Tended": "ten-did", "Regularly": "reg-yuh-ler-lee", "Rejoicing": "rih-joy-sing",
+  "Unraveled": "uhn-rav-uhld", "Puzzled": "puhz-uhld", "Chuckled": "chuhk-uhld", "Stammering": "stam-er-ing", "Chastised": "chas-tyzd", "Vain": "vayn", "Protruding": "proh-trood-ing",
+  "Unanimous": "yoo-nan-uh-muhs", "Luminous": "loo-muh-nuhs", "Jade": "jayd", "Lingers": "ling-gerz", "Interwoven": "in-ter-woh-vuhn", "Immortality": "im-awr-tal-uh-tee", "Ajar": "uh-jahr",
+  "Mused": "myoozd", "Fanciful": "fan-si-fuhl", "Captivated": "kap-tuh-vay-tid", "Punctuation": "puhngk-choo-ay-shuhn", "Deficiency": "dih-fish-uhn-see", "Sorceress": "sor-ser-is", "Cunning": "kuhn-ing",
+  "Mysterious": "mi-steer-ee-uhs", "Enchanting": "en-chant-ing", "Proclamation": "prok-luh-may-shuhn", "Enthralling": "en-thrawl-ing", "Absorbing": "ab-zorb-ing", "Gripping": "grip-ing", "Suspense": "suh-spens"
+};
+
+const V_MEANINGS = {
+  "Synonym": "A word that means the same as another.", "Summary": "A short statement of the main points.", "Plot": "The main events of a story.", "Narrative": "A story or account of events.", "Dialogue": "Conversation between characters in a story.", "Legend": "A traditional story, sometimes believed to be true.", "Skim": "To read quickly to get the main idea.",
+  "Scan": "To look over quickly to find specific information.", "Fluent": "Able to speak or write easily and well.", "Hobby": "An activity done for pleasure in free time.", "Churning": "Moving about vigorously (like water or stomach).", "Tousled": "Untidy (especially hair).", "Tracker": "A person or device that follows a trail.", "Spud": "A potato.",
+  "Feature": "An important part or characteristic.", "Quirky": "Having unusual, strange, or interesting traits.", "Character": "A person in a story.", "Author": "The writer of a book or story.", "Setting": "Where and when a story takes place.", "Introduction": "The opening part of a story.", "Conclusion": "The ending part of a story.",
+  "Resolution": "How the problem in a story is solved.", "Extract": "A short piece taken from a longer text.", "Tale": "A story, often with magic or adventure.", "Genre": "A type or category of book (e.g., mystery, fantasy).", "Figurative": "Language that is not literal (e.g., similes).", "Literal": "The exact, basic meaning of a word.", "Pronoun": "A word used instead of a noun (e.g., he, she, it).",
+  "Visualise": "To form a picture in your mind.", "Irregular": "Not following the usual rules.", "Root word": "The base word before adding prefixes or suffixes.", "Glare": "To stare angrily.", "Braid": "To twist three strands of hair together.", "Peonies": "Large, round flowers with many petals.", "Embroidery": "Decorative stitching on fabric.",
+  "Taunt": "To tease or provoke someone cruelly.", "Intriguing": "Very interesting and mysterious.", "Hooked": "Very interested or addicted to something.", "Predict": "To guess what will happen next.", "Fantasy": "A genre with magic and imaginary worlds.", "Thesaurus": "A book of synonyms and antonyms.", "Context": "The surrounding words that give meaning.",
+  "Connective": "A word that joins sentences or ideas.", "Preposition": "A word showing place or time (e.g., in, on, at).", "Definite article": "The word 'the'.", "Indefinite article": "The words 'a' or 'an'.", "Calmness": "A state of being peaceful and quiet.", "Shrieking": "A high-pitched, loud scream.", "Descended": "Moved downwards.",
+  "Stinging": "Sharp, painful sensation (like a bee).", "Gentry": "People of high social standing.", "Scurried": "Moved quickly with short steps.", "Disappearing": "Going out of sight.", "Tended": "Cared for or looked after.", "Regularly": "At fixed, frequent times.", "Rejoicing": "Feeling or showing great joy.",
+  "Unraveled": "Became undone or solved.", "Puzzled": "Confused or unable to understand.", "Chuckled": "Laughed quietly.", "Stammering": "Speaking with pauses and repeated sounds.", "Chastised": "Scolded or punished.", "Vain": "Too proud of your appearance.", "Protruding": "Sticking out.",
+  "Unanimous": "Agreed by everyone.", "Luminous": "Giving off light; glowing.", "Jade": "A hard, green stone used for jewellery.", "Lingers": "Stays for a while.", "Interwoven": "Twisted or woven together.", "Immortality": "Living forever.", "Ajar": "Slightly open (like a door).",
+  "Mused": "Thought deeply for a while.", "Fanciful": "Imaginary or unrealistic.", "Captivated": "Fascinated or charmed.", "Punctuation": "Marks like full stops and commas.", "Deficiency": "A lack or shortage of something.", "Sorceress": "A female magician or witch.", "Cunning": "Clever at tricking others.",
+  "Mysterious": "Strange and difficult to explain.", "Enchanting": "Delightful and magical.", "Proclamation": "An official announcement.", "Enthralling": "Capturing your attention completely.", "Absorbing": "Very interesting; holding your attention.", "Gripping": "Exciting and holding your attention.", "Suspense": "A feeling of excited anticipation."
+};
+
+const V_EXAMPLES = {
+  "Synonym": "“Happy” is a synonym for “joyful”.", "Summary": "Write a summary of the story in three sentences.", "Plot": "The plot of the mystery was very exciting.", "Narrative": "The narrative was told from the hero's point of view.", "Dialogue": "The dialogue between the two characters was funny.", "Legend": "The legend of the dragon has been told for centuries.", "Skim": "I will skim the article to find the main idea.",
+  "Scan": "Please scan the page for the word 'treasure'.", "Fluent": "She is fluent in English and French.", "Hobby": "Reading is my favourite hobby.", "Churning": "The churning water made it hard to swim.", "Tousled": "He had tousled hair after playing football.", "Tracker": "The tracker followed the animal's footprints.", "Spud": "We had a baked spud for lunch.",
+  "Feature": "The best feature of this phone is its camera.", "Quirky": "She has a quirky sense of humour.", "Character": "My favourite character in the book is the brave knight.", "Author": "The author of this book is coming to our school.", "Setting": "The setting of the story is a dark forest.", "Introduction": "The introduction sets the scene for the adventure.", "Conclusion": "The conclusion of the story made me smile.",
+  "Resolution": "The resolution of the story was a happy one.", "Extract": "We read an extract from the play in class.", "Tale": "It was a tale of two brave adventurers.", "Genre": "My favourite genre is fantasy.", "Figurative": "‘As brave as a lion’ is figurative language.", "Literal": "The literal meaning of ‘hot’ is high temperature.", "Pronoun": "Instead of ‘Sarah’, you can use the pronoun ‘she’.",
+  "Visualise": "Try to visualise the scene as you read.", "Irregular": "‘Child’ becomes ‘children’ — it’s an irregular plural.", "Root word": "The root word of ‘happiness’ is ‘happy’.", "Glare": "He gave his sister an angry glare.", "Braid": "She plaited her hair into a braid.", "Peonies": "The garden was full of pink peonies.", "Embroidery": "The dress had beautiful embroidery on it.",
+  "Taunt": "The bullies would taunt him at school.", "Intriguing": "The book had an intriguing title.", "Hooked": "I was hooked on the story after the first page.", "Predict": "Can you predict what will happen next?", "Fantasy": "Dragons and wizards belong in fantasy stories.", "Thesaurus": "I used a thesaurus to find a better word.", "Context": "The word ‘bank’ has a different meaning in this context.",
+  "Connective": "‘And’ and ‘but’ are common connectives.", "Preposition": "The cat sat on the mat — ‘on’ is a preposition.", "Definite article": "We use 'the' before a specific noun.", "Indefinite article": "We use 'a' or 'an' before a general noun.", "Calmness": "The calmness of the lake was beautiful.", "Shrieking": "We heard shrieking coming from the haunted house.", "Descended": "The bird descended slowly to the ground.",
+  "Stinging": "The stinging nettle made my skin hurt.", "Gentry": "The gentry lived in the large manor house.", "Scurried": "The mouse scurried across the floor.", "Disappearing": "The cat was disappearing through the gap.", "Tended": "She tended to the garden every day.", "Regularly": "He visits his grandmother regularly.", "Rejoicing": "There was rejoicing when the team won.",
+  "Unraveled": "The mystery unraveled as we read on.", "Puzzled": "I was puzzled by his strange question.", "Chuckled": "He chuckled at the funny joke.", "Stammering": "He was stammering because he was nervous.", "Chastised": "The teacher chastised the boy for being rude.", "Vain": "The vain prince loved looking in the mirror.", "Protruding": "A nail was protruding from the wall.",
+  "Unanimous": "The vote was unanimous — everyone agreed.", "Luminous": "The luminous stars lit up the sky.", "Jade": "She wore a beautiful jade necklace.", "Lingers": "The smell of bread lingers in the bakery.", "Interwoven": "The two stories were interwoven perfectly.", "Immortality": "The hero was granted immortality.", "Ajar": "The door was left ajar.",
+  "Mused": "She mused about what to write next.", "Fanciful": "His fanciful ideas made us laugh.", "Captivated": "The audience was captivated by the magic show.", "Punctuation": "Check your punctuation — use a comma here.", "Deficiency": "A deficiency of vitamin C can make you ill.", "Sorceress": "The sorceress cast a spell on the kingdom.", "Cunning": "The cunning fox tricked the crow.",
+  "Mysterious": "We heard a mysterious noise in the attic.", "Enchanting": "The forest looked enchanting in the moonlight.", "Proclamation": "The king made a proclamation to the whole land.", "Enthralling": "The film was absolutely enthralling.", "Absorbing": "The book was so absorbing that I forgot the time.", "Gripping": "The final chapter was gripping.", "Suspense": "The film kept me in suspense until the end."
+};
+
+let vpCat = -1;
+function rVpractice(){
+  let html = '<div class="section-head"><h2>🧠 Vocabulary Practice</h2><span class="hint">Word lists with meaning, pronunciation &amp; examples · group exercises · mixed challenge</span></div>';
+  
+  // Word lists per group
+  V_PRAC.forEach((g, ci) => {
+    html += '<div class="vp-group"><h4>Group '+(ci+1)+' · Words</h4><div class="vp-word-grid">';
+    g.words.forEach(word => {
+      const pron = V_PRON[word] || word;
+      const meaning = V_MEANINGS[word] || '';
+      const example = V_EXAMPLES[word] || '';
+      html += '<div class="vp-word-card"><div class="vp-word">'+word+'</div><div class="vp-pron">/'+pron+'/</div><div class="vp-meaning">'+meaning+'</div><div class="vp-example">“'+example+'”</div><button class="vp-speak" onclick="speakText(\''+word.replace(/'/g,"\\'")+'. '+example.replace(/'/g,"\\'")+'\')">🔊</button></div>';
+    });
+    html += '</div><button class="btn-check" onclick="vpQuizGroup('+ci+')">📝 Practise Group '+(ci+1)+'</button></div>';
+  });
+  
+  // Mixed challenge
+  html += '<div class="vp-mixed"><h3>🎲 Mixed Vocabulary Challenge</h3><p>Test words from all 12 groups together — 15 questions from different categories!</p><button class="btn-check" onclick="vpQuizMixed()">🚀 Start Mixed Challenge (15)</button></div>';
+  html += '<div id="vpquiz"></div>';
+  return html;
+}
+
+function vpQuizGroup(ci){
+  const pool = V_PRAC[ci].words;
+  const items = shuffle(pool).slice(0, 8).map(word => {
+    const pron = V_PRON[word] || word;
+    const meaning = V_MEANINGS[word] || '';
+    const example = V_EXAMPLES[word] || '';
+    const re = new RegExp(esc(word),'i');
+    const others = shuffle(pool.filter(x => x !== word)).slice(0,2).map(x => V_MEANINGS[x] || x);
+    
+    if(re.test(example)) {
+      return mk('Fill the gap: “'+example.replace(re,'_____')+'”', word, others, word + ' = ' + meaning);
+    } else {
+      return mk('What does “'+word+'” mean?', meaning, others, word + ' = ' + meaning);
+    }
+  });
+  $('vpquiz').innerHTML = '<div class="card"><h3>📝 Group '+(ci+1)+' Practice</h3>' + quiz('vpg'+ci, items) + '</div>';
+  $('vpquiz').scrollIntoView({behavior:'smooth'});
+}
+
+function vpQuizMixed(){
+  const allItems = [];
+  V_PRAC.forEach(g => {
+    g.words.forEach(word => {
+      const meaning = V_MEANINGS[word] || '';
+      const example = V_EXAMPLES[word] || '';
+      const re = new RegExp(esc(word),'i');
+      const allWords = V_PRAC.flatMap(x => x.words);
+      const allMeanings = allWords.map(w => V_MEANINGS[w] || '');
+      
+      if(re.test(example)) {
+        allItems.push({q:'Fill the gap: “'+example.replace(re,'_____')+'”', a:word, wrong:shuffle(allWords.filter(w=>w!==word)).slice(0,2), e:word+' = '+meaning});
+      } else {
+        allItems.push({q:'What does “'+word+'” mean?', a:meaning, wrong:shuffle(allMeanings.filter(m=>m!==meaning)).slice(0,2), e:''});
+      }
+    });
+  });
+  const items = shuffle(allItems).slice(0,15).map(it => mk(it.q, it.a, it.wrong, it.e));
+  $('vpquiz').innerHTML = '<div class="card"><h3>🎲 Mixed Vocabulary Challenge</h3>' + quiz('vpmix'+Date.now(), items) + '</div>';
+  $('vpquiz').scrollIntoView({behavior:'smooth'});
+}
+
+// ===== ROUTING =====
+const R={reading:rReading,writing:rWriting,vocab:rVocab,grammar:rGrammar,vpractice:rVpractice};
+function loadTopic(t){
+  document.querySelectorAll('.concept-tab').forEach(b=>b.classList.toggle('active',b.dataset.topic===t));
+  document.querySelectorAll('.pane').forEach(p=>p.hidden=p.dataset.t!==t);
+  let p=document.querySelector('.pane[data-t="'+t+'"]');
+  if(!p){p=document.createElement('div');p.className='pane';p.dataset.t=t;p.innerHTML=R[t]();$('main-content').appendChild(p);
+    if(t==='vocab')vList();if(t==='grammar')gPick(0);if(t==='writing')wbPick(0);}
+}
+function dashboard(){const k=Object.keys(S).filter(x=>S[x].done);alert('Teacher Dashboard (this session)\n\nPoints: '+PTS+'\n'+(k.length?k.map(x=>x+': '+S[x].ok+'/'+S[x].n+' first-try').join('\n'):'No quizzes completed yet.'));}
+document.addEventListener('focusin',e=>{if(e.target.classList&&e.target.classList.contains('story-input'))lastTA=e.target;});
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('.concept-tab').forEach(b=>b.addEventListener('click',()=>loadTopic(b.dataset.topic)));
+  loadTopic('reading');
+  if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{};
+});
+
+</script>
+</body>
+</html>
